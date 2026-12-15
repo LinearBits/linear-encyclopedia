@@ -4,7 +4,7 @@
 
 # Tech Encyclopedia
 
-[Discussions](https://github.com/LinearBits/linear-encyclopedia-oss/discussions) · [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
+[Discussions](https://github.com/LinearBits/linear-encyclopedia/discussions) · [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
 
 **160 languages, frameworks, databases, cloud platforms, security practices, AI/ML systems and architecture ideas, each with a decision guide, a production checklist, incident playbooks, runnable examples and interview drills.**
 
@@ -16,9 +16,9 @@
 ![800 flashcards](https://img.shields.io/badge/flashcards-800-16a34a)
 ![50 linked lessons](https://img.shields.io/badge/linked%20lessons-50-db2777)
 
-[**Browse the live encyclopedia**](https://linearbits.github.io/linear-encyclopedia-oss/) · [Learn](https://linearbits.com/learn/tech) · [GitHub release](https://github.com/LinearBits/linear-encyclopedia-oss/releases/tag/release/2026-12-15-oss)
+[**Browse the live encyclopedia**](https://linearbits.github.io/linear-encyclopedia/) · [Learn](https://linearbits.com/learn/tech) · [GitHub release](https://github.com/LinearBits/linear-encyclopedia/releases/tag/release/2026-12-15-oss)
 
-See the [PostgreSQL entry](https://linearbits.github.io/linear-encyclopedia-oss/entries/postgresql.html) on [desktop](docs/screenshots/postgresql.png) or [mobile](docs/screenshots/postgresql-mobile.png).
+See the [PostgreSQL entry](https://linearbits.github.io/linear-encyclopedia/entries/postgresql.html) on [desktop](docs/screenshots/postgresql.png) or [mobile](docs/screenshots/postgresql-mobile.png).
 
 [Why](#why-this-encyclopedia) · [What it covers](#what-it-covers) · [What's inside](#whats-inside) · [Learn it in a course](#learn-it-in-a-course) · [Tools](#interactive-tools) · [Tour](#a-tour-of-the-encyclopedia) · [CLI](#encyclopedia-cli) · [Package](#package-exports) · [Run it locally](#run-it-locally) · [Install in Linear Pad](#install-in-linear-pad) · [Contributing](CONTRIBUTING.md)
 
@@ -210,25 +210,25 @@ flowchart LR
 You need Node.js 24.19.0, the version in `.nvmrc`.
 
 ```bash
-git clone https://github.com/LinearBits/linear-courses-oss.git
-npm --prefix linear-courses-oss ci
-npm --prefix linear-courses-oss run build
-git clone https://github.com/LinearBits/linear-encyclopedia-oss.git
-cd linear-encyclopedia-oss
+git clone https://github.com/LinearBits/linear-courses.git
+npm --prefix linear-courses ci
+npm --prefix linear-courses run build
+git clone https://github.com/LinearBits/linear-encyclopedia.git
+cd linear-encyclopedia
 npm ci
 npm test
 npm run pages:build
 ```
 
-`postinstall` uses an existing sibling `../linear-bits-oss` checkout or downloads the [MIT SDK bundle](https://github.com/LinearBits/linear-courses-oss/releases/download/release%2F2026-12-15-oss/linearbits-course-sdk.bundle) via curl. It verifies the SHA-256 digest and package tree IDs in `scripts/source-revisions.json`. Git and curl are required. To use an existing download, set `LINEARBITS_SOURCE_BUNDLE` to its path. No private host credentials are required.
+`postinstall` uses an existing sibling `../linear-bits` checkout or downloads the [MIT SDK bundle](https://github.com/LinearBits/linear-courses/releases/download/release%2F2026-12-15-oss/linearbits-course-sdk.bundle) via curl. It verifies the SHA-256 digest and package tree IDs in `scripts/source-revisions.json`. Git and curl are required. To use an existing download, set `LINEARBITS_SOURCE_BUNDLE` to its path. No private host credentials are required.
 
 `npm test` compiles `dist/`, builds the preview and checks course links against the pinned route inventory and sibling course lessons. Open `preview/index.html` directly, or serve `preview/` with any static server. Learn links point at `https://linearbits.com`; set `LINEAR_ENCYCLOPEDIA_APP_ORIGIN` to point them somewhere else, such as a local Linear Pad.
 
-Check out the [LinearBits Courses](https://github.com/LinearBits/linear-courses-oss) monorepo (`linear-courses-oss`, containing `courses/{algorithms,data-structures,design,go,java,math,python}`) next to this one to check lesson links against all seven courses. `npm test` then verifies every linked lesson ID against the courses' inventories, and the preview and CLI show lesson titles. Run `npm ci` and `npm run build` in `linear-courses-oss` first, because the TypeScript course inventories live in `dist/`. The test fails if any inventory is unavailable. A standalone `npm run pages:build` can still display lesson IDs without the sibling.
+Check out the [LinearBits Courses](https://github.com/LinearBits/linear-courses) monorepo (`linear-courses`, containing `courses/{algorithms,data-structures,design,go,java,math,python}`) next to this one to check lesson links against all seven courses. `npm test` then verifies every linked lesson ID against the courses' inventories, and the preview and CLI show lesson titles. Run `npm ci` and `npm run build` in `linear-courses` first, because the TypeScript course inventories live in `dist/`. The test fails if any inventory is unavailable. A standalone `npm run pages:build` can still display lesson IDs without the sibling.
 
 ## Integration with Linear Pad
 
-`linear-bits` mounts `../linear-encyclopedia-oss` as a sibling repository (configured in `scripts/workspace/manifest.json`, `.github/workspace-revisions.json`, and `linear-bits.code-workspace`) and regenerates the API/mobile snapshots via:
+`linear-bits` mounts `../linear-encyclopedia` as a sibling repository (configured in `scripts/workspace/manifest.json`, `.github/workspace-revisions.json`, and `linear-bits.code-workspace`) and regenerates the API/mobile snapshots via:
 
 ```bash
 npm --prefix web run export-tech-skills

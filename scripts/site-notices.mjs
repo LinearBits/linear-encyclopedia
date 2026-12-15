@@ -21,7 +21,7 @@ function revision() {
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
 const rev = revision();
-const repo = 'https://github.com/LinearBits/linear-encyclopedia-oss';
+const repo = 'https://github.com/LinearBits/linear-encyclopedia';
 export const source = rev ? `${repo}/tree/${rev}` : repo;
 
 export function writeSiteNotices(destination) {

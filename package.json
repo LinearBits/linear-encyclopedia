@@ -7,10 +7,10 @@
   "homepage": "https://linearbits.com/learn/tech",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/LinearBits/linear-encyclopedia-oss.git"
+    "url": "git+https://github.com/LinearBits/linear-encyclopedia.git"
   },
   "bugs": {
-    "url": "https://github.com/LinearBits/linear-encyclopedia-oss/issues"
+    "url": "https://github.com/LinearBits/linear-encyclopedia/issues"
   },
   "keywords": [
     "encyclopedia",
