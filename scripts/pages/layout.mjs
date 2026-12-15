@@ -52,6 +52,10 @@ export function page(title, body, home, opts = {}, appOrigin = new URL('https://
     const current = activeNav === file ? ' aria-current="page"' : '';
     return `<a href="${home}${file}"${current}>${escape(label)}</a>`;
   }).join('');
+  const navigation = `<nav class="nav-links" aria-label="Site navigation">${navHtml}
+    <a href="${home}offline/index.html">Mobile</a>
+    <a href="${escape(new URL('/learn/tech', appOrigin))}">Learn ↗</a>
+  </nav>`;
   const ldScript = jsonLd
     ? `\n  <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>`
     : '';
@@ -70,17 +74,21 @@ export function page(title, body, home, opts = {}, appOrigin = new URL('https://
   <script src="${home}search.js" defer></script>${toolScript}
 </head>
 <body ${bodyAttrs}>
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
   <header class="site-header"><div class="wrap">
-    <a class="brand" href="${home}index.html">LinearBits Tech Encyclopedia</a>
-    <nav class="nav-links" aria-label="Site navigation">
-      ${navHtml}
-      <a href="${home}offline/index.html">Mobile</a>
-      <a href="${escape(new URL('/learn/tech', appOrigin))}">Learn ↗</a>
-    </nav>
+    <a class="brand" href="${home}index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    ${navigation}
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      ${navigation}
+    </details>
     <div class="header-tools">
       <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
       <select id="theme-select" class="theme-select" aria-label="Color theme">
-        <option value="auto">Theme: Auto</option>
+        <option value="auto">Auto</option>
         <option value="light">Light</option>
         <option value="dark">Dark</option>
         <option value="blueprint">Blueprint</option>
@@ -88,7 +96,7 @@ export function page(title, body, home, opts = {}, appOrigin = new URL('https://
       <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
     </div>
   </div></header>
-  <main class="wrap">${body}</main>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1">${body}</main>
   <footer class="wrap"><p>
     <a href="https://github.com/LinearBits/linear-encyclopedia-oss">Source</a> ·
     <a href="https://github.com/LinearBits/linear-encyclopedia-oss/blob/main/LICENSE-MAP.md">Software, content and artwork licenses</a> ·

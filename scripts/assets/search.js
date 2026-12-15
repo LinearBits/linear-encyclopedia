@@ -434,6 +434,14 @@
   document.querySelector('#cmdk-trigger')?.addEventListener('click', openCmdk);
   document.querySelector('#shortcuts-trigger')?.addEventListener('click', toggleShortcutsModal);
 
+  const siteNavigation = document.querySelector('.nav-disclosure');
+  siteNavigation?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !siteNavigation.open) return;
+    event.preventDefault();
+    siteNavigation.open = false;
+    siteNavigation.querySelector('summary')?.focus();
+  });
+
   document.addEventListener('keydown', (event) => {
     const inEditable = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName ?? '');
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
