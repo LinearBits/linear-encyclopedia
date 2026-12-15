@@ -16,12 +16,12 @@ function exportPath(pkg, key) {
 function siblingCourseRoots() {
   if (!existsSync(workspace)) return [];
   const roots = [];
-  const monorepoCourses = new URL('linear-courses-oss/courses/', workspace);
+  const monorepoCourses = new URL('linear-courses/courses/', workspace);
   if (existsSync(monorepoCourses)) {
     for (const name of readdirSync(monorepoCourses).sort()) {
       const root = new URL(`${name}/`, monorepoCourses);
       if (existsSync(new URL('package.json', root))) {
-        roots.push({ dir: `linear-courses-oss/courses/${name}`, root });
+        roots.push({ dir: `linear-courses/courses/${name}`, root });
       }
     }
   }
@@ -49,7 +49,7 @@ async function readTitles(pkg, root) {
 
 /**
  * Reads the lesson inventory (`./review`) and lesson titles of every sibling
- * course workspace under ../linear-courses-oss/courses/* (or standalone ../linear-course-*).
+ * course workspace under ../linear-courses/courses/* (or standalone ../linear-course-*).
  * A checkout whose inventory is not built yet is returned with `lessons: null`;
  * titles are null when they cannot be loaded.
  */

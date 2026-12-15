@@ -21,7 +21,7 @@ Open an issue with the **Content error** template. Name the entry, comparison, s
 - Keep facts checkable: link the official documentation, and check version-specific behavior against it.
 - Link an entry to a course lesson only when the lesson teaches or uses that technology or concept, and copy the lesson ID from the course's `./review` inventory.
 - Write original explanations, examples and questions. Do not paste text from books, courses, vendor documentation or other sites.
-- `linear-bits` mounts sibling `../linear-encyclopedia-oss` directly, so changes reach learners once included and released in `linear-bits`.
+- `linear-bits` mounts sibling `../linear-encyclopedia` directly, so changes reach learners once included and released in `linear-bits`.
 
 ## Contributor agreement and license
 

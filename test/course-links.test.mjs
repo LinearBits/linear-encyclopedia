@@ -13,7 +13,7 @@ const preview = new URL('../preview/', import.meta.url);
 // tracks; a browse track with two or more topics also opens at /learn/map/<trackId>
 // without a sitemap entry. The test below holds this list to the sitemap of the
 // LinearBits commit CI checks out from scripts/source-revisions.json (or a
-// ../linear-bits-oss checkout), whose .github/workspace-revisions.json also pins
+// ../linear-bits checkout), whose .github/workspace-revisions.json also pins
 // the course checkout the lesson inventories come from.
 const SITEMAP_COURSE_MAP_IDS = [
   'golang-tiny', 'java-micro-coding', 'python-micro-coding', 'ext-math-calculus',
@@ -28,7 +28,7 @@ const TRACK_MAP_IDS = ['data-structures', 'algorithms'];
 const LEARN_COURSE_MAP_IDS = new Set([...SITEMAP_COURSE_MAP_IDS, ...TRACK_MAP_IDS]);
 const hostSitemap = [
   new URL('../.sources/linear-bits-pins/web/public/sitemap.xml', import.meta.url),
-  new URL('../../linear-bits-oss/web/public/sitemap.xml', import.meta.url),
+  new URL('../../linear-bits/web/public/sitemap.xml', import.meta.url),
 ].find((file) => existsSync(file));
 
 test('the course map list matches the LinearBits sitemap', () => {
@@ -90,7 +90,7 @@ test('every linked lesson exists in the sibling course checkouts', async () => {
   const missing = COURSE_PACK_IDS.filter((packId) => !loaded.has(packId));
   assert.equal(
     missing.length, 0,
-    `Missing or empty course inventories: ${missing.join(', ')}. Run npm ci and npm run build in ../linear-courses-oss.`,
+    `Missing or empty course inventories: ${missing.join(', ')}. Run npm ci and npm run build in ../linear-courses.`,
   );
   const known = new Set(courses.flatMap((course) => course.lessons.map((lesson) => lesson.id)));
   for (const link of LESSON_LINKS) {
