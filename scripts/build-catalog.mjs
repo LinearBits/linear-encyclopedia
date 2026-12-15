@@ -262,6 +262,13 @@ if (flashcards.length < 500) {
   throw new Error(`expected at least 500 flashcards, synthesized ${flashcards.length}`);
 }
 
+const skillExtras = Object.fromEntries(
+  TECH_SKILLS.map(({ id, scaleProfile, incidentPlaybooks, courseLinks }) => [
+    id,
+    { scaleProfile, incidentPlaybooks, courseLinks },
+  ]),
+);
+writeFileSync(new URL('../dist/skill-extras.json', import.meta.url), JSON.stringify(skillExtras) + '\n');
 writeFileSync(new URL('../dist/catalog.json', import.meta.url), build());
 writeFileSync(
   new URL('../dist/mobile.json', import.meta.url),
