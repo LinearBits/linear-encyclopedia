@@ -89,6 +89,11 @@ export function page(title, body, home, opts = {}, appOrigin = new URL('https://
     </div>
   </div></header>
   <main class="wrap">${body}</main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia-oss">Source</a> ·
+    <a href="https://github.com/LinearBits/linear-encyclopedia-oss/blob/main/LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="https://github.com/LinearBits/linear-encyclopedia-oss/blob/main/NOTICE">Attribution</a>
+  </p></footer>
 </body>
 </html>
 `;

@@ -12,7 +12,9 @@
 ![800 flashcards](https://img.shields.io/badge/flashcards-800-16a34a)
 ![50 linked lessons](https://img.shields.io/badge/linked%20lessons-50-db2777)
 
-[**Open the encyclopedia on LinearBits →**](https://linearbits.com/learn/tech)
+[**Browse the live encyclopedia**](https://linearbits.github.io/linear-encyclopedia-oss/) · [Learn](https://linearbits.com/learn/tech) · [GitHub release](https://github.com/LinearBits/linear-encyclopedia-oss/releases/tag/release/2026-12-15-oss)
+
+See the [PostgreSQL entry](https://linearbits.github.io/linear-encyclopedia-oss/entries/postgresql.html) on [desktop](docs/screenshots/postgresql.png) or [mobile](docs/screenshots/postgresql-mobile.png).
 
 [Why](#why-this-encyclopedia) · [What it covers](#what-it-covers) · [What's inside](#whats-inside) · [Learn it in a course](#learn-it-in-a-course) · [Tools](#interactive-tools) · [Tour](#a-tour-of-the-encyclopedia) · [CLI](#encyclopedia-cli) · [Package](#package-exports) · [Run it locally](#run-it-locally) · [Install in Linear Pad](#install-in-linear-pad) · [Contributing](CONTRIBUTING.md)
 
