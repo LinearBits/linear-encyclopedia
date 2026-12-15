@@ -33,8 +33,6 @@ jobs:
           LINEARBITS_SKIP_PREPARE_SOURCES: '1'
         run: npm ci --no-audit --no-fund
       - name: Prepare LinearBits SDK sources
-        env:
-          LINEARBITS_SOURCE_TOKEN: ${{ secrets.LINEARBITS_SOURCE_TOKEN }}
         run: npm run prepare:sources
       - name: Build encyclopedia preview site
         run: npm run pages:build

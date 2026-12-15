@@ -1,0 +1,33 @@
+{
+  "revision": "d43508f3561997da8aa8418ccaed5894a050eed8",
+  "mapIds": [
+    "algorithm-patterns",
+    "arrays",
+    "backtracking",
+    "binary-search",
+    "database",
+    "design",
+    "dynamic-programming",
+    "ext-math-calculus",
+    "golang-tiny",
+    "graphs",
+    "greedy",
+    "hash-maps",
+    "heaps",
+    "intervals",
+    "java-micro-coding",
+    "linked-lists",
+    "math",
+    "matrices",
+    "pointer-memory-class",
+    "prefix-sum",
+    "python-micro-coding",
+    "sliding-window",
+    "sorting",
+    "stacks-queues",
+    "streams-io",
+    "strings",
+    "trees",
+    "tries"
+  ]
+}

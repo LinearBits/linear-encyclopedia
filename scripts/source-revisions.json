@@ -5,23 +5,25 @@
     "path": ".sources/linear-bits",
     "remote": "https://github.com/LinearBits/linear-bits-oss.git",
     "remoteEnv": "LINEARBITS_SOURCE_REMOTE",
-    "revision": "main",
+    "revision": "d43508f3561997da8aa8418ccaed5894a050eed8",
     "sparse": [
       "packages/sdk",
-      "packages/anim-runtime",
-      "scripts/add-import-extensions.mjs"
+      "packages/anim-runtime"
     ],
     "required": [
       "packages/sdk/package.json",
       "packages/sdk/src/plugin/index.ts",
       "packages/anim-runtime/package.json",
-      "packages/anim-runtime/src/core/types.ts",
-      "scripts/add-import-extensions.mjs"
+      "packages/anim-runtime/src/core/types.ts"
     ],
     "objects": {
       "packages/sdk": "4597ec3ddfae8d66abfbd38d6ab9884fa03bed2f",
-      "packages/anim-runtime": "590d698424994666d409a8f801b141a4b868bfaa",
-      "scripts/add-import-extensions.mjs": "304b0b92bbb468c08d99f58fcc53e530bf8992a8"
+      "packages/anim-runtime": "590d698424994666d409a8f801b141a4b868bfaa"
+    },
+    "bundle": {
+      "url": "https://github.com/LinearBits/linear-courses-oss/releases/download/release%2F2026-12-15-oss/linearbits-course-sdk.bundle",
+      "commit": "6093790d3b31f0e46e776332f97c2211bfe6aa57",
+      "sha256": "bdf0ea259a10ae7664dfe41005d307dc223a996f1239f22031f8be196863c3e3"
     }
   }
 ]

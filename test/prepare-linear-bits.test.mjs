@@ -78,3 +78,11 @@ for (const fail of [false, true]) {
     }
   });
 }
+
+test('rejects a corrupted SDK bundle before importing its objects', (t) => {
+  const root = fixture(t);
+  const bundle = join(root, 'corrupt.bundle');
+  put(bundle, 'not the pinned bundle');
+  assert.throws(() => resolveLinearBitsRoot(root, { LINEARBITS_SOURCE_BUNDLE: bundle }), /checksum/);
+  assert.equal(existsSync(join(root, source.path)), false);
+});

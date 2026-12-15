@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import {
   existsSync,
@@ -39,6 +40,10 @@ function ensureSymlink(linkPath, targetDir) {
 }
 
 function verifySourceObjects(directory, source) {
+  const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: directory, encoding: 'utf8' }).trim();
+  if (head !== source.revision && head !== source.bundle?.commit) {
+    throw new Error('Unexpected LinearBits revision. Move the source cache aside and run npm ci.');
+  }
   if (!source.objects) {
     if (/^[0-9a-f]{40}$/.test(source.revision)) return;
     throw new Error('A branch source requires pinned Git objects.');
@@ -52,6 +57,24 @@ function verifySourceObjects(directory, source) {
       throw new Error(`Source mismatch for ${path} in ${directory}. Use a matching sibling checkout or refresh the source pins.`);
     }
   }
+}
+
+function installBundle(source, stage, git, environment) {
+  const { url, sha256, commit } = source.bundle;
+  const local = environment.LINEARBITS_SOURCE_BUNDLE;
+  const bytes = local ? readFileSync(local) : execFileSync('curl', [
+    '--disable', '--fail', '--silent', '--show-error', '--location', '--proto', '=https',
+    '--retry', '2', '--max-time', '90', url,
+  ], { maxBuffer: 8 * 1024 * 1024 });
+  if (createHash('sha256').update(bytes).digest('hex') !== sha256) {
+    throw new Error('Unexpected LinearBits SDK bundle checksum.');
+  }
+  const file = join(stage, '.git', 'sdk.bundle');
+  writeFileSync(file, bytes);
+  git('bundle', 'unbundle', file);
+  writeFileSync(join(stage, '.git', 'info', 'exclude'), '/packages/*/dist/\n');
+  git('checkout', '--quiet', '--detach', commit);
+  rmSync(file);
 }
 
 function fetchSparseLinearBits(source, target, environment) {
@@ -76,12 +99,16 @@ function fetchSparseLinearBits(source, target, environment) {
   };
   try {
     git('init', '--quiet');
-    git('remote', 'add', 'origin', remote);
-    git('config', 'remote.origin.promisor', 'true');
-    git('config', 'remote.origin.partialclonefilter', 'blob:none');
-    git('sparse-checkout', 'set', ...source.sparse);
-    git('fetch', '--quiet', '--no-tags', '--depth=1', '--filter=blob:none', 'origin', source.revision);
-    git('checkout', '--quiet', '--detach', 'FETCH_HEAD');
+    if (source.bundle && !environment[source.remoteEnv]) {
+      installBundle(source, stage, git, environment);
+    } else {
+      git('remote', 'add', 'origin', remote);
+      git('config', 'remote.origin.promisor', 'true');
+      git('config', 'remote.origin.partialclonefilter', 'blob:none');
+      git('sparse-checkout', 'set', ...source.sparse);
+      git('fetch', '--quiet', '--no-tags', '--depth=1', '--filter=blob:none', 'origin', source.revision);
+      git('checkout', '--quiet', '--detach', 'FETCH_HEAD');
+    }
     verifySourceObjects(stage, source);
     if (!hasRequired(stage, source.required)) {
       throw new Error(`Pinned ${source.name} revision is missing required packages.`);
@@ -196,11 +223,6 @@ function ensurePluginSdkBuilt(linearBitsRoot, root) {
       },
     },
   });
-  execFileSync(
-    process.execPath,
-    [join(linearBitsRoot, 'scripts/add-import-extensions.mjs'), 'dist'],
-    { cwd: sdkDir, stdio: 'inherit' },
-  );
 }
 
 export function prepareLinearBits(root = REPO_ROOT, environment = process.env) {

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { SKILL_COURSE_BRIDGES, TECH_SKILLS } from '../dist/index.js';
 import { LESSON_LINKS } from '../dist/course-links.js';
@@ -7,25 +7,42 @@ import { COURSE_PACK_IDS, loadSiblingCourses } from '../scripts/course-lessons.m
 
 const preview = new URL('../preview/', import.meta.url);
 
-// Every course map Linear Pad serves at /learn/map/<id>, read from the linear-bits
-// checkout (branch development at 5b6f385f6):
-// - backend/packs/catalog.json: the pack courses golang-tiny, java-micro-coding,
-//   python-micro-coding and ext-math-calculus.
-// - web/public/sitemap.xml, generated from the learner catalog by
-//   web/scripts/generators/build-seo-assets.mts: those four plus every built-in course of
-//   the Data Structures, Algorithms and Design tracks (28 /learn/map/<courseId> pages).
-// - web/src/shell/learn/map/LearnMapPage.tsx with web/src/content/taxonomy.data.ts: a
-//   browse track with two or more topics also opens at /learn/map/<trackId>, which adds
-//   the data-structures and algorithms tracks (the design track shares its course's ID).
-const LEARN_COURSE_MAP_IDS = new Set([
+// Every course map Linear Pad serves at /learn/map/<id>. Its sitemap
+// (web/public/sitemap.xml, generated from the learner catalog) lists the pack
+// courses and every built-in course of the Data Structures, Algorithms and Design
+// tracks; a browse track with two or more topics also opens at /learn/map/<trackId>
+// without a sitemap entry. The test below holds this list to the sitemap of the
+// LinearBits commit CI checks out from scripts/source-revisions.json (or a
+// ../linear-bits-oss checkout), whose .github/workspace-revisions.json also pins
+// the course checkout the lesson inventories come from.
+const SITEMAP_COURSE_MAP_IDS = [
   'golang-tiny', 'java-micro-coding', 'python-micro-coding', 'ext-math-calculus',
-  'data-structures', 'arrays', 'strings', 'hash-maps', 'linked-lists', 'stacks-queues',
+  'arrays', 'strings', 'hash-maps', 'linked-lists', 'stacks-queues',
   'trees', 'tries', 'heaps', 'matrices', 'database',
-  'algorithms', 'backtracking', 'graphs', 'binary-search', 'dynamic-programming', 'greedy',
+  'backtracking', 'graphs', 'binary-search', 'dynamic-programming', 'greedy',
   'sliding-window', 'sorting', 'intervals', 'prefix-sum', 'math', 'streams-io',
   'algorithm-patterns', 'pointer-memory-class',
   'design',
-]);
+];
+const TRACK_MAP_IDS = ['data-structures', 'algorithms'];
+const LEARN_COURSE_MAP_IDS = new Set([...SITEMAP_COURSE_MAP_IDS, ...TRACK_MAP_IDS]);
+const hostSitemap = [
+  new URL('../.sources/linear-bits-pins/web/public/sitemap.xml', import.meta.url),
+  new URL('../../linear-bits-oss/web/public/sitemap.xml', import.meta.url),
+].find((file) => existsSync(file));
+
+test('the course map list matches the LinearBits sitemap', () => {
+  const [source] = JSON.parse(readFileSync(new URL('../scripts/source-revisions.json', import.meta.url)));
+  const snapshot = JSON.parse(readFileSync(new URL('./course-map-ids.json', import.meta.url)));
+  assert.equal(snapshot.revision, source.revision);
+  const served = new Set(snapshot.mapIds);
+  if (hostSitemap) {
+    const sitemap = readFileSync(hostSitemap, 'utf8');
+    const live = new Set([...sitemap.matchAll(/<loc>[^<]*\/learn\/map\/([a-z0-9-]+)<\/loc>/g)].map((match) => match[1]));
+    assert.deepEqual([...live].sort(), snapshot.mapIds);
+  }
+  assert.deepEqual([...served].sort(), [...SITEMAP_COURSE_MAP_IDS].sort());
+});
 
 test('course bridges point only at course maps Linear Pad serves', () => {
   const entryIds = new Set(TECH_SKILLS.map((skill) => skill.id));

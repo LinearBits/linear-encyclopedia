@@ -214,14 +214,9 @@ npm test
 npm run pages:build
 ```
 
-`postinstall` links `@linearbits/sdk` from a sibling `../linear-bits-oss` checkout if present, or sparse-fetches the pinned `LinearBits/linear-bits-oss` SDK sources into `.sources/linear-bits/`. `npm test` compiles `dist/`, builds the preview and runs the checks. Open `preview/index.html` directly, or serve `preview/` with any static server. Learn links point at `https://linearbits.com`; set `LINEAR_ENCYCLOPEDIA_APP_ORIGIN` to point them somewhere else, such as a local Linear Pad.
+`postinstall` uses an existing sibling `../linear-bits-oss` checkout or downloads the [MIT SDK bundle](https://github.com/LinearBits/linear-courses-oss/releases/download/release%2F2026-12-15-oss/linearbits-course-sdk.bundle) via curl. It verifies the SHA-256 digest and package tree IDs in `scripts/source-revisions.json`. Git and curl are required. To use an existing download, set `LINEARBITS_SOURCE_BUNDLE` to its path. No private host credentials are required.
 
-For standalone installs, the setup script fetches the host's `main` branch
-and checks each required file or directory against the Git object IDs in
-`scripts/source-revisions.json`. This lets the host pin this repository's
-commit without a circular commit reference. A local sibling checkout takes
-precedence for development.
-
+`npm test` compiles `dist/`, builds the preview and checks course links against the pinned route inventory and sibling course lessons. Open `preview/index.html` directly, or serve `preview/` with any static server. Learn links point at `https://linearbits.com`; set `LINEAR_ENCYCLOPEDIA_APP_ORIGIN` to point them somewhere else, such as a local Linear Pad.
 
 Check out the [LinearBits Courses](https://github.com/LinearBits/linear-courses-oss) monorepo (`linear-courses-oss`, containing `courses/{algorithms,data-structures,design,go,java,math,python}`) next to this one to check lesson links against all seven courses. `npm test` then verifies every linked lesson ID against the courses' inventories, and the preview and CLI show lesson titles. Run `npm ci` and `npm run build` in `linear-courses-oss` first, because the TypeScript course inventories live in `dist/`. The test fails if any inventory is unavailable. A standalone `npm run pages:build` can still display lesson IDs without the sibling.
 

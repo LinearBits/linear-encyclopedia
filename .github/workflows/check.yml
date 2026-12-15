@@ -25,15 +25,13 @@ jobs:
           LINEARBITS_SKIP_PREPARE_SOURCES: '1'
         run: npm ci --no-audit --no-fund
       - name: Prepare LinearBits SDK sources
-        env:
-          LINEARBITS_SOURCE_TOKEN: ${{ secrets.LINEARBITS_SOURCE_TOKEN }}
         run: npm run prepare:sources
       - name: Typecheck
         run: npm run typecheck
       - uses: actions/checkout@v4
         with:
           repository: LinearBits/linear-courses-oss
-          ref: 723afe9f6e29ec125d9283e10faaed8ae406b308
+          ref: release/2026-12-15-oss
           path: .sources/course-checkout
           persist-credentials: false
       - name: Build required lesson inventories
@@ -41,5 +39,16 @@ jobs:
           mv .sources/course-checkout ../linear-courses-oss
           npm --prefix ../linear-courses-oss ci --no-audit --no-fund
           npm --prefix ../linear-courses-oss run build
+      - name: Check the live host sitemap when the maintainer checkout is available
+        if: github.event_name == 'push' && vars.LINEARBITS_HOST_CHECKS == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: LinearBits/linear-bits-oss
+          ref: d43508f3561997da8aa8418ccaed5894a050eed8
+          path: .sources/linear-bits-pins
+          sparse-checkout: web/public/sitemap.xml
+          sparse-checkout-cone-mode: false
+          token: ${{ secrets.LINEARBITS_SOURCE_TOKEN || github.token }}
+          persist-credentials: false
       - name: Build and test
         run: npm test
