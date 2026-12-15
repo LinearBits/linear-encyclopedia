@@ -1,0 +1,27 @@
+[
+  {
+    "name": "linear-bits",
+    "siblingPath": "../linear-bits-oss",
+    "path": ".sources/linear-bits",
+    "remote": "https://github.com/LinearBits/linear-bits-oss.git",
+    "remoteEnv": "LINEARBITS_SOURCE_REMOTE",
+    "revision": "main",
+    "sparse": [
+      "packages/sdk",
+      "packages/anim-runtime",
+      "scripts/add-import-extensions.mjs"
+    ],
+    "required": [
+      "packages/sdk/package.json",
+      "packages/sdk/src/plugin/index.ts",
+      "packages/anim-runtime/package.json",
+      "packages/anim-runtime/src/core/types.ts",
+      "scripts/add-import-extensions.mjs"
+    ],
+    "objects": {
+      "packages/sdk": "4597ec3ddfae8d66abfbd38d6ab9884fa03bed2f",
+      "packages/anim-runtime": "590d698424994666d409a8f801b141a4b868bfaa",
+      "scripts/add-import-extensions.mjs": "304b0b92bbb468c08d99f58fcc53e530bf8992a8"
+    }
+  }
+]

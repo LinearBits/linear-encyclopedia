@@ -1,0 +1,27 @@
+name: Content error
+description: Report a mistake in an entry, comparison, stack, roadmap or course lesson link.
+title: "[Content] "
+labels: [content]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Where is it?
+      description: The entry, comparison, stack or roadmap title, or its linearbits.com link.
+      placeholder: https://linearbits.com/learn/tech/postgresql
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What does it say now?
+      description: Quote the sentence, code, figure or link that is wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should it say?
+      description: The correction, and how you know (official documentation, a run, a counterexample).
+    validations:
+      required: true

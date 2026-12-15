@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { TECH_SKILL_CATEGORIES, TECH_SKILLS } from '../dist/index.js';
+import { TECH_SKILLS as MOBILE_SKILLS } from '../dist/mobile.js';
+import { formatAnkiDeck } from '../scripts/anki.mjs';
+import { entryBody } from '../scripts/pages/entryPage.mjs';
+
+const preview = new URL('../preview/', import.meta.url);
+
+test('the preview links and renders every authored article, category, and offline entry', () => {
+  const paths = [
+    'index.html',
+    'offline/index.html',
+    ...TECH_SKILL_CATEGORIES.map(({ id }) => `categories/${id}.html`),
+    ...TECH_SKILLS.map(({ id }) => `entries/${id}.html`),
+    ...MOBILE_SKILLS.map(({ id }) => `offline/${id}.html`),
+  ];
+  assert.equal(new Set(paths).size, paths.length);
+  for (const path of paths) {
+    const page = new URL(path, preview);
+    const html = readFileSync(page, 'utf8');
+    assert.match(html, /src="[^"]*search-index\.js"/, path);
+    assert.doesNotMatch(html, /src="[^"]*catalog-data\.js"/, path);
+    for (const [, target] of html.matchAll(/\b(?:href|src)="([^":]+)"/g)) {
+      assert.ok(existsSync(new URL(target, page)), `${path} points to missing ${target}`);
+    }
+    if (path.startsWith('entries/') || (path.startsWith('offline/') && path !== 'offline/index.html')) {
+      assert.match(html, /<h2>Production readiness checklist<\/h2>/, path);
+      assert.match(html, /<h2>Interview practice<\/h2>/, path);
+      assert.match(html, /<details><summary>/, path);
+      assert.match(html, /data-copy-target="/, path);
+      assert.match(html, /class="toc-rail"/, path);
+    }
+  }
+  const landing = readFileSync(new URL('index.html', preview), 'utf8');
+  assert.equal([...landing.matchAll(/href="entries\//g)].length, TECH_SKILLS.length);
+  assert.match(landing, /id="results-count"/);
+  const mobileLanding = readFileSync(new URL('offline/index.html', preview), 'utf8');
+  assert.equal([...mobileLanding.matchAll(/<li data-search=/g)].length, MOBILE_SKILLS.length);
+});
+
+test('tool pages receive their data while the search index omits tool payloads', () => {
+  const tool = readFileSync(new URL('flashcards.html', preview), 'utf8');
+  const index = readFileSync(new URL('search-index.js', preview), 'utf8');
+  assert.match(tool, /src="catalog-data\.js"/);
+  assert.doesNotMatch(index, /"flashcards":|"productionChecklist":/);
+});
+
+test('an entry still shows incoming connections when it has no outgoing connections', () => {
+  const [skill, source] = TECH_SKILLS;
+  const html = entryBody({ ...skill, related: [] }, {
+    appOrigin: new URL('https://linearbits.com'),
+    byId: new Map([[source.id, source]]),
+    categories: new Map(),
+    homeHref: '../index.html',
+    inboundMap: new Map([[skill.id, [{ fromId: source.id, kind: 'related' }]]]),
+    lessonIdsByEntry: new Map(),
+    isFullEntry: true,
+  });
+  assert.ok(html.includes(`<h3>Referenced by</h3><ul><li><a href="${source.id}.html">`));
+  assert.doesNotMatch(html, /<h3>Outbound connections<\/h3>/);
+});
+
+test('the offline flashcard download matches the CLI Anki deck and retains code punctuation', () => {
+  const filename = 'linearbits-encyclopedia-anki.tsv';
+  const browserDeck = readFileSync(new URL(filename, preview), 'utf8');
+  const cli = fileURLToPath(new URL('../scripts/cli.mjs', import.meta.url));
+  assert.equal(execFileSync(process.execPath, [cli, 'anki'], { encoding: 'utf8' }), browserDeck);
+  assert.ok(readFileSync(new URL('flashcards.html', preview), 'utf8').includes(`href="${filename}" download`));
+  assert.match(formatAnkiDeck([{ front: 'a < b && b > c', back: 'first\r\nsecond' }]), /a &lt; b &amp;&amp; b &gt; c\tfirst<br>second/);
+});

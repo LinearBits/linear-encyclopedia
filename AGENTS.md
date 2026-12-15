@@ -1,0 +1,21 @@
+# linear-encyclopedia agent contract
+
+These instructions apply to every AI or automation agent working in this repository. The host platform's contract in [LinearBits](https://github.com/LinearBits/linear-bits-oss/blob/main/AGENTS.md) also applies.
+
+This repository owns the Tech Encyclopedia, published as `@linearbits/encyclopedia`: the entries, their examples and drills, the CLI, and the package exports the host installs. Read [`README.md`](README.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) before changing entries or exports.
+
+## Cross-repository boundaries
+
+- Keep this checkout beside `../linear-bits-oss` and `../linear-courses-oss`. `npm run prepare:sources` builds against them; never edit their files from here.
+- The package exports are a contract the host and the courses read. Change them additively, and update the consumers in the same change set.
+- After committing a change the host consumes, run `make workspace-sync` in `../linear-bits-oss` and commit the new pin in its `.github/workspace-revisions.json`.
+- Entry text is licensed separately from the code; see [`LICENSE-MAP.md`](LICENSE-MAP.md).
+
+## Verification
+
+- Run `npm run typecheck`, `npm test` and `npm run build` before handoff. Tests must fail, not skip, when a sibling they need is missing.
+
+## Git hygiene
+
+- Preserve unrelated work: other sessions share these checkouts. Stage by explicit path, never `git add -A`.
+- Never commit secrets, and never push or publish packages without the maintainer's go-ahead.

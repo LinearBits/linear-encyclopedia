@@ -1,0 +1,58 @@
+name: Encyclopedia Preview Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: encyclopedia-preview-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Read GitHub Pages settings
+        uses: actions/configure-pages@v5
+      - name: Install dependencies
+        env:
+          LINEARBITS_SKIP_PREPARE_SOURCES: '1'
+        run: npm ci --no-audit --no-fund
+      - name: Prepare LinearBits SDK sources
+        env:
+          LINEARBITS_SOURCE_TOKEN: ${{ secrets.LINEARBITS_SOURCE_TOKEN }}
+        run: npm run prepare:sources
+      - name: Build encyclopedia preview site
+        run: npm run pages:build
+      - name: Upload preview artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: preview
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the encyclopedia preview site
+        id: deployment
+        uses: actions/deploy-pages@v5

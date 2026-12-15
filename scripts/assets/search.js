@@ -1,0 +1,463 @@
+// Global interactive shell: Theme Switcher, Multi-Faceted Filtering, Bookmarks,
+// Mastery Status, Personal Engineering Notes, Keyboard Navigation, and Command Palette.
+(() => {
+  const STORAGE = {
+    theme: 'lb_enc_v1_theme',
+    bookmarks: 'lb_enc_v1_bookmarks',
+    mastery: 'lb_enc_v1_mastery',
+    notes: 'lb_enc_v1_notes',
+  };
+  const pendingStorage = new Map();
+
+  function readJson(key, fallback) {
+    let raw = pendingStorage.get(key);
+    try {
+      raw ??= localStorage.getItem(key);
+      if (!raw) return fallback;
+      const value = JSON.parse(raw);
+      if (Array.isArray(fallback)) return Array.isArray(value) ? value : fallback;
+      if (fallback && typeof fallback === 'object') {
+        return value && typeof value === 'object' && !Array.isArray(value) ? value : fallback;
+      }
+      return value ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function writeJson(key, value) {
+    const raw = JSON.stringify(value);
+    try {
+      localStorage.setItem(key, raw);
+      pendingStorage.delete(key);
+      return true;
+    } catch {
+      pendingStorage.set(key, raw);
+      return false;
+    }
+  }
+
+  // 1. Theme Switcher (Auto / Light / Dark / Blueprint)
+  const themeSelect = document.querySelector('#theme-select');
+  function applyTheme(mode) {
+    const cleanMode = ['auto', 'light', 'dark', 'blueprint'].includes(mode) ? mode : 'auto';
+    if (cleanMode === 'auto') {
+      delete document.documentElement.dataset.theme;
+    } else {
+      document.documentElement.dataset.theme = cleanMode;
+    }
+    if (themeSelect && themeSelect.value !== cleanMode) {
+      themeSelect.value = cleanMode;
+    }
+    try {
+      localStorage.setItem(STORAGE.theme, cleanMode);
+    } catch {
+      // ignore
+    }
+  }
+
+  try {
+    applyTheme(localStorage.getItem(STORAGE.theme) || 'auto');
+  } catch {
+    applyTheme('auto');
+  }
+  themeSelect?.addEventListener('change', () => applyTheme(themeSelect.value));
+
+  // 2. Bookmarks & Mastery State Helpers
+  function getBookmarks() {
+    return new Set(readJson(STORAGE.bookmarks, []));
+  }
+  function toggleBookmark(id) {
+    const set = getBookmarks();
+    if (set.has(id)) set.delete(id);
+    else set.add(id);
+    writeJson(STORAGE.bookmarks, [...set]);
+    return set.has(id);
+  }
+  function getMasteryMap() {
+    return readJson(STORAGE.mastery, {});
+  }
+  function setMastery(id, status) {
+    const map = getMasteryMap();
+    if (!status || status === 'none') delete map[id];
+    else map[id] = status;
+    writeJson(STORAGE.mastery, map);
+    window.dispatchEvent(new CustomEvent('lb-mastery-change'));
+  }
+
+  window.__LB_STATE__ = {
+    getBookmarks,
+    toggleBookmark,
+    getMasteryMap,
+    setMastery,
+    readJson,
+    writeJson,
+  };
+
+  // 3. Multi-Faceted Filtering on Landing / Category / Offline Lists
+  const input = document.querySelector('#search');
+  const entries = [...document.querySelectorAll('#entry-list [data-search]')];
+  const kindButtons = [...document.querySelectorAll('[data-filter-kind]')];
+  const opsButtons = [...document.querySelectorAll('[data-filter-ops]')];
+  const savedButtons = [...document.querySelectorAll('[data-filter-saved]')];
+  const statusEl = document.querySelector('#results-count');
+
+  let activeKind = 'all';
+  let activeOps = 'all';
+  let activeSaved = 'all';
+
+  const empty = document.createElement('p');
+  empty.hidden = true;
+  empty.setAttribute('role', 'status');
+  empty.textContent = 'No matching entries found. Try clearing active filters.';
+  document.querySelector('#entry-list')?.after(empty);
+
+  function decorateEntryBadges() {
+    if (!entries.length) return;
+    const bookmarks = getBookmarks();
+    const mastery = getMasteryMap();
+    for (const entry of entries) {
+      const sid = entry.dataset.skillId;
+      if (!sid) continue;
+      let holder = entry.querySelector('.js-personal-badges');
+      const isBookmarked = bookmarks.has(sid);
+      const mState = mastery[sid];
+      if (!isBookmarked && !mState) {
+        holder?.remove();
+        continue;
+      }
+      if (!holder) {
+        holder = document.createElement('span');
+        holder.className = 'entry-card-badges js-personal-badges';
+        entry.querySelector('a > span')?.appendChild(holder);
+      }
+      holder.textContent = '';
+      if (isBookmarked) {
+        const b = document.createElement('span');
+        b.className = 'mini-badge';
+        b.textContent = '★ Bookmarked';
+        holder.appendChild(b);
+      }
+      if (mState) {
+        const m = document.createElement('span');
+        m.className = 'mini-badge';
+        m.textContent = mState === 'mastered' ? '✓ Mastered' : 'Studying';
+        holder.appendChild(m);
+      }
+    }
+  }
+
+  function applyFilter() {
+    if (!entries.length) return;
+    const query = (input?.value ?? '').trim().toLowerCase();
+    const bookmarks = getBookmarks();
+    const mastery = getMasteryMap();
+    let matches = 0;
+
+    for (const entry of entries) {
+      const kind = entry.dataset.kind || '';
+      const ops = entry.dataset.ops || '';
+      const sid = entry.dataset.skillId || '';
+      const kindMatch = activeKind === 'all' || kind === activeKind;
+      const opsMatch = activeOps === 'all' || ops === activeOps;
+      let savedMatch = true;
+      if (activeSaved === 'bookmarked') savedMatch = bookmarks.has(sid);
+      else if (activeSaved === 'mastered') savedMatch = mastery[sid] === 'mastered';
+      else if (activeSaved === 'studying') savedMatch = mastery[sid] === 'studying';
+
+      const textMatch = !query || (entry.dataset.search || '').includes(query);
+      const show = kindMatch && opsMatch && savedMatch && textMatch;
+      entry.hidden = !show;
+      if (show) matches += 1;
+    }
+    empty.hidden = matches > 0;
+    if (statusEl) {
+      statusEl.textContent = `Showing ${matches} of ${entries.length} entries`;
+    }
+  }
+
+  decorateEntryBadges();
+  input?.addEventListener('input', applyFilter);
+
+  function bindPillGroup(buttons, attr, onSelect) {
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        onSelect(btn.dataset[attr] || 'all');
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b === btn));
+        applyFilter();
+      });
+    }
+  }
+  bindPillGroup(kindButtons, 'filterKind', (val) => { activeKind = val; });
+  bindPillGroup(opsButtons, 'filterOps', (val) => { activeOps = val; });
+  bindPillGroup(savedButtons, 'filterSaved', (val) => { activeSaved = val; });
+
+  // 4. Entry Page Bookmark, Mastery, & Personal Engineering Notes
+  const toolbar = document.querySelector('[data-entry-actions]');
+  if (toolbar) {
+    const skillId = toolbar.getAttribute('data-entry-actions');
+    const bmBtn = toolbar.querySelector('[data-bookmark-toggle]');
+    const masteryBtns = [...toolbar.querySelectorAll('[data-mastery-set]')];
+
+    const syncToolbar = () => {
+      if (bmBtn && skillId) {
+        const active = getBookmarks().has(skillId);
+        bmBtn.setAttribute('aria-pressed', String(active));
+        bmBtn.textContent = active ? '★ Bookmarked' : '☆ Bookmark';
+      }
+      const current = (skillId && getMasteryMap()[skillId]) || 'none';
+      for (const btn of masteryBtns) {
+        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-mastery-set') === current));
+      }
+    };
+    syncToolbar();
+
+    bmBtn?.addEventListener('click', () => {
+      if (!skillId) return;
+      toggleBookmark(skillId);
+      syncToolbar();
+    });
+    for (const btn of masteryBtns) {
+      btn.addEventListener('click', () => {
+        if (!skillId) return;
+        setMastery(skillId, btn.getAttribute('data-mastery-set'));
+        syncToolbar();
+      });
+    }
+  }
+
+  const notesBox = document.querySelector('[data-entry-notes]');
+  if (notesBox instanceof HTMLTextAreaElement) {
+    const skillId = notesBox.getAttribute('data-entry-notes') || '';
+    const notesStatus = document.querySelector('#notes-save-status');
+    const allNotes = readJson(STORAGE.notes, {});
+    notesBox.value = allNotes[skillId] || '';
+    notesBox.addEventListener('input', () => {
+      const latest = readJson(STORAGE.notes, {});
+      const val = notesBox.value.trim();
+      if (val) latest[skillId] = notesBox.value;
+      else delete latest[skillId];
+      const saved = writeJson(STORAGE.notes, latest);
+      if (notesStatus) notesStatus.textContent = saved
+        ? 'Saved locally in browser storage.'
+        : 'Kept on this page. Copy your notes before leaving.';
+    });
+  }
+
+  // 5. Copy Buttons (delegated so dynamically rendered code blocks work too!)
+  document.addEventListener('click', async (event) => {
+    const target = event.target instanceof Element ? event.target.closest('[data-copy-target]') : null;
+    if (!target) return;
+    const id = target.getAttribute('data-copy-target');
+    const code = id ? document.getElementById(id)?.textContent ?? '' : '';
+    if (!code) return;
+    try {
+      await navigator.clipboard.writeText(code);
+      const prev = target.textContent;
+      target.textContent = 'Copied';
+      setTimeout(() => { target.textContent = prev; }, 1400);
+    } catch {
+      target.textContent = 'Copy';
+    }
+  });
+
+  // 6. Global Command Palette (⌘K / Ctrl+K) & Keyboard Shortcuts Modal (?)
+  const homePrefix = document.body.dataset.home || '';
+  const catalog = window.__LINEAR_ENCYCLOPEDIA__;
+
+  function buildPaletteItems() {
+    const items = [
+      { title: 'Encyclopedia Overview', meta: 'Page', path: `${homePrefix}index.html` },
+      { title: 'Side-by-Side Technology Comparator', meta: 'Tool', path: `${homePrefix}compare.html` },
+      { title: 'Interactive Ecosystem Knowledge Graph', meta: 'Tool', path: `${homePrefix}graph.html` },
+      { title: 'Reference Production Architecture Stacks', meta: 'Tool', path: `${homePrefix}stacks.html` },
+      { title: 'Role-Based Engineering Career Roadmaps', meta: 'Tool', path: `${homePrefix}roadmaps.html` },
+      { title: 'Architecture Decision Record (ADR) Generator', meta: 'Tool', path: `${homePrefix}adr.html` },
+      { title: 'Stack & Launch Readiness Auditor', meta: 'Tool', path: `${homePrefix}audit.html` },
+      { title: 'Senior Architecture Interview Simulator', meta: 'Tool', path: `${homePrefix}interview.html` },
+      { title: 'Spaced-Repetition Flashcard Trainer', meta: 'Tool', path: `${homePrefix}flashcards.html` },
+      { title: 'Master A–Z Lexicon & Glossary', meta: 'Tool', path: `${homePrefix}glossary.html` },
+      { title: 'Multi-Language Runnable Snippet Explorer', meta: 'Tool', path: `${homePrefix}snippets.html` },
+    ];
+    if (catalog) {
+      for (const comp of catalog.comparisons || []) {
+        items.push({
+          title: comp.title,
+          meta: 'Comparison',
+          search: `${comp.title} ${comp.domain}`.toLowerCase(),
+          path: `${homePrefix}compare.html#${comp.id}`,
+        });
+      }
+      for (const stack of catalog.stacks || []) {
+        items.push({
+          title: stack.title,
+          meta: 'Stack',
+          search: `${stack.title} ${stack.tagline}`.toLowerCase(),
+          path: `${homePrefix}stacks.html#${stack.id}`,
+        });
+      }
+      for (const skill of catalog.skills || []) {
+        items.push({
+          title: skill.name,
+          meta: `${skill.kind} · ${skill.scaleProfile?.opsComplexity || 'low'} ops`,
+          search: `${skill.name} ${skill.id} ${(skill.aliases || []).join(' ')} ${skill.summary}`.toLowerCase(),
+          path: `${homePrefix}entries/${skill.id}.html`,
+        });
+      }
+    }
+    return items;
+  }
+
+  let cmdkModal = null;
+  let cmdkInput = null;
+  let cmdkList = null;
+  let activeIdx = 0;
+  let currentMatches = [];
+  let paletteItems;
+
+  function createModal(label) {
+    const modal = document.createElement('dialog');
+    modal.className = 'modal-backdrop';
+    modal.setAttribute('aria-label', label);
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) modal.close();
+    });
+    document.body.appendChild(modal);
+    return modal;
+  }
+
+  function ensureCmdkModal() {
+    if (cmdkModal) return;
+    cmdkModal = createModal('Command palette');
+    const card = document.createElement('div');
+    card.className = 'modal-card';
+
+    cmdkInput = document.createElement('input');
+    cmdkInput.type = 'search';
+    cmdkInput.className = 'cmdk-input';
+    cmdkInput.setAttribute('aria-label', 'Find in the encyclopedia');
+    cmdkInput.placeholder = 'Jump to any skill, comparison, stack, or tool…';
+
+    cmdkList = document.createElement('ul');
+    cmdkList.className = 'cmdk-list';
+
+    card.append(cmdkInput, cmdkList);
+    cmdkModal.appendChild(card);
+    cmdkInput.addEventListener('input', renderCmdkList);
+    cmdkInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        activeIdx = Math.min(activeIdx + 1, Math.max(0, currentMatches.length - 1));
+        highlightCmdk();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeIdx = Math.max(0, activeIdx - 1);
+        highlightCmdk();
+      } else if (e.key === 'Enter' && currentMatches[activeIdx]) {
+        e.preventDefault();
+        window.location.assign(currentMatches[activeIdx].path);
+      }
+    });
+  }
+
+  function highlightCmdk() {
+    if (!cmdkList) return;
+    const links = [...cmdkList.querySelectorAll('a')];
+    links.forEach((a, idx) => a.setAttribute('data-active', String(idx === activeIdx)));
+    links[activeIdx]?.scrollIntoView({ block: 'nearest' });
+  }
+
+  function renderCmdkList() {
+    if (!cmdkList || !cmdkInput) return;
+    const q = cmdkInput.value.trim().toLowerCase();
+    const all = paletteItems ??= buildPaletteItems();
+    currentMatches = (q
+      ? all.filter((it) => (it.search || it.title.toLowerCase()).includes(q))
+      : all
+    ).slice(0, 24);
+    activeIdx = 0;
+    cmdkList.textContent = '';
+    for (const [idx, item] of currentMatches.entries()) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.setAttribute('href', item.path);
+      a.setAttribute('data-active', String(idx === 0));
+      const strong = document.createElement('strong');
+      strong.textContent = item.title;
+      const meta = document.createElement('span');
+      meta.className = 'muted';
+      meta.textContent = item.meta;
+      a.append(strong, meta);
+      li.appendChild(a);
+      cmdkList.appendChild(li);
+    }
+  }
+
+  function openCmdk() {
+    ensureCmdkModal();
+    if (helpModal?.open) helpModal.close();
+    cmdkInput.value = '';
+    renderCmdkList();
+    if (!cmdkModal.open) cmdkModal.showModal();
+    cmdkInput.focus();
+  }
+
+  let helpModal = null;
+  function toggleShortcutsModal() {
+    if (!helpModal) {
+      helpModal = createModal('Keyboard shortcuts');
+      const card = document.createElement('div');
+      card.className = 'modal-card';
+      card.style.padding = '1.25rem';
+      card.innerHTML = [
+        '<h2>Keyboard shortcuts</h2>',
+        '<ul>',
+        '<li><span class="kbd">⌘K</span> / <span class="kbd">Ctrl+K</span> — Open global Command Palette</li>',
+        '<li><span class="kbd">/</span> — Focus page search bar</li>',
+        '<li><span class="kbd">[</span> / <span class="kbd">]</span> — Previous / Next encyclopedia entry</li>',
+        '<li><span class="kbd">Space</span> — Flip active flashcard</li>',
+        '<li><span class="kbd">?</span> — Toggle this keyboard shortcut guide</li>',
+        '<li><span class="kbd">Esc</span> — Close active modal</li>',
+        '</ul>',
+        '<button type="button" class="btn" autofocus>Close</button>',
+      ].join('');
+      card.querySelector('button').addEventListener('click', () => helpModal.close());
+      helpModal.appendChild(card);
+    }
+    if (helpModal.open) helpModal.close();
+    else {
+      if (cmdkModal?.open) cmdkModal.close();
+      helpModal.showModal();
+    }
+  }
+
+  document.querySelector('#cmdk-trigger')?.addEventListener('click', openCmdk);
+  document.querySelector('#shortcuts-trigger')?.addEventListener('click', toggleShortcutsModal);
+
+  document.addEventListener('keydown', (event) => {
+    const inEditable = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName ?? '');
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      openCmdk();
+      return;
+    }
+    if (inEditable || cmdkModal?.open) return;
+    if (event.key === '?') {
+      event.preventDefault();
+      toggleShortcutsModal();
+      return;
+    }
+    if (helpModal?.open) return;
+
+    if (event.key === '/' && input) {
+      event.preventDefault();
+      input.focus();
+    } else if (event.key === '[') {
+      const prev = document.querySelector('[data-prev-entry]');
+      if (prev instanceof HTMLAnchorElement) window.location.assign(prev.href);
+    } else if (event.key === ']') {
+      const next = document.querySelector('[data-next-entry]');
+      if (next instanceof HTMLAnchorElement) window.location.assign(next.href);
+    }
+  });
+})();

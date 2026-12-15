@@ -1,0 +1,42 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+function cli(...args) {
+  return spawnSync(process.execPath, ['scripts/cli.mjs', ...args], { encoding: 'utf8' });
+}
+
+test('search honors equals syntax and combines terms across fields', () => {
+  const result = cli('search', 'redis', '--limit=1');
+  assert.equal(result.stdout.split('\n').filter((line) => line.startsWith('  -')).length, 1);
+  assert.match(cli('search', 'Redis   sessions').stdout, /- redis /);
+  assert.equal(JSON.parse(cli('--json', 'stats').stdout).skills, 160);
+});
+
+test('refuse ambiguous exports and audits before writing or reporting success', () => {
+  for (const args of [
+    ['audit', '--stack'], ['audit', 'go', '--stack', 'production-rag-llm-inference'],
+    ['markdown'], ['markdown', '--all', 'go'], ['anki', '--out'],
+    ['adr', 'redis', '--context', '  '], ['entry', 'go', 'java'],
+    ['stats', '--jsn'], ['stats', '--json', '--json'],
+    ...['0', '-1', '1.5', 'NaN'].map((v) => ['search', 'go', '--limit=' + v]),
+  ]) {
+    const result = cli(...args);
+    assert.equal(result.status, 1, args.join(' '));
+    assert.doesNotMatch(result.stdout, /Audit passed|Exported/);
+  }
+});
+
+test('new output directories and mixed-case stack names work', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'encyclopedia-output-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const args of [['anki'], ['adr', 'redis'], ['markdown', 'go']]) {
+    const target = join(dir, args[0], 'output');
+    assert.equal(cli(...args, '--out', target).status, 0);
+    assert.ok(readFileSync(target).length);
+  }
+  assert.match(cli('audit', '--stack=Production-RAG-LLM-Inference').stdout, /Readiness Audit/);
+});
