@@ -74,6 +74,7 @@
       "default": "./dist/course-links.js"
     },
     "./catalog.json": "./dist/catalog.json",
+    "./skill-extras.json": "./dist/skill-extras.json",
     "./mobile.json": "./dist/mobile.json",
     "./flashcards.json": "./dist/flashcards.json"
   },
