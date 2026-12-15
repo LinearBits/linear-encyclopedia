@@ -1,6 +1,6 @@
 # Trademark policy
 
-The open-source licenses on LinearBits code and content cover copyright. They do not grant rights in LinearBits' names, logos or other marks. This policy explains how you may use them.
+The software and content licenses cover copyright. They do not grant trademark rights in LinearBits names, logos or other marks. This policy explains how you may use them.
 
 ## The marks
 

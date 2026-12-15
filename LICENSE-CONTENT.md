@@ -12,7 +12,7 @@ You may copy, adapt and share this content for non-commercial purposes. Give cre
 
 Illustrations, scene and room artwork, covers, character designs, product imagery, audio, video and 3D models are licensed under [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode) (SPDX `CC-BY-NC-ND-4.0`).
 
-You may share unmodified copies for non-commercial purposes, with credit. You may not distribute modified artwork.
+You may share unadapted artwork for noncommercial purposes with credit. You may make adaptations for noncommercial purposes. Sharing those adaptations requires another basis for permission. Technical changes needed to use a different medium or format do not by themselves create an adaptation.
 
 ## Credit
 
