@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>C# · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"C#","termCode":"csharp","description":"Microsoft's language for .NET services, desktop apps, and Unity games.","alternateName":["csharp","dotnet",".net","c#","asp.net core"],"url":"https://linearbits.com/learn/tech/csharp","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/language.html">Languages</a> <span aria-hidden="true">/</span> <span>C#</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#512BD4"><path d="M11.2 2.4 3.1 7.1v9.8l8.1 4.7 8.1-4.7V7.1zm0 2.3 5.8 3.4v6.6l-5.8 3.4-5.8-3.4v-6.6zm5.2 5.2h1.1v1h1v1.1h-1v1h-1.1v-1h-1v-1.1h1zm2.5 0h1.1v1h1v1.1h-1v1h-1.1v-1h-1v-1.1h1zM9.4 9.2c-1.9 0-3.4 1.5-3.4 3.3s1.5 3.3 3.4 3.3c1.1 0 2-.5 2.6-1.2l-1.2-1c-.3.4-.8.7-1.4.7-.9 0-1.6-.7-1.6-1.8s.7-1.8 1.6-1.8c.6 0 1.1.3 1.4.7l1.2-1c-.6-.8-1.5-1.2-2.6-1.2z"/></svg><h1>C#</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">csharp</span><span class="pill">dotnet</span><span class="pill">.net</span><span class="pill">c#</span><span class="pill">asp.net core</span></div>
+    <div class="entry-toolbar" data-entry-actions="csharp">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#csharp">Compare ⇄</a>
+        <a href="../graph.html#csharp">Ecosystem Graph</a>
+        <a href="../adr.html#csharp">Draft ADR</a>
+        <a href="../audit.html#csharp">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/language.html">Languages</a> <a href="../categories/backend.html">Backend</a></div>
+    <p class="lead">Microsoft&#39;s language for .NET services, desktop apps, and Unity games.</p>
+    <p class="description">C# is a modern, strongly typed language on the .NET runtime. It powers ASP.NET web APIs, desktop apps, Unity games, and cloud services on Azure. Recent versions emphasize async/await, records, pattern matching, and high-performance spans.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> ASP.NET backends, enterprise Windows/.NET shops, and Azure-centric services.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>ASP.NET backends, enterprise Windows/.NET shops, and Azure-centric services.</li><li>Unity game logic or cross-platform .NET apps sharing domain code.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Teams standardized on JVM/Node with no .NET ops or hiring pipeline.</li><li>Kernel/embedded targets without the .NET runtime or ultra-minimal static Linux single-purpose binaries.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Pass CancellationToken into all async I/O calls and never block with .Result or .Wait().</li><li>Reuse HttpClient via IHttpClientFactory instead of instantiating <code>new HttpClient()</code> per request.</li><li>Dispose streams and DB connections deterministically with <code>await using</code>.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Async void.</strong><p><strong>Root cause:</strong> Except event handlers, prefer <code>Task</code>/<code>ValueTask</code> so errors can be awaited.</p><p><strong>Immediate mitigation:</strong> Pass CancellationToken into all async I/O calls and never block with .Result or .Wait().</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: IDisposable leaks.</strong><p><strong>Root cause:</strong> Use <code>using</code>/<code>await using</code> for streams, clients, and other unmanaged resources.</p><p><strong>Immediate mitigation:</strong> Reuse HttpClient via IHttpClientFactory instead of instantiating <code>new HttpClient()</code> per request.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Async HTTP call</strong>
+        <div><span class="pill">csharp</span> <button type="button" class="copy-btn" data-copy-target="ex-csharp-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-csharp-0">public async Task&lt;string&gt; FetchAsync(HttpClient http, string url)
+{
+    using var res = await http.GetAsync(url);
+    res.EnsureSuccessStatusCode();
+    return await res.Content.ReadAsStringAsync();
+}</code></pre>
+      <p>Disposing <code>HttpResponseMessage</code> with <code>using</code> releases pooled response streams promptly without disposing the shared <code>HttpClient</code>.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Graceful CancellationToken propagation</strong>
+        <div><span class="pill">csharp</span> <button type="button" class="copy-btn" data-copy-target="ex-csharp-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-csharp-1">app.MapGet(&quot;/users/{id}&quot;, async (Guid id, UserRepo repo, CancellationToken ct) =&gt;
+{
+    var user = await repo.FindAsync(id, ct);
+    return user is null ? Results.NotFound() : Results.Ok(user);
+});</code></pre>
+      <p>Aborts expensive DB work automatically when the client disconnects.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Async void</summary><p>Except event handlers, prefer <code>Task</code>/<code>ValueTask</code> so errors can be awaited.</p></details><details><summary>IDisposable leaks</summary><p>Use <code>using</code>/<code>await using</code> for streams, clients, and other unmanaged resources.</p></details><details><summary>Blocking on async Tasks with .Result or .Wait()</summary><p>Synchronous waits cause thread-pool starvation under ASP.NET Core load spikes; propagate async/await end-to-end.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>async/await</summary><p>Prefer Task-returning methods; avoid blocking <code>.Result</code>/<code>.Wait()</code> on UI/ASP.NET threads.</p></details><details><summary>LINQ</summary><p>Deferred execution — materialize with ToList/ToArray when you need a snapshot.</p></details><details><summary>IDisposable</summary><p>Deterministic cleanup for unmanaged resources via using declarations.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why can calling Result on a Task cause trouble, and how would you restructure the code?</summary><p>Blocking can deadlock in synchronization-context environments and can exhaust worker threads under server load. Prefer await through the call chain, propagate CancellationToken, and use async disposal where needed. Async does not make CPU work free or parallel. Explain the environment before claiming a deadlock is inevitable. Follow-up: how would you bound concurrent outbound requests?</p></details><details><summary>How does async/await work on the .NET thread pool?</summary><p>State machines + continuations; ConfigureAwait matters in library code.</p></details><details><summary>Value types vs reference types in C#?</summary><p>structs vs classes; boxing; when records/readonly structs help.</p></details><details><summary>Where have you used C#, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why C# fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “async/await”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>async/await</dt><dd>Compiler-built state machines for non-blocking I/O.</dd></div><div class="cheat-item"><dt>LINQ</dt><dd>Composable query operators over sequences and IQueryable.</dd></div><div class="cheat-item"><dt>GC heap</dt><dd>Managed memory; finalizers/IDisposable for native resources.</dd></div><div class="cheat-item"><dt>CancellationToken</dt><dd>Propagates cooperative request abort signals through EF Core and HttpClient.</dd></div><div class="cheat-item"><dt>IHttpClientFactory</dt><dd>Pools HttpMessageHandlers cleanly while honoring DNS TTL rotation.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="azure.html">Azure</a> <span class="muted">pairs with</span></li><li><a href="java.html">Java</a> <span class="muted">alternative</span></li><li><a href="microservices.html">Microservices</a> <span class="muted">related</span></li><li><a href="selenium.html">Selenium</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="azure.html">Azure</a> <span class="muted">(pairs with → C#)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="csharp" placeholder="Record architecture notes, production gotchas, or links for C# (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://learn.microsoft.com/en-us/dotnet/csharp/">Official documentation for C# ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="cpp.html">C++</a></span>
+        <span><a data-next-entry href="ruby.html">Ruby</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/csharp">Open C# in Learn</a></p></main>
+</body>
+</html>

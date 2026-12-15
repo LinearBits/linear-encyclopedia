@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Next.js · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Next.js","termCode":"nextjs","description":"React framework adding server rendering, routing, and full-stack capabilities.","alternateName":["nextjs","next"],"url":"https://linearbits.com/learn/tech/nextjs","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/frontend.html">Frontend</a> <span aria-hidden="true">/</span> <span>Next.js</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#000000"><circle cx="12" cy="12" r="10.2"/><path fill="#fff" d="M16.2 17.8V9.4h-1.6l-5.3 7.2h-.2V9.4H7.6v8.4h1.6l5.4-7.3h.1v7.3z"/></svg><h1>Next.js</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">nextjs</span><span class="pill">next</span></div>
+    <div class="entry-toolbar" data-entry-actions="nextjs">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#nextjs">Compare ⇄</a>
+        <a href="../graph.html#nextjs">Ecosystem Graph</a>
+        <a href="../adr.html#nextjs">Draft ADR</a>
+        <a href="../audit.html#nextjs">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/frontend.html">Frontend</a> <a href="../categories/backend.html">Backend</a></div>
+    <p class="lead">React framework adding server rendering, routing, and full-stack capabilities.</p>
+    <p class="description">Next.js layers file-based routing, SSR/SSG/ISR, API routes (and Server Actions), and image/font optimizations on React. The App Router introduces React Server Components and nested layouts. It is a common default for production React apps that need SEO and server data loading.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> React products that need SSR/SSG, file routing, and first-party full-stack patterns.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>React products that need SSR/SSG, file routing, and first-party full-stack patterns.</li><li>Marketing + app hybrids where SEO and fast first paint matter.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Pure SPAs or design systems where a bundler + React is enough and Next conventions get in the way.</li><li>Static-only internal SPAs deployed to object storage with no SSR/edge compute requirement.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Re-verify authentication and authorization inside every Server Action and Route Handler—never rely only on middleware redirects.</li><li>Mark per-user dynamic routes <code>force-dynamic</code> / <code>noStore()</code> so CDN caches never serve another user’s payload.</li><li>Monitor client bundle size per route and avoid importing heavy server libraries into <code>&quot;use client&quot;</code> trees.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Client/server boundary confusion.</strong><p><strong>Root cause:</strong> Do not pass non-serializable props across Server→Client; mark client islands carefully.</p><p><strong>Immediate mitigation:</strong> Re-verify authentication and authorization inside every Server Action and Route Handler—never rely only on middleware redirects.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Over-fetching in layouts.</strong><p><strong>Root cause:</strong> Waterfalls in nested layouts hurt TTFB — parallelize and cache deliberately.</p><p><strong>Immediate mitigation:</strong> Mark per-user dynamic routes <code>force-dynamic</code> / <code>noStore()</code> so CDN caches never serve another user’s payload.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>App Router page</strong>
+        <div><span class="pill">tsx</span> <button type="button" class="copy-btn" data-copy-target="ex-nextjs-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-nextjs-0">// app/users/page.tsx
+export default async function UsersPage() {
+  const users = await getUsers();
+  return &lt;ul&gt;{users.map((u) =&gt; &lt;li key={u.id}&gt;{u.name}&lt;/li&gt;)}&lt;/ul&gt;;
+}</code></pre>
+      <p>Fetching inside Server Components keeps database/service secrets off client bundles and ships zero extra hydration JavaScript.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Authenticated Server Action with input validation</strong>
+        <div><span class="pill">tsx</span> <button type="button" class="copy-btn" data-copy-target="ex-nextjs-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-nextjs-1">&quot;use server&quot;;
+import { z } from &quot;zod&quot;;
+
+const Schema = z.object({ title: z.string().min(1).max(120) });
+
+export async function createNote(raw: unknown) {
+  const user = await requireSessionUser();
+  const input = Schema.parse(raw);
+  return db.insertNote({ ownerId: user.id, title: input.title });
+}</code></pre>
+      <p>Treats every Server Action as a public HTTP endpoint: verifies session and validates input with Zod.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Client/server boundary confusion</summary><p>Do not pass non-serializable props across Server→Client; mark client islands carefully.</p></details><details><summary>Over-fetching in layouts</summary><p>Waterfalls in nested layouts hurt TTFB — parallelize and cache deliberately.</p></details><details><summary>Leaking server secrets or user-specific cache entries across tenants</summary><p>Never import server-only modules into <code>&quot;use client&quot;</code> files and disable shared fetch caching on cookie/session-scoped routes.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Rendering modes</summary><p>SSR, SSG, ISR, and client rendering trade freshness, cacheability, and TTFB.</p></details><details><summary>Server vs client components</summary><p>Default to server; opt into <code>&quot;use client&quot;</code> for interactivity and browser APIs.</p></details><details><summary>Data caching</summary><p>Understand fetch caching/revalidation defaults to avoid stale or over-hit backends.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>How do you decide which parts of a page belong on the server and which need a client boundary?</summary><p>Keep data access and secrets on the server; put event handlers and browser-only state behind a client boundary. Pass only serializable, authorized data across it. Explain rendering, hydration, and cache freshness separately, and verify behavior for the project version and router. Follow-up: how would you prevent personalized content from entering a shared cache?</p></details><details><summary>SSR vs SSG vs ISR — when choose each?</summary><p>SSR for per-request data; SSG for static; ISR to revalidate static pages over time.</p></details><details><summary>What are React Server Components good for?</summary><p>Fetch on the server, ship less JS, keep secrets off the client.</p></details><details><summary>Where have you used Next.js, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Next.js fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Rendering modes”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>App Router</dt><dd>Filesystem routing with layouts, server components, and streaming.</dd></div><div class="cheat-item"><dt>SSR</dt><dd>Render HTML per request on the server.</dd></div><div class="cheat-item"><dt>Server Action</dt><dd>Server-side function callable from client components/forms.</dd></div><div class="cheat-item"><dt>server-only</dt><dd>Build-time guard failing loudly if a secret server module is imported by client code.</dd></div><div class="cheat-item"><dt>ISR (revalidate)</dt><dd>Regenerates cached static routes incrementally in background after TTL.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="react.html">React</a> <span class="muted">depends on</span></li><li><a href="typescript.html">TypeScript</a> <span class="muted">pairs with</span></li><li><a href="nodejs.html">Node.js</a> <span class="muted">depends on</span></li><li><a href="vite.html">Vite</a> <span class="muted">alternative</span></li><li><a href="tailwind.html">Tailwind</a> <span class="muted">pairs with</span></li><li><a href="web-performance.html">Web Performance &amp; Core Web Vitals</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="react.html">React</a> <span class="muted">(pairs with → Next.js)</span></li><li><a href="tailwind.html">Tailwind</a> <span class="muted">(pairs with → Next.js)</span></li><li><a href="web-performance.html">Web Performance &amp; Core Web Vitals</a> <span class="muted">(pairs with → Next.js)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        <a class="pill" href="../stacks.html#multi-tenant-b2b-saas">Stack: Multi-Tenant B2B SaaS Platform</a>
+        <a class="pill" href="../roadmaps.html#frontend-web-platform">Roadmap: Frontend &amp; Web Platform Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="nextjs" placeholder="Record architecture notes, production gotchas, or links for Next.js (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://nextjs.org/docs">Official documentation for Next.js ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="react.html">React</a></span>
+        <span><a data-next-entry href="vue.html">Vue</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/nextjs">Open Next.js in Learn</a></p></main>
+</body>
+</html>

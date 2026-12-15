@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Grafana k6 · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Grafana k6","termCode":"k6","description":"Developer-centric load, stress, spike, and soak testing engine executing TypeScript/JavaScript scenarios inside a high-concurrency Go runtime.","alternateName":["k6","load testing","performance testing","k6-operator"],"url":"https://linearbits.com/learn/tech/k6","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/testing.html">Testing &amp; Quality</a> <span aria-hidden="true">/</span> <span>Grafana k6</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#7D64FF"><polygon points="12,3 21.2,19.2 2.8,19.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m12 15.6 3.2-4.8"/><circle cx="12" cy="15.8" r="1.5"/></svg><h1>Grafana k6</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">k6</span><span class="pill">load testing</span><span class="pill">performance testing</span><span class="pill">k6-operator</span></div>
+    <div class="entry-toolbar" data-entry-actions="k6">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#k6">Compare ⇄</a>
+        <a href="../graph.html#k6">Ecosystem Graph</a>
+        <a href="../adr.html#k6">Draft ADR</a>
+        <a href="../audit.html#k6">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/testing.html">Testing &amp; Quality</a> <a href="../categories/observability.html">Observability &amp; SRE</a> <a href="../categories/devops.html">DevOps &amp; Infra</a></div>
+    <p class="lead">Developer-centric load, stress, spike, and soak testing engine executing TypeScript/JavaScript scenarios inside a high-concurrency Go runtime.</p>
+    <p class="description">Grafana k6 lets engineers author version-controlled API, WebSocket, and gRPC load tests in clean JavaScript/TypeScript while executing virtual users (VUs) asynchronously inside a compiled Go event loop—generating tens of thousands of RPS from a single container without JVM thread bloat. Built-in <code>thresholds</code> turn p95/p99 latency and error-rate SLOs directly into automated CI pass/fail exit codes.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Pre-launch capacity planning, connection-pool sizing, autoscaler validation, and Black Friday spike/soak simulations.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Pre-launch capacity planning, connection-pool sizing, autoscaler validation, and Black Friday spike/soak simulations.</li><li>Automated CI performance regression gates asserting <code>http_req_duration: [&quot;p(99)&lt;250&quot;]</code> and <code>http_req_failed: [&quot;rate&lt;0.005&quot;]</code>.</li><li>Distributed cluster load generation via k6-operator on Kubernetes correlated directly with Prometheus/Grafana and OpenTelemetry traces.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Functional cross-browser DOM accessibility and multi-step UI assertions (use Playwright instead, or k6 browser sparingly for hybrid checks).</li><li>Pointing high-RPS stress tests at shared third-party SaaS sandboxes or production payment gateways without explicit authorization.</li><li>Closed-loop constant-VU tests alone when modeling open-world traffic spikes—use <code>ramping-arrival-rate</code> so slow targets don’t throttle your test.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Normalize dynamic URL paths with explicit <code>tags.name</code>, load realistic fixture distributions via <code>SharedArray</code>, and mock or isolate external third-party APIs.</li><li>Encode p95/p99 latency and error-rate SLOs as k6 <code>thresholds</code> so regressions fail release pipelines automatically.</li><li>Monitor load-generator CPU/socket health alongside target DB pools, GC pauses, and trace exemplars during runs.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Coordinated omission from closed-loop VU sleep() masking overload queues.</strong><p><strong>Root cause:</strong> When an API slows from 20ms to 5s, fixed-VU loops naturally send fewer requests and under-report latency collapse; model real arrival traffic with <code>constant-arrival-rate</code> or <code>ramping-arrival-rate</code>.</p><p><strong>Immediate mitigation:</strong> Normalize dynamic URL paths with explicit <code>tags.name</code>, load realistic fixture distributions via <code>SharedArray</code>, and mock or isolate external third-party APIs.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Prometheus / InfluxDB metric cardinality explosion from ungrouped dynamic URLs.</strong><p><strong>Root cause:</strong> Calling <code>http.get(</code>/users/${id}<code>)</code> creates a distinct <code>name</code> tag per user ID; always pass <code>{ tags: { name: &quot;GET /users/:id&quot; } }</code>.</p><p><strong>Immediate mitigation:</strong> Encode p95/p99 latency and error-rate SLOs as k6 <code>thresholds</code> so regressions fail release pipelines automatically.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Open-model k6 arrival-rate scenario with strict p99 and error-rate SLO thresholds</strong>
+        <div><span class="pill">javascript</span> <button type="button" class="copy-btn" data-copy-target="ex-k6-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-k6-0">import http from &#39;k6/http&#39;;
+import { check } from &#39;k6&#39;;
+
+export const options = {
+  discardResponseBodies: true,
+  scenarios: {
+    checkout_peak: {
+      executor: &#39;ramping-arrival-rate&#39;,
+      startRate: 50, timeUnit: &#39;1s&#39;,
+      preAllocatedVUs: 100, maxVUs: 500,
+      stages: [{ target: 300, duration: &#39;2m&#39; }, { target: 300, duration: &#39;5m&#39; }, { target: 0, duration: &#39;1m&#39; }],
+    },
+  },
+  thresholds: {
+    http_req_failed: [&#39;rate&lt;0.005&#39;],
+    &#39;http_req_duration{name:POST /checkout}&#39;: [&#39;p(95)&lt;180&#39;, &#39;p(99)&lt;400&#39;],
+  },
+};
+
+export default function () {
+  const res = http.post(&#39;https://staging.example.internal/checkout&#39;, &#39;{&quot;sku&quot;:&quot;pro&quot;}&#39;, {
+    headers: { &#39;Content-Type&#39;: &#39;application/json&#39; },
+    tags: { name: &#39;POST /checkout&#39; },
+  });
+  check(res, { &#39;status is 200&#39;: (r) =&gt; r.status === 200 });
+}</code></pre>
+      <p>Uses open arrival-rate scheduling, route tag grouping, and automated CI threshold gates.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Streaming k6 metrics directly to Prometheus Remote Write</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-k6-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-k6-1">K6_PROMETHEUS_RW_SERVER_URL=http://prometheus:9090/api/v1/write \
+  k6 run -o experimental-prometheus-rw perf/checkout.js</code></pre>
+      <p>Correlates client-side latency percentiles alongside server CPU, DB pool saturation, and GC metrics on one Grafana dashboard.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Coordinated omission from closed-loop VU sleep() masking overload queues</summary><p>When an API slows from 20ms to 5s, fixed-VU loops naturally send fewer requests and under-report latency collapse; model real arrival traffic with <code>constant-arrival-rate</code> or <code>ramping-arrival-rate</code>.</p></details><details><summary>Prometheus / InfluxDB metric cardinality explosion from ungrouped dynamic URLs</summary><p>Calling <code>http.get(</code>/users/${id}<code>)</code> creates a distinct <code>name</code> tag per user ID; always pass <code>{ tags: { name: &quot;GET /users/:id&quot; } }</code>.</p></details><details><summary>Load generator CPU/ephemeral-port saturation masquerading as server latency</summary><p>If the k6 runner hits &gt;80% CPU or exhausts ephemeral sockets, client-measured TTFB inflates artificially; monitor runner CPU and distribute via k6-operator.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>URL tag normalization (<code>tags.name</code>)</summary><p>Ensure every dynamic ID/UUID path segment is normalized via <code>tags: { name }</code> or <code>http.url</code> template tagging.</p></details><details><summary>Realistic cache-busting test data</summary><p>Sample diverse tenant/product IDs via SharedArray rather than hammering one cached row 50,000 times.</p></details><details><summary>Open arrival-rate executors for capacity tests</summary><p>Prefer ramping-arrival-rate over constant-vus whenever validating throughput SLOs.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>You run a 200-VU closed-loop k6 test with <code>sleep(1)</code>; during a DB lock stall response times jump from 50ms to 4s, yet k6 reports fewer errors than expected and only 48 RPS. Why?</summary><p>Closed-loop VUs suffer from coordinated omission: when each VU blocks 4s waiting for a response plus 1s sleep, achieved throughput drops automatically from ~190 RPS (<code>200 / 1.05s</code>) to ~40 RPS (<code>200 / 5s</code>), accidentally relieving load on the struggling server. Switch to an open <code>ramping-arrival-rate</code> executor to maintain realistic incoming user arrival rates. Follow-up: why must dynamic URL IDs be grouped with <code>tags: { name }</code>?</p></details><details><summary>Explain the difference between closed-model (constant VUs) and open-model (arrival rate) load tests, and why closed models hide tail-latency disasters.</summary><p>Closed models wait for each response before starting the next iteration, unintentionally backing off when the server stalls; open arrival-rate executors inject requests on schedule regardless of server slowness, faithfully reproducing real user queue buildup.</p></details><details><summary>Design a complete load-testing suite (smoke, stress, spike, soak) before launching a new checkout API.</summary><p>Run a 5-VU smoke test in PR CI, a stepped arrival-rate breakpoint stress test to locate saturation bottlenecks, a sudden 5x flash-sale spike test for HPA/pool behavior, and a 4-hour soak test to catch memory/connection leaks.</p></details><details><summary>Where have you used Grafana k6, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Grafana k6 fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “URL tag normalization (<code>tags.name</code>)”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>ramping-arrival-rate</dt><dd>Open-workload executor driving exact iterations/sec independent of target response time.</dd></div><div class="cheat-item"><dt>thresholds</dt><dd>Declarative SLO pass/fail expressions (p(95)&lt;200, rate&lt;0.01) returning non-zero exit code on breach.</dd></div><div class="cheat-item"><dt>tags: { name }</dt><dd>Groups parameterized route URLs under a bounded metric label to prevent cardinality blowup.</dd></div><div class="cheat-item"><dt>discardResponseBodies</dt><dd>Drops unused HTTP payloads in memory-intensive high-RPS runs to cut GC pressure.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="grafana.html">Grafana</a> <span class="muted">pairs with</span></li><li><a href="prometheus.html">Prometheus</a> <span class="muted">pairs with</span></li><li><a href="playwright.html">Playwright</a> <span class="muted">related</span></li><li><a href="sre.html">Site Reliability Engineering (SRE)</a> <span class="muted">pairs with</span></li><li><a href="rate-limiting.html">Rate Limiting &amp; Backpressure</a> <span class="muted">related</span></li></ul><h3>Referenced by</h3><ul><li><a href="grafana.html">Grafana</a> <span class="muted">(pairs with → Grafana k6)</span></li><li><a href="playwright.html">Playwright</a> <span class="muted">(related → Grafana k6)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        
+        <a class="pill" href="../roadmaps.html#cloud-infrastructure-sre">Roadmap: Cloud Infrastructure, DevOps &amp; SRE</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="k6" placeholder="Record architecture notes, production gotchas, or links for Grafana k6 (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://grafana.com/docs/k6/latest/">Official documentation for Grafana k6 ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="open-policy-agent.html">Open Policy Agent (OPA)</a></span>
+        <span><a data-next-entry href="expo.html">Expo</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/k6">Open Grafana k6 in Learn</a></p></main>
+</body>
+</html>

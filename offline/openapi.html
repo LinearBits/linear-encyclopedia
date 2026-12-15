@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OpenAPI &amp; API Contracts · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>OpenAPI &amp; API Contracts</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#85EA2D"><circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8.8 8.2c-1.4 0-1.6.9-1.6 2v1c0 .7-.6 1-1.2 1 .6 0 1.2.3 1.2 1v1c0 1.1.2 2 1.6 2m6.4-8c1.4 0 1.6.9 1.6 2v1c0 .7.6 1 1.2 1-.6 0-1.2.3-1.2 1v1c0 1.1-.2 2-1.6 2"/></svg><h1>OpenAPI &amp; API Contracts</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">Lexicon: OpenAPI</span><span class="pill">swagger</span><span class="pill">openapi 3.1</span><span class="pill">contract testing</span></div>
+    
+    <div class="categories"><span>Backend &amp; APIs</span></div>
+    <p class="lead">Machine-readable YAML/JSON specification for HTTP REST APIs powering docs, type codegen, validation, and contract tests.</p>
+    <p class="description">OpenAPI (formerly Swagger) standardizes HTTP paths, query parameters, JSON Schemas, security schemes, and RFC 9457 error responses in a single contract. Teams use it for schema-first design reviews, client/server SDK generation, gateway validation, and backward-compatibility CI checks.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Public, partner, or polyglot HTTP APIs consumed by web, mobile, and external integrations.</li><li>Enforcing breaking-change detection in CI and generating typed client SDKs across languages.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Internal high-throughput streaming RPCs where Protocol Buffers + gRPC fit better.</li><li>Single-repo TypeScript-only apps where tRPC or shared Zod schemas give zero-codegen safety.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Run automated OpenAPI validation and breaking-change diffing (oasdiff) on every pull request.</li><li>Verify generated SDKs/types stay in sync with the committed API spec via CI check scripts.</li><li>Document rate limits, idempotency headers, and error schemas on every mutating endpoint.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>OpenAPI 3.1 endpoint with Problem Details error</strong>
+        <div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-openapi-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-openapi-0">openapi: 3.1.0
+paths:
+  /api/orders/{id}:
+    get:
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        &quot;200&quot;:
+          description: Order found
+          content:
+            application/json:
+              schema: { $ref: &quot;#/components/schemas/Order&quot; }
+        &quot;404&quot;:
+          description: Not found
+          content:
+            application/problem+json:
+              schema: { $ref: &quot;#/components/schemas/Problem&quot; }</code></pre>
+      <p>Documents path parameter constraints, canonical success model, and RFC 9457 problem response.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Generate TypeScript client types from spec</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-openapi-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-openapi-1">npx openapi-typescript ./openapi.yaml -o ./src/api/schema.d.ts</code></pre>
+      <p>Produces zero-runtime TypeScript definitions directly from the canonical API contract.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Hand-edited OpenAPI specs drifting from runtime handlers</summary><p>Generate the spec from typed route metadata or validate live requests/responses against the spec in CI.</p></details><details><summary>Silent breaking changes in deployed APIs</summary><p>Renaming fields, tightening validation, or changing enum semantics breaks older mobile clients; run oasdiff in PR checks.</p></details><details><summary>Untyped error responses</summary><p>Document structured error schemas (e.g., application/problem+json) so clients handle 4xx/5xx uniformly.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Mobile app users on an older release start crashing right after a backend REST endpoint shipped. What OpenAPI contract rule was broken?</summary><p>A non-additive breaking change—such as renaming a field, changing a type, making a request field required, or removing an enum value—broke existing deployed clients. Add oasdiff breaking-change checks to CI and evolve contracts additively or via explicit versioning. Follow-up: how do you keep hand-written OpenAPI docs from drifting behind handler code?</p></details><details><summary>Schema-first vs code-first OpenAPI workflows — what are the trade-offs?</summary><p>Schema-first enables parallel frontend/backend work and API review gates; code-first (e.g., FastAPI/Pydantic) avoids spec-code drift when one team owns the service.</p></details><details><summary>What constitutes a breaking OpenAPI change vs a backward-compatible additive change?</summary><p>Additive optional response fields and new endpoints are safe; removing fields, adding required request fields, or narrowing enums breaks existing clients.</p></details><details><summary>Where have you used OpenAPI &amp; API Contracts, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why OpenAPI &amp; API Contracts fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Single source of truth”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>OpenAPI 3.1</dt><dd>Aligns fully with modern JSON Schema Draft 2020-12.</dd></div><div class="cheat-item"><dt>components/schemas</dt><dd>Reusable DTO models referenced via $ref across endpoints.</dd></div><div class="cheat-item"><dt>application/problem+json</dt><dd>RFC 9457 standard machine-readable HTTP error body.</dd></div><div class="cheat-item"><dt>oasdiff</dt><dd>CLI tool detecting breaking API contract changes in CI.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="rest.html">REST</a> <span class="muted">related</span></li><li><a href="fastapi.html">FastAPI</a> <span class="muted">related</span></li><li><a href="trpc.html">tRPC</a> <span class="muted">related</span></li><li><a href="zod.html">Zod</a> <span class="muted">related</span></li><li><a href="salesforce.html">Salesforce</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://spec.openapis.org/oas/latest.html">Official documentation for OpenAPI &amp; API Contracts ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="secrets-management.html">Secrets Management &amp; KMS</a></span>
+        <span><a data-next-entry href="load-balancing.html">Load Balancing &amp; Traffic Routing</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

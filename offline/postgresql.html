@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PostgreSQL · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>PostgreSQL</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#4169E1"><path d="M12.4 2.3c-2.4 0-4.3.6-5.3 1.5-.3-.1-.8-.2-1.3-.1-1.1.1-1.9.6-2.1 1.3-.4 1.1.5 2.4 1.7 3.4-.1.5-.2 1-.2 1.6 0 1.5.5 2.8 1.3 3.8-.3.8-.4 1.7-.2 2.5.3 1.3 1.3 2.1 2.6 2.2.5 0 1-.1 1.4-.3.7 1.3 1.8 2.2 3.2 2.4l.4-1.3c-1-.2-1.8-.9-2.3-1.8.8-.2 1.6-.6 2.2-1.2.9.4 1.9.6 3 .5 1.3-.1 2.3-.9 2.6-2.2.2-.8.1-1.7-.2-2.5.8-1 1.3-2.3 1.3-3.8 0-.5-.1-1.1-.2-1.6 1.2-1 2.1-2.3 1.7-3.4-.2-.7-1-.1.2-1.3-.5-.1-1 0-1.3.1C16.7 2.9 14.8 2.3 12.4 2.3zm-6 2.2c.2 0 .4 0 .6.1-.7.6-1.2 1.4-1.5 2.3-.7-.5-1.1-1.1-.9-1.6.1-.3.5-.6 1.1-.7.2 0 .5-.1.7-.1zm12.1 0c.2 0 .4 0 .6.1.6.1 1 .4 1.1.7.2.5-.2 1.1-.9 1.6-.3-.9-.8-1.7-1.5-2.3.2-.1.4-.1.7-.1z"/></svg><h1>PostgreSQL</h1></div>
+    <div class="meta-row"><span class="pill">database</span><span class="pill">postgres</span><span class="pill">pg</span></div>
+    
+    <div class="categories"><span>Databases</span></div>
+    <p class="lead">Advanced open-source relational database — the default choice for new backends.</p>
+    <p class="description">PostgreSQL is a feature-rich, standards-compliant relational database with strong ACID guarantees, rich types (JSONB, arrays, ranges), extensions, and sophisticated indexing and query planning. It is the usual default for new application backends that need relational integrity without locking into a proprietary engine.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Primary OLTP store for apps that need ACID transactions, joins, and constraints.</li><li>Workloads that mix relational data with JSONB, full-text search, or geospatial (PostGIS).</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Ultra-simple key-value caching or ephemeral session data — prefer Redis.</li><li>Multi-petabyte columnar OLAP scans across trillions of log rows where ClickHouse, BigQuery, or Iceberg belong.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Verify composite index column order matches equality predicates first, then range/sort columns.</li><li>Inspect EXPLAIN (ANALYZE, BUFFERS) for sequential scans and heap fetches before tuning queries.</li><li>Keep transactions short to prevent long-running snapshots from blocking autovacuum dead-tuple cleanup.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Upsert (ON CONFLICT)</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-postgresql-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-postgresql-0">insert into tags (id, label) values ($1, $2)
+on conflict (id) do update set label = excluded.label;</code></pre>
+      <p>Idempotent write keyed by the unique constraint on id.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Inspect real buffer I/O and sequential scans</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-postgresql-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-postgresql-1">EXPLAIN (ANALYZE, BUFFERS)
+SELECT id, status
+FROM jobs
+WHERE tenant_id = $1 AND status = &#39;queued&#39;
+ORDER BY created_at DESC
+LIMIT 25;</code></pre>
+      <p>Verifies whether the planner uses an index scan and how many shared buffers it touches.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Missing indexes on hot filters</summary><p>Seq scans on large tables dominate latency; use EXPLAIN ANALYZE before guessing.</p></details><details><summary>Long-running transactions</summary><p>They hold snapshots and bloat; keep transactions short and VACUUM healthy.</p></details><details><summary>Opening thousands of direct app connections without pooling</summary><p>Each Postgres backend process consumes ~5–10 MB RAM and context switches heavily; place PgBouncer in front of serverless/wide fleets.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A query slows down as a table grows even though it has an index. What evidence do you collect?</summary><p>Inspect the execution plan, estimated versus actual row counts, filter selectivity, sort or spill costs, and lock waits. An index may not match the predicate or ordering, or scanning may genuinely be cheaper. Keep statistics current and measure the write cost of another index. Follow-up: why must EXPLAIN ANALYZE be used carefully on writes?</p></details><details><summary>How does MVCC work in PostgreSQL, and why do you need VACUUM?</summary><p>Readers see a snapshot; dead tuples accumulate until vacuumed.</p></details><details><summary>When would you choose a GIN index over a B-tree?</summary><p>GIN for arrays, JSONB containment, and full-text; B-tree for equality/range on scalars.</p></details><details><summary>Where have you used PostgreSQL, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why PostgreSQL fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “MVCC”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>MVCC</dt><dd>Multi-version concurrency — readers do not block writers.</dd></div><div class="cheat-item"><dt>EXPLAIN ANALYZE</dt><dd>Runs the query and shows the real plan + timings.</dd></div><div class="cheat-item"><dt>ON CONFLICT</dt><dd>Upsert idiom: insert or update on unique violation.</dd></div><div class="cheat-item"><dt>GIN / BRIN Index</dt><dd>GIN indexes JSONB/arrays/full-text; BRIN summarizes large append-only timestamps.</dd></div><div class="cheat-item"><dt>PgBouncer</dt><dd>Transaction connection pooler keeping Postgres backend processes bounded.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="sql.html">SQL</a> <span class="muted">related</span></li><li><a href="mysql.html">MySQL</a> <span class="muted">related</span></li><li><a href="redis.html">Redis</a> <span class="muted">related</span></li><li><a href="cdc.html">Change Data Capture (CDC)</a> <span class="muted">related</span></li><li><a href="supabase.html">Supabase</a> <span class="muted">related</span></li><li><a href="vector-databases.html">Vector Databases</a> <span class="muted">related</span></li><li><a href="cockroachdb.html">CockroachDB</a> <span class="muted">related</span></li><li><a href="drizzle-orm.html">Drizzle ORM</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://www.postgresql.org/docs/">Official documentation for PostgreSQL ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="tensorflow.html">TensorFlow</a></span>
+        <span><a data-next-entry href="mysql.html">MySQL</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Apache Flink · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Apache Flink</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#E6526F"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 8.2c2.8-2.4 5.8-2.4 8.6 0s5.8 2.4 7.4.4M4 12.6c2.8-2.4 5.8-2.4 8.6 0s5.8 2.4 7.4.4M4 17c2.8-2.4 5.8-2.4 8.6 0s5.8 2.4 7.4.4"/><circle cx="18.8" cy="6.2" r="1.5"/></svg><h1>Apache Flink</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill">flink sql</span><span class="pill">stateful stream processing</span><span class="pill">pyflink</span></div>
+    
+    <div class="categories"><span>Data Pipelines</span></div>
+    <p class="lead">True event-at-a-time stateful stream processing engine featuring RocksDB state backends, event-time watermarks, and Chandy-Lamport checkpoints.</p>
+    <p class="description">Apache Flink treats bounded batch datasets as a special case of unbounded streams, executing pipelined operators with millisecond latency while maintaining terabytes of keyed local state in embedded RocksDB backed by S3/GCS checkpoints. Through event-time watermarks, timers, and distributed Chandy-Lamport barrier snapshots, Flink powers real-time fraud scoring, sessionization, feature stores, and streaming Kafka-to-Iceberg lakehouse ingestion with end-to-end exactly-once semantics.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Sub-second stateful streaming—fraud detection, anomaly scoring, dynamic pricing, and session windows over out-of-order events.</li><li>Streaming enrichment joins and deduplication across multi-terabyte keyed state stored in RocksDB + incremental S3 checkpoints.</li><li>Continuous CDC / Kafka ingestion compacting and committing into Apache Iceberg or ClickHouse.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Hourly or daily ELT batch transformations where dbt, Spark, or DuckDB run transiently without 24/7 cluster ops.</li><li>Stateless per-event Kafka consumers (filter -&gt; HTTP/DB write) easily handled by standard Go/Java consumer groups.</li><li>Ad-hoc interactive BI SQL exploration expecting instant cold query startup (use ClickHouse, DuckDB, or Snowflake).</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Assign explicit .uid() identifiers and StateTtlConfig on all stateful operators, and enable incremental RocksDB checkpoints to S3/GCS.</li><li>Configure WatermarkStrategy.withIdleness() on multi-partition Kafka sources so quiet shards never stall event-time windows.</li><li>Deploy via Flink Kubernetes Operator with savepoint-based rollouts and alert on failedCheckpoints, checkpointAlignmentTime, and backPressuredTimeMsPerSecond.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Flink SQL event-time tumbling window with bounded lateness watermark</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-flink-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-flink-0">CREATE TABLE payments (
+  merchant_id STRING,
+  amount_cents BIGINT,
+  event_ts TIMESTAMP(3),
+  WATERMARK FOR event_ts AS event_ts - INTERVAL &#39;10&#39; SECOND
+) WITH (&#39;connector&#39; = &#39;kafka&#39;, &#39;topic&#39; = &#39;payments.v1&#39;, &#39;format&#39; = &#39;json&#39;);
+
+SELECT merchant_id, window_start, window_end, SUM(amount_cents) AS gross_cents
+FROM TABLE(TUMBLE(TABLE payments, DESCRIPTOR(event_ts), INTERVAL &#39;1&#39; MINUTE))
+GROUP BY merchant_id, window_start, window_end;</code></pre>
+      <p>Tolerates up to 10s of network out-of-order arrival while computing deterministic 1-minute merchant totals.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>DataStream operator assigning stable UID and RocksDB StateTTL</strong>
+        <div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-flink-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-flink-1">StateTtlConfig ttl = StateTtlConfig.newBuilder(Duration.ofHours(24))
+    .setUpdateType(StateTtlConfig.UpdateType.OnCreateAndWrite)
+    .cleanupInRocksdbCompactFilter(1000L)
+    .build();
+desc.enableTimeToLive(ttl);
+stream.keyBy(Event::tenantId).process(new DedupProcessFn()).uid(&quot;tenant-dedup-v1&quot;);</code></pre>
+      <p>Purges expired keys during RocksDB compaction and pins operator UID for safe savepoint upgrades.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Unbounded keyed state without StateTtlConfig or window eviction</summary><p>Keying by user_id or session_id forever without TTL or timer cleanup grows RocksDB disk and checkpoint sizes monotonically until TaskManagers crash.</p></details><details><summary>Idle Kafka partitions stalling global event-time watermark advancement</summary><p>Flink advances watermarks to the minimum across all upstream partitions—one quiet partition freezes every event-time window unless .withIdleness() is configured.</p></details><details><summary>Breaking state schema compatibility during job upgrades without uid() tags</summary><p>Adding/reordering operators without explicit .uid(&quot;stable-id&quot;) hashes changes generated operator IDs and prevents restoring production savepoints.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A Flink 5-minute event-time tumbling window over a 32-partition Kafka topic suddenly stops emitting results at 2 AM even though 31 partitions are actively receiving events. Why?</summary><p>Flink advances operator event-time watermarks to the minimum watermark across all input partitions; one quiet regional partition with zero midnight traffic held its watermark at 01:59, freezing downstream window triggers. Chain <code>.withIdleness(Duration.ofMinutes(1))</code> onto <code>WatermarkStrategy</code> so idle partitions temporarily opt out of watermark minimums. Follow-up: how do you keep RocksDB keyed state from growing infinitely on unbounded streams?</p></details><details><summary>How do Flink’s Chandy-Lamport checkpoint barriers achieve consistent distributed state snapshots without stopping the world?</summary><p>Sources inject checkpoint barriers inline into data streams; operators align (or record in-flight buffers for unaligned checkpoints) across input channels and snapshot RocksDB SST increments asynchronously to S3 while continuing processing.</p></details><details><summary>Walk through handling events that arrive 15 minutes late in an event-time tumbling window.</summary><p>Combine bounded-out-of-orderness watermarks for common jitter, allowedLateness() to emit incremental window retractions/updates, and a sideOutputLateData() stream so extreme stragglers are audited rather than silently dropped.</p></details><details><summary>Where have you used Apache Flink, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Apache Flink fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Explicit .uid() on every stateful operator”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Watermark</dt><dd>Monotonic event-time progress marker asserting no earlier records are expected before timestamp T.</dd></div><div class="cheat-item"><dt>RocksDB State Backend</dt><dd>Spills terabytes of keyed state to local NVMe SSTables with fast incremental object-store checkpoints.</dd></div><div class="cheat-item"><dt>Checkpoint vs Savepoint</dt><dd>Automated fault-tolerance snapshot vs portable manual snapshot taken before code/parallelism upgrades.</dd></div><div class="cheat-item"><dt>TwoPhaseCommitSink</dt><dd>Coordinates Flink checkpoint completion with Kafka/Iceberg transactions for end-to-end exactly-once writes.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="kafka.html">Kafka</a> <span class="muted">related</span></li><li><a href="spark.html">Spark</a> <span class="muted">related</span></li><li><a href="iceberg.html">Apache Iceberg</a> <span class="muted">related</span></li><li><a href="cdc.html">Change Data Capture (CDC)</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://nightlies.apache.org/flink/flink-docs-stable/">Official documentation for Apache Flink ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="passkeys-webauthn.html">Passkeys &amp; WebAuthn</a></span>
+        <span><a data-next-entry href="bun.html">Bun</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

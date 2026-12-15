@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>JSON Web Tokens (JWT) · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>JSON Web Tokens (JWT)</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#D63AFF"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 3.2v5.4M12 15.4v5.4M4.4 7.6l4.7 2.7M14.9 13.7l4.7 2.7M19.6 7.6l-4.7 2.7M9.1 13.7l-4.7 2.7"/></svg><h1>JSON Web Tokens (JWT)</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill">jwt auth</span><span class="pill">jws</span><span class="pill">jwks</span><span class="pill">JWK / JWKS</span><span class="pill">Access Token</span></div>
+    
+    <div class="categories"><span>Security &amp; Auth</span></div>
+    <p class="lead">Compact, cryptographically signed token standard (RFC 7519) for stateless identity and claim propagation across services.</p>
+    <p class="description">A JWT consists of a Base64URL-encoded Header, Payload (claims like sub, exp, aud, iss), and Signature (HMAC or RSA/ECDSA). Services verify the signature via a public JWKS keyset without hitting a central session store on every request.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Short-lived stateless access tokens verified across distributed API gateways and microservices</li><li>An API needs compact signed claims that it can verify without a database lookup on every request.</li><li>Short-lived stateless capability tokens (5–15 min) verified across microservices cleanly via asymmetric public keys (<code>RS256</code> / <code>EdDSA</code> + JWKS).</li><li>Standard OpenID Connect <code>id_token</code> identity assertions and OAuth 2.0 service-to-service bearer tokens.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Long-lived revocable browser sessions stored in localStorage (use HttpOnly SameSite cookies)</li><li>Putting sensitive PII, secrets, or role permissions without server verification into a base64url-encoded payload (JWTs are signed, NOT encrypted unless JWE!).</li><li>Issuing long-lived multi-week JWT sessions that cannot be revoked immediately upon password reset or breach.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Pin explicit verification <code>algorithms</code>, <code>iss</code>, <code>aud</code>, and <code>exp</code> with tight clock skew bounds (<code>&lt;= 30s</code>).</li><li>Keep access JWT TTLs short (&lt;= 15m) and store browser tokens in <code>HttpOnly; Secure; SameSite=Lax</code> cookies.</li><li>Include <code>kid</code> headers backed by rolling JWKS rotation so signing keys can rotate cleanly without downtime.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Strict asymmetric JWT verification with JWKS (`jose`)</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-jwt-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-jwt-0">import { createRemoteJWKSet, jwtVerify } from &#39;jose&#39;;
+
+const JWKS = createRemoteJWKSet(new URL(&#39;https://auth.example.com/.well-known/jwks.json&#39;));
+
+export async function verifyAccessToken(token: string) {
+  const { payload } = await jwtVerify(token, JWKS, {
+    algorithms: [&#39;EdDSA&#39;, &#39;RS256&#39;],
+    issuer: &#39;https://auth.example.com&#39;,
+    audience: &#39;api://orders&#39;,
+    clockTolerance: &#39;5s&#39;,
+  });
+  if (!payload.sub) throw new Error(&#39;Missing subject&#39;);
+  return payload;
+}</code></pre>
+      <p>Allowing only asymmetric algorithms plus exact <code>issuer</code> and <code>audience</code> defeats algorithm-confusion and cross-service replay attacks.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Signing short-lived service-to-service EdDSA JWT in Go (`golang-jwt/v5`)</strong>
+        <div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-jwt-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-jwt-1">now := time.Now().UTC()
+claims := jwt.RegisteredClaims{
+    Issuer:    &quot;orders-service&quot;,
+    Subject:   svcAccountID,
+    Audience:  jwt.ClaimStrings{&quot;api://billing&quot;},
+    IssuedAt:  jwt.NewNumericDate(now),
+    ExpiresAt: jwt.NewNumericDate(now.Add(5 * time.Minute)),
+    ID:        uuid.NewString(),
+}
+token := jwt.NewWithClaims(jwt.SigningMethodEdDSA, claims)
+token.Header[&quot;kid&quot;] = currentKeyID
+signed, err := token.SignedString(edPrivateKey)</code></pre>
+      <p>Setting <code>kid</code>, short <code>exp</code> (5m), and unique <code>jti</code> supports graceful key rotation and replay auditing.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Storing long-lived JWTs in localStorage and skipping aud/iss/alg validation</summary><p>localStorage is readable by any XSS payload; use short-lived access tokens + HttpOnly refresh cookies and pin allowed signing algorithms.</p></details><details><summary>Ignoring token expiration and refresh mechanisms</summary><p>Failing to implement token expiration and refresh strategies can lead to unauthorized access if tokens are compromised. Always set short expiration times and use refresh tokens securely.</p></details><details><summary>Accepting unpinned <code>alg</code> headers (<code>none</code> or <code>RS256</code>-&gt;<code>HS256</code> confusion)</summary><p>Trusting the token header’s <code>alg</code> field lets attackers pass unsigned tokens or sign HMAC tokens with your public RSA key. Fix: Explicitly pin expected algorithms (<code>algorithms: [&quot;EdDSA&quot;]</code> or <code>[&quot;RS256&quot;]</code>), <code>iss</code>, and <code>aud</code> in verifier config.</p></details><details><summary>Storing bearer JWTs in <code>localStorage</code> exposed to XSS</summary><p>Any injected third-party script can read <code>localStorage</code> and steal the token across sessions. Fix: Keep session/refresh credentials in <code>HttpOnly; Secure; SameSite=Lax</code> cookies or BFF backends.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A JWT decodes successfully. What still needs validation before accepting it?</summary><p>Decoding is not signature verification. Verify the allowed algorithm and trusted key, issuer, audience, expiration, and other required claims. Apply application authorization separately. Signed tokens are not necessarily encrypted, and revocation requires a defined strategy. Follow-up: how do key rotation and cached keys affect validation?</p></details><details><summary>How do you handle immediate token revocation and key rotation when using stateless JWT access tokens?</summary><p>Pair short-lived (5–15 min) access JWTs with stateful refresh tokens, kid header rotation via JWKS, or a Redis denylist.</p></details><details><summary>What are the security implications of using JWTs without proper validation?</summary><p>Discuss the importance of validating claims like &#39;aud&#39;, &#39;iss&#39;, and &#39;exp&#39;, and the risks of using weak signing algorithms.</p></details><details><summary>Where have you used JSON Web Tokens (JWT), and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why JSON Web Tokens (JWT) fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand JWT structure”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>iss / sub / aud / exp</dt><dd>Standard claims: Issuer, Subject (user ID), Audience, and Expiration timestamp</dd></div><div class="cheat-item"><dt>JWKS</dt><dd>JSON Web Key Set endpoint publishing public keys for signature verification</dd></div><div class="cheat-item"><dt>3 Parts</dt><dd><code>header.payload.signature</code> — Base64URL encoded, readable by anyone!</dd></div><div class="cheat-item"><dt>Pin Checks</dt><dd>Always enforce <code>algorithms</code>, <code>iss</code>, <code>aud</code>, and <code>exp</code> on every verify call</dd></div><div class="cheat-item"><dt>Expiry Rule</dt><dd>Short access JWT (5–15m) + rotatable server-revocable refresh token</dd></div><div class="cheat-item"><dt>Storage</dt><dd><code>HttpOnly</code> cookies beat <code>localStorage</code> against XSS exfiltration</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="auth-oauth.html">Auth &amp; OAuth</a> <span class="muted">related</span></li><li><a href="zero-trust.html">Zero-Trust Security</a> <span class="muted">related</span></li><li><a href="web-security.html">Web &amp; API Security (OWASP)</a> <span class="muted">related</span></li><li><a href="tls-pki.html">TLS &amp; PKI</a> <span class="muted">related</span></li><li><a href="passkeys-webauthn.html">Passkeys &amp; WebAuthn</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://datatracker.ietf.org/doc/html/rfc7519">Official documentation for JSON Web Tokens (JWT) ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="supabase.html">Supabase</a></span>
+        <span><a data-next-entry href="event-driven.html">Event-Driven Architecture</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

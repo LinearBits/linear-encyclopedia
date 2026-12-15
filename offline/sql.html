@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SQL · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>SQL</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#4479A1"><ellipse cx="12" cy="6" rx="8" ry="3.2"/><path d="M4 6v4c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V6"/><path d="M4 10v4c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2v-4"/><path d="M4 14v4c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2v-4"/></svg><h1>SQL</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill">ansi sql</span><span class="pill">ddl</span><span class="pill">dml</span></div>
+    
+    <div class="categories"><span>Languages</span></div>
+    <p class="lead">The query language for relational databases — near-universal in data-touching roles.</p>
+    <p class="description">SQL is the declarative language for querying and mutating relational data. You describe the result you want; the query planner decides how to fetch it. Core skills: joins, aggregation, indexing, and window functions. Dialect differences exist, but the mental model transfers.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Any relational data access — OLTP queries, reporting, and analytics transformations.</li><li>Expressing set-oriented logic in the database instead of looping in application code.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Document or graph workloads where the access pattern fights a relational model.</li><li>Deep graph path traversals (5+ arbitrary hops) or unstructured full-text relevance ranking.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Always parameterize user inputs via bind variables ($1 / ?)—never concatenate SQL strings.</li><li>Use keyset pagination (WHERE id &gt; $last_id) instead of large OFFSET scans on deep tables.</li><li>Verify query plans on realistic row counts before deploying new filters or joins.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Aggregate with GROUP BY</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-sql-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-sql-0">select country, count(*) as users
+from accounts
+group by country
+order by users desc;</code></pre>
+      <p>Always add indexed <code>WHERE</code> filters before <code>GROUP BY</code> on large event tables to avoid full-table hash aggregations.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Top-1 latest event per user with ROW_NUMBER window</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-sql-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-sql-1">with ranked as (
+  select user_id, event_type, created_at,
+         row_number() over (partition by user_id order by created_at desc) as rn
+  from user_events
+)
+select user_id, event_type, created_at
+from ranked
+where rn = 1;</code></pre>
+      <p>Cleanly extracts per-group top rows in a single relational pass.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>N+1 queries</summary><p>Fetch in a loop instead of a join/IN list — kills latency under load.</p></details><details><summary>SELECT * in hot paths</summary><p>Pulls unused columns, blocks covering indexes, and couples you to schema churn.</p></details><details><summary>Wrapping indexed columns in functions inside WHERE clauses</summary><p>WHERE LOWER(email) = ... disables plain B-Tree index lookup unless you create an expression index.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Two sessions both check that inventory is available and then decrement it. How can overselling occur?</summary><p>A check followed by a write can race. Use an atomic conditional update, suitable locking, or a transaction isolation strategy that protects the invariant. Inspect the affected-row count and handle contention or serialization retries. Transactions alone do not imply serial execution. Follow-up: how would you test this with two concurrent sessions?</p></details><details><summary>Explain INNER vs LEFT JOIN with an example.</summary><p>INNER keeps matches only; LEFT keeps all left rows with NULLs on miss.</p></details><details><summary>How do indexes help and what do they cost?</summary><p>Faster predicates/sorts; extra write cost and storage; watch selectivity.</p></details><details><summary>Where have you used SQL, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why SQL fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “JOIN types”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>JOIN</dt><dd>Combine rows from tables based on a predicate.</dd></div><div class="cheat-item"><dt>window function</dt><dd>Compute across a partition without collapsing rows.</dd></div><div class="cheat-item"><dt>EXPLAIN</dt><dd>Show the planner’s chosen access path.</dd></div><div class="cheat-item"><dt>CTE (WITH ...)</dt><dd>Named temporary query block improving readability of multi-step joins.</dd></div><div class="cheat-item"><dt>ROW_NUMBER() OVER (...)</dt><dd>Ranks rows within each partition without collapsing duplicates.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">related</span></li><li><a href="mysql.html">MySQL</a> <span class="muted">related</span></li><li><a href="dbt.html">dbt</a> <span class="muted">related</span></li><li><a href="snowflake.html">Snowflake</a> <span class="muted">related</span></li><li><a href="bigquery.html">BigQuery</a> <span class="muted">related</span></li><li><a href="clickhouse.html">ClickHouse</a> <span class="muted">related</span></li><li><a href="duckdb.html">DuckDB</a> <span class="muted">related</span></li><li><a href="sqlite.html">SQLite</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://www.postgresql.org/docs/current/sql.html">Official documentation for SQL ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="elixir.html">Elixir</a></span>
+        <span><a data-next-entry href="dart.html">Dart</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

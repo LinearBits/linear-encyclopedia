@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pytest · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Pytest","termCode":"pytest","description":"Python’s flagship testing framework featuring composable dependency-injected fixtures and parameterized tests.","alternateName":["py.test","pytest fixtures","parametrize","conftest"],"url":"https://linearbits.com/learn/tech/pytest","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/testing.html">Testing &amp; Quality</a> <span aria-hidden="true">/</span> <span>Pytest</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0A9EDC"><path d="M5 4h3v16H5zm4.5 0h3v13.5h-3zM14 4h3v10.5h-3zm4.5 0H21v7.5h-2.5z"/></svg><h1>Pytest</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">py.test</span><span class="pill">pytest fixtures</span><span class="pill">parametrize</span><span class="pill">conftest</span></div>
+    <div class="entry-toolbar" data-entry-actions="pytest">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#pytest">Compare ⇄</a>
+        <a href="../graph.html#pytest">Ecosystem Graph</a>
+        <a href="../adr.html#pytest">Draft ADR</a>
+        <a href="../audit.html#pytest">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/testing.html">Testing &amp; Quality</a> <a href="../categories/backend.html">Backend</a></div>
+    <p class="lead">Python’s flagship testing framework featuring composable dependency-injected fixtures and parameterized tests.</p>
+    <p class="description">Pytest simplifies Python testing with plain assert introspection, modular scoped fixtures (function/module/session), @pytest.mark.parametrize table tests, and rich plugins (pytest-asyncio, pytest-cov).</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>compile-time</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> All unit, integration, and API testing across Python backends, data pipelines, and ML codebases</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>All unit, integration, and API testing across Python backends, data pipelines, and ML codebases</li><li>Testing Python-based data processing pipelines with complex dependency management.</li><li>Testing any Python service, ML pipeline, FastAPI backend, or CLI tool with composable fixtures and parameterized tables.</li><li>Enforcing isolated temporary filesystems (<code>tmp_path</code>), clock stubs, and async HTTP integration tests (<code>httpx.AsyncClient</code>).</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Non-Python runtimes</li><li>Cross-browser UI/CSS interaction tests where Playwright shines (though Playwright also provides a Python binding).</li><li>Sharing mutable session-scoped state fixtures without resetting rows or caches between tests.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Enable <code>--strict-markers</code> and <code>--strict-config</code> in <code>pyproject.toml</code> so typos fail fast.</li><li>Mark slow/integration suites with explicit markers (<code>@pytest.mark.integration</code>) so local unit runs stay sub-second.</li><li>Isolate database and temp-directory fixtures per test (<code>tmp_path</code>, clean transaction rollback) to permit <code>pytest-xdist -n auto</code>.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Implicit autouse fixture webs in deeply nested conftest.py files.</strong><p><strong>Root cause:</strong> Keep fixtures explicit and narrow their scope unless genuinely shared across an entire suite.</p><p><strong>Immediate mitigation:</strong> Enable <code>--strict-markers</code> and <code>--strict-config</code> in <code>pyproject.toml</code> so typos fail fast.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Fixture scope mismanagement.</strong><p><strong>Root cause:</strong> Ensure fixtures have the appropriate scope to avoid unnecessary setup and teardown, which can slow down test execution.</p><p><strong>Immediate mitigation:</strong> Mark slow/integration suites with explicit markers (<code>@pytest.mark.integration</code>) so local unit runs stay sub-second.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Basic Pytest Test</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-pytest-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-pytest-0">def test_sum(): assert 1 + 2 == 3</code></pre>
+      <p>This example demonstrates a simple test using Pytest&#39;s assert statement.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Table-driven parametrize test with exception matching and tmp_path</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-pytest-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-pytest-1">from pathlib import Path
+import pytest
+
+@pytest.mark.parametrize(
+    (&quot;raw&quot;, &quot;expected&quot;),
+    [(&quot;  hello &quot;, &quot;hello&quot;), (&quot;A\nB&quot;, &quot;a b&quot;)],
+    ids=[&quot;strips_whitespace&quot;, &quot;folds_newlines_and_case&quot;],
+)
+def test_normalize_slug_text(raw: str, expected: str, tmp_path: Path) -&gt; None:
+    target = tmp_path / &quot;input.txt&quot;
+    target.write_text(raw, encoding=&quot;utf-8&quot;)
+    assert normalize_file(target) == expected
+
+def test_normalize_rejects_empty_file(tmp_path: Path) -&gt; None:
+    empty = tmp_path / &quot;empty.txt&quot;
+    empty.write_text(&quot;&quot;, encoding=&quot;utf-8&quot;)
+    with pytest.raises(ValueError, match=&quot;empty input&quot;):
+        normalize_file(empty)</code></pre>
+      <p><code>tmp_path</code> gives every test a fresh temporary directory without manual cleanup.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Isolated FastAPI async fixture with dependency override cleanup</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-pytest-2">Copy</button></div>
+      </div>
+      <pre><code id="ex-pytest-2">import pytest
+from httpx import ASGITransport, AsyncClient
+from app.main import app, get_repo
+
+@pytest.fixture
+async def client(fake_repo):
+    app.dependency_overrides[get_repo] = lambda: fake_repo
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=&quot;http://test&quot;) as ac:
+        yield ac
+    app.dependency_overrides.clear()</code></pre>
+      <p>Clearing <code>app.dependency_overrides</code> after <code>yield</code> stops leaked overrides from breaking subsequent tests.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Implicit autouse fixture webs in deeply nested conftest.py files</summary><p>Keep fixtures explicit and narrow their scope unless genuinely shared across an entire suite.</p></details><details><summary>Fixture scope mismanagement</summary><p>Ensure fixtures have the appropriate scope to avoid unnecessary setup and teardown, which can slow down test execution.</p></details><details><summary>Using <code>unittest.mock.patch</code> string paths that rot silently</summary><p>Patching dotted string module paths without <code>autospec=True</code> lets renamed signatures pass mocked calls without failing. Fix: Pass <code>autospec=True</code> or use <code>monkeypatch.setattr(module_obj, &quot;attr&quot;, fake)</code> with explicit protocol objects.</p></details><details><summary>Async tests hanging or silently skipping without <code>pytest-asyncio</code></summary><p>Defining <code>async def test_...</code> without <code>asyncio_mode = &quot;auto&quot;</code> or <code>@pytest.mark.asyncio</code> warns and skips execution. Fix: Configure <code>asyncio_mode = &quot;auto&quot;</code> in <code>pyproject.toml</code> and keep an <code>anyio</code>/<code>asyncio</code> event loop fixture explicitly tested.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Understand Pytest&#39;s fixture system</summary><p>Pytest&#39;s fixtures provide a powerful way to manage test setup and teardown, supporting dependency injection and scope control.</p></details><details><summary>Utilize Pytest&#39;s parameterization</summary><p>Parameterization allows running the same test with different inputs, improving test coverage and reducing code duplication.</p></details><details><summary>Leverage Pytest&#39;s plugin ecosystem</summary><p>Pytest&#39;s rich plugin ecosystem provides additional functionality, such as test coverage, async support, and more.</p></details><details><summary>Readable <code>@pytest.mark.parametrize</code> case IDs</summary><p>Add <code>ids=</code> or descriptive tuple names so failing CI output prints <code>&quot;empty_payload&quot;</code> instead of <code>&quot;case3&quot;</code>.</p></details><details><summary>Deterministic transactional rollback or isolated DB schemas</summary><p>Check that integration fixtures either roll back transactions or truncate cleanly between tests.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>How should fixture scope reflect test isolation?</summary><p>Use the narrowest scope that preserves useful performance and reset mutable resources explicitly. Fixtures should establish and tear down owned state even when a test fails. Parameterize behavior cases rather than copying tests. Follow-up: when could a session-scoped database fixture leak state between tests?</p></details><details><summary>How do Pytest yield fixtures manage setup/teardown lifecycles and database transaction rollbacks?</summary><p>Code before yield runs setup; code after yield runs guaranteed teardown even when assertions fail.</p></details><details><summary>How can Pytest plugins enhance testing capabilities?</summary><p>Pytest plugins extend functionality, such as pytest-cov for coverage reporting and pytest-asyncio for async test support.</p></details><details><summary>Where have you used Pytest, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Pytest fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand Pytest&#39;s fixture system”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>@pytest.fixture</dt><dd>Declarative dependency injection for test setup and teardown</dd></div><div class="cheat-item"><dt>@pytest.mark.parametrize</dt><dd>Runs the same test function across a table of input/expected tuples</dd></div><div class="cheat-item"><dt>Parametrize</dt><dd><code>@pytest.mark.parametrize(&quot;input,want&quot;, [...], ids=[&quot;zero&quot;, &quot;max&quot;])</code></dd></div><div class="cheat-item"><dt>Exceptions</dt><dd><code>with pytest.raises(ValueError, match=&quot;negative&quot;): fn(-1)</code></dd></div><div class="cheat-item"><dt>Monkeypatch</dt><dd><code>monkeypatch.setenv(&quot;API_KEY&quot;, &quot;test&quot;)</code> auto-reverts per test</dd></div><div class="cheat-item"><dt>Targeted Run</dt><dd><code>pytest -k expr -x --tb=short</code> fails fast on first error</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="python.html">Python</a> <span class="muted">depends on</span></li><li><a href="fastapi.html">FastAPI</a> <span class="muted">pairs with</span></li><li><a href="playwright.html">Playwright</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="python.html">Python</a> <span class="muted">(pairs with → Pytest)</span></li><li><a href="django.html">Django</a> <span class="muted">(pairs with → Pytest)</span></li><li><a href="fastapi.html">FastAPI</a> <span class="muted">(pairs with → Pytest)</span></li><li><a href="flask.html">Flask</a> <span class="muted">(pairs with → Pytest)</span></li><li><a href="scikit-learn.html">scikit-learn</a> <span class="muted">(related → Pytest)</span></li><li><a href="selenium.html">Selenium</a> <span class="muted">(pairs with → Pytest)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="pytest" placeholder="Record architecture notes, production gotchas, or links for Pytest (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://docs.pytest.org/">Official documentation for Pytest ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="selenium.html">Selenium</a></span>
+        <span><a data-next-entry href="prisma.html">Prisma</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/pytest">Open Pytest in Learn</a></p></main>
+</body>
+</html>

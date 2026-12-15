@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Node.js · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Node.js</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#339933"><path d="M12 2.3 3.5 7.2v9.6L12 21.7l8.5-4.9V7.2zm0 2.2 6.3 3.6v7.2L12 19.1l-6.3-3.6V8.1zm-.1 2.6v7.1l.1.1 3.4-2v-1.4l-2.1 1.2V9.9l-.1-.1-1.3.8zm1.9.5 2.1 1.2v2.5l-2.1 1.2z"/></svg><h1>Node.js</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">nodejs</span><span class="pill">node</span><span class="pill">node.js</span><span class="pill">libuv</span><span class="pill">esm</span></div>
+    
+    <div class="categories"><span>Backend &amp; APIs</span></div>
+    <p class="lead">JavaScript runtime for servers, CLIs, and tooling.</p>
+    <p class="description">Node.js runs JavaScript on the server with a non-blocking libuv event loop. It dominates web tooling (npm, bundlers) and powers APIs with Express, Nest, Fastify, and others. Prefer async I/O; offload CPU-heavy work to worker threads or other services.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>JSON APIs, BFF layers, and realtime services when the team is already in JavaScript/TypeScript.</li><li>Developer tooling, CLIs, and build pipelines in the npm ecosystem.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>CPU-bound services that would block the event loop without careful isolation.</li><li>Heavy numerical computing, video encoding, or multi-core shared-memory workloads where Rust/Go/C++ excel.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Handle SIGTERM/SIGINT gracefully: stop accepting new connections, drain active HTTP requests, then close DB pools.</li><li>Never call <code>*Sync</code> filesystem/crypto methods inside HTTP request paths.</li><li>Monitor event-loop lag (<code>perf_hooks.monitorEventLoopDelay</code>) and bound request body sizes.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>HTTP server</strong>
+        <div><span class="pill">javascript</span> <button type="button" class="copy-btn" data-copy-target="ex-nodejs-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-nodejs-0">import http from &quot;node:http&quot;;
+
+http.createServer((req, res) =&gt; {
+  res.writeHead(200, { &quot;content-type&quot;: &quot;text/plain&quot; });
+  res.end(&quot;ok&quot;);
+}).listen(3000);</code></pre>
+      <p>Bind graceful <code>SIGTERM</code> handlers to <code>server.close()</code> and configure <code>headersTimeout</code>/<code>requestTimeout</code> against slow-client exhaustion.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Backpressure-safe file stream pipeline with graceful shutdown</strong>
+        <div><span class="pill">javascript</span> <button type="button" class="copy-btn" data-copy-target="ex-nodejs-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-nodejs-1">import { pipeline } from &quot;node:stream/promises&quot;;
+import { createReadStream } from &quot;node:fs&quot;;
+import { createGzip } from &quot;node:zlib&quot;;
+
+export async function streamGzip(path, res) {
+  res.setHeader(&quot;Content-Encoding&quot;, &quot;gzip&quot;);
+  await pipeline(createReadStream(path), createGzip(), res);
+}</code></pre>
+      <p>Propagates backpressure and closes file descriptors if the client disconnects mid-stream.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Blocking the event loop</summary><p>Sync fs, tight CPU loops, and giant JSON.parse calls stall all requests.</p></details><details><summary>Unhandled promise rejections</summary><p>Always catch async errors or they become process-level failures.</p></details><details><summary>Buffering multi-hundred-MB uploads in RAM instead of streaming</summary><p>Concatenating chunks in memory crashes pods under concurrent uploads; use <code>stream/promises</code> <code>pipeline()</code>.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Throughput collapses when one endpoint performs large synchronous JSON processing. Why?</summary><p>The event loop cannot serve other callbacks while synchronous work runs. Profile event-loop delay and CPU time, bound payload sizes, and move sufficiently expensive computation to workers or separate services. Streams can bound memory but do not remove CPU cost. Follow-up: how would you apply backpressure instead of buffering everything?</p></details><details><summary>How does the Node event loop enable concurrency without threads per request?</summary><p>Non-blocking I/O callbacks/promises multiplex many connections on few threads.</p></details><details><summary>Streams vs buffering entire payloads — when prefer streams?</summary><p>Large files/uploads; backpressure; constant memory vs O(n) buffers.</p></details><details><summary>Where have you used Node.js, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Node.js fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Non-blocking I/O”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>event loop</dt><dd>Core scheduler for timers, I/O, and microtasks.</dd></div><div class="cheat-item"><dt>libuv</dt><dd>C library providing the async I/O thread pool underneath Node.</dd></div><div class="cheat-item"><dt>worker_threads</dt><dd>Parallel JS for CPU work without blocking the main loop.</dd></div><div class="cheat-item"><dt>stream.pipeline</dt><dd>Connects readable/transform/writable streams with automatic backpressure and cleanup.</dd></div><div class="cheat-item"><dt>AsyncLocalStorage</dt><dd>Carries request trace/user context safely across async awaits.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="javascript.html">JavaScript</a> <span class="muted">related</span></li><li><a href="typescript.html">TypeScript</a> <span class="muted">related</span></li><li><a href="express.html">Express</a> <span class="muted">related</span></li><li><a href="nestjs.html">NestJS</a> <span class="muted">related</span></li><li><a href="prisma.html">Prisma</a> <span class="muted">related</span></li><li><a href="webpack.html">Webpack</a> <span class="muted">related</span></li><li><a href="electron.html">Electron</a> <span class="muted">related</span></li><li><a href="bun.html">Bun</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://nodejs.org/docs/latest/api/">Official documentation for Node.js ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="tailwind.html">Tailwind</a></span>
+        <span><a data-next-entry href="django.html">Django</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SQLite · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>SQLite</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0F80CC"><path d="M5 3.5h9.5L19 8v12.5H5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M14.5 3.5V8H19M8 12.2c2.5-1.2 5.2-1.2 7.8.2M8 15.6c2.5-1.2 5.2-1.2 7.8.2"/></svg><h1>SQLite</h1></div>
+    <div class="meta-row"><span class="pill">database</span><span class="pill">sqlite3</span><span class="pill">libsql</span><span class="pill">turso</span></div>
+    
+    <div class="categories"><span>Databases</span></div>
+    <p class="lead">Embedded, zero-configuration, transactional SQL database engine stored in a single cross-platform file.</p>
+    <p class="description">SQLite is the most deployed database engine in the world. Running in-process without network hops, WAL-mode SQLite delivers microsecond reads and powers mobile apps, browsers, CLI tools, and edge replicas.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Mobile/desktop local persistence, local-first sync engines, embedded devices, and read-heavy single-node services</li><li>Creating lightweight, portable applications that require a self-contained database solution without the need for a separate server process.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Multi-node concurrent write clusters requiring distributed row-level locking</li><li>Multi-server horizontally scaled API fleets writing simultaneously over a shared NFS network filesystem (NFS file locking corrupts SQLite).</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Enable <code>journal_mode=WAL</code>, <code>synchronous=NORMAL</code>, <code>busy_timeout=5000</code>, and <code>foreign_keys=ON</code> on every connection.</li><li>Use separate read-only connection pool + single serialized writer connection to avoid <code>SQLITE_BUSY</code>.</li><li>Stream continuous backups using <code>VACUUM INTO</code> or Litestream—never copy raw <code>.db</code> files without <code>.wal</code> coordination.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Basic SQLite Table Creation</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-sqlite-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-sqlite-0">CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, email TEXT UNIQUE);</code></pre>
+      <p>This example demonstrates creating a simple table with a primary key and unique constraint.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Production SQLite WAL + foreign-key initialization pragmas</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-sqlite-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-sqlite-1">PRAGMA journal_mode = WAL;
+PRAGMA synchronous = NORMAL;
+PRAGMA busy_timeout = 5000;
+PRAGMA foreign_keys = ON;
+PRAGMA temp_store = MEMORY;</code></pre>
+      <p>Enables concurrent readers alongside one writer, enforces FK constraints, and eliminates immediate busy errors.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Forgetting PRAGMA journal_mode=WAL and busy_timeout</summary><p>Default rollback journal blocks concurrent readers during writes; WAL enables concurrent reads + single writer.</p></details><details><summary>Ignoring SQLite&#39;s Type Affinity</summary><p>SQLite uses dynamic typing, which can lead to unexpected behavior if column types are not enforced using STRICT tables.</p></details><details><summary>Putting SQLite databases on NFS/EFS network mounts across pods</summary><p>POSIX advisory locks on network filesystems are unreliable; run SQLite on local block disk or replicated edge layers (Litestream/LiteFS/Turso).</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why might SQLite be an excellent embedded database but struggle with many concurrent writers?</summary><p>Its embedded design removes a separate server, but writes are serialized. Keep transactions short, inspect busy handling, and understand journal-mode behavior; WAL can improve reader-writer coexistence without creating unlimited writers. Consider operational and deployment constraints before changing databases. Follow-up: how would you back up a live database consistently?</p></details><details><summary>Why is SQLite in WAL mode so fast for read-heavy workloads compared to client-server databases?</summary><p>Eliminates TCP/IPC serialization overhead—queries run in-process against page cache.</p></details><details><summary>What are the benefits and limitations of using SQLite for mobile app development?</summary><p>Discuss the advantages of local data storage and the challenges of handling concurrent writes in a single-node environment.</p></details><details><summary>Where have you used SQLite, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why SQLite fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand WAL Mode”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>WAL Mode</dt><dd>Write-Ahead Logging allowing concurrent readers alongside an active writer</dd></div><div class="cheat-item"><dt>STRICT Tables</dt><dd>Enforces rigid column data types instead of SQLite’s historic type affinity</dd></div><div class="cheat-item"><dt>PRAGMA busy_timeout = 5000</dt><dd>Waits cleanly up to 5s on write lock contention instead of failing immediately with SQLITE_BUSY.</dd></div><div class="cheat-item"><dt>VACUUM INTO / .backup</dt><dd>Creates an atomic, consistent live hot backup without stopping readers.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="sql.html">SQL</a> <span class="muted">related</span></li><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">related</span></li><li><a href="duckdb.html">DuckDB</a> <span class="muted">related</span></li><li><a href="c.html">C</a> <span class="muted">related</span></li><li><a href="crdts.html">CRDTs &amp; Local-First Sync</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://www.sqlite.org/docs.html">Official documentation for SQLite ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="bigquery.html">BigQuery</a></span>
+        <span><a data-next-entry href="clickhouse.html">ClickHouse</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

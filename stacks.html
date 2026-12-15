@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reference Architecture Stacks · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog-data.js" defer></script>
+  <script src="search.js" defer></script>
+  <script src="tools.js" defer></script>
+</head>
+<body data-home="" data-tool-page="stacks">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="compare.html">Compare</a><a href="graph.html">Graph</a><a href="stacks.html" aria-current="page">Stacks</a><a href="roadmaps.html">Roadmaps</a><a href="adr.html">ADR</a><a href="audit.html">Audit</a><a href="interview.html">Interview</a><a href="flashcards.html">Flashcards</a><a href="glossary.html">Glossary</a><a href="snippets.html">Snippets</a>
+      <a href="offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Reference Stacks</span></nav>
+<h1>Reference Production Architecture Stacks</h1>
+<p class="lead">8 battle-tested multi-layer production blueprints showing how databases, runtimes, queues, security, and observability compose under real-world SLOs.</p>
+<div class="categories"><a href="#high-throughput-event-streaming">High-Throughput Event Streaming &amp; Real-Time Analytics</a><a href="#multi-tenant-b2b-saas">Multi-Tenant B2B SaaS Platform</a><a href="#production-rag-llm-inference">Production Hybrid RAG &amp; High-Throughput LLM Inference</a><a href="#edge-first-global-web">Edge-First Global Web Application</a><a href="#low-latency-trading-ledger">Deterministic Low-Latency Financial Ledger &amp; Core Engine</a><a href="#lakehouse-analytics-platform">Modern Open Lakehouse &amp; governed ELT Platform</a><a href="#zero-trust-cloud-mesh">Zero-Trust Cloud-Native Service Mesh &amp; GitOps Platform</a><a href="#mobile-first-offline-sync">Mobile-First Local-First Offline Sync Architecture</a></div>
+<section id="high-throughput-event-streaming" class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.75rem">
+    <div>
+      <h2>High-Throughput Event Streaming &amp; Real-Time Analytics</h2>
+      <p class="lead" style="font-size:1rem;margin-bottom:.4rem">Ingest millions of events/sec with sub-second anomaly scoring, customer-facing OLAP, and open lakehouse retention.</p>
+      <p class="muted" style="margin:0"><strong>Target SLO:</strong> 99.95% ingest availability · &lt;500ms end-to-end streaming alert lag · &lt;250ms p95 OLAP dashboard queries<br><strong>Workload:</strong> 50k–1M events/sec telemetry, ad-tech, IoT, or fintech activity streams with dual hot + cold analytical tiers.</p>
+    </div>
+    <a class="btn btn-primary" href="audit.html#stack-high-throughput-event-streaming">Audit This Stack →</a>
+  </div>
+  <div data-mastery-group data-mastery-skills="cdc,kafka,flink,clickhouse,iceberg,parquet,kubernetes,opentelemetry,prometheus" style="margin-block:.9rem">
+    <div style="display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:.25rem">
+      <span>Your Stack Mastery</span><span class="js-mastery-label muted">0 of 9 skills mastered</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+  </div>
+  <div class="decision-grid">
+    <div class="decision-card">
+      <h3>Change Capture &amp; Durable Log</h3>
+      <p class="muted" style="margin-top:0">Transactional outbox CDC and partitioned immutable event backbone.</p>
+      <p><a class="pill" href="entries/cdc.html">Change Data Capture (CDC)</a> <a class="pill" href="entries/kafka.html">Kafka</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Debezium streams OLTP outbox commits into partitioned Kafka topics with acks=all and min.insync.replicas=2.</p>
+    </div><div class="decision-card">
+      <h3>Stateful Stream Compute</h3>
+      <p class="muted" style="margin-top:0">Event-time windowing, deduplication, enrichment joins, and fraud/anomaly triggers.</p>
+      <p><a class="pill" href="entries/flink.html">Apache Flink</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Flink maintains keyed RocksDB state with incremental S3 checkpoints and idleness-aware watermarks.</p>
+    </div><div class="decision-card">
+      <h3>Hot Serving OLAP &amp; Cold Lakehouse</h3>
+      <p class="muted" style="margin-top:0">Sub-second customer queries alongside low-cost petabyte historical storage.</p>
+      <p><a class="pill" href="entries/clickhouse.html">ClickHouse</a> <a class="pill" href="entries/iceberg.html">Apache Iceberg</a> <a class="pill" href="entries/parquet.html">Apache Parquet</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">ClickHouse serves hot 30–90 day interactive slices while Flink compacts full history into Zstd Parquet Iceberg tables.</p>
+    </div><div class="decision-card">
+      <h3>Platform Runtime &amp; Telemetry</h3>
+      <p class="muted" style="margin-top:0">Operator-driven scheduling, lag alerting, and trace correlation.</p>
+      <p><a class="pill" href="entries/kubernetes.html">Kubernetes</a> <a class="pill" href="entries/opentelemetry.html">OpenTelemetry</a> <a class="pill" href="entries/prometheus.html">Prometheus</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Alert on consumer-group lag seconds, Flink checkpoint alignment duration, and ClickHouse part merge backlog.</p>
+    </div>
+  </div>
+  <div class="decision-grid" style="margin-top:.85rem">
+    <div class="decision-card good"><h3>Architectural Tradeoffs</h3><ul><li>Dual ClickHouse + Iceberg sinks trade slightly higher pipeline complexity for 10x lower hot-dashboard cost than running cloud warehouses 24/7.</li><li>Requires strict schema registry evolution (additive fields) so upstream deploys never poison stateful Flink consumers.</li></ul></div>
+    <div class="decision-card avoid"><h3>Pre-Launch Chaos &amp; Failure Drills</h3><ul><li>Pause ClickHouse sink for 20 minutes and verify Kafka retention + Flink backpressure absorb the surge without dropping events.</li><li>Kill a stateful Flink TaskManager mid-window and confirm automatic RocksDB checkpoint restore produces zero duplicate aggregates.</li></ul></div>
+  </div>
+</section><section id="multi-tenant-b2b-saas" class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.75rem">
+    <div>
+      <h2>Multi-Tenant B2B SaaS Platform</h2>
+      <p class="lead" style="font-size:1rem;margin-bottom:.4rem">End-to-end type-safe full-stack architecture with tenant isolation, phishing-resistant auth, and durable background workflows.</p>
+      <p class="muted" style="margin:0"><strong>Target SLO:</strong> 99.95% API availability · &lt;120ms p95 read latency · Zero cross-tenant data leakage<br><strong>Workload:</strong> Interactive collaborative web SaaS with enterprise SSO/passkeys, RBAC, webhooks, and billing workflows.</p>
+    </div>
+    <a class="btn btn-primary" href="audit.html#stack-multi-tenant-b2b-saas">Audit This Stack →</a>
+  </div>
+  <div data-mastery-group data-mastery-skills="typescript,react,nextjs,tanstack-query,zod,passkeys-webauthn,auth-oauth,jwt,rate-limiting,nodejs,drizzle-orm,postgresql,valkey,temporal,opentelemetry" style="margin-block:.9rem">
+    <div style="display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:.25rem">
+      <span>Your Stack Mastery</span><span class="js-mastery-label muted">0 of 15 skills mastered</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+  </div>
+  <div class="decision-grid">
+    <div class="decision-card">
+      <h3>Web Client &amp; Server Rendering</h3>
+      <p class="muted" style="margin-top:0">Streaming UI, optimistic client cache, and runtime form/payload validation.</p>
+      <p><a class="pill" href="entries/typescript.html">TypeScript</a> <a class="pill" href="entries/react.html">React</a> <a class="pill" href="entries/nextjs.html">Next.js</a> <a class="pill" href="entries/tanstack-query.html">TanStack Query</a> <a class="pill" href="entries/zod.html">Zod</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Server Components render initial data close to the DB while TanStack Query manages client mutations and cache invalidation.</p>
+    </div><div class="decision-card">
+      <h3>Identity, Access &amp; Abuse Protection</h3>
+      <p class="muted" style="margin-top:0">Passkey + OIDC SSO login, tenant-scoped tokens, and per-tenant quota enforcement.</p>
+      <p><a class="pill" href="entries/passkeys-webauthn.html">Passkeys &amp; WebAuthn</a> <a class="pill" href="entries/auth-oauth.html">Auth &amp; OAuth</a> <a class="pill" href="entries/jwt.html">JSON Web Tokens (JWT)</a> <a class="pill" href="entries/rate-limiting.html">Rate Limiting &amp; Backpressure</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Enforce tenant_id inside every session context and apply Valkey-backed sliding-window quotas per org.</p>
+    </div><div class="decision-card">
+      <h3>API, ORM &amp; Transactional Persistence</h3>
+      <p class="muted" style="margin-top:0">Zero-codegen SQL queries, row-level tenant boundaries, and look-aside hot caching.</p>
+      <p><a class="pill" href="entries/nodejs.html">Node.js</a> <a class="pill" href="entries/drizzle-orm.html">Drizzle ORM</a> <a class="pill" href="entries/postgresql.html">PostgreSQL</a> <a class="pill" href="entries/valkey.html">Valkey</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Composite (tenant_id, id) indexes + PostgreSQL RLS guard against cross-tenant leaks; PgBouncer pools connections.</p>
+    </div><div class="decision-card">
+      <h3>Durable Workflows &amp; Observability</h3>
+      <p class="muted" style="margin-top:0">Multi-step onboarding, Stripe/webhook retries, and tenant-tagged distributed traces.</p>
+      <p><a class="pill" href="entries/temporal.html">Temporal &amp; Durable Execution</a> <a class="pill" href="entries/opentelemetry.html">OpenTelemetry</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Temporal handles multi-day trial/billing sagas deterministically; every trace span carries tenant.id.</p>
+    </div>
+  </div>
+  <div class="decision-grid" style="margin-top:.85rem">
+    <div class="decision-card good"><h3>Architectural Tradeoffs</h3><ul><li>Shared-table multi-tenancy (<code>tenant_id</code> column + RLS) maximizes operational density and migration speed compared to database-per-tenant.</li><li>Pairs stateless Node.js APIs with Temporal workers so HTTP pods remain trivially horizontally scalable.</li></ul></div>
+    <div class="decision-card avoid"><h3>Pre-Launch Chaos &amp; Failure Drills</h3><ul><li>Simulate a noisy-neighbor tenant bursting 50x API traffic and verify per-tenant Valkey rate limiters shed only that tenant with 429 + Retry-After.</li><li>Run automated cross-tenant integration tests verifying User A can never read or mutate Org B resources.</li></ul></div>
+  </div>
+</section><section id="production-rag-llm-inference" class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.75rem">
+    <div>
+      <h2>Production Hybrid RAG &amp; High-Throughput LLM Inference</h2>
+      <p class="lead" style="font-size:1rem;margin-bottom:.4rem">Citation-grounded enterprise AI combining hybrid lexical+vector retrieval, vLLM GPU serving, and strict schema validation.</p>
+      <p class="muted" style="margin:0"><strong>Target SLO:</strong> &lt;800ms p95 Time-To-First-Token · &lt;35ms/token decode ITL · &gt;=95% golden-eval citation faithfulness<br><strong>Workload:</strong> Enterprise copilot, support triage, and document Q&amp;A serving thousands of concurrent streaming sessions.</p>
+    </div>
+    <a class="btn btn-primary" href="audit.html#stack-production-rag-llm-inference">Audit This Stack →</a>
+  </div>
+  <div data-mastery-group data-mastery-skills="python,fastapi,pydantic,rate-limiting,rag,vector-databases,postgresql,elasticsearch,vllm,ray,pytorch,valkey,opentelemetry" style="margin-block:.9rem">
+    <div style="display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:.25rem">
+      <span>Your Stack Mastery</span><span class="js-mastery-label muted">0 of 13 skills mastered</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+  </div>
+  <div class="decision-grid">
+    <div class="decision-card">
+      <h3>API Gateway &amp; Guardrail Contracts</h3>
+      <p class="muted" style="margin-top:0">Async token streaming, input/output schema validation, and token-budget rate limiting.</p>
+      <p><a class="pill" href="entries/python.html">Python</a> <a class="pill" href="entries/fastapi.html">FastAPI</a> <a class="pill" href="entries/pydantic.html">Pydantic</a> <a class="pill" href="entries/rate-limiting.html">Rate Limiting &amp; Backpressure</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Pydantic v2 schemas drive constrained JSON decoding and validate every tool call before execution.</p>
+    </div><div class="decision-card">
+      <h3>Hybrid Retrieval &amp; Reranking</h3>
+      <p class="muted" style="margin-top:0">ACL-filtered BM25 + dense vector recall fused via Reciprocal Rank Fusion and cross-encoder reranking.</p>
+      <p><a class="pill" href="entries/rag.html">Retrieval-Augmented Generation (RAG)</a> <a class="pill" href="entries/vector-databases.html">Vector Databases</a> <a class="pill" href="entries/postgresql.html">PostgreSQL</a> <a class="pill" href="entries/elasticsearch.html">Elasticsearch</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Pre-filter document chunks by user ACL entitlements before similarity scoring so unauthorized chunks never enter prompts.</p>
+    </div><div class="decision-card">
+      <h3>GPU Model Serving &amp; Batch Embedding</h3>
+      <p class="muted" style="margin-top:0">Continuous-batched LLM generation and distributed document ingestion/embedding.</p>
+      <p><a class="pill" href="entries/vllm.html">vLLM</a> <a class="pill" href="entries/ray.html">Ray</a> <a class="pill" href="entries/pytorch.html">PyTorch</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">vLLM serves quantized models with Automatic Prefix Caching and chunked prefill; Ray Data embeds document corpora.</p>
+    </div><div class="decision-card">
+      <h3>Semantic Caching &amp; LLM Telemetry</h3>
+      <p class="muted" style="margin-top:0">Exact/prefix caching, token cost accounting, and offline/online eval tracing.</p>
+      <p><a class="pill" href="entries/valkey.html">Valkey</a> <a class="pill" href="entries/opentelemetry.html">OpenTelemetry</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Record prompt version, retrieved chunk IDs, TTFT, ITL, and token counts on OpenTelemetry spans.</p>
+    </div>
+  </div>
+  <div class="decision-grid" style="margin-top:.85rem">
+    <div class="decision-card good"><h3>Architectural Tradeoffs</h3><ul><li>Hybrid BM25 + vector retrieval + cross-encoder reranking adds ~40ms of retrieval latency in exchange for dramatically fewer SKU/acronym hallucinations.</li><li>Self-hosted vLLM cuts unit token cost 3–5x at steady utilization, whereas bursty low-volume workloads should route to managed APIs.</li></ul></div>
+    <div class="decision-card avoid"><h3>Pre-Launch Chaos &amp; Failure Drills</h3><ul><li>Inject prompt-injection payloads inside retrieved documents and verify tool-call authorization and output validators block exfiltration.</li><li>Flood long 16k-token prompts concurrently and verify chunked prefill keeps interactive chat ITL under SLO.</li></ul></div>
+  </div>
+</section><section id="edge-first-global-web" class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.75rem">
+    <div>
+      <h2>Edge-First Global Web Application</h2>
+      <p class="lead" style="font-size:1rem;margin-bottom:.4rem">Sub-50ms worldwide TTFB combining V8 isolates, WASM compute kernels, smart origin placement, and hardened HTTP caching.</p>
+      <p class="muted" style="margin:0"><strong>Target SLO:</strong> &lt;50ms global edge TTFB · &lt;1.8s p75 mobile LCP · &lt;150ms p75 INP<br><strong>Workload:</strong> Global e-commerce storefronts, media publishing, developer docs, and real-time collaborative edge gateways.</p>
+    </div>
+    <a class="btn btn-primary" href="audit.html#stack-edge-first-global-web">Audit This Stack →</a>
+  </div>
+  <div data-mastery-group data-mastery-skills="cloudflare,wasm,tls-pki,http-networking,typescript,react,tanstack-query,web-performance,sqlite,drizzle-orm,postgresql,web-security,rate-limiting" style="margin-block:.9rem">
+    <div style="display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:.25rem">
+      <span>Your Stack Mastery</span><span class="js-mastery-label muted">0 of 13 skills mastered</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+  </div>
+  <div class="decision-grid">
+    <div class="decision-card">
+      <h3>Global Edge Network &amp; Compute</h3>
+      <p class="muted" style="margin-top:0">Anycast TLS 1.3 termination, WAF/DDoS filtering, V8 isolates, and WASM sandboxes.</p>
+      <p><a class="pill" href="entries/cloudflare.html">Cloudflare Workers &amp; Edge</a> <a class="pill" href="entries/wasm.html">WebAssembly (WASM)</a> <a class="pill" href="entries/tls-pki.html">TLS &amp; PKI</a> <a class="pill" href="entries/http-networking.html">HTTP, DNS &amp; TCP/IP</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Verify JWTs, rewrite A/B routes, and serve stale-while-revalidate assets at 300+ edge locations.</p>
+    </div><div class="decision-card">
+      <h3>Frontend Performance &amp; Hydration</h3>
+      <p class="muted" style="margin-top:0">Minimal main-thread blocking, priority resource hints, and resilient client state.</p>
+      <p><a class="pill" href="entries/typescript.html">TypeScript</a> <a class="pill" href="entries/react.html">React</a> <a class="pill" href="entries/tanstack-query.html">TanStack Query</a> <a class="pill" href="entries/web-performance.html">Web Performance &amp; Core Web Vitals</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Prioritize hero LCP assets (<code>fetchpriority=&quot;high&quot;</code>), split interactive islands, and track field RUM Core Web Vitals.</p>
+    </div><div class="decision-card">
+      <h3>Edge State &amp; Origin Persistence</h3>
+      <p class="muted" style="margin-top:0">Read-replicated SQLite/D1 + Durable Objects coordination backed by transactional PostgreSQL.</p>
+      <p><a class="pill" href="entries/sqlite.html">SQLite</a> <a class="pill" href="entries/drizzle-orm.html">Drizzle ORM</a> <a class="pill" href="entries/postgresql.html">PostgreSQL</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Keep sequential multi-query transactions co-located with the database via Smart Placement rather than chatty cross-ocean edge hops.</p>
+    </div><div class="decision-card">
+      <h3>Browser &amp; Origin Security</h3>
+      <p class="muted" style="margin-top:0">Strict CSP, Authenticated Origin Pulls, and zero shared caching of private responses.</p>
+      <p><a class="pill" href="entries/web-security.html">Web &amp; API Security (OWASP)</a> <a class="pill" href="entries/rate-limiting.html">Rate Limiting &amp; Backpressure</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Enforce <code>Cache-Control: private, no-store</code> on personalized routes and lock origin IPs exclusively to edge mTLS.</p>
+    </div>
+  </div>
+  <div class="decision-grid" style="margin-top:.85rem">
+    <div class="decision-card good"><h3>Architectural Tradeoffs</h3><ul><li>Running compute at the edge helps only when data or cache lives at the edge too—chatty 5-query SQL waterfalls to us-east-1 must run near us-east-1.</li></ul></div>
+    <div class="decision-card avoid"><h3>Pre-Launch Chaos &amp; Failure Drills</h3><ul><li>Audit CDN cache keys with authenticated session cookies present to prove zero cross-user response bleed.</li><li>Simulate origin outage and verify edge serves <code>stale-if-error</code> catalog pages cleanly while checkout degrades gracefully.</li></ul></div>
+  </div>
+</section><section id="low-latency-trading-ledger" class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.75rem">
+    <div>
+      <h2>Deterministic Low-Latency Financial Ledger &amp; Core Engine</h2>
+      <p class="lead" style="font-size:1rem;margin-bottom:.4rem">Double-entry accounting, idempotent command sagas, zero-GC hot paths, and Raft-replicated serializable persistence.</p>
+      <p class="muted" style="margin:0"><strong>Target SLO:</strong> 99.99% availability · Zero RPO (zero lost committed transactions) · Deterministic double-entry invariants<br><strong>Workload:</strong> Payment clearing, wallet balances, order matching, and regulated treasury ledgers.</p>
+    </div>
+    <a class="btn btn-primary" href="audit.html#stack-low-latency-trading-ledger">Audit This Stack →</a>
+  </div>
+  <div data-mastery-group data-mastery-skills="rust,go,grpc,cockroachdb,postgresql,consensus-raft,temporal,nats,secrets-management,prometheus,grafana" style="margin-block:.9rem">
+    <div style="display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:.25rem">
+      <span>Your Stack Mastery</span><span class="js-mastery-label muted">0 of 11 skills mastered</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+  </div>
+  <div class="decision-grid">
+    <div class="decision-card">
+      <h3>Deterministic Core Engine &amp; RPC</h3>
+      <p class="muted" style="margin-top:0">Memory-safe hot matching/validation and strongly typed internal binary RPC.</p>
+      <p><a class="pill" href="entries/rust.html">Rust</a> <a class="pill" href="entries/go.html">Go</a> <a class="pill" href="entries/grpc.html">gRPC</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Rust handles latency-critical matching/ledger math with integer minor units (never IEEE-754 floats); Go powers control APIs.</p>
+    </div><div class="decision-card">
+      <h3>Serializable Distributed Ledger Store</h3>
+      <p class="muted" style="margin-top:0">Append-only immutable journal entries under Raft consensus and SERIALIZABLE isolation.</p>
+      <p><a class="pill" href="entries/cockroachdb.html">CockroachDB</a> <a class="pill" href="entries/postgresql.html">PostgreSQL</a> <a class="pill" href="entries/consensus-raft.html">Consensus &amp; Raft</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Enforce <code>SUM(debits) == SUM(credits)</code> per journal batch, idempotency keys, and fencing tokens.</p>
+    </div><div class="decision-card">
+      <h3>Saga Orchestration &amp; Internal Messaging</h3>
+      <p class="muted" style="margin-top:0">Compensating settlement workflows and low-latency internal event distribution.</p>
+      <p><a class="pill" href="entries/temporal.html">Temporal &amp; Durable Execution</a> <a class="pill" href="entries/nats.html">NATS &amp; JetStream</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Temporal coordinates external rail calls (ACH/card networks) with deterministic retries and reconciliation activities.</p>
+    </div><div class="decision-card">
+      <h3>Auditability &amp; Golden Signals</h3>
+      <p class="muted" style="margin-top:0">Cryptographic secrets hygiene, continuous reconciliation metrics, and tail-latency alerts.</p>
+      <p><a class="pill" href="entries/secrets-management.html">Secrets Management &amp; KMS</a> <a class="pill" href="entries/prometheus.html">Prometheus</a> <a class="pill" href="entries/grafana.html">Grafana</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Run continuous automated trial-balance reconciliation queries alerting immediately on any 1-cent discrepancy.</p>
+    </div>
+  </div>
+  <div class="decision-grid" style="margin-top:.85rem">
+    <div class="decision-card good"><h3>Architectural Tradeoffs</h3><ul><li>Strict SERIALIZABLE isolation and multi-AZ Raft quorums add a few milliseconds per commit in exchange for eliminating lost-update and split-brain balance corruption.</li></ul></div>
+    <div class="decision-card avoid"><h3>Pre-Launch Chaos &amp; Failure Drills</h3><ul><li>Replay identical settlement requests 100 times concurrently under chaos network drops to verify idempotency keys allow exactly one debit.</li><li>Terminate the active Raft leaseholder AZ mid-transfer and confirm zero committed ledger drift.</li></ul></div>
+  </div>
+</section><section id="lakehouse-analytics-platform" class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.75rem">
+    <div>
+      <h2>Modern Open Lakehouse &amp; governed ELT Platform</h2>
+      <p class="lead" style="font-size:1rem;margin-bottom:.4rem">Store once in open Apache Iceberg + Parquet on object storage; query seamlessly from Spark, dbt, DuckDB, and Snowflake.</p>
+      <p class="muted" style="margin:0"><strong>Target SLO:</strong> Freshness SLA &lt;15m for core silver tables · Zero vendor storage lock-in · 100% CI-tested SQL contracts<br><strong>Workload:</strong> Company-wide data platform unifying product events, OLTP CDC replicas, ML feature tables, and executive BI.</p>
+    </div>
+    <a class="btn btn-primary" href="audit.html#stack-lakehouse-analytics-platform">Audit This Stack →</a>
+  </div>
+  <div data-mastery-group data-mastery-skills="iceberg,parquet,cdc,spark,python,dbt,sql,duckdb,airflow,snowflake" style="margin-block:.9rem">
+    <div style="display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:.25rem">
+      <span>Your Stack Mastery</span><span class="js-mastery-label muted">0 of 10 skills mastered</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+  </div>
+  <div class="decision-grid">
+    <div class="decision-card">
+      <h3>Open Table &amp; Physical File Layer</h3>
+      <p class="muted" style="margin-top:0">ACID snapshots, schema evolution, hidden partitioning, and Zstd columnar storage.</p>
+      <p><a class="pill" href="entries/iceberg.html">Apache Iceberg</a> <a class="pill" href="entries/parquet.html">Apache Parquet</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">All engines share one open Iceberg catalog over S3/GCS Parquet files—eliminating proprietary storage silos.</p>
+    </div><div class="decision-card">
+      <h3>Ingestion &amp; Distributed Compute</h3>
+      <p class="muted" style="margin-top:0">CDC replication, heavy historical backfills, and automated small-file compaction.</p>
+      <p><a class="pill" href="entries/cdc.html">Change Data Capture (CDC)</a> <a class="pill" href="entries/spark.html">Spark</a> <a class="pill" href="entries/python.html">Python</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Scheduled Spark maintenance compacts small Parquet files, rewrites manifests, and expires old snapshots.</p>
+    </div><div class="decision-card">
+      <h3>Declarative ELT &amp; Local/CI Execution</h3>
+      <p class="muted" style="margin-top:0">Version-controlled modular SQL transformations, lineage DAGs, and data quality assertions.</p>
+      <p><a class="pill" href="entries/dbt.html">dbt</a> <a class="pill" href="entries/sql.html">SQL</a> <a class="pill" href="entries/duckdb.html">DuckDB</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Run fast PR unit/contract tests locally and in GitHub Actions on DuckDB before touching cloud warehouse credits.</p>
+    </div><div class="decision-card">
+      <h3>Orchestration &amp; Enterprise BI Serving</h3>
+      <p class="muted" style="margin-top:0">Asset-aware scheduling, SLA alerting, and governed cross-department BI warehouses.</p>
+      <p><a class="pill" href="entries/airflow.html">Airflow</a> <a class="pill" href="entries/snowflake.html">Snowflake</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Idempotent partition-overwrite DAGs guarantee safe backfills without duplicate rows.</p>
+    </div>
+  </div>
+  <div class="decision-grid" style="margin-top:.85rem">
+    <div class="decision-card good"><h3>Architectural Tradeoffs</h3><ul><li>Standardizing on Iceberg + Parquet decouples storage permanently from query engines, requiring disciplined background compaction jobs.</li></ul></div>
+    <div class="decision-card avoid"><h3>Pre-Launch Chaos &amp; Failure Drills</h3><ul><li>Introduce an upstream column rename in staging CDC and verify dbt schema contract tests halt publication before corrupting executive dashboards.</li><li>Restore a corrupted silver table instantaneously to its pre-incident snapshot using Iceberg time travel.</li></ul></div>
+  </div>
+</section><section id="zero-trust-cloud-mesh" class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.75rem">
+    <div>
+      <h2>Zero-Trust Cloud-Native Service Mesh &amp; GitOps Platform</h2>
+      <p class="lead" style="font-size:1rem;margin-bottom:.4rem">Cryptographic workload identity, mTLS everywhere, kernel-level eBPF visibility, and declarative Rego policy gates.</p>
+      <p class="muted" style="margin:0"><strong>Target SLO:</strong> 100% East-West mTLS encryption · &lt;15m automated cert rotation · Zero standing human cluster-admin credentials<br><strong>Workload:</strong> Regulated fintech, healthcare, and multi-team cloud platforms enforcing defense-in-depth across Kubernetes.</p>
+    </div>
+    <a class="btn btn-primary" href="audit.html#stack-zero-trust-cloud-mesh">Audit This Stack →</a>
+  </div>
+  <div data-mastery-group data-mastery-skills="terraform,kubernetes,argocd,ci-cd,envoy,ebpf,tls-pki,zero-trust,open-policy-agent,secrets-management,opentelemetry,prometheus,sre" style="margin-block:.9rem">
+    <div style="display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:.25rem">
+      <span>Your Stack Mastery</span><span class="js-mastery-label muted">0 of 13 skills mastered</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+  </div>
+  <div class="decision-grid">
+    <div class="decision-card">
+      <h3>Immutable IaC &amp; GitOps Delivery</h3>
+      <p class="muted" style="margin-top:0">Declarative cloud provisioning and pull-based cluster reconciliation.</p>
+      <p><a class="pill" href="entries/terraform.html">Terraform</a> <a class="pill" href="entries/kubernetes.html">Kubernetes</a> <a class="pill" href="entries/argocd.html">Argo CD</a> <a class="pill" href="entries/ci-cd.html">CI/CD</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">All infrastructure and workload changes flow through signed Git commits reconciled continuously by Argo CD.</p>
+    </div><div class="decision-card">
+      <h3>L4/L7 Mesh Data Plane &amp; Kernel Networking</h3>
+      <p class="muted" style="margin-top:0">Short-lived SPIFFE mTLS, L7 traffic policy, and sidecarless/kernel packet enforcement.</p>
+      <p><a class="pill" href="entries/envoy.html">Envoy Proxy</a> <a class="pill" href="entries/ebpf.html">eBPF</a> <a class="pill" href="entries/tls-pki.html">TLS &amp; PKI</a> <a class="pill" href="entries/zero-trust.html">Zero-Trust Security</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Cilium eBPF handles high-speed CNI + L3/L4 identity policy while Envoy enforces L7 gRPC/HTTP authorization and circuit breaking.</p>
+    </div><div class="decision-card">
+      <h3>Policy-as-Code &amp; Dynamic Secrets</h3>
+      <p class="muted" style="margin-top:0">Admission guardrails, fine-grained ABAC authz, and envelope-encrypted ephemeral secrets.</p>
+      <p><a class="pill" href="entries/open-policy-agent.html">Open Policy Agent (OPA)</a> <a class="pill" href="entries/secrets-management.html">Secrets Management &amp; KMS</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">OPA Gatekeeper blocks privileged containers and untrusted images at admission; KMS/Vault rotates credentials automatically.</p>
+    </div><div class="decision-card">
+      <h3>Runtime Security &amp; SRE Telemetry</h3>
+      <p class="muted" style="margin-top:0">Syscall anomaly detection, distributed tracing, and SLO burn-rate alerting.</p>
+      <p><a class="pill" href="entries/opentelemetry.html">OpenTelemetry</a> <a class="pill" href="entries/prometheus.html">Prometheus</a> <a class="pill" href="entries/sre.html">Site Reliability Engineering (SRE)</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Correlate eBPF process/network events with OpenTelemetry trace IDs and OPA decision audit logs.</p>
+    </div>
+  </div>
+  <div class="decision-grid" style="margin-top:.85rem">
+    <div class="decision-card good"><h3>Architectural Tradeoffs</h3><ul><li>Strict default-deny NetworkPolicies, mTLS, and OPA admission gates raise platform complexity—mitigated via golden developer Helm/Kustomize templates.</li></ul></div>
+    <div class="decision-card avoid"><h3>Pre-Launch Chaos &amp; Failure Drills</h3><ul><li>Attempt lateral pod-to-pod curl from a compromised frontend namespace to an internal payments DB and verify both eBPF NetworkPolicy and mTLS reject the connection.</li><li>Rotate intermediate workload CA certificates under live k6 load and verify zero dropped RPCs.</li></ul></div>
+  </div>
+</section><section id="mobile-first-offline-sync" class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.75rem">
+    <div>
+      <h2>Mobile-First Local-First Offline Sync Architecture</h2>
+      <p class="lead" style="font-size:1rem;margin-bottom:.4rem">Zero-spinner 60fps mobile UX reading/writing embedded SQLite locally with deterministic CRDT delta convergence on reconnect.</p>
+      <p class="muted" style="margin:0"><strong>Target SLO:</strong> &lt;16ms local read/write frame budget · 100% offline read/edit availability · Deterministic conflict convergence<br><strong>Workload:</strong> Field-service inspection apps, travel/productivity notes, POS terminals, and collaborative mobile tools.</p>
+    </div>
+    <a class="btn btn-primary" href="audit.html#stack-mobile-first-offline-sync">Audit This Stack →</a>
+  </div>
+  <div data-mastery-group data-mastery-skills="expo,react-native,typescript,sqlite,crdts,passkeys-webauthn,jwt,websocket,nodejs,postgresql" style="margin-block:.9rem">
+    <div style="display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:.25rem">
+      <span>Your Stack Mastery</span><span class="js-mastery-label muted">0 of 10 skills mastered</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+  </div>
+  <div class="decision-grid">
+    <div class="decision-card">
+      <h3>Universal Mobile Client &amp; OTA Delivery</h3>
+      <p class="muted" style="margin-top:0">Cross-platform native UI, gesture animations, and fingerprint-guarded OTA hotfixes.</p>
+      <p><a class="pill" href="entries/expo.html">Expo</a> <a class="pill" href="entries/react-native.html">React Native</a> <a class="pill" href="entries/typescript.html">TypeScript</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Expo CNG + runtime fingerprints prevent incompatible OTA JavaScript updates from reaching older native builds.</p>
+    </div><div class="decision-card">
+      <h3>Embedded Local Storage &amp; Conflict Resolution</h3>
+      <p class="muted" style="margin-top:0">Instantaneous local SQL queries and convergent offline mutation logs.</p>
+      <p><a class="pill" href="entries/sqlite.html">SQLite</a> <a class="pill" href="entries/crdts.html">CRDTs &amp; Local-First Sync</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">UI reads reactively from local WAL-mode SQLite; mutations record Hybrid Logical Clock CRDT deltas queued locally.</p>
+    </div><div class="decision-card">
+      <h3>Biometric Device Auth &amp; Secure Keychain</h3>
+      <p class="muted" style="margin-top:0">Passkey login and hardware-backed token/encryption-key storage.</p>
+      <p><a class="pill" href="entries/passkeys-webauthn.html">Passkeys &amp; WebAuthn</a> <a class="pill" href="entries/jwt.html">JSON Web Tokens (JWT)</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Persist session credentials exclusively inside Keychain / Keystore (<code>expo-secure-store</code>), never plain AsyncStorage.</p>
+    </div><div class="decision-card">
+      <h3>Delta Sync Relay &amp; Authoritative Cloud Store</h3>
+      <p class="muted" style="margin-top:0">Resumable WebSocket delta push/pull, ACL validation, and durable cloud storage.</p>
+      <p><a class="pill" href="entries/websocket.html">WebSocket</a> <a class="pill" href="entries/nodejs.html">Node.js</a> <a class="pill" href="entries/postgresql.html">PostgreSQL</a></p>
+      <p style="font-size:.86rem;margin-bottom:0">Clients exchange compact HLC cursors/state vectors over WebSocket on reconnect, applying idempotent delta batches.</p>
+    </div>
+  </div>
+  <div class="decision-grid" style="margin-top:.85rem">
+    <div class="decision-card good"><h3>Architectural Tradeoffs</h3><ul><li>Local-first sync delivers unbeatable 0ms perceived latency and subway/airplane reliability, but requires strict schema forward/backward compatibility across months-old mobile app versions.</li></ul></div>
+    <div class="decision-card avoid"><h3>Pre-Launch Chaos &amp; Failure Drills</h3><ul><li>Edit the same record concurrently on two offline devices in Airplane Mode, advance one device clock +2 hours, reconnect in both orders, and verify identical HLC-guarded convergence.</li><li>Simulate flaky 3G packet loss with mid-batch disconnects and verify delta cursor resumption produces zero duplicate or lost edits.</li></ul></div>
+  </div>
+</section></main>
+</body>
+</html>

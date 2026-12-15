@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RabbitMQ · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"RabbitMQ","termCode":"rabbitmq","description":"Message broker implementing AMQP with flexible exchange routing, dead-letter queues, and per-message acks.","alternateName":["amqp","rabbit mq"],"url":"https://linearbits.com/learn/tech/rabbitmq","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/data.html">Data &amp; Streaming</a> <span aria-hidden="true">/</span> <span>RabbitMQ</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#FF6600"><path fill-rule="evenodd" d="M5.5 3.5a1.5 1.5 0 011.5-1.5h1.2a1.5 1.5 0 011.5 1.5V9h2.2V3.5A1.5 1.5 0 0113.4 2h1.2a1.5 1.5 0 011.5 1.5V9h2.4A2.5 2.5 0 0121 11.5v7.5a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 19v-7.5A2.5 2.5 0 015.5 9V3.5zm9.5 10a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/></svg><h1>RabbitMQ</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">amqp</span><span class="pill">rabbit mq</span></div>
+    <div class="entry-toolbar" data-entry-actions="rabbitmq">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#rabbitmq">Compare ⇄</a>
+        <a href="../graph.html#rabbitmq">Ecosystem Graph</a>
+        <a href="../adr.html#rabbitmq">Draft ADR</a>
+        <a href="../audit.html#rabbitmq">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/data.html">Data &amp; Streaming</a> <a href="../categories/backend.html">Backend</a> <a href="../categories/architecture.html">Architecture &amp; Systems</a></div>
+    <p class="lead">Message broker implementing AMQP with flexible exchange routing, dead-letter queues, and per-message acks.</p>
+    <p class="description">RabbitMQ routes messages from publishers through exchanges (direct, topic, fanout, headers) into queues consumed by workers with fine-grained acknowledgments, retries, and dead-lettering.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>foundational</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Task queues, background job dispatch, and complex routing topologies with per-message delivery guarantees</p></section>
+    <section id="course-lessons" class="entry-section"><h2>Learn it in a course</h2><div class="course-grid"><a class="course-card" href="https://linearbits.com/learn/studio?item=design-idempotent-retries"><strong>Retries, queues, and idempotency keys ↗</strong><span>Design</span></a></div></section>
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Task queues, background job dispatch, and complex routing topologies with per-message delivery guarantees</li><li>Systems requiring reliable message delivery with complex routing and transformation logic.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Long-retention event replay logs or multi-terabyte stream processing where Kafka excels</li><li>Multi-consumer independent historical replay from arbitrary past offsets (Kafka’s immutable log wins there).</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Always set <code>channel.prefetch(N)</code> (never unbounded 0) and use Quorum Queues for durable production workloads.</li><li>Attach Dead-Letter Exchanges (<code>x-dead-letter-exchange</code>) and never blindly loop <code>nack(..., requeue=true)</code>.</li><li>Enable Publisher Confirms (<code>confirmChannel</code>) before reporting durable enqueue success.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Unacked message buildup without prefetch limits.</strong><p><strong>Root cause:</strong> Omitting basic.qos prefetch floods a single consumer’s memory while other workers sit idle.</p><p><strong>Immediate mitigation:</strong> Always set <code>channel.prefetch(N)</code> (never unbounded 0) and use Quorum Queues for durable production workloads.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Improper exchange type selection.</strong><p><strong>Root cause:</strong> Choosing the wrong exchange type can lead to inefficient routing. Understand the use cases for direct, topic, fanout, and headers exchanges.</p><p><strong>Immediate mitigation:</strong> Attach Dead-Letter Exchanges (<code>x-dead-letter-exchange</code>) and never blindly loop <code>nack(..., requeue=true)</code>.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Bounded prefetch + dead-letter queue topology (Node amqplib)</strong>
+        <div><span class="pill">javascript</span> <button type="button" class="copy-btn" data-copy-target="ex-rabbitmq-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-rabbitmq-0">await ch.assertExchange(&quot;orders.dlx&quot;, &quot;direct&quot;, { durable: true });
+await ch.assertQueue(&quot;orders.dlq&quot;, { durable: true });
+await ch.bindQueue(&quot;orders.dlq&quot;, &quot;orders.dlx&quot;, &quot;orders&quot;);
+await ch.assertQueue(&quot;orders.work&quot;, {
+  durable: true,
+  arguments: { &quot;x-queue-type&quot;: &quot;quorum&quot;, &quot;x-dead-letter-exchange&quot;: &quot;orders.dlx&quot; },
+});
+await ch.prefetch(16);</code></pre>
+      <p>Configures Raft-backed quorum durability, bounded worker prefetch, and automatic dead-letter routing.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Safe consumer ack / dead-letter nack flow</strong>
+        <div><span class="pill">javascript</span> <button type="button" class="copy-btn" data-copy-target="ex-rabbitmq-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-rabbitmq-1">ch.consume(&quot;orders.work&quot;, async (msg) =&gt; {
+  try {
+    await handleOrder(JSON.parse(msg.content.toString()));
+    ch.ack(msg);
+  } catch (err) {
+    // Route poison/failed payload to DLX instead of infinite requeue loop
+    ch.nack(msg, false, false);
+  }
+});</code></pre>
+      <p>Prevents toxic payloads from infinitely spinning worker CPUs.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Unacked message buildup without prefetch limits</summary><p>Omitting basic.qos prefetch floods a single consumer’s memory while other workers sit idle.</p></details><details><summary>Improper exchange type selection</summary><p>Choosing the wrong exchange type can lead to inefficient routing. Understand the use cases for direct, topic, fanout, and headers exchanges.</p></details><details><summary>Infinite immediate requeue (<code>basic.nack(requeue=true)</code>) on poison messages</summary><p>A crashing payload loops at 100% CPU forever; reject without requeue (<code>requeue=false</code>) into a Dead-Letter Exchange with bounded TTL retry queues.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Exchange configuration</summary><p>Select appropriate exchange types based on routing needs to ensure efficient message delivery.</p></details><details><summary>Prefetch settings</summary><p>Configure prefetch limits to balance load across consumers and prevent memory overload.</p></details><details><summary>Dead-letter queues</summary><p>Implement dead-letter queues to handle message failures and retries systematically.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>What is the difference between a publisher confirm and a consumer acknowledgement?</summary><p>A publisher confirm concerns broker acceptance under the configured queue and durability behavior; a consumer acknowledgement concerns handling of a delivery. Neither alone proves an external business effect completed exactly once. Acknowledge after safe processing, bound prefetch, and plan for redelivery and poison messages. Follow-up: how do you prevent endless immediate requeue loops?</p></details><details><summary>Compare RabbitMQ (smart broker, dumb consumer) with Apache Kafka (dumb broker, smart consumer).</summary><p>Contrast exchange routing &amp; destructive queue acks vs partitioned append logs &amp; consumer offsets.</p></details><details><summary>How do you ensure message durability and reliability in RabbitMQ?</summary><p>Discuss persistent messages, durable queues, and the use of acknowledgments and dead-letter exchanges.</p></details><details><summary>Where have you used RabbitMQ, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why RabbitMQ fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Exchange configuration”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Exchange</dt><dd>Routes incoming messages to bound queues based on routing keys and type</dd></div><div class="cheat-item"><dt>DLX</dt><dd>Dead Letter Exchange capturing rejected or expired messages for inspection</dd></div><div class="cheat-item"><dt>basic.qos(prefetch=N)</dt><dd>Limits unacked deliveries per worker so fast workers do not starve.</dd></div><div class="cheat-item"><dt>Quorum Queues</dt><dd>Raft-replicated durable queues replacing deprecated classic mirrored queues.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="kafka.html">Kafka</a> <span class="muted">alternative</span></li><li><a href="microservices.html">Microservices</a> <span class="muted">pairs with</span></li><li><a href="event-driven.html">Event-Driven Architecture</a> <span class="muted">pairs with</span></li><li><a href="nodejs.html">Node.js</a> <span class="muted">pairs with</span></li><li><a href="nats.html">NATS &amp; JetStream</a> <span class="muted">alternative</span></li></ul><h3>Referenced by</h3><ul><li><a href="kafka.html">Kafka</a> <span class="muted">(alternative → RabbitMQ)</span></li><li><a href="event-driven.html">Event-Driven Architecture</a> <span class="muted">(pairs with → RabbitMQ)</span></li><li><a href="nats.html">NATS &amp; JetStream</a> <span class="muted">(alternative → RabbitMQ)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        <a class="pill" href="../compare.html#kafka-vs-rabbitmq-vs-nats">Matchup: Apache Kafka vs RabbitMQ vs NATS JetStream</a>
+        
+        
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="rabbitmq" placeholder="Record architecture notes, production gotchas, or links for RabbitMQ (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://www.rabbitmq.com/docs">Official documentation for RabbitMQ ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="dynamodb.html">Amazon DynamoDB</a></span>
+        <span><a data-next-entry href="bigquery.html">BigQuery</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#course-lessons">Learn it in a course</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/rabbitmq">Open RabbitMQ in Learn</a></p></main>
+</body>
+</html>

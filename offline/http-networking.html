@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HTTP, DNS &amp; TCP/IP · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>HTTP, DNS &amp; TCP/IP</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0284C7"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="12" cy="12" rx="4" ry="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path stroke="currentColor" stroke-width="1.5" d="M3.8 9.2h16.4M3.8 14.8h16.4"/></svg><h1>HTTP, DNS &amp; TCP/IP</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill">Lexicon: HTTP &amp; Networking</span><span class="pill">http/2</span><span class="pill">http/3</span><span class="pill">dns</span><span class="pill">tcp/ip</span><span class="pill">cors</span></div>
+    
+    <div class="categories"><span>Backend &amp; APIs</span></div>
+    <p class="lead">Foundational web transport protocols governing DNS resolution, TCP/QUIC connections, HTTP semantics, headers, and caching.</p>
+    <p class="description">Every API call, browser load, and microservice hop traverses DNS resolution, TCP or QUIC transport, TLS negotiation, and HTTP framing. Understanding HTTP/1.1 vs HTTP/2 multiplexing vs HTTP/3 QUIC, connection pooling, Cache-Control/ETag, and CORS prevents mysterious latency and security bugs.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Designing resilient service clients, CDN caching strategies, reverse proxies, and low-latency web APIs.</li><li>Debugging connection resets, DNS failover lag, head-of-line blocking, or browser CORS preflight failures.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Treating the network as zero-latency or reliable by omitting timeouts, keep-alive limits, and retries.</li><li>Fixing CORS preflight errors with Access-Control-Allow-Origin: * alongside credentialed requests.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Set explicit connect, TLS handshake, and response-header timeouts on every outbound HTTP client.</li><li>Keep client keep-alive idle timeouts shorter than upstream load-balancer idle timeouts to avoid 502 races.</li><li>Mark authenticated or personalized responses Cache-Control: no-store or private so CDNs never cache them.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Safe cache &amp; security response headers</strong>
+        <div><span class="pill">http</span> <button type="button" class="copy-btn" data-copy-target="ex-http-networking-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-http-networking-0">HTTP/1.1 200 OK
+Content-Type: application/json
+Cache-Control: private, max-age=0, must-revalidate
+Vary: Accept-Encoding, Authorization
+Strict-Transport-Security: max-age=31536000; includeSubDomains</code></pre>
+      <p>Prevents shared proxies from caching authenticated JSON payloads while enforcing HTTPS.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Inspect DNS, TLS, and TTFB timings with curl</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-http-networking-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-http-networking-1">curl -sS -o /dev/null -w \
+  &quot;dns=%{time_namelookup}s tcp=%{time_connect}s tls=%{time_appconnect}s ttfb=%{time_starttransfer}s total=%{time_total}s\n&quot; \
+  https://api.example.com/health</code></pre>
+      <p>Pinpoints whether latency comes from DNS, TCP handshake, TLS negotiation, or upstream processing.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>TCP head-of-line blocking and unpooled connections</summary><p>Opening a fresh TCP+TLS handshake per request adds 2–3 RTTs; keep-alive pools and HTTP/2/3 reuse connections.</p></details><details><summary>Caching private responses in shared CDNs</summary><p>Missing Cache-Control: private, no-store or Vary: Authorization headers can leak user data across CDN edges.</p></details><details><summary>Confusing HTTP timeouts with server cancellation</summary><p>Closing a client socket on timeout stops reading the response, not necessarily the server work already in flight.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>P99 latency spikes every few minutes with intermittent 502 Bad Gateway errors between your API gateway and backend. Where do you look?</summary><p>Check TCP/HTTP keep-alive idle timeout mismatches where the backend closes an idle pooled socket just as the gateway reuses it, DNS TTL failover staleness, and head-of-line blocking or connection-pool exhaustion. Measure DNS, connect, TLS, and TTFB separately. Follow-up: when does switching to HTTP/3 (QUIC) help and when does it not?</p></details><details><summary>Compare HTTP/1.1, HTTP/2, and HTTP/3 (QUIC) on latency and head-of-line blocking.</summary><p>HTTP/1.1 opens multiple TCP sockets; HTTP/2 multiplexes streams over one TCP connection (still suffers TCP packet-loss HOL); HTTP/3 uses UDP/QUIC with independent stream recovery and 0/1-RTT handshakes.</p></details><details><summary>Walk through what happens in the network stack from typing a URL to receiving the first byte.</summary><p>Cover DNS lookup (resolver, TTL), TCP 3-way handshake, TLS 1.3 negotiation, HTTP request, and reverse-proxy upstream routing.</p></details><details><summary>Where have you used HTTP, DNS &amp; TCP/IP, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why HTTP, DNS &amp; TCP/IP fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Protocol evolution”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>HTTP/2 vs HTTP/3</dt><dd>TCP multiplexed streams vs QUIC/UDP independent streams without TCP HOL.</dd></div><div class="cheat-item"><dt>Cache-Control / ETag</dt><dd>Freshness lifetimes (max-age, s-maxage) and conditional 304 validation.</dd></div><div class="cheat-item"><dt>CORS Preflight</dt><dd>Browser OPTIONS check verifying allowed origin, methods, and custom headers.</dd></div><div class="cheat-item"><dt>Keep-Alive / Idle Timeout</dt><dd>Reusing TCP sockets; client idle timeout must stay shorter than server/LB timeout.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="rest.html">REST</a> <span class="muted">related</span></li><li><a href="tls-pki.html">TLS &amp; PKI</a> <span class="muted">related</span></li><li><a href="load-balancing.html">Load Balancing &amp; Traffic Routing</a> <span class="muted">related</span></li><li><a href="nginx.html">Nginx</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP">Official documentation for HTTP, DNS &amp; TCP/IP ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="c.html">C</a></span>
+        <span><a data-next-entry href="tls-pki.html">TLS &amp; PKI</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

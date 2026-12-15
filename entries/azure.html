@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Azure · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Azure","termCode":"azure","description":"Microsoft’s cloud platform, strongest in enterprise and .NET shops.","alternateName":["microsoft azure"],"url":"https://linearbits.com/learn/tech/azure","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/cloud.html">Cloud</a> <span aria-hidden="true">/</span> <span>Azure</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0078D4"><path d="M11.2 4.2 5.5 19.8h4.2l1.5-3.8h5.5l-5.5-11.8zm1.3 3.5 3.4 7.3H9.5zM16.5 12.5l-1.8 4.5h4.8L22 12.5z"/></svg><h1>Azure</h1></div>
+    <div class="meta-row"><span class="pill">cloud</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">microsoft azure</span></div>
+    <div class="entry-toolbar" data-entry-actions="azure">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#azure">Compare ⇄</a>
+        <a href="../graph.html#azure">Ecosystem Graph</a>
+        <a href="../adr.html#azure">Draft ADR</a>
+        <a href="../audit.html#azure">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/cloud.html">Cloud</a> <a href="../categories/devops.html">DevOps &amp; Infra</a></div>
+    <p class="lead">Microsoft’s cloud platform, strongest in enterprise and .NET shops.</p>
+    <p class="description">Azure integrates closely with Microsoft identity (Entra ID), Windows/.NET estates, and enterprise compliance. Core services include VMs, AKS, App Service, Functions, Blob Storage, SQL/Cosmos DB, and a large marketplace of PaaS offerings.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>tens-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Enterprises standardized on Microsoft identity, Office 365, and .NET/SQL Server.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Enterprises standardized on Microsoft identity, Office 365, and .NET/SQL Server.</li><li>Hybrid scenarios with Azure Arc, ExpressRoute, and on-prem Active Directory.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Greenfield teams with no Microsoft footprint that already prefer AWS/GCP ecosystems.</li><li>Data/ML startups deeply invested in BigQuery/Vertex AI or pure AWS serverless ecosystems.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Use Managed Identities (<code>DefaultAzureCredential</code>) instead of connection strings with embedded keys.</li><li>Enforce Azure Policy guardrails blocking public blob access and requiring TLS 1.2+.</li><li>Deploy production databases and AKS clusters across Availability Zones (<code>ZRS</code> / multi-AZ).</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Subscription and RBAC confusion.</strong><p><strong>Root cause:</strong> Management groups, subscriptions, and resource groups need a clear ownership model.</p><p><strong>Immediate mitigation:</strong> Use Managed Identities (<code>DefaultAzureCredential</code>) instead of connection strings with embedded keys.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Mixing classic and modern auth patterns.</strong><p><strong>Root cause:</strong> Prefer managed identities over secrets in app config.</p><p><strong>Immediate mitigation:</strong> Enforce Azure Policy guardrails blocking public blob access and requiring TLS 1.2+.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Passwordless Key Vault access with DefaultAzureCredential</strong>
+        <div><span class="pill">csharp</span> <button type="button" class="copy-btn" data-copy-target="ex-azure-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-azure-0">var client = new SecretClient(
+    new Uri(&quot;https://acme-prod-kv.vault.azure.net/&quot;),
+    new DefaultAzureCredential()
+);</code></pre>
+      <p>Uses Managed Identity in Azure and developer CLI auth locally with zero secrets in config.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Bicep storage account with TLS 1.2+ &amp; no public blob access</strong>
+        <div><span class="pill">bicep</span> <button type="button" class="copy-btn" data-copy-target="ex-azure-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-azure-1">resource stg &#39;Microsoft.Storage/storageAccounts@2023-05-01&#39; = {
+  name: &#39;acmeproddata01&#39;
+  location: resourceGroup().location
+  sku: { name: &#39;Standard_ZRS&#39; }
+  kind: &#39;StorageV2&#39;
+  properties: { minimumTlsVersion: &#39;TLS1_2&#39;, allowBlobPublicAccess: false }
+}</code></pre>
+      <p>Enforces zone-redundant storage, TLS 1.2 minimum, and blocks anonymous container access.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Subscription and RBAC confusion</summary><p>Management groups, subscriptions, and resource groups need a clear ownership model.</p></details><details><summary>Mixing classic and modern auth patterns</summary><p>Prefer managed identities over secrets in app config.</p></details><details><summary>Mixing Subscription Owner permissions with application runtime identities</summary><p>Grant narrow built-in roles (e.g., Key Vault Secrets User) to Managed Identities scoped to a single resource group.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Enterprise identity</summary><p>Entra ID integration is a major Azure advantage in corporate IT.</p></details><details><summary>Paired regions</summary><p>Region pairs and availability zones underpin DR design.</p></details><details><summary>IaC</summary><p>Bicep/ARM and Terraform are both common; know state and RBAC implications.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>How would you let an application access a secret without placing a long-lived credential in its configuration?</summary><p>Use an appropriate managed identity and grant only the necessary access to the secret store. Separate identity authentication from resource authorization, verify tenant and environment boundaries, and define rotation and outage behavior. Follow-up: how would local development authenticate without copying production credentials?</p></details><details><summary>How do resource groups and subscriptions organize Azure resources?</summary><p>Subscription is billing/admin boundary; resource groups are deploy/lifetime units.</p></details><details><summary>AKS vs App Service vs Functions — how do you choose?</summary><p>AKS for containers/k8s; App Service for web apps; Functions for event-driven code.</p></details><details><summary>Where have you used Azure, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Azure fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Enterprise identity”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Resource group</dt><dd>Logical container for related resources with a shared lifecycle.</dd></div><div class="cheat-item"><dt>Entra ID</dt><dd>Microsoft identity platform (formerly Azure AD).</dd></div><div class="cheat-item"><dt>AKS</dt><dd>Azure Kubernetes Service — managed Kubernetes.</dd></div><div class="cheat-item"><dt>Managed identity</dt><dd>Azure-hosted identity so apps avoid stored secrets.</dd></div><div class="cheat-item"><dt>User-Assigned Managed Identity</dt><dd>Reusable identity lifecycle decoupled from a single VM/container.</dd></div><div class="cheat-item"><dt>Azure Key Vault</dt><dd>Managed HSM/secret store integrated directly with RBAC and Managed Identities.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="aws.html">AWS</a> <span class="muted">alternative</span></li><li><a href="gcp.html">GCP</a> <span class="muted">alternative</span></li><li><a href="kubernetes.html">Kubernetes</a> <span class="muted">pairs with</span></li><li><a href="terraform.html">Terraform</a> <span class="muted">pairs with</span></li><li><a href="csharp.html">C#</a> <span class="muted">pairs with</span></li><li><a href="secrets-management.html">Secrets Management &amp; KMS</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="csharp.html">C#</a> <span class="muted">(pairs with → Azure)</span></li><li><a href="aws.html">AWS</a> <span class="muted">(alternative → Azure)</span></li><li><a href="gcp.html">GCP</a> <span class="muted">(alternative → Azure)</span></li><li><a href="terraform.html">Terraform</a> <span class="muted">(pairs with → Azure)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="azure" placeholder="Record architecture notes, production gotchas, or links for Azure (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://learn.microsoft.com/en-us/azure/">Official documentation for Azure ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="gcp.html">GCP</a></span>
+        <span><a data-next-entry href="kubernetes.html">Kubernetes</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/azure">Open Azure in Learn</a></p></main>
+</body>
+</html>

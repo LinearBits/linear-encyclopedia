@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HTML · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"HTML","termCode":"html","description":"Standard markup language for structuring web documents, landmarks, and accessible DOM trees.","alternateName":["html5","semantic html"],"url":"https://linearbits.com/learn/tech/html","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/frontend.html">Frontend</a> <span aria-hidden="true">/</span> <span>HTML</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#E34F26"><path fill-rule="evenodd" d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8zm3.2 4.2.2 2h7.4l.2-2zm.4 4.1.4 4.8 4 1.1 4-1.1.4-4.1H9.7l-.2-1.8h7.1l.1-1.5H7.3z"/></svg><h1>HTML</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">html5</span><span class="pill">semantic html</span></div>
+    <div class="entry-toolbar" data-entry-actions="html">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#html">Compare ⇄</a>
+        <a href="../graph.html#html">Ecosystem Graph</a>
+        <a href="../adr.html#html">Draft ADR</a>
+        <a href="../audit.html#html">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/frontend.html">Frontend</a> <a href="../categories/language.html">Languages</a></div>
+    <p class="lead">Standard markup language for structuring web documents, landmarks, and accessible DOM trees.</p>
+    <p class="description">HTML (HyperText Markup Language) defines the structural semantics of the web. Modern HTML5 provides native landmarks, form controls, dialog elements, and accessibility primitives that screen readers, search engines, and browsers rely on.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>foundational</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Structuring semantic web pages, forms, dialogs, and interactive document landmarks</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Structuring semantic web pages, forms, dialogs, and interactive document landmarks</li><li>Providing native keyboard navigation and ARIA-free accessibility defaults</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Encoding visual presentation or layout logic that belongs in CSS</li><li>Building custom clickable <code>&lt;div onClick&gt;</code> controls instead of native <code>&lt;button&gt;</code> or <code>&lt;a href&gt;</code> interactive elements.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Ensure every interactive control uses native <code>&lt;button&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;input&gt;</code>, or <code>&lt;select&gt;</code> with an accessible label.</li><li>Declare explicit <code>width</code> and <code>height</code> attributes on <code>&lt;img&gt;</code> elements to eliminate layout shifts.</li><li>Maintain a single semantic heading hierarchy (<code>&lt;h1&gt;</code> → <code>&lt;h2&gt;</code> → <code>&lt;h3&gt;</code>) and valid landmark regions.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Div soup over native semantics.</strong><p><strong>Root cause:</strong> Replacing &lt;button&gt;, &lt;nav&gt;, or &lt;dialog&gt; with styled &lt;div&gt; elements breaks keyboard focus and screen readers.</p><p><strong>Immediate mitigation:</strong> Ensure every interactive control uses native <code>&lt;button&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;input&gt;</code>, or <code>&lt;select&gt;</code> with an accessible label.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Unlabeled form controls.</strong><p><strong>Root cause:</strong> A placeholder is not a label; use a connected &lt;label&gt; so the control has a stable accessible name.</p><p><strong>Immediate mitigation:</strong> Declare explicit <code>width</code> and <code>height</code> attributes on <code>&lt;img&gt;</code> elements to eliminate layout shifts.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Basic HTML Structure</strong>
+        <div><span class="pill">html</span> <button type="button" class="copy-btn" data-copy-target="ex-html-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-html-0">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Document&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;article&gt;
+      &lt;h2&gt;Article Title&lt;/h2&gt;
+      &lt;p&gt;This is a paragraph in an article.&lt;/p&gt;
+    &lt;/article&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;
+    &lt;p&gt;Contact us at email@example.com&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p>A simple HTML document structure using semantic elements.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Accessible native modal dialog &amp; form label</strong>
+        <div><span class="pill">html</span> <button type="button" class="copy-btn" data-copy-target="ex-html-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-html-1">&lt;dialog id=&quot;confirm-modal&quot; aria-labelledby=&quot;modal-title&quot;&gt;
+  &lt;form method=&quot;dialog&quot;&gt;
+    &lt;h2 id=&quot;modal-title&quot;&gt;Delete key?&lt;/h2&gt;
+    &lt;label for=&quot;reason&quot;&gt;Reason&lt;/label&gt;
+    &lt;input id=&quot;reason&quot; name=&quot;reason&quot; required /&gt;
+    &lt;button type=&quot;submit&quot;&gt;Confirm&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+      <p>Native &lt;dialog&gt; handles Escape key closing, focus restoration, and top-layer stacking automatically.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Div soup over native semantics</summary><p>Replacing &lt;button&gt;, &lt;nav&gt;, or &lt;dialog&gt; with styled &lt;div&gt; elements breaks keyboard focus and screen readers.</p></details><details><summary>Unlabeled form controls</summary><p>A placeholder is not a label; use a connected &lt;label&gt; so the control has a stable accessible name.</p></details><details><summary>Using <code>&lt;a&gt;</code> without <code>href</code> or nested interactive controls</summary><p>Putting a <code>&lt;button&gt;</code> inside an <code>&lt;a&gt;</code> or omitting <code>href</code> breaks Tab navigation and screen reader semantics.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Semantic Elements</summary><p>Ensure use of semantic elements like &lt;header&gt;, &lt;footer&gt;, &lt;article&gt; to improve document structure and accessibility.</p></details><details><summary>Form Accessibility</summary><p>Use &lt;label&gt; elements correctly to associate labels with form controls for better accessibility.</p></details><details><summary>Native Dialogs</summary><p>Utilize the &lt;dialog&gt; element for modals to leverage native focus management and accessibility features.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why prefer a native button over a clickable div for an action?</summary><p>A button provides keyboard interaction, focus behavior, and semantics that custom elements would need to recreate. Give it an accessible name and an explicit type when used inside a form. Semantic markup still needs correct labels and testing. Follow-up: how does a link’s purpose differ from a button’s?</p></details><details><summary>How do semantic HTML landmarks improve accessibility and SEO compared to generic divs?</summary><p>Discuss Accessibility Tree generation, landmark navigation, and native focus behavior.</p></details><details><summary>What are the benefits of using HTML5 native form controls over custom JavaScript solutions?</summary><p>Discuss built-in validation, accessibility, and reduced need for custom scripts.</p></details><details><summary>Where have you used HTML, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why HTML fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Semantic Elements”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>&lt;dialog&gt;</dt><dd>Native modal/non-modal dialog element with focus trapping and ::backdrop</dd></div><div class="cheat-item"><dt>inert</dt><dd>Attribute that removes an element subtree from focus and assistive tech</dd></div><div class="cheat-item"><dt>&lt;main&gt; / &lt;nav&gt; / &lt;header&gt;</dt><dd>Landmark regions enabling single-key screen reader navigation.</dd></div><div class="cheat-item"><dt>aria-live=&quot;polite&quot;</dt><dd>Announces dynamic status updates (toast, count) without stealing focus.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="css.html">CSS</a> <span class="muted">pairs with</span></li><li><a href="javascript.html">JavaScript</a> <span class="muted">pairs with</span></li><li><a href="react.html">React</a> <span class="muted">related</span></li></ul><h3>Referenced by</h3><ul><li><a href="javascript.html">JavaScript</a> <span class="muted">(pairs with → HTML)</span></li><li><a href="css.html">CSS</a> <span class="muted">(pairs with → HTML)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        
+        <a class="pill" href="../roadmaps.html#frontend-web-platform">Roadmap: Frontend &amp; Web Platform Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="html" placeholder="Record architecture notes, production gotchas, or links for HTML (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML">Official documentation for HTML ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="big-o.html">Big-O</a></span>
+        <span><a data-next-entry href="css.html">CSS</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/html">Open HTML in Learn</a></p></main>
+</body>
+</html>

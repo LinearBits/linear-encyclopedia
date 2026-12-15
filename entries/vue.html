@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vue · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Vue","termCode":"vue","description":"Progressive JavaScript framework for building reactive web UIs.","alternateName":["vuejs","vue.js"],"url":"https://linearbits.com/learn/tech/vue","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/frontend.html">Frontend</a> <span aria-hidden="true">/</span> <span>Vue</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#41B883"><path d="M1.8 3.5h4.2l6 10.2 6-10.2h4.2L12 21.2zm4.8 0h3.5L12 8.2l1.9-4.7h3.5L12 14z"/></svg><h1>Vue</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">vuejs</span><span class="pill">vue.js</span></div>
+    <div class="entry-toolbar" data-entry-actions="vue">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#vue">Compare ⇄</a>
+        <a href="../graph.html#vue">Ecosystem Graph</a>
+        <a href="../adr.html#vue">Draft ADR</a>
+        <a href="../audit.html#vue">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/frontend.html">Frontend</a></div>
+    <p class="lead">Progressive JavaScript framework for building reactive web UIs.</p>
+    <p class="description">Vue is a progressive framework: use it as a sprinkle-on widget layer or as a full SPA with the ecosystem (Vue Router, Pinia, Nuxt). The Composition API and SFCs (single-file components) are the modern default. Its reactivity system tracks dependencies automatically.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Teams that want a gentle learning curve and clear SFC structure.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Teams that want a gentle learning curve and clear SFC structure.</li><li>Progressive enhancement or mid-size SPAs without React’s ecosystem lock-in.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Orgs standardized on React/Angular where hiring and shared libraries dominate the choice.</li><li>Orgs heavily standardized on React/Next.js shared component libraries where cross-team mobility is critical.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Use <code>toRefs</code> / <code>storeToRefs</code> when destructuring reactive Pinia or object state.</li><li>Register <code>onCleanup</code> callbacks inside async watchers to cancel superseded requests.</li><li>Keep <code>&lt;script setup&gt;</code> TypeScript strict with <code>vue-tsc --noEmit</code> in CI.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Mutating props.</strong><p><strong>Root cause:</strong> Props are one-way; emit events or use v-model — do not mutate parent state via props.</p><p><strong>Immediate mitigation:</strong> Use <code>toRefs</code> / <code>storeToRefs</code> when destructuring reactive Pinia or object state.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Losing reactivity.</strong><p><strong>Root cause:</strong> Destructuring refs without <code>toRefs</code>/<code>storeToRefs</code> drops tracking.</p><p><strong>Immediate mitigation:</strong> Register <code>onCleanup</code> callbacks inside async watchers to cancel superseded requests.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Composition API counter</strong>
+        <div><span class="pill">vue</span> <button type="button" class="copy-btn" data-copy-target="ex-vue-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-vue-0">&lt;script setup&gt;
+import { ref } from &quot;vue&quot;;
+const n = ref(0);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @click=&quot;n++&quot;&gt;{{ n }}&lt;/button&gt;
+&lt;/template&gt;</code></pre>
+      <p><code>&lt;script setup&gt;</code> compiles <code>ref()</code> templates ergonomically; unwrap <code>.value</code> only inside JavaScript logic rather than HTML templates.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Computed derivation with cancelable watchEffect</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-vue-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-vue-1">import { computed, ref, watchEffect } from &quot;vue&quot;;
+
+const query = ref(&quot;&quot;);
+const normalized = computed(() =&gt; query.value.trim().toLowerCase());
+
+watchEffect((onCleanup) =&gt; {
+  const ctrl = new AbortController();
+  fetch(`/api/items?q=${encodeURIComponent(normalized.value)}`, { signal: ctrl.signal });
+  onCleanup(() =&gt; ctrl.abort());
+});</code></pre>
+      <p>Separates pure derived state from side-effect cancellation cleanly.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Mutating props</summary><p>Props are one-way; emit events or use v-model — do not mutate parent state via props.</p></details><details><summary>Losing reactivity</summary><p>Destructuring refs without <code>toRefs</code>/<code>storeToRefs</code> drops tracking.</p></details><details><summary>Side effects inside computed() getters</summary><p>Computed properties must remain pure and synchronous; trigger fetches or mutations inside watch/watchEffect with onCleanup.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Reactivity</summary><p>Dependency tracking re-renders only what used changed state.</p></details><details><summary>SFC structure</summary><p>Template + script + scoped style colocate a component’s concerns.</p></details><details><summary>Progressive adoption</summary><p>Can start as a CDN widget and grow into a full toolchain app.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>When would you use a computed value rather than a watcher?</summary><p>Use a computed value for derived state and a watcher for side effects such as fetching or synchronizing an external system. Keep computed evaluation free of side effects. Watch the intended reactive source and handle cleanup of asynchronous work. Avoid duplicated state that can drift. Follow-up: how would you prevent stale requests from replacing newer data?</p></details><details><summary>Composition API vs Options API — tradeoffs?</summary><p>Composition groups logic by concern and shares better; Options is simpler for tiny components.</p></details><details><summary>How does Vue’s reactivity tracking work at a high level?</summary><p>Proxies track property access during render; deps re-run when those props change.</p></details><details><summary>Where have you used Vue, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Vue fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Reactivity”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>SFC</dt><dd>Single-file component (<code>.vue</code>) with template/script/style.</dd></div><div class="cheat-item"><dt>ref/reactive</dt><dd>Composition API primitives that create tracked state.</dd></div><div class="cheat-item"><dt>v-model</dt><dd>Two-way binding sugar for value + update events.</dd></div><div class="cheat-item"><dt>computed</dt><dd>Cached pure derived reactive value recomputed only when dependencies change.</dd></div><div class="cheat-item"><dt>onWatcherCleanup</dt><dd>Cancels in-flight async work before the next watch execution.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="react.html">React</a> <span class="muted">alternative</span></li><li><a href="typescript.html">TypeScript</a> <span class="muted">pairs with</span></li><li><a href="vite.html">Vite</a> <span class="muted">pairs with</span></li><li><a href="svelte.html">Svelte</a> <span class="muted">alternative</span></li><li><a href="tanstack-query.html">TanStack Query</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="react.html">React</a> <span class="muted">(alternative → Vue)</span></li><li><a href="angular.html">Angular</a> <span class="muted">(alternative → Vue)</span></li><li><a href="svelte.html">Svelte</a> <span class="muted">(alternative → Vue)</span></li><li><a href="tailwind.html">Tailwind</a> <span class="muted">(pairs with → Vue)</span></li><li><a href="vite.html">Vite</a> <span class="muted">(pairs with → Vue)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        <a class="pill" href="../compare.html#react-vs-vue-vs-svelte">Matchup: React vs Vue vs Svelte</a>
+        
+        
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="vue" placeholder="Record architecture notes, production gotchas, or links for Vue (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://vuejs.org/guide/introduction.html">Official documentation for Vue ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="nextjs.html">Next.js</a></span>
+        <span><a data-next-entry href="angular.html">Angular</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/vue">Open Vue in Learn</a></p></main>
+</body>
+</html>

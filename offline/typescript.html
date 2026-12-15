@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TypeScript · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>TypeScript</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#3178C6"><path d="M1.5 1.5h21v21h-21z"/><path fill="#fff" d="M13.2 12.1v7.4h-2.1v-7.4H7.8V10.4h8.7v1.7zm5.2 5.9c-.3.5-.8.9-1.5 1.1-.6.2-1.3.2-2.1 0v-1.7c.4.2.8.3 1.2.3.4 0 .6-.1.6-.3 0-.2-.2-.3-.7-.5l-1-.3c-.9-.3-1.5-.8-1.5-1.8 0-.7.3-1.3.8-1.7.5-.4 1.2-.6 2.1-.6.7 0 1.3.1 1.9.3v1.7c-.4-.2-.9-.3-1.3-.3-.3 0-.5.1-.5.3 0 .2.2.3.7.5l.9.3c1 .3 1.6.9 1.6 1.9 0 .8-.3 1.4-.8 1.9z"/></svg><h1>TypeScript</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill">ts</span><span class="pill">tsx</span><span class="pill">tsc</span></div>
+    
+    <div class="categories"><span>Languages</span></div>
+    <p class="lead">Typed superset of JavaScript that compiles to plain JS — the default for large frontends.</p>
+    <p class="description">TypeScript adds static types on top of JavaScript, catching errors at compile time and powering editor tooling (autocomplete, refactors). It erases to plain JS, so it runs anywhere JS runs. Most modern React/Node codebases adopt it as the default.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Large frontend or Node codebases where refactor safety and editor tooling matter.</li><li>Shared API contracts between client and server (typed DTOs, Zod/tRPC, OpenAPI codegen).</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Tiny scripts or throwaway prototypes where the type-layer overhead slows you more than it helps.</li><li>Shipping uncompiled dynamic plugins or tiny one-off shell snippets where tsx/Node setup adds friction.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Validate external JSON payloads at runtime boundaries before asserting compile-time types.</li><li>Enable strictNullChecks and noUncheckedIndexedAccess to catch out-of-bounds undefined reads.</li><li>Use discriminated unions with exhaustive never switches instead of loose optional property bags.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Typed function</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-typescript-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-typescript-0">function greet(name: string): string {
+  return `Hello, ${name}`;
+}</code></pre>
+      <p>Types are checked at build time and erased at runtime.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Exhaustive discriminated union reducer</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-typescript-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-typescript-1">type Action = { type: &quot;inc&quot;; by: number } | { type: &quot;reset&quot; };
+
+function step(count: number, action: Action): number {
+  switch (action.type) {
+    case &quot;inc&quot;: return count + action.by;
+    case &quot;reset&quot;: return 0;
+    default: {
+      const _exhaustive: never = action;
+      return _exhaustive;
+    }
+  }
+}</code></pre>
+      <p>Adding a new Action variant causes an immediate compile error wherever a switch misses it.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Overusing <code>any</code></summary><p><code>any</code> disables checking; prefer <code>unknown</code> and narrow, or model the real shape.</p></details><details><summary>Type-only safety</summary><p>Types erase at runtime — validate untrusted input (APIs, forms) separately.</p></details><details><summary>Using non-null assertions (<code>!</code>) or unchecked <code>as</code> casts</summary><p>Type assertions silence the compiler without runtime checks; model optionality and parse boundaries with Zod.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>An API response is typed as User, but production crashes on user.name. What did the type checker miss?</summary><p>A type annotation or assertion does not validate JSON at runtime. Treat external data as unknown, validate its shape at the boundary, and narrow before using it. Model missing fields explicitly rather than hiding them with a non-null assertion. Test malformed and partial responses. Follow-up: how would you share a schema without coupling every client release to the server?</p></details><details><summary>Explain structural typing vs nominal typing.</summary><p>TS is structural: compatibility is by shape, not by declared name.</p></details><details><summary>When would you choose <code>unknown</code> over <code>any</code>?</summary><p><code>unknown</code> forces a type guard before use; <code>any</code> opts out of the checker.</p></details><details><summary>Where have you used TypeScript, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why TypeScript fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Structural typing”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>structural typing</dt><dd>Types match by shape (duck typing), not by name.</dd></div><div class="cheat-item"><dt>generics</dt><dd>Type parameters that keep APIs reusable and type-safe.</dd></div><div class="cheat-item"><dt>type narrowing</dt><dd>Control-flow analysis that refines a union to a safer type.</dd></div><div class="cheat-item"><dt>satisfies</dt><dd>Validates a value matches a type without widening its literal inference.</dd></div><div class="cheat-item"><dt>discriminated union</dt><dd>Tagged union enabling exhaustive switch checks via <code>never</code>.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="javascript.html">JavaScript</a> <span class="muted">related</span></li><li><a href="react.html">React</a> <span class="muted">related</span></li><li><a href="nodejs.html">Node.js</a> <span class="muted">related</span></li><li><a href="zod.html">Zod</a> <span class="muted">related</span></li><li><a href="tanstack-query.html">TanStack Query</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://www.typescriptlang.org/docs/">Official documentation for TypeScript ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span></span>
+        <span><a data-next-entry href="javascript.html">JavaScript</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

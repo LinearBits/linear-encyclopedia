@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Spring · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Spring</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#6DB33F"><path d="M18.9 5.6a8.8 8.8 0 00-9.7-3.1c3.3.7 5.8 3.1 6.8 6.2-1.5-1.2-3.4-1.9-5.4-1.9-4.5 0-8.1 3.5-8.1 7.9 0 2.1.8 4 2.2 5.4A8.8 8.8 0 0012 21.5c4.8 0 8.7-3.8 8.7-8.5 0-2.8-1.4-5.3-3.5-6.8a4.5 4.5 0 01-.5-2.1c0-.8.2-1.6.5-2.3a8.5 8.5 0 011.7 3.8zM8.6 16.8a1.4 1.4 0 110-2.8 1.4 1.4 0 010 2.8z"/></svg><h1>Spring</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill">spring boot</span><span class="pill">spring framework</span><span class="pill">spring web</span></div>
+    
+    <div class="categories"><span>Backend &amp; APIs</span></div>
+    <p class="lead">The dominant Java framework for enterprise backend services.</p>
+    <p class="description">Spring (and Spring Boot) provides dependency injection, web MVC, data access, and production-ready defaults for building Java microservices and enterprise backends. Boot auto-configuration and starters make common stacks (web, JPA, security) fast to assemble.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Enterprise Java/Kotlin services that need DI, security, and mature operational defaults.</li><li>Organizations standardized on the JVM with Spring ecosystem libraries.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Tiny scripts or ultra-minimal services where Boot’s footprint and magic are unnecessary.</li><li>Ultra-lightweight Lambda cold-start paths unless compiled via Spring AOT / GraalVM native images.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Use constructor injection exclusively and verify <code>@Transactional</code> is called across bean proxies, never self-invoked.</li><li>Lock down <code>/actuator/*</code> endpoints so only health probes are public and metrics/heapdumps stay internal.</li><li>Configure HikariCP pool sizing and SQL statement timeouts explicitly.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>RestController</strong>
+        <div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-spring-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-spring-0">@RestController
+@RequestMapping(&quot;/api/health&quot;)
+class HealthController {
+  @GetMapping
+  Map&lt;String, Boolean&gt; health() {
+    return Map.of(&quot;ok&quot;, true);
+  }
+}</code></pre>
+      <p>Keep controllers thin—delegate business transactions to <code>@Service</code> beans and validate DTOs cleanly with <code>@Valid</code>.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Constructor injection with explicit transactional service</strong>
+        <div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-spring-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-spring-1">@Service
+public class BillingService {
+  private final LedgerRepo repo;
+  public BillingService(LedgerRepo repo) { this.repo = repo; }
+
+  @Transactional
+  public void recordCharge(ChargeCmd cmd) {
+    repo.insertIdempotent(cmd.idempotencyKey(), cmd.amount());
+  }
+}</code></pre>
+      <p>Calling <code>@Transactional</code> across the bean boundary guarantees proxy interception and rollback.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Annotation magic opacity</summary><p>Know what auto-config did — debugging &quot;why is this bean missing&quot; is a core skill.</p></details><details><summary>Transactional boundaries</summary><p>Self-invocation skips proxies; understand <code>@Transactional</code> propagation.</p></details><details><summary>Leaving Spring Boot Actuator endpoints unauthenticated</summary><p>Exposing <code>/actuator/env</code> or <code>/heapdump</code> publicly leaks credentials and memory; bind management port internally and require auth.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why might a transaction annotation appear to do nothing when one method calls another on the same object?</summary><p>In proxy-based transaction management, self-invocation can bypass the proxy that starts the transaction. Confirm the configured interception mode, move the boundary to an invoked service or use an explicit transaction API, and test rollback behavior. Also inspect exception and propagation rules. Follow-up: what changes when work runs asynchronously?</p></details><details><summary>Explain dependency injection and why constructor injection is preferred.</summary><p>Explicit deps, easier tests, immutable collaborators, fails fast on missing beans.</p></details><details><summary>What does Spring Boot auto-configuration do?</summary><p>Conditional beans based on classpath and properties; starters pull curated deps.</p></details><details><summary>Where have you used Spring, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Spring fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Dependency injection”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>IoC container</dt><dd>Creates and wires beans according to config/annotations.</dd></div><div class="cheat-item"><dt>starter</dt><dd>Dependency set that enables a feature with auto-config.</dd></div><div class="cheat-item"><dt>@Transactional</dt><dd>Declarative transaction boundary via AOP proxy.</dd></div><div class="cheat-item"><dt>Constructor Injection</dt><dd>Immutable final fields allowing unit tests without Spring container startup.</dd></div><div class="cheat-item"><dt>Actuator (/actuator/health)</dt><dd>Built-in Kubernetes readiness/liveness and Prometheus metrics endpoints.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="java.html">Java</a> <span class="muted">related</span></li><li><a href="kotlin.html">Kotlin</a> <span class="muted">related</span></li><li><a href="microservices.html">Microservices</a> <span class="muted">related</span></li><li><a href="kafka.html">Kafka</a> <span class="muted">related</span></li><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">related</span></li><li><a href="docker.html">Docker</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://spring.io/projects/spring-boot">Official documentation for Spring ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="rails.html">Rails</a></span>
+        <span><a data-next-entry href="fastapi.html">FastAPI</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

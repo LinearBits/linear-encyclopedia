@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>tRPC · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"tRPC","termCode":"trpc","description":"End-to-end typesafe RPC layer for TypeScript monorepos without code generation or OpenAPI schemas.","alternateName":["trpc router","tRPC v11","Type-safe RPC"],"url":"https://linearbits.com/learn/tech/trpc","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/api.html">APIs</a> <span aria-hidden="true">/</span> <span>tRPC</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#398CCB"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7.5 6.5c-1.8 0-2.2 1-2.2 2.4v1.8c0 .9-.7 1.3-1.5 1.3.8 0 1.5.4 1.5 1.3v1.8c0 1.4.4 2.4 2.2 2.4M16.5 6.5c1.8 0 2.2 1 2.2 2.4v1.8c0 .9.7 1.3 1.5 1.3-.8 0-1.5.4-1.5 1.3v1.8c0 1.4-.4 2.4-2.2 2.4M9 12h6m-2-2.2L15.2 12 13 14.2"/></svg><h1>tRPC</h1></div>
+    <div class="meta-row"><span class="pill">library</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">trpc router</span><span class="pill">tRPC v11</span><span class="pill">Type-safe RPC</span></div>
+    <div class="entry-toolbar" data-entry-actions="trpc">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#trpc">Compare ⇄</a>
+        <a href="../graph.html#trpc">Ecosystem Graph</a>
+        <a href="../adr.html#trpc">Draft ADR</a>
+        <a href="../audit.html#trpc">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/api.html">APIs</a> <a href="../categories/backend.html">Backend</a> <a href="../categories/frontend.html">Frontend</a></div>
+    <p class="lead">End-to-end typesafe RPC layer for TypeScript monorepos without code generation or OpenAPI schemas.</p>
+    <p class="description">tRPC lets TypeScript frontends import the type signature of backend router procedures directly, providing instant IDE autocomplete, Zod input validation, and React Query integration.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Full-stack TypeScript monorepos (Next.js/React + Node) where client and server deploy together</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Full-stack TypeScript monorepos (Next.js/React + Node) where client and server deploy together</li><li>A TypeScript client and server share procedure types and need validated request inputs.</li><li>Full-stack TypeScript monorepos (Next.js, React + Node/Fastify) where frontend and backend share runtime Zod schemas and instant type safety without OpenAPI codegen.</li><li>Rapidly iterating internal application RPCs powered by TanStack Query caching and invalidation.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Public third-party APIs or polyglot microservices consumed by Go, Python, or mobile clients</li><li>Public third-party APIs or polyglot mobile/Go/Python consumers needing language-agnostic OpenAPI/JSON-Schema or gRPC contracts.</li><li>Streaming large binary files or multipart uploads better handled by signed S3 URLs or standard HTTP endpoints.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Audit all routers to confirm non-public operations use <code>protectedProcedure</code> or role-gated middleware.</li><li>Use <code>import type { AppRouter }</code> across web clients and enforce a bundle check ensuring no DB imports leak into client builds.</li><li>Configure HTTP <code>errorFormatter</code> to omit raw stack traces and SQL details in production.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Accidentally importing server runtime code into the client bundle.</strong><p><strong>Root cause:</strong> Use import type { AppRouter } so only TypeScript types cross the client/server boundary.</p><p><strong>Immediate mitigation:</strong> Audit all routers to confirm non-public operations use <code>protectedProcedure</code> or role-gated middleware.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Neglecting Zod validation in procedures.</strong><p><strong>Root cause:</strong> Ensure all input data is validated using Zod schemas to prevent runtime errors and maintain type safety.</p><p><strong>Immediate mitigation:</strong> Use <code>import type { AppRouter }</code> across web clients and enforce a bundle check ensuring no DB imports leak into client builds.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Authenticated tRPC router with Zod validation and tenant check</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-trpc-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-trpc-0">import { TRPCError, initTRPC } from &#39;@trpc/server&#39;;
+import { z } from &#39;zod&#39;;
+
+const t = initTRPC.context&lt;{ user: { id: string } | null; db: Db }&gt;().create();
+
+const protectedProcedure = t.procedure.use(({ ctx, next }) =&gt; {
+  if (!ctx.user) throw new TRPCError({ code: &#39;UNAUTHORIZED&#39; });
+  return next({ ctx: { ...ctx, user: ctx.user } });
+});
+
+export const taskRouter = t.router({
+  byId: protectedProcedure
+    .input(z.object({ id: z.string().uuid() }))
+    .query(async ({ ctx, input }) =&gt; {
+      const task = await ctx.db.findTask(input.id, ctx.user.id);
+      if (!task) throw new TRPCError({ code: &#39;NOT_FOUND&#39; });
+      return { id: task.id, title: task.title, done: task.done };
+    }),
+});</code></pre>
+      <p>Middleware narrows <code>ctx.user</code> statically from nullable to non-null while returning minimal typed fields.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Optimistic invalidation using tRPC + TanStack Query utils</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-trpc-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-trpc-1">const utils = trpc.useUtils();
+const createTask = trpc.task.create.useMutation({
+  onSuccess: async () =&gt; {
+    await utils.task.list.invalidate();
+  },
+});</code></pre>
+      <p>Type-safe <code>utils.&lt;router&gt;.&lt;procedure&gt;.invalidate()</code> removes brittle string query keys.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Accidentally importing server runtime code into the client bundle</summary><p>Use import type { AppRouter } so only TypeScript types cross the client/server boundary.</p></details><details><summary>Neglecting Zod validation in procedures</summary><p>Ensure all input data is validated using Zod schemas to prevent runtime errors and maintain type safety.</p></details><details><summary>Trusting <code>publicProcedure</code> on sensitive mutations</summary><p>Forgetting to swap <code>publicProcedure</code> for <code>protectedProcedure</code> exposes admin or tenant mutations without auth. Fix: Create explicit <code>protectedProcedure</code> / <code>adminProcedure</code> middlewares enforcing session + role checks in <code>ctx</code>.</p></details><details><summary>Returning internal Drizzle/Prisma errors or bloated ORM objects directly</summary><p>Unfiltered ORM outputs accidentally leak secret/hashed fields or trigger circular serialization errors. Fix: Define explicit output shapes or Zod <code>.output(...)</code> schemas on sensitive procedures and map domain errors via <code>TRPCError</code>.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Understand the role of Zod in tRPC</summary><p>Zod is used for runtime payload validation, ensuring that input data conforms to expected types and structures.</p></details><details><summary>Leverage React Query integration</summary><p>tRPC integrates seamlessly with React Query, allowing for efficient data fetching and caching in React applications.</p></details><details><summary>Utilize type-safe server-client communication</summary><p>tRPC allows TypeScript frontends to import backend router procedure types directly, ensuring type safety across the stack.</p></details><details><summary>Auth &amp; tenant ownership verified inside procedure context/middleware</summary><p>Ensure <code>ctx.user</code> or tenant membership checks cannot be bypassed by caller-supplied <code>userId</code> inputs.</p></details><details><summary>Import <code>import type { AppRouter }</code> only on frontend clients</summary><p>Confirm client bundles never import server runtime code—only <code>import type</code> references.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Does end-to-end TypeScript inference eliminate runtime input validation?</summary><p>No. Network requests can come from old clients or arbitrary callers, so validate inputs and enforce authentication and authorization on the server. Type inference improves developer feedback but is erased at runtime. Keep error contracts stable. Follow-up: how would independently deployed clients handle a changed procedure?</p></details><details><summary>Compare tRPC, GraphQL, and REST/OpenAPI for full-stack TypeScript vs polyglot architectures.</summary><p>tRPC wins on zero-codegen TS ergonomics; REST/gRPC/GraphQL win on language-agnostic contracts.</p></details><details><summary>How does tRPC enhance developer productivity in a TypeScript monorepo?</summary><p>tRPC eliminates the need for code generation and provides instant IDE autocomplete, streamlining the development process.</p></details><details><summary>Where have you used tRPC, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why tRPC fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand the role of Zod in tRPC”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>publicProcedure.input(z.object(...))</dt><dd>Validates runtime payloads with Zod and infers handler input types</dd></div><div class="cheat-item"><dt>import type { AppRouter }</dt><dd>Zero-runtime-byte type bridge from server to client</dd></div><div class="cheat-item"><dt>Type Import</dt><dd><code>import type { AppRouter } from &quot;@repo/api&quot;</code> avoids bundling server code</dd></div><div class="cheat-item"><dt>Middleware Auth</dt><dd><code>const protectedProcedure = t.procedure.use(requireSession)</code></dd></div><div class="cheat-item"><dt>Input Validation</dt><dd>Chain <code>.input(zodSchema)</code> on every query and mutation</dd></div><div class="cheat-item"><dt>Domain Error</dt><dd><code>throw new TRPCError({ code: &quot;FORBIDDEN&quot;, message: &quot;...&quot; })</code></dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="typescript.html">TypeScript</a> <span class="muted">depends on</span></li><li><a href="zod.html">Zod</a> <span class="muted">pairs with</span></li><li><a href="graphql.html">GraphQL</a> <span class="muted">alternative</span></li><li><a href="tanstack-query.html">TanStack Query</a> <span class="muted">pairs with</span></li><li><a href="openapi.html">OpenAPI &amp; API Contracts</a> <span class="muted">alternative</span></li></ul><h3>Referenced by</h3><ul><li><a href="graphql.html">GraphQL</a> <span class="muted">(alternative → tRPC)</span></li><li><a href="zod.html">Zod</a> <span class="muted">(pairs with → tRPC)</span></li><li><a href="openapi.html">OpenAPI &amp; API Contracts</a> <span class="muted">(alternative → tRPC)</span></li><li><a href="tanstack-query.html">TanStack Query</a> <span class="muted">(pairs with → tRPC)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        
+        <a class="pill" href="../roadmaps.html#frontend-web-platform">Roadmap: Frontend &amp; Web Platform Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="trpc" placeholder="Record architecture notes, production gotchas, or links for tRPC (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://trpc.io/docs">Official documentation for tRPC ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="prisma.html">Prisma</a></span>
+        <span><a data-next-entry href="zod.html">Zod</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/trpc">Open tRPC in Learn</a></p></main>
+</body>
+</html>

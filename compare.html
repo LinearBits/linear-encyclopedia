@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Technology Comparator · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog-data.js" defer></script>
+  <script src="search.js" defer></script>
+  <script src="tools.js" defer></script>
+</head>
+<body data-home="" data-tool-page="compare">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="compare.html" aria-current="page">Compare</a><a href="graph.html">Graph</a><a href="stacks.html">Stacks</a><a href="roadmaps.html">Roadmaps</a><a href="adr.html">ADR</a><a href="audit.html">Audit</a><a href="interview.html">Interview</a><a href="flashcards.html">Flashcards</a><a href="glossary.html">Glossary</a><a href="snippets.html">Snippets</a>
+      <a href="offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Comparator</span></nav>
+<h1>Side-by-Side Technology Comparator</h1>
+<p class="lead">Compare any 2 or 3 of the 160 encyclopedia entries—or load one of 16 curated architectural matchups with constraint verdicts and migration triggers.</p>
+<div class="panel">
+  <div class="form-row">
+    <label class="field-label">Technology A<select id="cmp-a" class="input-field"></select></label>
+    <label class="field-label">Technology B<select id="cmp-b" class="input-field"></select></label>
+    <label class="field-label">Technology C (Optional)<select id="cmp-c" class="input-field"></select></label>
+    <div><button type="button" id="cmp-swap" class="btn">Swap A ⇄ B</button></div>
+  </div>
+  <h3 style="margin-top:1rem">Curated Head-to-Head Matchups</h3>
+  <div class="categories"><a href="#postgresql-vs-mysql-vs-sqlite">PostgreSQL vs MySQL vs SQLite</a><a href="#kafka-vs-rabbitmq-vs-nats">Apache Kafka vs RabbitMQ vs NATS JetStream</a><a href="#redis-vs-valkey-vs-memcached">Redis vs Valkey vs Memcached</a><a href="#clickhouse-vs-duckdb-vs-snowflake">ClickHouse vs DuckDB vs Snowflake</a><a href="#react-vs-vue-vs-svelte">React vs Vue vs Svelte</a><a href="#go-vs-rust-vs-java">Go vs Rust vs Java</a><a href="#docker-vs-kubernetes">Docker (Compose / Single-Host) vs Kubernetes</a><a href="#rest-openapi-vs-grpc-vs-graphql">REST + OpenAPI vs gRPC vs GraphQL</a><a href="#prisma-vs-drizzle-orm">Prisma vs Drizzle ORM</a><a href="#nodejs-vs-bun">Node.js vs Bun</a><a href="#spark-vs-flink">Apache Spark vs Apache Flink</a><a href="#nginx-vs-envoy">Nginx vs Envoy Proxy</a><a href="#jest-vs-vitest-vs-playwright">Jest vs Vitest vs Playwright</a><a href="#postgresql-vs-cockroachdb-vs-dynamodb">PostgreSQL vs CockroachDB vs DynamoDB</a><a href="#oauth-jwt-vs-passkeys-webauthn">OAuth 2.0 + JWT vs Passkeys &amp; WebAuthn</a><a href="#terraform-vs-ansible-vs-argocd">Terraform vs Ansible vs Argo CD</a></div>
+</div>
+<div id="cmp-output"></div>
+<section class="entry-section">
+  <h2>All 16 Curated Architectural Matchups</h2>
+  <div class="decision-grid"><div class="panel" id="card-postgresql-vs-mysql-vs-sqlite">
+    <h3><a href="#postgresql-vs-mysql-vs-sqlite">PostgreSQL vs MySQL vs SQLite</a></h3>
+    <p class="muted">Relational OLTP Databases — Choosing between extensible multi-feature client/server SQL, InnoDB clustered-index read scale, and zero-network embedded WAL storage.</p>
+    <p><a class="pill" href="entries/postgresql.html">PostgreSQL</a> <a class="pill" href="entries/mysql.html">MySQL</a> <a class="pill" href="entries/sqlite.html">SQLite</a></p>
+  </div><div class="panel" id="card-kafka-vs-rabbitmq-vs-nats">
+    <h3><a href="#kafka-vs-rabbitmq-vs-nats">Apache Kafka vs RabbitMQ vs NATS JetStream</a></h3>
+    <p class="muted">Messaging &amp; Event Streaming — Immutable partitioned event logs versus smart broker work queues versus lightweight cloud-native subject pub/sub and streams.</p>
+    <p><a class="pill" href="entries/kafka.html">Kafka</a> <a class="pill" href="entries/rabbitmq.html">RabbitMQ</a> <a class="pill" href="entries/nats.html">NATS &amp; JetStream</a></p>
+  </div><div class="panel" id="card-redis-vs-valkey-vs-memcached">
+    <h3><a href="#redis-vs-valkey-vs-memcached">Redis vs Valkey vs Memcached</a></h3>
+    <p class="muted">In-Memory Caching &amp; Fast State — Evaluating rich RESP data-structure servers, Linux Foundation open-governance multi-threaded Valkey, and slab-allocated volatile caching.</p>
+    <p><a class="pill" href="entries/redis.html">Redis</a> <a class="pill" href="entries/valkey.html">Valkey</a> <a class="pill" href="entries/memcached.html">Memcached</a></p>
+  </div><div class="panel" id="card-clickhouse-vs-duckdb-vs-snowflake">
+    <h3><a href="#clickhouse-vs-duckdb-vs-snowflake">ClickHouse vs DuckDB vs Snowflake</a></h3>
+    <p class="muted">Analytical &amp; OLAP Engines — Real-time sub-second user-facing OLAP versus embedded single-node vectorized analytics versus elastic cloud data warehousing.</p>
+    <p><a class="pill" href="entries/clickhouse.html">ClickHouse</a> <a class="pill" href="entries/duckdb.html">DuckDB</a> <a class="pill" href="entries/snowflake.html">Snowflake</a></p>
+  </div><div class="panel" id="card-react-vs-vue-vs-svelte">
+    <h3><a href="#react-vs-vue-vs-svelte">React vs Vue vs Svelte</a></h3>
+    <p class="muted">Frontend UI Frameworks — Ecosystem dominance and Server Components versus Batteries-Included progressive reactivity versus compiler-first minimal bundles.</p>
+    <p><a class="pill" href="entries/react.html">React</a> <a class="pill" href="entries/vue.html">Vue</a> <a class="pill" href="entries/svelte.html">Svelte</a></p>
+  </div><div class="panel" id="card-go-vs-rust-vs-java">
+    <h3><a href="#go-vs-rust-vs-java">Go vs Rust vs Java</a></h3>
+    <p class="muted">Backend &amp; Systems Languages — Fast-compiling cloud-native concurrency versus zero-GC compile-time memory safety versus enterprise JVM throughput and Virtual Threads.</p>
+    <p><a class="pill" href="entries/go.html">Go</a> <a class="pill" href="entries/rust.html">Rust</a> <a class="pill" href="entries/java.html">Java</a></p>
+  </div><div class="panel" id="card-docker-vs-kubernetes">
+    <h3><a href="#docker-vs-kubernetes">Docker (Compose / Single-Host) vs Kubernetes</a></h3>
+    <p class="muted">Container Packaging &amp; Orchestration — Understanding OCI container packaging &amp; single-host simplicity versus declarative multi-node cluster orchestration.</p>
+    <p><a class="pill" href="entries/docker.html">Docker</a> <a class="pill" href="entries/kubernetes.html">Kubernetes</a></p>
+  </div><div class="panel" id="card-rest-openapi-vs-grpc-vs-graphql">
+    <h3><a href="#rest-openapi-vs-grpc-vs-graphql">REST + OpenAPI vs gRPC vs GraphQL</a></h3>
+    <p class="muted">API Protocols &amp; Contracts — Resource-oriented HTTP caching and universal partner reach versus binary Protobuf microservice RPC versus client-driven graph queries.</p>
+    <p><a class="pill" href="entries/openapi.html">OpenAPI &amp; API Contracts</a> <a class="pill" href="entries/grpc.html">gRPC</a> <a class="pill" href="entries/graphql.html">GraphQL</a></p>
+  </div><div class="panel" id="card-prisma-vs-drizzle-orm">
+    <h3><a href="#prisma-vs-drizzle-orm">Prisma vs Drizzle ORM</a></h3>
+    <p class="muted">TypeScript Database Access — Schema-first ergonomic modeling and generated clients versus lightweight zero-codegen SQL-mirroring TypeScript queries.</p>
+    <p><a class="pill" href="entries/prisma.html">Prisma</a> <a class="pill" href="entries/drizzle-orm.html">Drizzle ORM</a></p>
+  </div><div class="panel" id="card-nodejs-vs-bun">
+    <h3><a href="#nodejs-vs-bun">Node.js vs Bun</a></h3>
+    <p class="muted">Server-Side JavaScript &amp; TypeScript Runtimes — Battle-hardened V8 + libuv enterprise ecosystem parity versus JavaScriptCore + Zig all-in-one speed and ergonomics.</p>
+    <p><a class="pill" href="entries/nodejs.html">Node.js</a> <a class="pill" href="entries/bun.html">Bun</a></p>
+  </div><div class="panel" id="card-spark-vs-flink">
+    <h3><a href="#spark-vs-flink">Apache Spark vs Apache Flink</a></h3>
+    <p class="muted">Distributed Data &amp; Stream Compute — Batch-first micro-batch lakehouse powerhouse versus event-at-a-time low-latency stateful stream processing.</p>
+    <p><a class="pill" href="entries/spark.html">Spark</a> <a class="pill" href="entries/flink.html">Apache Flink</a></p>
+  </div><div class="panel" id="card-nginx-vs-envoy">
+    <h3><a href="#nginx-vs-envoy">Nginx vs Envoy Proxy</a></h3>
+    <p class="muted">Reverse Proxies &amp; L7 Load Balancers — Ultra-lean static web &amp; reverse-proxy workhorse versus dynamic API-driven cloud-native L7 mesh and gateway proxy.</p>
+    <p><a class="pill" href="entries/nginx.html">Nginx</a> <a class="pill" href="entries/envoy.html">Envoy Proxy</a></p>
+  </div><div class="panel" id="card-jest-vs-vitest-vs-playwright">
+    <h3><a href="#jest-vs-vitest-vs-playwright">Jest vs Vitest vs Playwright</a></h3>
+    <p class="muted">JavaScript &amp; Web Testing Stack — Legacy Node/React unit test runner versus Vite-native ESM unit/integration speed versus real cross-browser E2E verification.</p>
+    <p><a class="pill" href="entries/jest.html">Jest</a> <a class="pill" href="entries/vitest.html">Vitest</a> <a class="pill" href="entries/playwright.html">Playwright</a></p>
+  </div><div class="panel" id="card-postgresql-vs-cockroachdb-vs-dynamodb">
+    <h3><a href="#postgresql-vs-cockroachdb-vs-dynamodb">PostgreSQL vs CockroachDB vs DynamoDB</a></h3>
+    <p class="muted">Cloud Transactional Storage — Single-primary relational speed versus multi-region Raft distributed SQL versus hyperscale serverless key-value predictability.</p>
+    <p><a class="pill" href="entries/postgresql.html">PostgreSQL</a> <a class="pill" href="entries/cockroachdb.html">CockroachDB</a> <a class="pill" href="entries/dynamodb.html">Amazon DynamoDB</a></p>
+  </div><div class="panel" id="card-oauth-jwt-vs-passkeys-webauthn">
+    <h3><a href="#oauth-jwt-vs-passkeys-webauthn">OAuth 2.0 + JWT vs Passkeys &amp; WebAuthn</a></h3>
+    <p class="muted">Authentication &amp; Session Architecture — Understanding how first-party phishing-resistant user authentication (Passkeys) composes with delegated authorization (OAuth) and stateless tokens (JWT).</p>
+    <p><a class="pill" href="entries/auth-oauth.html">Auth &amp; OAuth</a> <a class="pill" href="entries/jwt.html">JSON Web Tokens (JWT)</a> <a class="pill" href="entries/passkeys-webauthn.html">Passkeys &amp; WebAuthn</a></p>
+  </div><div class="panel" id="card-terraform-vs-ansible-vs-argocd">
+    <h3><a href="#terraform-vs-ansible-vs-argocd">Terraform vs Ansible vs Argo CD</a></h3>
+    <p class="muted">Infrastructure &amp; Deployment Automation — Declarative cloud resource state provisioning versus procedural OS configuration versus continuous Kubernetes GitOps reconciliation.</p>
+    <p><a class="pill" href="entries/terraform.html">Terraform</a> <a class="pill" href="entries/ansible.html">Ansible</a> <a class="pill" href="entries/argocd.html">Argo CD</a></p>
+  </div></div>
+</section></main>
+</body>
+</html>

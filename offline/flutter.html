@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Flutter · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Flutter</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#02569B"><path d="M14.2 2.3 3.5 13l3.3 3.3L20.8 2.3zm0 9.4-5.3 5.3 3.3 3.3 2-2 5.3-5.3zm-2 9.3 3.3 3.3L20.8 18l-3.3-3.3z"/></svg><h1>Flutter</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill">flutter sdk</span><span class="pill">skia</span><span class="pill">impeller</span></div>
+    
+    <div class="categories"><span>Frontend &amp; Mobile</span></div>
+    <p class="lead">UI toolkit for building natively compiled apps from one Dart codebase.</p>
+    <p class="description">Flutter renders with its own engine (Skia/Impeller) so UI looks consistent across iOS, Android, web, and desktop. Everything is a widget; state management patterns (Provider, Riverpod, Bloc) structure larger apps. Hot reload keeps UI iteration fast.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Cross-platform mobile (and often desktop/web) apps with custom UI from one team.</li><li>Products that want pixel-consistent design rather than purely native look-and-feel.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Apps that must be 100% platform-native UI/UX with deep OS integrations per platform.</li><li>Lightweight web marketing pages where Flutter Web’s canvas download size hurts SEO and first paint.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Profile frame build/raster timings in <code>--profile</code> mode on physical mid-tier devices—never benchmark in debug mode.</li><li>Use <code>ListView.builder</code> with stable <code>ValueKey</code>s for all dynamic feeds.</li><li>Keep network/JSON parsing out of <code>build()</code> and offload heavy work to <code>Isolate.run</code>.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Minimal widget</strong>
+        <div><span class="pill">dart</span> <button type="button" class="copy-btn" data-copy-target="ex-flutter-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-flutter-0">class Hello extends StatelessWidget {
+  const Hello({super.key});
+  @override
+  Widget build(BuildContext context) =&gt; const Text(&quot;Hello&quot;);
+}</code></pre>
+      <p>Adding <code>const</code> constructors allows Flutter to skip rebuilding unchanged static subtrees across parent animations.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Virtualized ListView.builder with const items</strong>
+        <div><span class="pill">dart</span> <button type="button" class="copy-btn" data-copy-target="ex-flutter-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-flutter-1">ListView.builder(
+  itemCount: skills.length,
+  itemBuilder: (context, index) {
+    final skill = skills[index];
+    return ListTile(key: ValueKey(skill.id), title: Text(skill.name));
+  },
+);</code></pre>
+      <p>Maintains O(viewport) widget allocation even for thousands of entries.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Rebuild storms</summary><p>Rebuild only what must change — hoist state and use const widgets where possible.</p></details><details><summary>Plugin gaps</summary><p>Some native APIs need platform channels or community plugins — verify early.</p></details><details><summary>Instantiating controllers or Futures inside build()</summary><p>Any async call triggered inside <code>build()</code> re-fires on every animation or keyboard frame; initialize in <code>initState</code> or a state notifier.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A scrolling list drops frames. How do you distinguish expensive builds from expensive painting?</summary><p>Profile frame timing and rebuild behavior in a representative performance mode. Use lazy lists, stable identity, scoped state updates, and avoid expensive synchronous work on the UI isolate. Repaint boundaries and caching help particular bottlenecks, not every slow frame. Follow-up: what evidence would justify moving work to an isolate?</p></details><details><summary>How does Flutter’s rendering pipeline differ from React Native’s?</summary><p>Flutter draws with its engine; RN typically bridges to native UI widgets.</p></details><details><summary>StatelessWidget vs StatefulWidget — when use each?</summary><p>Local mutable state needs StatefulWidget (or an external state solution).</p></details><details><summary>Where have you used Flutter, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Flutter fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Everything is a widget”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>widget</dt><dd>Immutable UI description; composition is the primary pattern.</dd></div><div class="cheat-item"><dt>BuildContext</dt><dd>Handle to location in the element tree for theme/inherited lookups.</dd></div><div class="cheat-item"><dt>platform channel</dt><dd>Bridge to native iOS/Android code when plugins do not suffice.</dd></div><div class="cheat-item"><dt>const Widget</dt><dd>Skips subtree element diffing during parent rebuilds.</dd></div><div class="cheat-item"><dt>ListView.builder</dt><dd>Lazily builds only visible viewport items plus cache extent.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="dart.html">Dart</a> <span class="muted">related</span></li><li><a href="react-native.html">React Native</a> <span class="muted">related</span></li><li><a href="swift.html">Swift</a> <span class="muted">related</span></li><li><a href="kotlin.html">Kotlin</a> <span class="muted">related</span></li><li><a href="android.html">Android</a> <span class="muted">related</span></li><li><a href="ios.html">iOS</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://docs.flutter.dev/">Official documentation for Flutter ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="vite.html">Vite</a></span>
+        <span><a data-next-entry href="react-native.html">React Native</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

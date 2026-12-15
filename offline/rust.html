@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rust · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Rust</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#DEA584"><path d="M12 1.8a10.2 10.2 0 100 20.4 10.2 10.2 0 000-20.4zm0 1.5a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zm-5.4 2.2a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zm10.8 0a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zM5.1 9.8a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zm13.8 0a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zM6.6 15.3a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zm10.8 0a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zM12 17.5a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zm0-12.2c-3.1 0-5.6 2.5-5.6 5.6S8.9 16.5 12 16.5s5.6-2.5 5.6-5.6S15.1 5.3 12 5.3zm0 1.8c.6 0 1.1.2 1.5.5l-2.2 2.2A2 2 0 0110.5 9l2.2-2.2c.4.2.8.3 1.3.3zm-3.1 2.1A2 2 0 0111 8.4l-2.2 2.2a2 2 0 01-.9-1.4zm-.2 2.7c0-.4.1-.8.3-1.1l2.2 2.2a2 2 0 01-1.4-.9l-1.1-.2zm3.3 1.5a2 2 0 01-1.5-.6l2.2-2.2c.3.4.5.9.5 1.5a2 2 0 01-1.2 1.3zm2.1-1.7a2 2 0 01-.6 1.4l-2.2-2.2c.5-.2.9-.5 1.1-.9l1.7 1.7z"/></svg><h1>Rust</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill">rs</span><span class="pill">cargo</span><span class="pill">rustc</span></div>
+    
+    <div class="categories"><span>Languages</span></div>
+    <p class="lead">Systems language focused on memory safety without garbage collection.</p>
+    <p class="description">Rust enforces memory safety at compile time via ownership, borrowing, and lifetimes — no GC pauses, no data races in safe code. It excels at performance-critical services, CLI tools, Wasm, and systems work where C/C++ would otherwise be chosen.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Performance-critical backends, parsers, or infra where you need C-like speed with safety.</li><li>Shared libraries and Wasm modules that must be memory-safe without a runtime GC.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Rapid CRUD prototypes or teams new to ownership — the learning curve is steep early on.</li><li>Glue scripts or short-lived CRUD APIs where Go or TypeScript delivers far faster iteration.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Keep any <code>unsafe</code> block small, encapsulated, and paired with a written SAFETY invariant comment.</li><li>Never hold a blocking std::sync::Mutex across an async .await boundary.</li><li>Run <code>cargo clippy -- -D warnings</code> and <code>cargo test</code> in CI before releasing.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Ownership and borrow</strong>
+        <div><span class="pill">rust</span> <button type="button" class="copy-btn" data-copy-target="ex-rust-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-rust-0">fn len(s: &amp;String) -&gt; usize {
+    s.len()
+}
+
+fn main() {
+    let name = String::from(&quot;linear&quot;);
+    println!(&quot;{}&quot;, len(&amp;name));
+    // name still usable — borrowed, not moved
+}</code></pre>
+      <p>Accepting <code>&amp;str</code> instead of <code>&amp;String</code> in idiomatic Rust functions supports string slices without forcing a heap allocation.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Propagating structured errors with Result and ?</strong>
+        <div><span class="pill">rust</span> <button type="button" class="copy-btn" data-copy-target="ex-rust-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-rust-1">use std::fs;
+use std::io;
+
+fn read_port(path: &amp;str) -&gt; Result&lt;u16, io::Error&gt; {
+    let raw = fs::read_to_string(path)?;
+    raw.trim()
+        .parse::&lt;u16&gt;()
+        .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))
+}</code></pre>
+      <p>Explicit Result propagation keeps every fallible step visible without hidden exceptions.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Fighting the borrow checker</summary><p>Clone/<code>Rc</code>/<code>RefCell</code> can paper over design issues; rethink ownership first.</p></details><details><summary>Unsafe escape hatches</summary><p><code>unsafe</code> is powerful but must be minimized and carefully audited.</p></details><details><summary>Holding a std::sync::MutexGuard across an async .await</summary><p>Blocking mutexes held over await points deadlock Tokio worker threads; drop the guard before awaiting or use tokio::sync::Mutex.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>When should you use a borrowed reference, owned value, or Arc for shared state?</summary><p>Borrow when the owner outlives the use and ownership need not transfer. Move an owned value when responsibility transfers. Arc shares ownership across threads, but does not itself make mutation safe; interior mutation may need a Mutex or another synchronization strategy. Explain lifetimes as validity constraints rather than a way to extend storage. Follow-up: what happens when a lock is held across an await?</p></details><details><summary>Explain ownership, borrowing, and lifetimes at a high level.</summary><p>One owner; borrows are checked; lifetimes prove references never outlive data.</p></details><details><summary>What does Send/Sync mean for concurrency?</summary><p>Marker traits that encode thread-safety of transferring vs sharing values.</p></details><details><summary>Where have you used Rust, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Rust fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Ownership &amp; borrowing”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>ownership</dt><dd>Each value has one owner; drop runs when the owner goes away.</dd></div><div class="cheat-item"><dt>borrow</dt><dd>Shared (<code>&amp;T</code>) or exclusive (<code>&amp;mut T</code>) references checked at compile time.</dd></div><div class="cheat-item"><dt>Result/Option</dt><dd>Explicit error and absence handling instead of null/exceptions.</dd></div><div class="cheat-item"><dt>Arc&lt;RwLock&lt;T&gt;&gt;</dt><dd>Thread-safe shared ownership with multiple readers or one writer.</dd></div><div class="cheat-item"><dt>clippy</dt><dd>Official Rust linter catching subtle allocation, safety, and idiom issues.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="cpp.html">C++</a> <span class="muted">related</span></li><li><a href="go.html">Go</a> <span class="muted">related</span></li><li><a href="concurrency.html">Concurrency</a> <span class="muted">related</span></li><li><a href="system-design.html">System Design</a> <span class="muted">related</span></li><li><a href="c.html">C</a> <span class="muted">related</span></li><li><a href="wasm.html">WebAssembly (WASM)</a> <span class="muted">related</span></li><li><a href="zig.html">Zig</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://doc.rust-lang.org/book/">Official documentation for Rust ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="go.html">Go</a></span>
+        <span><a data-next-entry href="java.html">Java</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

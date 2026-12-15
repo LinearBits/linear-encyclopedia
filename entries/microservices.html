@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Microservices · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Microservices","termCode":"microservices","description":"Architecting a system as independently deployable services.","alternateName":["microservice","service oriented"],"url":"https://linearbits.com/learn/tech/microservices","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/concept.html">Concepts</a> <span aria-hidden="true">/</span> <span>Microservices</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#8B5CF6"><rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><rect x="14.5" y="14.5" width="6" height="6" rx="1"/><path fill="none" stroke="currentColor" stroke-width="1.3" d="M9.5 6.5h5M6.5 9.5v5M17.5 9.5v5M9.5 17.5h5"/></svg><h1>Microservices</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">microservice</span><span class="pill">service oriented</span></div>
+    <div class="entry-toolbar" data-entry-actions="microservices">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#microservices">Compare ⇄</a>
+        <a href="../graph.html#microservices">Ecosystem Graph</a>
+        <a href="../adr.html#microservices">Draft ADR</a>
+        <a href="../audit.html#microservices">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/concept.html">Concepts</a> <a href="../categories/backend.html">Backend</a> <a href="../categories/architecture.html">Architecture &amp; Systems</a></div>
+    <p class="lead">Architecting a system as independently deployable services.</p>
+    <p class="description">Microservices split a product into services owned by teams, with independent deploys and scaled data stores. The benefits (autonomy, scale) come with distributed-systems costs: networking, consistency, observability, and operational complexity.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Large products with clear domain boundaries and teams that need independent deploy cadence.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Large products with clear domain boundaries and teams that need independent deploy cadence.</li><li>When different parts of the system need different scaling or technology choices.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Small teams/products — a modular monolith is often faster and more reliable early on.</li><li>Early-stage teams under ~20 engineers where a well-structured modular monolith ships 3x faster with ACID joins.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Own data exclusively per service—never share mutable database tables across service deployables.</li><li>Require idempotency tokens on retried mutating RPCs and outbox-pattern events.</li><li>Version wire contracts backward-compatibly so rolling deployments never require lockstep releases.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Distributed monolith.</strong><p><strong>Root cause:</strong> Services that must deploy together and share a database lose the benefits.</p><p><strong>Immediate mitigation:</strong> Own data exclusively per service—never share mutable database tables across service deployables.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Chatty sync calls.</strong><p><strong>Root cause:</strong> Deep synchronous chains amplify latency and failure; design for async and bulkheads.</p><p><strong>Immediate mitigation:</strong> Require idempotency tokens on retried mutating RPCs and outbox-pattern events.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Saga compensation flow for cross-service checkout</strong>
+        <div><span class="pill">text</span> <button type="button" class="copy-btn" data-copy-target="ex-microservices-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-microservices-0">1. OrdersSvc: Create Order (PENDING) + Outbox(OrderCreated)
+2. InventorySvc: Reserve Stock -&gt; emit InventoryReserved (or InventoryFailed)
+3. BillingSvc: Charge Payment -&gt; emit PaymentCharged (or PaymentFailed -&gt; InventorySvc ReleaseReservation)
+4. OrdersSvc: Transition Order -&gt; CONFIRMED (or CANCELLED)</code></pre>
+      <p>Replaces brittle distributed 2PC locks with local ACID transactions and compensating actions.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Bulkhead isolation preventing one slow dependency starving all routes</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-microservices-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-microservices-1">const searchBulkhead = createSemaphore(16); // cap concurrent calls to slow search svc
+async function safeSearch(q: string) {
+  if (!searchBulkhead.tryAcquire()) return FALLBACK_RESULTS;
+  try { return await searchClient.query(q, { timeoutMs: 400 }); }
+  finally { searchBulkhead.release(); }
+}</code></pre>
+      <p>Caps failure blast radius so non-search endpoints stay 100% healthy during search degradation.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Distributed monolith</summary><p>Services that must deploy together and share a database lose the benefits.</p></details><details><summary>Chatty sync calls</summary><p>Deep synchronous chains amplify latency and failure; design for async and bulkheads.</p></details><details><summary>Sharing one database schema across multiple independently deployed services</summary><p>Shared tables break independent deployments; enforce schema-per-service ownership and communicate via versioned APIs or events.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Independent deployability</summary><p>If you cannot deploy alone, it is not really a microservice.</p></details><details><summary>Data ownership</summary><p>Each service owns its store; integrate via APIs/events.</p></details><details><summary>Operability</summary><p>Tracing, SLOs, and CI/CD are mandatory tax — budget for them.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>When would splitting a service make the system harder to operate?</summary><p>A split adds network failure modes, deployment coordination, distributed data ownership, and observability needs. Prefer a boundary with clear ownership and independent change requirements; a modular monolith may be simpler when those conditions are absent. Follow-up: how would you preserve an invariant that previously fit inside one database transaction?</p></details><details><summary>When would you choose a monolith instead?</summary><p>Early product, unclear boundaries, small team — optimize for speed of change.</p></details><details><summary>How do you handle transactions across services?</summary><p>Sagas, outbox, idempotency — avoid 2PC when possible.</p></details><details><summary>Where have you used Microservices, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Microservices fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Independent deployability”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Bounded context</dt><dd>Domain boundary that owns its model and data.</dd></div><div class="cheat-item"><dt>Saga</dt><dd>Sequence of local transactions with compensations for failures.</dd></div><div class="cheat-item"><dt>Bulkhead</dt><dd>Isolate failure so one dependency cannot take down everything.</dd></div><div class="cheat-item"><dt>Modular Monolith</dt><dd>Single deployable with strict in-process module boundaries—best starting topology.</dd></div><div class="cheat-item"><dt>Strangler Fig</dt><dd>Incrementally extracts new services at the edge without risky big-bang rewrites.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="kafka.html">Kafka</a> <span class="muted">pairs with</span></li><li><a href="kubernetes.html">Kubernetes</a> <span class="muted">pairs with</span></li><li><a href="grpc.html">gRPC</a> <span class="muted">pairs with</span></li><li><a href="observability.html">Observability</a> <span class="muted">related</span></li><li><a href="system-design.html">System Design</a> <span class="muted">related</span></li><li><a href="event-driven.html">Event-Driven Architecture</a> <span class="muted">pairs with</span></li><li><a href="temporal.html">Temporal &amp; Durable Execution</a> <span class="muted">pairs with</span></li><li><a href="distributed-systems.html">Distributed Systems</a> <span class="muted">related</span></li></ul><h3>Referenced by</h3><ul><li><a href="csharp.html">C#</a> <span class="muted">(related → Microservices)</span></li><li><a href="elixir.html">Elixir</a> <span class="muted">(related → Microservices)</span></li><li><a href="spring.html">Spring</a> <span class="muted">(related → Microservices)</span></li><li><a href="nestjs.html">NestJS</a> <span class="muted">(related → Microservices)</span></li><li><a href="kafka.html">Kafka</a> <span class="muted">(related → Microservices)</span></li><li><a href="grpc.html">gRPC</a> <span class="muted">(pairs with → Microservices)</span></li><li><a href="system-design.html">System Design</a> <span class="muted">(related → Microservices)</span></li><li><a href="auth-oauth.html">Auth &amp; OAuth</a> <span class="muted">(related → Microservices)</span></li><li><a href="observability.html">Observability</a> <span class="muted">(related → Microservices)</span></li><li><a href="rabbitmq.html">RabbitMQ</a> <span class="muted">(pairs with → Microservices)</span></li><li><a href="event-driven.html">Event-Driven Architecture</a> <span class="muted">(related → Microservices)</span></li><li><a href="distributed-systems.html">Distributed Systems</a> <span class="muted">(related → Microservices)</span></li><li><a href="temporal.html">Temporal &amp; Durable Execution</a> <span class="muted">(pairs with → Microservices)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        
+        <a class="pill" href="../roadmaps.html#backend-distributed-systems">Roadmap: Backend &amp; Distributed Systems Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="microservices" placeholder="Record architecture notes, production gotchas, or links for Microservices (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://microservices.io/">Official documentation for Microservices ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="observability.html">Observability</a></span>
+        <span><a data-next-entry href="big-o.html">Big-O</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/microservices">Open Microservices in Learn</a></p></main>
+</body>
+</html>

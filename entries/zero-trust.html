@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Zero-Trust Security · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Zero-Trust Security","termCode":"zero-trust","description":"Security model verifying identity, context, and least-privilege authorization on every request regardless of network perimeter.","alternateName":["mtls","owasp","rbac","least privilege","Zero Trust Architecture","BeyondCorp","mTLS & Least Privilege"],"url":"https://linearbits.com/learn/tech/zero-trust","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/security.html">Security &amp; Identity</a> <span aria-hidden="true">/</span> <span>Zero-Trust Security</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0D9488"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 2.8 19.5 6v6c0 4.5-3.2 7.8-7.5 9.2C7.7 19.8 4.5 16.5 4.5 12V6z"/><rect x="9" y="10.8" width="6" height="4.8" rx="1"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M10.2 10.8V9.2a1.8 1.8 0 013.6 0v1.6"/></svg><h1>Zero-Trust Security</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">mtls</span><span class="pill">owasp</span><span class="pill">rbac</span><span class="pill">least privilege</span><span class="pill">Zero Trust Architecture</span><span class="pill">BeyondCorp</span></div>
+    <div class="entry-toolbar" data-entry-actions="zero-trust">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#zero-trust">Compare ⇄</a>
+        <a href="../graph.html#zero-trust">Ecosystem Graph</a>
+        <a href="../adr.html#zero-trust">Draft ADR</a>
+        <a href="../audit.html#zero-trust">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/security.html">Security &amp; Identity</a> <a href="../categories/architecture.html">Architecture &amp; Systems</a> <a href="../categories/cloud.html">Cloud</a></div>
+    <p class="lead">Security model verifying identity, context, and least-privilege authorization on every request regardless of network perimeter.</p>
+    <p class="description">Zero-Trust (&quot;never trust, always verify&quot;) replaces flat internal network trust with mutual TLS (mTLS) service identities, fine-grained RBAC/ABAC, row-level tenant isolation, secret rotation, and OWASP defense-in-depth.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>tens-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Securing multi-tenant SaaS platforms, service-to-service communication, and cloud IAM policies</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Securing multi-tenant SaaS platforms, service-to-service communication, and cloud IAM policies</li><li>A distributed workforce needs per-request identity checks and narrowly scoped access to internal services.</li><li>Protecting internal microservices, admin consoles, databases, and cloud workloads under the assumption that no network segment is inherently trusted.</li><li>Combining cryptographic workload identity (mTLS/SPIFFE), short-lived credentials, continuous device/user context evaluation, and per-request authorization.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Assuming requests originating inside a VPC or Kubernetes cluster are inherently authorized</li><li>Relying solely on VPN perimeter firewalls (&quot;inside the VPC is trusted&quot;) with flat East-West access and static long-lived secrets.</li><li>Layering mTLS transport identity without still enforcing user/tenant authorization inside each API handler.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Eliminate implicit IP-trust zones by requiring mTLS or cryptographically signed workload identities on East-West RPCs.</li><li>Replace static secrets with OIDC workload federation and short-lived dynamic database credentials.</li><li>Enforce default-deny NetworkPolicies/security groups and verify every request still authorizes user/tenant claims.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Broken Object Level Authorization (BOLA / IDOR).</strong><p><strong>Root cause:</strong> Always scope database queries by the authenticated owner/tenant ID alongside the resource UUID.</p><p><strong>Immediate mitigation:</strong> Eliminate implicit IP-trust zones by requiring mTLS or cryptographically signed workload identities on East-West RPCs.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Overlooking lateral movement risks.</strong><p><strong>Root cause:</strong> Without proper network segmentation and access controls, attackers can move laterally within the network. Use micro-segmentation and strict access policies.</p><p><strong>Immediate mitigation:</strong> Replace static secrets with OIDC workload federation and short-lived dynamic database credentials.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Default-deny Kubernetes NetworkPolicy permitting only explicit caller</strong>
+        <div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-zero-trust-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-zero-trust-0">apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: billing-deny-except-api
+  namespace: billing
+spec:
+  podSelector:
+    matchLabels:
+      app: billing-svc
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: api
+          podSelector:
+            matchLabels:
+              app: api-gateway
+      ports:
+        - protocol: TCP
+          port: 8443</code></pre>
+      <p>Blocking all unapproved East-West ingress/egress contains compromise even inside the same cluster.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Go mTLS client-certificate SPIFFE/SAN verification middleware</strong>
+        <div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-zero-trust-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-zero-trust-1">func RequirePeerSPIFFE(allowedURI string, next http.Handler) http.Handler {
+    return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+        if r.TLS == nil || len(r.TLS.VerifiedChains) == 0 {
+            http.Error(w, &quot;mTLS required&quot;, http.StatusUnauthorized)
+            return
+        }
+        leaf := r.TLS.VerifiedChains[0][0]
+        for _, uri := range leaf.URIs {
+            if uri.String() == allowedURI {
+                next.ServeHTTP(w, r)
+                return
+            }
+        }
+        http.Error(w, &quot;forbidden workload identity&quot;, http.StatusForbidden)
+    })
+}</code></pre>
+      <p>Checking verified TLS peer SAN URIs prevents any unrelated workload with a cluster-signed cert from calling sensitive endpoints.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Broken Object Level Authorization (BOLA / IDOR)</summary><p>Always scope database queries by the authenticated owner/tenant ID alongside the resource UUID.</p></details><details><summary>Overlooking lateral movement risks</summary><p>Without proper network segmentation and access controls, attackers can move laterally within the network. Use micro-segmentation and strict access policies.</p></details><details><summary>Network-level allowlisting confused with authorization</summary><p>Checking <code>if req.Header.Get(&quot;X-Internal&quot;) == &quot;true&quot;</code> or trusting internal subnet IPs lets one compromised pod impersonate any user. Fix: Require cryptographically verified service identity (mTLS / OIDC workload JWT) PLUS explicit per-request tenant/RBAC checks.</p></details><details><summary>Long-lived static API keys shared across staging and production</summary><p>A leaked static credential remains exploitable for months and blurs audit attribution. Fix: Issue short-lived workload tokens (OIDC federation, Vault dynamic DB creds) scoped strictly per service and environment.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Implement least-privilege access</summary><p>Ensure users and services have only the permissions necessary to perform their tasks.</p></details><details><summary>Use strong authentication methods</summary><p>Employ multi-factor authentication (MFA) and mTLS to verify identities robustly.</p></details><details><summary>Continuously monitor and audit</summary><p>Regularly review access logs and audit trails to detect and respond to unauthorized access attempts.</p></details><details><summary>Every hop verifies both caller service identity and end-user claims</summary><p>Confirm backend services do not blindly trust spoofable <code>X-User-Id</code> headers without gateway mTLS or signed assertion verification.</p></details><details><summary>Default-deny egress and network policies restrict lateral movement</summary><p>Verify namespaces/VPCs restrict Pod-to-Pod and egress traffic to explicit required destinations only.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>What changes when network location is no longer considered sufficient evidence of trust?</summary><p>Authenticate workloads and users, authorize each relevant resource access with least privilege, and evaluate context and credential lifetime. Segment access and collect useful audit evidence. Being on a private network does not replace identity or authorization checks. Follow-up: how would you contain a compromised service identity?</p></details><details><summary>How do you prevent Broken Object Level Authorization (IDOR) and lateral movement in a multi-tenant cloud app?</summary><p>Enforce owner/tenant predicates at the repository/RLS layer, use workload IAM roles, and authenticate east-west traffic with mTLS.</p></details><details><summary>How does Zero-Trust Security differ from traditional perimeter-based security models?</summary><p>Highlight the shift from trusting internal networks to verifying every request based on identity and context.</p></details><details><summary>Where have you used Zero-Trust Security, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Zero-Trust Security fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Implement least-privilege access”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>mTLS</dt><dd>Mutual TLS where both client and server present cryptographic X.509 identity certificates</dd></div><div class="cheat-item"><dt>BOLA / IDOR</dt><dd>OWASP API #1 risk: accessing another user’s record by guessing or swapping an ID</dd></div><div class="cheat-item"><dt>Core Tenet</dt><dd>Never trust network location; authenticate &amp; authorize every request</dd></div><div class="cheat-item"><dt>Service Identity</dt><dd>mTLS (SPIFFE/mesh) + OIDC workload identity instead of static keys</dd></div><div class="cheat-item"><dt>Credentials</dt><dd>Short-lived dynamic secrets + automated rotation, zero shared roots</dd></div><div class="cheat-item"><dt>Blast Radius</dt><dd>Default-deny Kubernetes NetworkPolicies / VPC Security Groups</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="auth-oauth.html">Auth &amp; OAuth</a> <span class="muted">pairs with</span></li><li><a href="jwt.html">JSON Web Tokens (JWT)</a> <span class="muted">pairs with</span></li><li><a href="tls-pki.html">TLS &amp; PKI</a> <span class="muted">pairs with</span></li><li><a href="secrets-management.html">Secrets Management &amp; KMS</a> <span class="muted">pairs with</span></li><li><a href="web-security.html">Web &amp; API Security (OWASP)</a> <span class="muted">pairs with</span></li><li><a href="open-policy-agent.html">Open Policy Agent (OPA)</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="auth-oauth.html">Auth &amp; OAuth</a> <span class="muted">(pairs with → Zero-Trust Security)</span></li><li><a href="jwt.html">JSON Web Tokens (JWT)</a> <span class="muted">(related → Zero-Trust Security)</span></li><li><a href="tls-pki.html">TLS &amp; PKI</a> <span class="muted">(pairs with → Zero-Trust Security)</span></li><li><a href="web-security.html">Web &amp; API Security (OWASP)</a> <span class="muted">(pairs with → Zero-Trust Security)</span></li><li><a href="secrets-management.html">Secrets Management &amp; KMS</a> <span class="muted">(pairs with → Zero-Trust Security)</span></li><li><a href="envoy.html">Envoy Proxy</a> <span class="muted">(pairs with → Zero-Trust Security)</span></li><li><a href="open-policy-agent.html">Open Policy Agent (OPA)</a> <span class="muted">(pairs with → Zero-Trust Security)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        <a class="pill" href="../stacks.html#zero-trust-cloud-mesh">Stack: Zero-Trust Cloud-Native Service Mesh &amp; GitOps Platform</a>
+        <a class="pill" href="../roadmaps.html#security-platform-identity">Roadmap: Security &amp; Platform Identity Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="zero-trust" placeholder="Record architecture notes, production gotchas, or links for Zero-Trust Security (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://owasp.org/www-project-api-security/">Official documentation for Zero-Trust Security ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="distributed-systems.html">Distributed Systems</a></span>
+        <span><a data-next-entry href="c.html">C</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/zero-trust">Open Zero-Trust Security in Learn</a></p></main>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Expo · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Expo","termCode":"expo","description":"Production React Native framework providing file-based universal routing, Continuous Native Generation, and over-the-air JS bundle updates.","alternateName":["expo router","eas build","eas update","continuous native generation"],"url":"https://linearbits.com/learn/tech/expo","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/mobile.html">Mobile</a> <span aria-hidden="true">/</span> <span>Expo</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#4630EB"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M3.4 18.4 10.9 5.4a1.3 1.3 0 012.2 0l7.5 13M7.8 18.4l4.2-7.2 4.2 7.2"/></svg><h1>Expo</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">expo router</span><span class="pill">eas build</span><span class="pill">eas update</span><span class="pill">continuous native generation</span></div>
+    <div class="entry-toolbar" data-entry-actions="expo">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#expo">Compare ⇄</a>
+        <a href="../graph.html#expo">Ecosystem Graph</a>
+        <a href="../adr.html#expo">Draft ADR</a>
+        <a href="../audit.html#expo">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/mobile.html">Mobile</a> <a href="../categories/frontend.html">Frontend</a></div>
+    <p class="lead">Production React Native framework providing file-based universal routing, Continuous Native Generation, and over-the-air JS bundle updates.</p>
+    <p class="description">Expo is the React team’s recommended production framework for React Native across iOS, Android, and Web. Modern Expo eliminates old “ejecting” tradeoffs via Continuous Native Generation (<code>expo prebuild</code> + Config Plugins), modular Swift/Kotlin Expo Modules API, file-based <code>expo-router</code> deep linking, cloud/CI native compilation (<code>EAS Build</code>), and runtime-fingerprint-guarded OTA hotfixes (<code>EAS Update</code>).</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Greenfield and scaled cross-platform iOS + Android apps sharing TypeScript UI, navigation, and business logic.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Greenfield and scaled cross-platform iOS + Android apps sharing TypeScript UI, navigation, and business logic.</li><li>Shipping critical JavaScript/UI bugfixes in minutes via EAS Update without waiting days for App Store review—guarded by native runtimeVersion fingerprints.</li><li>Teams wanting declarative <code>app.config.ts</code> plugins for push notifications, passkeys, biometrics, and local SQLite without hand-maintaining fragile Xcode <code>.pbxproj</code> diffs.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>3D AAA mobile games, ARKit/Metal shader engines, or low-latency audio DSP apps requiring pure Swift/Kotlin/C++ loops.</li><li>Tiny OS-specific companion widgets or Watch/Auto extensions with near-zero cross-platform UI overlap.</li><li>Pushing feature/store-policy changes via OTA updates that violate Apple App Store Guideline 3.3.2 or mismatch native binary symbols.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Enable Hermes engine, configure <code>runtimeVersion: { policy: &quot;fingerprint&quot; }</code>, and test production release builds on real low-end Android devices.</li><li>Store auth credentials exclusively in <code>expo-secure-store</code> and verify Universal Links / App Links association files.</li><li>Upload source maps + Hermes debug symbols to crash reporting on every native build and staged EAS Update rollout.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Publishing an OTA EAS Update after adding a new native module without bumping runtimeVersion.</strong><p><strong>Root cause:</strong> JS bundles calling a native Swift/Kotlin symbol missing from older installed App Store binaries crash immediately on launch; use <code>runtimeVersion: { policy: &quot;fingerprint&quot; }</code>.</p><p><strong>Immediate mitigation:</strong> Enable Hermes engine, configure <code>runtimeVersion: { policy: &quot;fingerprint&quot; }</code>, and test production release builds on real low-end Android devices.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Hand-editing generated ios/ and android/ folders while also running expo prebuild --clean.</strong><p><strong>Root cause:</strong> Continuous Native Generation regenerates native directories from Config Plugins; move native Info.plist/Gradle customizations into versioned Config Plugins.</p><p><strong>Immediate mitigation:</strong> Store auth credentials exclusively in <code>expo-secure-store</code> and verify Universal Links / App Links association files.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Fingerprint-guarded app.config.ts preventing incompatible OTA crashes</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-expo-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-expo-0">import { ExpoConfig } from &#39;expo/config&#39;;
+
+const config: ExpoConfig = {
+  name: &#39;LinearBits&#39;,
+  slug: &#39;linearbits&#39;,
+  scheme: &#39;linearbits&#39;,
+  runtimeVersion: { policy: &#39;fingerprint&#39; },
+  updates: { url: &#39;https://u.expo.dev/00000000-0000-0000-0000-000000000000&#39;, checkAutomatically: &#39;ON_LOAD&#39; },
+  plugins: [&#39;expo-router&#39;, &#39;expo-secure-store&#39;, &#39;expo-sqlite&#39;],
+};
+export default config;</code></pre>
+      <p>Binds OTA update compatibility automatically to a cryptographic hash of all native dependencies and plugins.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Hardware-backed token persistence using expo-secure-store</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-expo-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-expo-1">import * as SecureStore from &#39;expo-secure-store&#39;;
+
+export async function saveSessionToken(token: string) {
+  await SecureStore.setItemAsync(&#39;lb_session_v1&#39;, token, {
+    keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
+  });
+}</code></pre>
+      <p>Prevents encrypted Keychain tokens from migrating onto new devices via unencrypted cloud backups.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Publishing an OTA EAS Update after adding a new native module without bumping runtimeVersion</summary><p>JS bundles calling a native Swift/Kotlin symbol missing from older installed App Store binaries crash immediately on launch; use <code>runtimeVersion: { policy: &quot;fingerprint&quot; }</code>.</p></details><details><summary>Hand-editing generated ios/ and android/ folders while also running expo prebuild --clean</summary><p>Continuous Native Generation regenerates native directories from Config Plugins; move native Info.plist/Gradle customizations into versioned Config Plugins.</p></details><details><summary>Storing OAuth refresh tokens in unencrypted AsyncStorage instead of expo-secure-store</summary><p>Plain AsyncStorage persists unencrypted SQLite/plist files readable on rooted backups; store tokens in Keychain / Android Keystore via <code>expo-secure-store</code>.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Fingerprint runtimeVersion policy</summary><p>Verify native dependency changes automatically isolate OTA channels from older binary releases.</p></details><details><summary>Hermes bytecode + bundle size audit</summary><p>Keep Hermes enabled and inspect <code>npx expo-atlas</code> bundle treemaps so heavy Node/web polyfills stay out.</p></details><details><summary>SecureStore over AsyncStorage for credentials</summary><p>Enforce iOS Keychain / Android Keystore storage for all bearer/refresh tokens and encryption keys.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>An engineer adds <code>expo-camera</code> in a PR and triggers <code>eas update --branch production</code> to ship a quick UI tweak—causing immediate launch crashes for existing App Store users. Why?</summary><p>OTA updates (<code>EAS Update</code>) replace only the JavaScript bundle and assets, not compiled Swift/Kotlin native binaries already installed on user devices. When the new JS bundle imports native <code>ExpoCamera</code> symbols absent from the older native binary, Hermes throws on startup. Configure <code>runtimeVersion: { policy: &quot;fingerprint&quot; }</code> so OTA updates only target matching native builds. Follow-up: why must auth tokens live in <code>expo-secure-store</code> instead of <code>AsyncStorage</code>?</p></details><details><summary>How did Continuous Native Generation (CNG) and Config Plugins eliminate the historic “Expo vs Bare React Native” ceiling?</summary><p>Instead of locking apps inside a fixed Expo Go sandbox or permanently ejecting into brittle Xcode/Gradle maintenance, CNG treats ios/ and android/ as deterministic build artifacts generated from app.config.ts plugins and custom Swift/Kotlin Expo Modules.</p></details><details><summary>Design a safe release &amp; OTA hotfix pipeline for a React Native + Expo app with 500k active devices.</summary><p>Compute native build fingerprints (<code>@expo/fingerprint</code>) as runtimeVersion so OTA bundles target only ABI-compatible native builds, stage rollouts at 5% -&gt; 25% -&gt; 100%, monitor Crashlytics/Sentry crash-free sessions, and keep instant OTA rollback ready.</p></details><details><summary>Where have you used Expo, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Expo fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Fingerprint runtimeVersion policy”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>CNG &amp; Config Plugins</dt><dd>Generates ios/ and android/ native projects deterministically from declarative TypeScript config.</dd></div><div class="cheat-item"><dt>Runtime Fingerprint</dt><dd>Hashes native dependencies + config so EAS Update never ships incompatible JS to old binaries.</dd></div><div class="cheat-item"><dt>Development Builds</dt><dd>Custom team-built debug client containing your exact native SDKs (replacing generic Expo Go).</dd></div><div class="cheat-item"><dt>Expo Router</dt><dd>File-system navigation giving automatic universal links (iOS) and App Links (Android) across screens.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="react-native.html">React Native</a> <span class="muted">depends on</span></li><li><a href="typescript.html">TypeScript</a> <span class="muted">pairs with</span></li><li><a href="flutter.html">Flutter</a> <span class="muted">alternative</span></li><li><a href="ios.html">iOS</a> <span class="muted">related</span></li><li><a href="android.html">Android</a> <span class="muted">related</span></li></ul><h3>Referenced by</h3><ul><li><a href="react-native.html">React Native</a> <span class="muted">(pairs with → Expo)</span></li><li><a href="crdts.html">CRDTs &amp; Local-First Sync</a> <span class="muted">(pairs with → Expo)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        <a class="pill" href="../stacks.html#mobile-first-offline-sync">Stack: Mobile-First Local-First Offline Sync Architecture</a>
+        <a class="pill" href="../roadmaps.html#frontend-web-platform">Roadmap: Frontend &amp; Web Platform Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="expo" placeholder="Record architecture notes, production gotchas, or links for Expo (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://docs.expo.dev/">Official documentation for Expo ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="k6.html">Grafana k6</a></span>
+        <span><a data-next-entry href="parquet.html">Apache Parquet</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/expo">Open Expo in Learn</a></p></main>
+</body>
+</html>

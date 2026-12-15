@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Web Performance &amp; Core Web Vitals · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Web Performance &amp; Core Web Vitals</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#16A34A"><circle cx="12" cy="13" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="39 14" stroke-dashoffset="7"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m12 13 4.5-4.5"/><circle cx="12" cy="13" r="1.8"/></svg><h1>Web Performance &amp; Core Web Vitals</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill">Lexicon: Web Performance</span><span class="pill">core web vitals</span><span class="pill">cwv</span><span class="pill">lcp</span><span class="pill">inp</span><span class="pill">cls</span></div>
+    
+    <div class="categories"><span>Frontend &amp; Mobile</span></div>
+    <p class="lead">Engineering fast loading, responsive interaction, and visual stability in browsers measured by LCP, INP, and CLS.</p>
+    <p class="description">Web performance governs how quickly users see primary content (Largest Contentful Paint ≤ 2.5s), how fast the UI responds to input (Interaction to Next Paint ≤ 200ms), and whether layouts jump during load (Cumulative Layout Shift ≤ 0.1). Optimizing CWV requires eliminating render-blocking assets, splitting JS bundles, prioritizing hero media, and breaking up long main-thread tasks.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Optimizing landing pages, SPAs, and interactive editors for SEO rankings, retention, and mobile users.</li><li>Diagnosing slow cold loads, janky typing/scrolling, or layout shifts using field RUM telemetry and Lighthouse.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Micro-optimizing off-screen code while shipping multi-megabyte unsplit JavaScript bundles on initial load.</li><li>Measuring only synthetic fast-desktop Lighthouse scores while ignoring real-user p75 mobile field data.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Enforce initial JS/CSS gzip bundle budgets and route-level code splitting in CI.</li><li>Ensure above-the-fold LCP media never uses loading=&quot;lazy&quot; and sets explicit width/height attributes.</li><li>Track field p75 LCP, INP, and CLS alongside backend TTFB rather than relying solely on local DevTools.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Reserve dimensions &amp; prioritize LCP hero image</strong>
+        <div><span class="pill">html</span> <button type="button" class="copy-btn" data-copy-target="ex-web-performance-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-web-performance-0">&lt;img
+  src=&quot;/assets/hero.w1200.avif&quot;
+  srcset=&quot;/assets/hero.w800.avif 800w, /assets/hero.w1200.avif 1200w&quot;
+  sizes=&quot;(max-width: 768px) 100vw, 960px&quot;
+  width=&quot;1200&quot; height=&quot;675&quot;
+  fetchpriority=&quot;high&quot;
+  decoding=&quot;async&quot;
+  alt=&quot;Memory room architectural plate&quot; /&gt;</code></pre>
+      <p>Locks aspect ratio to prevent CLS=0 and tells the preload scanner to fetch immediately.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Keep animations GPU-composited without layout thrashing</strong>
+        <div><span class="pill">css</span> <button type="button" class="copy-btn" data-copy-target="ex-web-performance-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-web-performance-1">.card {
+  transition: transform 160ms ease, opacity 160ms ease;
+  content-visibility: auto;
+  contain-intrinsic-size: 0 240px;
+}</code></pre>
+      <p>Skips off-screen layout/paint work while reserving scroll height and animating compositor properties only.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Lazy-loading the LCP hero image</summary><p>Putting loading=&quot;lazy&quot; on above-the-fold hero images delays discovery; preload them or set fetchpriority=&quot;high&quot;.</p></details><details><summary>Missing image/slot dimensions causing CLS</summary><p>Images or async banners without width/height or aspect-ratio push content down after hydration.</p></details><details><summary>Long synchronous JS tasks hurting INP</summary><p>Tasks over 50ms block paint frames after user clicks; defer non-critical work and keep event handlers lean.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A React landing page scores well on Lighthouse desktop, yet real mobile users report sluggish button clicks and layout jumps. Which metrics capture that and how do you fix them?</summary><p>Synthetic desktop tests miss real-device INP and CLS. Inspect field p75 RUM data: break up main-thread tasks &gt;50ms and split heavy hydration bundles for INP, reserve explicit width/height and font fallbacks for CLS, and prioritize hero media with fetchpriority=&quot;high&quot; for LCP. Follow-up: why can loading=&quot;lazy&quot; on a hero image worsen LCP?</p></details><details><summary>Explain LCP, INP, and CLS—what causes each to degrade and how do you fix them?</summary><p>LCP: slow TTFB, render-blocking CSS/JS, late hero resource discovery (fix via SSR/CDN, inline critical CSS, fetchpriority=&quot;high&quot;). INP: &gt;50ms main-thread blocks during handlers (code-split, yield, avoid heavy re-renders). CLS: unsized media/fonts/late banners (reserve aspect-ratio/min-height, font-display: swap).</p></details><details><summary>Why is INP replacing FID, and how does hydration affect interactivity?</summary><p>FID only measured first input delay; INP measures the worst-case p98 latency across ALL interactions (input delay + processing + presentation). Large hydration work blocks main thread immediately after paint.</p></details><details><summary>Where have you used Web Performance &amp; Core Web Vitals, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Web Performance &amp; Core Web Vitals fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Field p75 over synthetic”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>LCP (≤ 2.5s)</dt><dd>Time until largest above-the-fold image or text block paints.</dd></div><div class="cheat-item"><dt>INP (≤ 200ms)</dt><dd>Responsiveness from user interaction until the next visual frame paints.</dd></div><div class="cheat-item"><dt>CLS (≤ 0.1)</dt><dd>Sum of unexpected layout shifts during page lifetime.</dd></div><div class="cheat-item"><dt>fetchpriority=&quot;high&quot;</dt><dd>Browser hint elevating critical hero image ahead of secondary scripts.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="react.html">React</a> <span class="muted">related</span></li><li><a href="nextjs.html">Next.js</a> <span class="muted">related</span></li><li><a href="vite.html">Vite</a> <span class="muted">related</span></li><li><a href="http-networking.html">HTTP, DNS &amp; TCP/IP</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://web.dev/articles/vitals">Official documentation for Web Performance &amp; Core Web Vitals ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="tanstack-query.html">TanStack Query</a></span>
+        <span><a data-next-entry href="valkey.html">Valkey</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

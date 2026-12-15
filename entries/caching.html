@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Caching · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Caching","termCode":"caching","description":"Storing reusable results closer to the consumer to cut latency and load.","alternateName":["cache"],"url":"https://linearbits.com/learn/tech/caching","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/concept.html">Concepts</a> <span aria-hidden="true">/</span> <span>Caching</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#14B8A6"><path d="M4.5 8.5h15v9.5h-15zm2 2.2h4v5H6.5zm5.5 0H17v2.5h-5zm0 3.5H15V16h-3z"/><path d="M8 5.5h8l1.5 3H6.5z"/></svg><h1>Caching</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">cache</span></div>
+    <div class="entry-toolbar" data-entry-actions="caching">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#caching">Compare ⇄</a>
+        <a href="../graph.html#caching">Ecosystem Graph</a>
+        <a href="../adr.html#caching">Draft ADR</a>
+        <a href="../audit.html#caching">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/concept.html">Concepts</a> <a href="../categories/backend.html">Backend</a> <a href="../categories/architecture.html">Architecture &amp; Systems</a></div>
+    <p class="lead">Storing reusable results closer to the consumer to cut latency and load.</p>
+    <p class="description">Caching trades freshness for speed by keeping hot data in memory (or at the edge). Correct caches need clear keys, TTLs/invalidation, and strategies for stampedes and consistency with the source of truth.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>foundational</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Read-heavy paths with expensive computes or database queries and tolerable staleness.</p></section>
+    <section id="course-lessons" class="entry-section"><h2>Learn it in a course</h2><div class="course-grid"><a class="course-card" href="https://linearbits.com/learn/studio?item=design-constant-time-state"><strong>Designing an O(1) LRU cache ↗</strong><span>Design</span></a><a class="course-card" href="https://linearbits.com/learn/studio?item=design-cache-invalidation"><strong>Caching reads and invalidating on writes ↗</strong><span>Design</span></a></div></section>
+    <section id="course-bridges" class="entry-section"><h2>Interactive LinearBits courses</h2><div class="course-grid"><a class="course-card" href="https://linearbits.com/learn/map/design"><strong>Design ↗</strong><span>Build an O(1) LRU cache from a hash map and a recency list, then keep a cache in front of a database correct: cache-aside reads, a delete after each committed write, TTLs, and single-flight loads for hot keys.</span></a></div></section>
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Read-heavy paths with expensive computes or database queries and tolerable staleness.</li><li>CDN/edge caching of static or semi-static responses.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Every write must be immediately visible everywhere and cache invalidation would be harder than the win.</li><li>Unbounded personalized responses cached in shared CDN layers without tenant/auth key separation.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Add random jitter to TTL expirations and singleflight request coalescing to prevent cache stampedes.</li><li>Define explicit invalidation or write-through ownership before caching mutable domain records.</li><li>Bound cache memory with an eviction policy (LRU/LFU) and monitor hit-ratio and eviction rate.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Cache stampede.</strong><p><strong>Root cause:</strong> Many clients miss at once and crush the origin — use locking/singleflight/soft TTL.</p><p><strong>Immediate mitigation:</strong> Add random jitter to TTL expirations and singleflight request coalescing to prevent cache stampedes.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Stale or wrong keys.</strong><p><strong>Root cause:</strong> Incomplete invalidation serves ghosts; key design must include version dimensions.</p><p><strong>Immediate mitigation:</strong> Define explicit invalidation or write-through ownership before caching mutable domain records.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Singleflight + jittered TTL cache-aside (Go)</strong>
+        <div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-caching-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-caching-0">val, err, _ := sfGroup.Do(key, func() (any, error) {
+  if cached, ok := cache.Get(key); ok { return cached, nil }
+  fresh, err := db.LoadProfile(ctx, key)
+  if err != nil { return nil, err }
+  ttl := 5*time.Minute + time.Duration(rand.IntN(45))*time.Second // jitter
+  cache.Set(key, fresh, ttl)
+  return fresh, nil
+})</code></pre>
+      <p>Coalesces thundering-herd misses into 1 DB read and spreads expiration spikes with jitter.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Version-keyed invalidation avoiding DEL races</strong>
+        <div><span class="pill">text</span> <button type="button" class="copy-btn" data-copy-target="ex-caching-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-caching-1">Cache key: &quot;catalog:v&quot; + catalogVersion + &quot;:&quot; + locale
+On publish: increment catalogVersion atomically in Postgres/Redis
+Result: old entries expire naturally while readers see consistent new snapshots immediately</code></pre>
+      <p>Eliminates race windows between multi-key deletes and concurrent cache fills.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Cache stampede</summary><p>Many clients miss at once and crush the origin — use locking/singleflight/soft TTL.</p></details><details><summary>Stale or wrong keys</summary><p>Incomplete invalidation serves ghosts; key design must include version dimensions.</p></details><details><summary>Stale write race (slow reader repopulates old value after invalidation)</summary><p>Set short TTL safety bounds, use versioned keys (<code>user:v42:profile</code>), or coalesce origin reads with singleflight.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Key design</summary><p>Include tenant, version, and relevant dimensions; avoid huge keys.</p></details><details><summary>Consistency</summary><p>Know your staleness budget and invalidation path.</p></details><details><summary>Layers</summary><p>Browser, CDN, app memory, Redis, DB buffer pool — each has a role.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>How do you decide whether stale data is acceptable?</summary><p>Start with the data’s correctness and freshness requirements. Define the source of truth, cache key, invalidation or expiration policy, and behavior during failures. Prices, permissions, and public reference data may need different policies. Measure hit rate and backend pressure. Follow-up: what prevents a cache stampede when a popular key expires?</p></details><details><summary>Cache-aside vs write-through vs write-behind?</summary><p>Aside is common; through keeps cache warm on write; behind batches writes asynchronously.</p></details><details><summary>How do you invalidate after a write?</summary><p>Delete or update keys; version namespaces; short TTL as safety net.</p></details><details><summary>Where have you used Caching, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Caching fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Key design”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>TTL</dt><dd>Time-to-live before an entry expires.</dd></div><div class="cheat-item"><dt>Cache-aside</dt><dd>App reads cache; on miss loads DB and populates cache.</dd></div><div class="cheat-item"><dt>Hit ratio</dt><dd>Fraction of reads served from cache — key efficiency metric.</dd></div><div class="cheat-item"><dt>Singleflight</dt><dd>Deduplicates simultaneous cache misses for the same key into 1 DB query.</dd></div><div class="cheat-item"><dt>Negative Caching</dt><dd>Caches missing/404 lookups briefly with short TTL to stop penetration floods.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="redis.html">Redis</a> <span class="muted">pairs with</span></li><li><a href="system-design.html">System Design</a> <span class="muted">related</span></li><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">related</span></li><li><a href="cloudflare.html">Cloudflare Workers &amp; Edge</a> <span class="muted">pairs with</span></li><li><a href="tanstack-query.html">TanStack Query</a> <span class="muted">related</span></li><li><a href="distributed-systems.html">Distributed Systems</a> <span class="muted">pairs with</span></li><li><a href="valkey.html">Valkey</a> <span class="muted">related</span></li><li><a href="memcached.html">Memcached</a> <span class="muted">related</span></li></ul><h3>Referenced by</h3><ul><li><a href="redis.html">Redis</a> <span class="muted">(related → Caching)</span></li><li><a href="system-design.html">System Design</a> <span class="muted">(related → Caching)</span></li><li><a href="concurrency.html">Concurrency</a> <span class="muted">(related → Caching)</span></li><li><a href="distributed-systems.html">Distributed Systems</a> <span class="muted">(pairs with → Caching)</span></li><li><a href="valkey.html">Valkey</a> <span class="muted">(related → Caching)</span></li><li><a href="memcached.html">Memcached</a> <span class="muted">(related → Caching)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        
+        <a class="pill" href="../roadmaps.html#backend-distributed-systems">Roadmap: Backend &amp; Distributed Systems Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="caching" placeholder="Record architecture notes, production gotchas, or links for Caching (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://redis.io/glossary/cache-invalidation/">Official documentation for Caching ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="concurrency.html">Concurrency</a></span>
+        <span><a data-next-entry href="auth-oauth.html">Auth &amp; OAuth</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#course-lessons">Learn it in a course</a></li><li><a href="#course-bridges">LinearBits courses</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/caching">Open Caching in Learn</a></p></main>
+</body>
+</html>

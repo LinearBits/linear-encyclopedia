@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Docker · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Docker","termCode":"docker","description":"Container tooling that packages apps with their dependencies.","alternateName":["containers","dockerfile","oci","docker compose"],"url":"https://linearbits.com/learn/tech/docker","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/devops.html">DevOps &amp; Infra</a> <span aria-hidden="true">/</span> <span>Docker</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#2496ED"><path d="M4.2 13.2h2.1v2.1H4.2zm2.5 0h2.1v2.1H6.7zm2.5 0h2.1v2.1H9.2zm2.5 0h2.1v2.1h-2.1zm-7.5-2.5h2.1v2.1H4.2zm2.5 0h2.1v2.1H6.7zm2.5 0h2.1v2.1H9.2zm2.5 0h2.1v2.1h-2.1zm2.5 0h2.1v2.1h-2.1zm-5-2.5h2.1v2.1H9.2zm2.5 0h2.1v2.1h-2.1zm2.5 0h2.1v2.1h-2.1zM13.5 6h2.1v2.1h-2.1zm4.3 5.2c-.2-.1-.4-.1-.7-.1-.1-1-.8-1.5-1.1-1.7l-.2.5c.5.2.8.7.9 1.2h-.9c-1.3 0-2.2.7-2.2 1.9 0 1.2.9 1.9 2.3 1.9 1.5 0 2.6-.7 2.6-2 0-.7-.3-1.2-.7-1.7zm1.5 4.5c-1.1.5-2.6.8-4 .8-3.2 0-6-.9-8.1-2.4-.2-.1-.3 0-.2.2 1.9 2.5 5.3 4.1 9.1 4.1 2.2 0 4.3-.6 6-1.6.3-.2.1-.4-.2-.3-.9.3-1.7.4-2.6.2z"/></svg><h1>Docker</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">containers</span><span class="pill">dockerfile</span><span class="pill">oci</span><span class="pill">docker compose</span></div>
+    <div class="entry-toolbar" data-entry-actions="docker">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#docker">Compare ⇄</a>
+        <a href="../graph.html#docker">Ecosystem Graph</a>
+        <a href="../adr.html#docker">Draft ADR</a>
+        <a href="../audit.html#docker">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/devops.html">DevOps &amp; Infra</a></div>
+    <p class="lead">Container tooling that packages apps with their dependencies.</p>
+    <p class="description">Docker packages an app and its dependencies into a portable image that runs identically anywhere. Images are built from a Dockerfile in layers; containers are running instances of images.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>foundational</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Reproducible local/dev/prod runtimes and packaging services for Kubernetes or Compose.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Reproducible local/dev/prod runtimes and packaging services for Kubernetes or Compose.</li><li>Isolating dependencies without a full VM per service.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>When you only need a language runtime on a single host and container overhead is pure cost.</li><li>Untrusted multi-tenant code execution without a hardened microVM sandbox (Docker shares the host kernel—use Firecracker/gVisor).</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Use multi-stage builds and <code>.dockerignore</code> so source toolchains, <code>.git</code>, and <code>.env</code> never ship.</li><li>Run processes as a non-root <code>USER</code> and keep secrets out of <code>ARG</code>/<code>ENV</code> Dockerfile directives.</li><li>Pin base images by major/minor tag or SHA256 digest and scan layers for CVEs in CI.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Fat images and poor layer order.</strong><p><strong>Root cause:</strong> Copying source before installing deps busts cache; skip multi-stage and ship build tools.</p><p><strong>Immediate mitigation:</strong> Use multi-stage builds and <code>.dockerignore</code> so source toolchains, <code>.git</code>, and <code>.env</code> never ship.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Running as root with secrets in layers.</strong><p><strong>Root cause:</strong> Secrets in ENV/build args can leak into image history.</p><p><strong>Immediate mitigation:</strong> Run processes as a non-root <code>USER</code> and keep secrets out of <code>ARG</code>/<code>ENV</code> Dockerfile directives.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Dockerfile</strong>
+        <div><span class="pill">dockerfile</span> <button type="button" class="copy-btn" data-copy-target="ex-docker-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-docker-0">FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+CMD [&quot;node&quot;, &quot;server.js&quot;]</code></pre>
+      <p>Prefer multi-stage builds with non-root <code>USER node</code> and <code>.dockerignore</code> exclusions so dev deps and secrets stay out of runtime images.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Multi-stage non-root Go build</strong>
+        <div><span class="pill">dockerfile</span> <button type="button" class="copy-btn" data-copy-target="ex-docker-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-docker-1">FROM golang:1.24-alpine AS builder
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -o /out/server ./cmd/server
+
+FROM gcr.io/distroless/static:nonroot
+COPY --from=builder /out/server /server
+USER nonroot:nonroot
+ENTRYPOINT [&quot;/server&quot;]</code></pre>
+      <p>Produces a tiny ~15 MB immutable non-root runtime image with zero shell or compiler tools.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Fat images and poor layer order</summary><p>Copying source before installing deps busts cache; skip multi-stage and ship build tools.</p></details><details><summary>Running as root with secrets in layers</summary><p>Secrets in ENV/build args can leak into image history.</p></details><details><summary>No <code>.dockerignore</code> copying <code>.git</code>, <code>node_modules</code>, and <code>.env</code> into build context</summary><p>Bloats build context uploads and risks baking local credentials into image layers; lock down <code>.dockerignore</code> and run as non-root <code>USER</code>.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Images vs containers</summary><p>An image is the immutable template; a container is a running instance.</p></details><details><summary>Layer caching</summary><p>Order Dockerfile steps least- to most-changing to reuse cached layers.</p></details><details><summary>Multi-stage builds</summary><p>Build in one stage, copy only artifacts into a slim final image.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A container works on one developer’s machine but fails in deployment. What makes the image reproducible?</summary><p>Pin appropriate base and dependency inputs, use a controlled build context, and separate build-time from runtime configuration. Check architecture, filesystem permissions, entrypoint, and required runtime libraries. An image packages userspace, not an independent host kernel. Follow-up: why should secrets stay out of image layers even if deleted in a later layer?</p></details><details><summary>Image vs container — what is the difference?</summary><p>Image is immutable template; container is a running instance with writable layer.</p></details><details><summary>Why use multi-stage builds?</summary><p>Compile in a heavy stage; copy only artifacts into a slim runtime image.</p></details><details><summary>Where have you used Docker, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Docker fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Images vs containers”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Image</dt><dd>Immutable layered filesystem + metadata + default command.</dd></div><div class="cheat-item"><dt>Container</dt><dd>Running (or stopped) instance of an image.</dd></div><div class="cheat-item"><dt>Layer cache</dt><dd>Rebuild skips unchanged Dockerfile steps for speed.</dd></div><div class="cheat-item"><dt>COPY --from=builder</dt><dd>Transfers compiled binary/dist artifacts into a distroless/alpine runtime.</dd></div><div class="cheat-item"><dt>USER nonroot</dt><dd>Drops container root privileges to limit container breakout blast radius.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="kubernetes.html">Kubernetes</a> <span class="muted">pairs with</span></li><li><a href="linux.html">Linux</a> <span class="muted">depends on</span></li><li><a href="ci-cd.html">CI/CD</a> <span class="muted">pairs with</span></li><li><a href="github-actions.html">GitHub Actions</a> <span class="muted">pairs with</span></li><li><a href="bash.html">Bash &amp; Shell Scripting</a> <span class="muted">related</span></li></ul><h3>Referenced by</h3><ul><li><a href="go.html">Go</a> <span class="muted">(related → Docker)</span></li><li><a href="spring.html">Spring</a> <span class="muted">(pairs with → Docker)</span></li><li><a href="kubernetes.html">Kubernetes</a> <span class="muted">(depends on → Docker)</span></li><li><a href="ci-cd.html">CI/CD</a> <span class="muted">(pairs with → Docker)</span></li><li><a href="linux.html">Linux</a> <span class="muted">(pairs with → Docker)</span></li><li><a href="ansible.html">Ansible</a> <span class="muted">(related → Docker)</span></li><li><a href="jenkins.html">Jenkins</a> <span class="muted">(pairs with → Docker)</span></li><li><a href="github-actions.html">GitHub Actions</a> <span class="muted">(pairs with → Docker)</span></li><li><a href="bash.html">Bash &amp; Shell Scripting</a> <span class="muted">(related → Docker)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        <a class="pill" href="../compare.html#docker-vs-kubernetes">Matchup: Docker (Compose / Single-Host) vs Kubernetes</a>
+        
+        <a class="pill" href="../roadmaps.html#cloud-infrastructure-sre">Roadmap: Cloud Infrastructure, DevOps &amp; SRE</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="docker" placeholder="Record architecture notes, production gotchas, or links for Docker (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://docs.docker.com/">Official documentation for Docker ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="kubernetes.html">Kubernetes</a></span>
+        <span><a data-next-entry href="terraform.html">Terraform</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/docker">Open Docker in Learn</a></p></main>
+</body>
+</html>

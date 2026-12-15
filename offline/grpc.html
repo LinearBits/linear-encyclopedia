@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>gRPC · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>gRPC</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#244C5A"><path d="M4 8.5h4.5v7H4zm5.5 0H14v7H9.5zm5.5 0H20v7h-5z"/><path d="M6.2 5.5v3m5.8-3v3m5.8-3v3M6.2 15.5v3m5.8-3v3m5.8-3v3" stroke="currentColor" stroke-width="1.4" fill="none"/></svg><h1>gRPC</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill">grpc api</span></div>
+    
+    <div class="categories"><span>Backend &amp; APIs</span></div>
+    <p class="lead">High-performance RPC framework using HTTP/2 and Protocol Buffers.</p>
+    <p class="description">gRPC defines service contracts in Protobuf and generates typed clients/servers. It runs over HTTP/2 with efficient binary framing and supports unary and streaming calls — popular for internal microservice communication.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Internal service-to-service APIs that need strong schemas, codegen, and low overhead.</li><li>Bidirectional or server streaming between backends.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Browser-first public APIs where plain JSON/REST or GraphQL is simpler for clients.</li><li>Direct unproxied browser apps requiring universal caching and human-readable JSON debugging without Envoy/grpc-web.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Enforce <code>buf breaking</code> checks and <code>reserved</code> field tags in Protobuf CI.</li><li>Use L7 load balancing (Envoy) or client-side round-robin so HTTP/2 sockets spread across scaled pods.</li><li>Always attach bounded deadlines on client calls and handle <code>codes.DeadlineExceeded</code> / <code>Unavailable</code> cleanly.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Backward-compatible Protobuf service definition</strong>
+        <div><span class="pill">protobuf</span> <button type="button" class="copy-btn" data-copy-target="ex-grpc-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-grpc-0">syntax = &quot;proto3&quot;;
+package billing.v1;
+
+service LedgerService {
+  rpc RecordEntry(RecordEntryRequest) returns (RecordEntryResponse);
+}
+
+message RecordEntryRequest {
+  reserved 2;
+  string idempotency_key = 1;
+  int64 amount_cents = 3;
+}</code></pre>
+      <p>Reserves retired tag numbers so older serialized clients never corrupt newer schemas.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Propagated RPC deadline in Go client</strong>
+        <div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-grpc-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-grpc-1">ctx, cancel := context.WithTimeout(parentCtx, 800*time.Millisecond)
+defer cancel()
+resp, err := client.RecordEntry(ctx, req)</code></pre>
+      <p>Ensures downstream gRPC servers abort gracefully once the caller budget expires.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Exposing gRPC naively to browsers</summary><p>Often needs grpc-web or a REST gateway; plan the edge carefully.</p></details><details><summary>Proto breaking changes</summary><p>Field number reuse and removing fields break compatibility — evolve carefully.</p></details><details><summary>Reusing deleted Protobuf field numbers or skipping deadline propagation</summary><p>Never reuse retired tag numbers (<code>reserved 4;</code>); always set client <code>context.WithTimeout</code> so downstream services stop orphaned work.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>What happens if a caller retries an RPC after its deadline expires?</summary><p>The server may already have performed the operation even when the caller sees a deadline error. Propagate deadlines, support cancellation where possible, and retry only according to an explicit idempotency and backoff policy. Use protobuf field evolution rules to preserve compatibility. Follow-up: why does cancellation not necessarily roll back a committed write?</p></details><details><summary>Why Protobuf + HTTP/2 instead of JSON over HTTP/1?</summary><p>Compact binary, codegen, multiplexed streams, formal contracts.</p></details><details><summary>Unary vs streaming RPCs — give an example of each.</summary><p>Unary request/response; streaming for logs, feeds, large uploads.</p></details><details><summary>Where have you used gRPC, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why gRPC fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Contract-first”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Protobuf</dt><dd>Interface definition + binary serialization format.</dd></div><div class="cheat-item"><dt>Stub</dt><dd>Generated client/server code from a .proto service.</dd></div><div class="cheat-item"><dt>Deadline</dt><dd>Client-set timeout that propagates across RPC calls.</dd></div><div class="cheat-item"><dt>reserved &lt;tag&gt;</dt><dd>Prevents future engineers from accidentally reusing deleted protobuf field numbers.</dd></div><div class="cheat-item"><dt>grpc-timeout</dt><dd>Wire deadline propagated automatically across downstream RPC hops.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="rest.html">REST</a> <span class="muted">related</span></li><li><a href="graphql.html">GraphQL</a> <span class="muted">related</span></li><li><a href="microservices.html">Microservices</a> <span class="muted">related</span></li><li><a href="go.html">Go</a> <span class="muted">related</span></li><li><a href="load-balancing.html">Load Balancing &amp; Traffic Routing</a> <span class="muted">related</span></li><li><a href="http-networking.html">HTTP, DNS &amp; TCP/IP</a> <span class="muted">related</span></li><li><a href="openapi.html">OpenAPI &amp; API Contracts</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://grpc.io/docs/">Official documentation for gRPC ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="rest.html">REST</a></span>
+        <span><a data-next-entry href="websocket.html">WebSocket</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

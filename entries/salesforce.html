@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Salesforce · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Salesforce","termCode":"salesforce","description":"Enterprise CRM cloud platform extensible via Apex, SOQL, Lightning Web Components, and REST/Bulk APIs.","alternateName":["sfdc","apex","lightning web components","SOQL","Bulk API 2.0"],"url":"https://linearbits.com/learn/tech/salesforce","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/cloud.html">Cloud</a> <span aria-hidden="true">/</span> <span>Salesforce</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#00A1E0"><path d="M10.2 6.8a4.2 4.2 0 017.3 1.7A3.6 3.6 0 0118.4 15.5H6.8a3.8 3.8 0 01-.8-7.5 4.2 4.2 0 014.2-1.2z"/></svg><h1>Salesforce</h1></div>
+    <div class="meta-row"><span class="pill">platform</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">sfdc</span><span class="pill">apex</span><span class="pill">lightning web components</span><span class="pill">SOQL</span><span class="pill">Bulk API 2.0</span></div>
+    <div class="entry-toolbar" data-entry-actions="salesforce">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#salesforce">Compare ⇄</a>
+        <a href="../graph.html#salesforce">Ecosystem Graph</a>
+        <a href="../adr.html#salesforce">Draft ADR</a>
+        <a href="../audit.html#salesforce">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/cloud.html">Cloud</a> <a href="../categories/api.html">APIs</a></div>
+    <p class="lead">Enterprise CRM cloud platform extensible via Apex, SOQL, Lightning Web Components, and REST/Bulk APIs.</p>
+    <p class="description">Salesforce powers enterprise revenue, support, and RevOps workflows. Engineers integrate with or build on Salesforce using REST/Composite/Bulk APIs, Platform Events, Apex triggers, and SOQL.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>tens-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Enterprise CRM integrations, bidirectional customer data syncs, and custom RevOps automation</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Enterprise CRM integrations, bidirectional customer data syncs, and custom RevOps automation</li><li>Automating complex sales workflows and customer engagement processes in large enterprises that require integration with multiple third-party services.</li><li>Integrating enterprise B2B billing, entitlement provisioning, or lead/case pipelines cleanly with an organization’s Salesforce CRM.</li><li>Automating nightly Bulk API 2.0 warehouse syncs or idempotent Connected App REST upserts.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>High-throughput consumer product databases outside CRM/customer lifecycle domains</li><li>Using Salesforce as a high-frequency application database or low-latency user auth store—respect daily org API call quotas.</li><li>Writing SOQL queries or DML statements inside Apex <code>for</code> loops (governor limit failure waiting to happen).</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Use OAuth 2.0 JWT Bearer / Client Credentials with scoped Connected Apps and rotate certificates cleanly.</li><li>Track <code>Sforce-Limit-Info</code> headers and route large (&gt;2,000 record) syncs through Bulk API 2.0.</li><li>Enforce <code>with sharing</code>, bound SOQL variables, and external ID upserts across all integrations.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Hitting multi-tenant Governor Limits with unbatched SOQL or API calls.</strong><p><strong>Root cause:</strong> Bulkify all Apex triggers and use Bulk API 2.0 / Composite APIs for external syncs.</p><p><strong>Immediate mitigation:</strong> Use OAuth 2.0 JWT Bearer / Client Credentials with scoped Connected Apps and rotate certificates cleanly.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Misconfiguring Salesforce security settings.</strong><p><strong>Root cause:</strong> Ensure that Salesforce security settings are properly configured to prevent unauthorized access and data breaches.</p><p><strong>Immediate mitigation:</strong> Track <code>Sforce-Limit-Info</code> headers and route large (&gt;2,000 record) syncs through Bulk API 2.0.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Bulkified Apex trigger helper avoiding governor limits</strong>
+        <div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-salesforce-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-salesforce-0">public with sharing class AccountSyncHandler {
+    public static void markPrimaryContact(List&lt;Account&gt; accounts) {
+        Set&lt;Id&gt; accountIds = new Set&lt;Id&gt;();
+        for (Account acc : accounts) {
+            if (acc.Id != null) accountIds.add(acc.Id);
+        }
+        Map&lt;Id, Contact&gt; contactsByAcct = new Map&lt;Id, Contact&gt;();
+        for (Contact c : [SELECT Id, AccountId, Email FROM Contact WHERE AccountId IN :accountIds AND Is_Primary__c = true]) {
+            contactsByAcct.put(c.AccountId, c);
+        }
+        for (Account acc : accounts) {
+            Contact primary = contactsByAcct.get(acc.Id);
+            if (primary != null) acc.Primary_Email__c = primary.Email;
+        }
+    }
+}</code></pre>
+      <p>One bound SOQL query serves all 200 trigger records regardless of batch size.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Idempotent REST upsert via External ID field</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-salesforce-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-salesforce-1">import httpx
+
+def upsert_account(instance_url: str, token: str, org_uuid: str, name: str) -&gt; None:
+    url = f&quot;{instance_url}/services/data/v61.0/sobjects/Account/External_Org_Id__c/{org_uuid}&quot;
+    resp = httpx.patch(
+        url,
+        headers={&quot;Authorization&quot;: f&quot;Bearer {token}&quot;, &quot;Content-Type&quot;: &quot;application/json&quot;},
+        json={&quot;Name&quot;: name},
+        timeout=15.0,
+    )
+    resp.raise_for_status()</code></pre>
+      <p>Using an External ID key turns retried webhook/queue deliveries into safe idempotent upserts.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Hitting multi-tenant Governor Limits with unbatched SOQL or API calls</summary><p>Bulkify all Apex triggers and use Bulk API 2.0 / Composite APIs for external syncs.</p></details><details><summary>Misconfiguring Salesforce security settings</summary><p>Ensure that Salesforce security settings are properly configured to prevent unauthorized access and data breaches.</p></details><details><summary>Governor limits triggered by unbulkified Apex loops</summary><p>Salesforce caps synchronous SOQL queries (100) and DML statements (150) per transaction; looping per record fails batch imports of 200 rows. Fix: Collect IDs into <code>Set&lt;Id&gt;</code>, query once outside loops, mutate <code>List&lt;SObject&gt;</code>, and commit in bulk.</p></details><details><summary>Ignoring external IDs during integration retries</summary><p>Retrying failed <code>POST /sobjects/Account</code> calls creates duplicate CRM accounts. Fix: Define a unique <code>External_Id__c</code> field and call <code>PATCH /sobjects/Account/External_Id__c/{value}</code> for idempotent upserts.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Understand Salesforce Governor Limits</summary><p>Governor Limits impose strict caps on CPU, heap, and SOQL queries, requiring careful optimization of code and queries.</p></details><details><summary>Leverage SOQL for data retrieval</summary><p>SOQL is used to query Salesforce CRM records and relationships, providing powerful data retrieval capabilities.</p></details><details><summary>Utilize Bulk API for large data operations</summary><p>Bulk API 2.0 is designed for handling large volumes of data efficiently, making it ideal for batch processing and integrations.</p></details><details><summary>Apex SOQL injection and Sharing (<code>with sharing</code>) audit</summary><p>Ensure classes enforce <code>with sharing</code> and bind <code>:vars</code> in SOQL rather than string concatenation.</p></details><details><summary>Connected App OAuth scopes &amp; JWT Bearer auth</summary><p>Verify server-to-server integrations use OAuth 2.0 Client Credentials or JWT Bearer flow instead of static user passwords + security tokens.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>An automation works for one record but fails for a bulk import. What would you inspect?</summary><p>Look for queries or writes inside loops, transaction governor limits, recursion, and inconsistent partial-failure handling. Design bulk operations over collections and test realistic batch sizes with sharing and field-access requirements. Follow-up: when would asynchronous processing help, and which limits or consistency expectations remain?</p></details><details><summary>How do you design an idempotent, rate-limit-safe bidirectional sync between a product DB and Salesforce?</summary><p>Use external IDs for upserts, Change Data Capture / Platform Events, and Bulk API batching.</p></details><details><summary>How can Salesforce be integrated with external systems for seamless data exchange?</summary><p>Discuss the use of REST/Composite/Bulk APIs and Platform Events for efficient data synchronization and integration.</p></details><details><summary>Where have you used Salesforce, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Salesforce fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand Salesforce Governor Limits”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Governor Limits</dt><dd>Strict per-transaction CPU, heap, and SOQL query caps in Salesforce’s multi-tenant runtime</dd></div><div class="cheat-item"><dt>SOQL</dt><dd>Salesforce Object Query Language for querying CRM records and relationships</dd></div><div class="cheat-item"><dt>Apex Golden Rule</dt><dd>Zero SOQL queries or DML calls inside loops; bulkify over <code>Trigger.new</code></dd></div><div class="cheat-item"><dt>Idempotent Upsert</dt><dd><code>PATCH /services/data/v61.0/sobjects/Account/ExtId__c/{key}</code></dd></div><div class="cheat-item"><dt>Bulk Sync</dt><dd>Use Bulk API 2.0 jobs above ~2,000 rows to protect REST org call quotas</dd></div><div class="cheat-item"><dt>Quota Header</dt><dd>Monitor <code>Sforce-Limit-Info: api-usage=...</code> on every API response</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="rest.html">REST</a> <span class="muted">pairs with</span></li><li><a href="auth-oauth.html">Auth &amp; OAuth</a> <span class="muted">pairs with</span></li><li><a href="openapi.html">OpenAPI &amp; API Contracts</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="openapi.html">OpenAPI &amp; API Contracts</a> <span class="muted">(related → Salesforce)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="salesforce" placeholder="Record architecture notes, production gotchas, or links for Salesforce (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://developer.salesforce.com/docs">Official documentation for Salesforce ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="zod.html">Zod</a></span>
+        <span><a data-next-entry href="jira.html">Jira</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/salesforce">Open Salesforce in Learn</a></p></main>
+</body>
+</html>

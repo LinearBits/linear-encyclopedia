@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DevOps Engineering · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"DevOps Engineering","termCode":"devops","description":"Engineering discipline unifying software development and infrastructure operations through CI/CD, IaC, and automation.","alternateName":["devops practices","platform engineering","DORA Metrics","GitOps CI/CD"],"url":"https://linearbits.com/learn/tech/devops","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/devops.html">DevOps &amp; Infra</a> <span aria-hidden="true">/</span> <span>DevOps Engineering</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0EA5E9"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7.8 8.6a3.4 3.4 0 100 6.8c2.4 0 4-6.8 8.4-6.8a3.4 3.4 0 110 6.8c-2.4 0-4-6.8-8.4-6.8z"/></svg><h1>DevOps Engineering</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">Lexicon: DevOps</span><span class="pill">devops practices</span><span class="pill">platform engineering</span><span class="pill">DORA Metrics</span><span class="pill">GitOps CI/CD</span></div>
+    <div class="entry-toolbar" data-entry-actions="devops">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#devops">Compare ⇄</a>
+        <a href="../graph.html#devops">Ecosystem Graph</a>
+        <a href="../adr.html#devops">Draft ADR</a>
+        <a href="../audit.html#devops">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/devops.html">DevOps &amp; Infra</a> <a href="../categories/concept.html">Concepts</a></div>
+    <p class="lead">Engineering discipline unifying software development and infrastructure operations through CI/CD, IaC, and automation.</p>
+    <p class="description">DevOps eliminates the wall between writing code and running it in production through continuous integration, declarative Infrastructure as Code, automated testing gates, reproducible containers, and shared on-call ownership.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Accelerating deployment frequency and reducing change-failure rates across engineering organizations</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Accelerating deployment frequency and reducing change-failure rates across engineering organizations</li><li>Facilitating cross-functional collaboration between development and operations teams to enhance software quality and delivery speed.</li><li>Reducing lead time from commit to safe production deployment through automated CI/CD, IaC, ephemeral previews, and fast rollbacks.</li><li>Building self-service paved roads (golden templates, preview environments, policy checks) that eliminate manual release tickets.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Treating DevOps as a siloed ticket-ops queue rather than self-service platform tooling</li><li>Treating &quot;DevOps&quot; as a siloed ops ticket queue that still manually clicks cloud consoles or deploys untested artifacts.</li><li>Chasing deploy frequency without investing in automated rollback gates, canary checks, and blameless postmortems.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Promote immutable SHA-pinned artifacts across environments with zero environment-specific rebuilds.</li><li>Rehearse automated rollback and expand/contract DB migrations routinely in staging.</li><li>Track all four DORA metrics continuously rather than vanity velocity numbers alone.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Manual click-ops in production cloud consoles.</strong><p><strong>Root cause:</strong> Unversioned console changes cause configuration drift; codify all infrastructure in Terraform/GitOps.</p><p><strong>Immediate mitigation:</strong> Promote immutable SHA-pinned artifacts across environments with zero environment-specific rebuilds.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Neglecting cultural transformation.</strong><p><strong>Root cause:</strong> DevOps is not just about tools and processes; it requires a cultural shift towards shared responsibility and collaboration.</p><p><strong>Immediate mitigation:</strong> Rehearse automated rollback and expand/contract DB migrations routinely in staging.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Multi-stage build + immutable digest promotion pipeline snippet</strong>
+        <div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-devops-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-devops-0">jobs:
+  build-and-promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: build
+        run: |
+          IMAGE=&quot;ghcr.io/org/api:${GITHUB_SHA}&quot;
+          docker build -t &quot;$IMAGE&quot; .
+          docker push &quot;$IMAGE&quot;
+          DIGEST=$(docker inspect --format=&#39;{{index .RepoDigests 0}}&#39; &quot;$IMAGE&quot;)
+          echo &quot;digest=$DIGEST&quot; &gt;&gt; &quot;$GITHUB_OUTPUT&quot;
+      - name: Deploy staging using exact digest
+        run: kubectl set image deployment/api api=&quot;${{ steps.build.outputs.digest }}&quot; -n staging</code></pre>
+      <p>Pinning <code>@sha256:...</code> prevents mutable tag mismatches between build verification and rollout.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Measuring DORA lead time cleanly from Git + deploy tags</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-devops-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-devops-1"># Show commits merged since previous production tag before cutting release
+git log --oneline --no-merges prod-previous..HEAD</code></pre>
+      <p>Tracking exact commits between immutable deploy markers speeds root-cause bisects when metrics shift.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Manual click-ops in production cloud consoles</summary><p>Unversioned console changes cause configuration drift; codify all infrastructure in Terraform/GitOps.</p></details><details><summary>Neglecting cultural transformation</summary><p>DevOps is not just about tools and processes; it requires a cultural shift towards shared responsibility and collaboration.</p></details><details><summary>Snowflake production environments drifting from staging</summary><p>Manual SSH hotfixes or console edits make staging tests pass while production explodes. Fix: Build immutable container/VM artifacts once, promote the exact digest across environments, and manage infra strictly as IaC.</p></details><details><summary>Long-lived release branches creating big-bang merge freezes</summary><p>Batching weeks of changes increases Change Failure Rate and turns rollback into a multi-hour emergency. Fix: Merge small PRs behind feature flags, ship continuously with expand/contract DB migrations, and revert fast.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Continuous Integration (CI)</summary><p>Ensure all code changes are automatically tested and integrated into the main branch to detect issues early.</p></details><details><summary>Infrastructure as Code (IaC)</summary><p>Use declarative configuration files to manage infrastructure, enabling consistent environments across development, testing, and production.</p></details><details><summary>Automated Testing Gates</summary><p>Implement automated tests at various stages of the pipeline to ensure code quality and functionality before deployment.</p></details><details><summary>Build once, deploy immutable digests everywhere</summary><p>Verify CD pipelines promote signed/pinned SHA digests across environments instead of re-compiling unpinned tags per stage.</p></details><details><summary>Expand-and-contract schema migrations decouple deploy order</summary><p>Confirm N-1 running application pods continue working seamlessly during and after any database migration.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>What would you improve first if releases are infrequent and incident recovery is slow?</summary><p>Map the delivery path and find the measured bottleneck: manual handoffs, unreliable tests, risky batches, or missing observability. Reduce batch size and make builds, deployment, and recovery repeatable. Track both delivery speed and failure or recovery outcomes. Follow-up: how would you avoid optimizing deployment count while making customer reliability worse?</p></details><details><summary>How do DORA metrics (Deployment Frequency, Lead Time, Change Failure Rate, MTTR) guide DevOps improvements?</summary><p>Small, frequent, automated releases with fast rollback outperform infrequent large batch releases.</p></details><details><summary>How does Infrastructure as Code (IaC) contribute to DevOps practices?</summary><p>IaC enables version-controlled, repeatable infrastructure deployments, reducing manual errors and improving consistency.</p></details><details><summary>Where have you used DevOps Engineering, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why DevOps Engineering fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Continuous Integration (CI)”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>DORA Metrics</dt><dd>Four industry benchmarks measuring software delivery throughput and stability</dd></div><div class="cheat-item"><dt>GitOps</dt><dd>Using Git pull requests as the single source of truth for infrastructure and app state</dd></div><div class="cheat-item"><dt>DORA Speed</dt><dd>Deployment Frequency + Lead Time for Changes</dd></div><div class="cheat-item"><dt>DORA Stability</dt><dd>Change Failure Rate + Failed Deployment Recovery Time</dd></div><div class="cheat-item"><dt>Artifact Rule</dt><dd>Build immutable <code>@sha256</code> image once; only swap env config &amp; secrets</dd></div><div class="cheat-item"><dt>DB Rollouts</dt><dd>Expand schema -&gt; Dual write/backfill -&gt; Switch reads -&gt; Contract old cols</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="ci-cd.html">CI/CD</a> <span class="muted">pairs with</span></li><li><a href="terraform.html">Terraform</a> <span class="muted">pairs with</span></li><li><a href="sre.html">Site Reliability Engineering (SRE)</a> <span class="muted">related</span></li><li><a href="argocd.html">Argo CD</a> <span class="muted">pairs with</span></li><li><a href="secrets-management.html">Secrets Management &amp; KMS</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="terraform.html">Terraform</a> <span class="muted">(pairs with → DevOps Engineering)</span></li><li><a href="ci-cd.html">CI/CD</a> <span class="muted">(related → DevOps Engineering)</span></li><li><a href="ansible.html">Ansible</a> <span class="muted">(related → DevOps Engineering)</span></li><li><a href="sre.html">Site Reliability Engineering (SRE)</a> <span class="muted">(related → DevOps Engineering)</span></li><li><a href="argocd.html">Argo CD</a> <span class="muted">(pairs with → DevOps Engineering)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="devops" placeholder="Record architecture notes, production gotchas, or links for DevOps Engineering (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://dora.dev/">Official documentation for DevOps Engineering ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="figma.html">Figma</a></span>
+        <span><a data-next-entry href="sre.html">Site Reliability Engineering (SRE)</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/devops">Open DevOps Engineering in Learn</a></p></main>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WebAssembly (WASM) · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>WebAssembly (WASM)</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#654FF0"><path d="M3 3h6.8a2.2 2.2 0 004.4 0H21v18H3z"/><path fill="#fff" d="m6.2 12.2 1.4 5.4h1.6l1.1-3.8 1.1 3.8H13l1.4-5.4h-1.5l-.8 3.5-.9-3.5H9.5l-.9 3.5-.8-3.5zm9.7 0-1.9 5.4h1.5l.3-1.1h2l.4 1.1h1.5l-1.9-5.4zm.3 3 .6-1.8.6 1.8z"/></svg><h1>WebAssembly (WASM)</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">Lexicon: WebAssembly</span><span class="pill">wasm</span><span class="pill">wasi</span><span class="pill">wasmtime</span><span class="pill">component model</span></div>
+    
+    <div class="categories"><span>Languages</span></div>
+    <p class="lead">Portable, capability-sandboxed binary instruction format delivering near-native execution across browsers, edge POPs, and plugin hosts.</p>
+    <p class="description">WebAssembly (WASM) is a stack-based virtual instruction format compiled from Rust, C, C++, Go, or Zig into deterministic, memory-isolated linear memory modules. In browsers it accelerates CAD, video codecs, Figma-class canvases, and SQLite/DuckDB engines; on servers, WASI and runtimes like Wasmtime execute untrusted tenant plugins and Envoy filters with microsecond cold starts and capability-based security.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Compute-heavy browser workloads—image/video codecs, cryptography, physics, CAD canvases, or in-browser DuckDB/SQLite.</li><li>Multi-tenant plugin sandboxes (Envoy proxy-wasm, UDFs in databases, Shopify/Cloudflare edge functions) needing &lt;1ms startup.</li><li>Sharing one battle-tested Rust/C++ core engine deterministically across web, mobile, CLI, and server runtimes.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Standard CRUD DOM rendering where JavaScript frameworks already hit 60fps and WASM boundary marshaling adds overhead.</li><li>Workloads requiring unrestricted POSIX raw sockets, fork(), or direct GPU kernel drivers outside WASI host bindings.</li><li>Large GC-heavy runtimes bundled naively into 20 MB .wasm binaries that regress mobile First Contentful Paint.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Serve .wasm assets with Content-Type: application/wasm + Brotli compression and run heavy compute inside Web Workers.</li><li>Optimize release builds with LTO and wasm-opt, verifying gzipped bundle budgets in CI.</li><li>In server/plugin hosts, enforce per-invocation memory limits, fuel/epoch timeouts, and explicit WASI capability allowlists.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Streaming WASM module instantiation inside a browser Web Worker</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-wasm-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-wasm-0">const { instance } = await WebAssembly.instantiateStreaming(
+  fetch(&#39;/wasm/image_kernel.wasm&#39;),
+  { env: { abort: () =&gt; { throw new Error(&#39;wasm abort&#39;); } } },
+);
+const exports = instance.exports as { memory: WebAssembly.Memory; blur: (ptr: number, len: number) =&gt; void };
+const view = new Uint8Array(exports.memory.buffer, 0, pixels.byteLength);
+view.set(pixels);
+exports.blur(0, pixels.byteLength);</code></pre>
+      <p>Streams compilation off the network and mutates pixels in-place inside shared linear memory.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Rust wasm-bindgen export compiled with size optimization</strong>
+        <div><span class="pill">rust</span> <button type="button" class="copy-btn" data-copy-target="ex-wasm-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-wasm-1">use wasm_bindgen::prelude::*;
+
+#[wasm_bindgen]
+pub fn checksum_fnv1a(bytes: &amp;[u8]) -&gt; u64 {
+    let mut hash: u64 = 0xcbf29ce484222325;
+    for &amp;b in bytes {
+        hash ^= u64::from(b);
+        hash = hash.wrapping_mul(0x100000001b3);
+    }
+    hash
+}</code></pre>
+      <p>Accepts a byte slice directly to minimize JS-to-WASM marshaling overhead.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Chatty JS-to-WASM string/JSON serialization across linear memory</summary><p>Copying megabytes of UTF-8 strings across the host boundary on every frame erases compute gains; pass typed-array views or batch coarse-grained calls.</p></details><details><summary>Blocking the browser main thread with synchronous WASM instantiation or compute</summary><p>Use WebAssembly.instantiateStreaming() over HTTP with application/wasm MIME type and run heavy loops inside a Web Worker.</p></details><details><summary>Unbounded guest execution in multi-tenant server sandboxes without fuel/epoch limits</summary><p>Memory isolation alone does not stop infinite loops; configure Wasmtime fuel metering or epoch interruption plus max linear memory pages.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Your team ports a JavaScript JSON validation loop to Rust + WebAssembly, yet browser benchmarks show the WASM version is 2x slower. Why?</summary><p>Every call is marshaling and UTF-8 copying megabytes of JS strings/objects back and forth across the JS-to-WASM linear memory boundary, dwarfing the compute speedup. Move the entire batch loop inside WASM, pass flat <code>Uint8Array</code> binary buffers once, and run heavy work inside a Web Worker. Follow-up: how do you stop a malicious tenant WASM plugin from hanging a server host in <code>while(true)</code>?</p></details><details><summary>Why can server-side WASI sandboxes run thousands of untrusted tenant plugins on one host more densely than containers?</summary><p>WASM enforces bounds-checked linear memory and capability-explicit host imports in-process with kilobytes of footprint and sub-millisecond instantiation, avoiding guest OS/namespace overhead.</p></details><details><summary>When does moving a hot JavaScript function to Rust + WASM actually make a web app slower?</summary><p>When frequent fine-grained calls copy strings/objects across the JS/WASM linear-memory boundary, costing more in UTF-8 encode/decode than JIT-optimized V8 JS saved.</p></details><details><summary>Where have you used WebAssembly (WASM), and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why WebAssembly (WASM) fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Coarse-grained host/guest boundary”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Linear Memory</dt><dd>Contiguous bounds-checked byte array isolated per WASM instance with no ambient host pointers.</dd></div><div class="cheat-item"><dt>WASI &amp; WIT</dt><dd>WebAssembly System Interface and Component Model IDL granting explicit capability handles (files, clocks, HTTP).</dd></div><div class="cheat-item"><dt>instantiateStreaming</dt><dd>Compiles and instantiates a .wasm module concurrently while bytes stream from the network.</dd></div><div class="cheat-item"><dt>Fuel / Epoch Metering</dt><dd>Host runtime instruction/time quotas preempting runaway tenant WASM modules deterministically.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="rust.html">Rust</a> <span class="muted">related</span></li><li><a href="c.html">C</a> <span class="muted">related</span></li><li><a href="cloudflare.html">Cloudflare Workers &amp; Edge</a> <span class="muted">related</span></li><li><a href="web-performance.html">Web Performance &amp; Core Web Vitals</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://webassembly.org/">Official documentation for WebAssembly (WASM) ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="ebpf.html">eBPF</a></span>
+        <span><a data-next-entry href="envoy.html">Envoy Proxy</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

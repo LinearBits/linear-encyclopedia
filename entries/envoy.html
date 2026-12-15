@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Envoy Proxy · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Envoy Proxy","termCode":"envoy","description":"Cloud-native C++ L4/L7 edge and service mesh proxy featuring dynamic xDS APIs, gRPC/HTTP3 routing, circuit breaking, and rich telemetry.","alternateName":["envoy","xds","istio data plane","envoy gateway"],"url":"https://linearbits.com/learn/tech/envoy","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/api.html">APIs</a> <span aria-hidden="true">/</span> <span>Envoy Proxy</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#AC6199"><polygon points="12,2.4 21.6,12 12,21.6 2.4,12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><polygon points="12,6.8 17.2,12 12,17.2 6.8,12" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.8"/></svg><h1>Envoy Proxy</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-high">Ops: high</span><span class="pill">envoy</span><span class="pill">xds</span><span class="pill">istio data plane</span><span class="pill">envoy gateway</span></div>
+    <div class="entry-toolbar" data-entry-actions="envoy">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#envoy">Compare ⇄</a>
+        <a href="../graph.html#envoy">Ecosystem Graph</a>
+        <a href="../adr.html#envoy">Draft ADR</a>
+        <a href="../audit.html#envoy">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/api.html">APIs</a> <a href="../categories/architecture.html">Architecture &amp; Systems</a> <a href="../categories/devops.html">DevOps &amp; Infra</a></div>
+    <p class="lead">Cloud-native C++ L4/L7 edge and service mesh proxy featuring dynamic xDS APIs, gRPC/HTTP3 routing, circuit breaking, and rich telemetry.</p>
+    <p class="description">Envoy is a high-performance C++ distributed proxy designed as the universal data plane for modern microservice meshes (Istio, Cilium L7) and Kubernetes Gateway API ingress. Configured dynamically without reloads via gRPC xDS discovery streams (LDS, RDS, CDS, EDS), Envoy provides per-RPC load balancing, automatic mTLS (SDS), outlier detection, retries with hedging, and native OpenTelemetry spans.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>sub-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>high</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>steep</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> API gateway or service-mesh sidecar/waypoint needing L7 gRPC, HTTP/2, and HTTP/3 load balancing with zero-reload xDS updates.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>API gateway or service-mesh sidecar/waypoint needing L7 gRPC, HTTP/2, and HTTP/3 load balancing with zero-reload xDS updates.</li><li>Uniform cross-language resilience policies—outlier ejection, circuit breaking, rate-limit callouts, and mTLS rotation.</li><li>Canary traffic splitting, header-based routing, and request mirroring (shadowing) with consistent golden-signal metrics.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Simple static file serving and single-VM reverse proxying where a 30-line Nginx or Caddy config is far simpler to operate.</li><li>Ultra-low-latency L4 packet forwarding where kernel eBPF/IPVS avoids userspace socket proxy hops entirely.</li><li>Small monolith deployments without dedicated platform engineers to maintain an xDS control plane.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Bind the Envoy admin interface exclusively to loopback, enable path normalization, and set exact xff_num_trusted_hops at ingress.</li><li>Configure explicit route timeouts, circuit-breaker pending-request ceilings, retry budgets, and passive outlier detection.</li><li>Enable overload_manager heap watermarks so Envoy sheds load gracefully with 503s before hitting container OOM kills.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Retry storms multiplying cascading failures across mesh hops.</strong><p><strong>Root cause:</strong> Configuring 3 retries at both ingress Envoy and downstream sidecar Envoys turns 1 failure into 9 upstream calls; cap retry_budget (~20%) and retry only at the edge.</p><p><strong>Immediate mitigation:</strong> Bind the Envoy admin interface exclusively to loopback, enable path normalization, and set exact xff_num_trusted_hops at ingress.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Unbounded xDS cluster/endpoint fan-out exhausting sidecar RAM.</strong><p><strong>Root cause:</strong> Pushing all 5,000 Kubernetes services into every Envoy sidecar consumes gigabytes of memory fleet-wide; scope visibility via Istio Sidecar resources or ambient waypoints.</p><p><strong>Immediate mitigation:</strong> Configure explicit route timeouts, circuit-breaker pending-request ceilings, retry budgets, and passive outlier detection.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Envoy cluster definition with HTTP/2 gRPC, circuit breakers, and outlier ejection</strong>
+        <div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-envoy-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-envoy-0">name: payments_grpc
+type: STRICT_DNS
+connect_timeout: 0.5s
+typed_extension_protocol_options:
+  envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+    &quot;@type&quot;: type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+    explicit_http_config:
+      http2_protocol_options: {}
+circuit_breakers:
+  thresholds:
+    - max_connections: 1024
+      max_pending_requests: 256
+      max_retries: 32
+outlier_detection:
+  consecutive_5xx: 5
+  base_ejection_time: 30s</code></pre>
+      <p>Combines L7 HTTP/2 multiplexing with bounded retry concurrency and automatic unhealthy-pod ejection.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Inspecting live upstream outlier ejections and circuit-breaker trips via Admin API</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-envoy-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-envoy-1">curl -s http://127.0.0.1:9901/stats | grep -E &#39;cluster\.payments_grpc\.(upstream_rq_retry|outlier_detection\.ejections_active|upstream_cx_overflow)&#39;</code></pre>
+      <p>Bind port 9901 strictly to 127.0.0.1 so external callers can never hit Envoy admin endpoints.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Retry storms multiplying cascading failures across mesh hops</summary><p>Configuring 3 retries at both ingress Envoy and downstream sidecar Envoys turns 1 failure into 9 upstream calls; cap retry_budget (~20%) and retry only at the edge.</p></details><details><summary>Unbounded xDS cluster/endpoint fan-out exhausting sidecar RAM</summary><p>Pushing all 5,000 Kubernetes services into every Envoy sidecar consumes gigabytes of memory fleet-wide; scope visibility via Istio Sidecar resources or ambient waypoints.</p></details><details><summary>Misconfigured xff_num_trusted_hops allowing client IP spoofing</summary><p>Trusting raw X-Forwarded-For headers lets attackers bypass IP rate limits and geo-blocks; set exact xff_num_trusted_hops matching your external load-balancer count.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Bounded retry budgets and idempotency</summary><p>Restrict automatic retries to idempotent methods/status codes with a cluster-wide retry_budget cap.</p></details><details><summary>Loopback-only Admin interface</summary><p>Ensure the Envoy admin port (9901) binds strictly to 127.0.0.1 / unix socket—never 0.0.0.0.</p></details><details><summary>Explicit route &amp; idle timeouts</summary><p>Configure route timeout, stream_idle_timeout, and normalize_path: true on edge HTTP connection managers.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>During a brief database blip, upstream traffic spikes 9x and collapses your entire service mesh even though external user RPS stayed flat. How did Envoy cause this?</summary><p>Multiplicative retry amplification: ingress Envoy and two downstream sidecar hops each retried 3 times (<code>3 * 3 = 9x</code> load) without a shared circuit breaker. Restrict retries to the outermost edge or single caller, configure a cluster <code>retry_budget</code> (~20% cap), and set <code>max_pending_requests</code> circuit breakers to fail fast. Follow-up: why does Envoy scale gRPC pods cleanly where an L4 TCP load balancer fails?</p></details><details><summary>How does Envoy’s xDS architecture eliminate the reload spikes seen in traditional file-based reverse proxies?</summary><p>Listeners, routes, clusters, endpoints, and TLS secrets stream incrementally over gRPC xDS APIs and swap locklessly via thread-local RCU pointers without forking worker processes or dropping connections.</p></details><details><summary>Explain how Envoy outlier detection differs from active health checks.</summary><p>Active checks poll /healthz periodically, whereas passive outlier detection tracks live consecutive 5xx/gateway failures or latency standard deviations and ejects unhealthy hosts immediately.</p></details><details><summary>Where have you used Envoy Proxy, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Envoy Proxy fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Bounded retry budgets and idempotency”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>LDS / RDS / CDS / EDS</dt><dd>Dynamic Listener, Route, Cluster, and Endpoint Discovery Services forming the xDS API.</dd></div><div class="cheat-item"><dt>Outlier Detection</dt><dd>Passive health ejection removing upstream hosts exhibiting consecutive 5xxs or p99 latency spikes.</dd></div><div class="cheat-item"><dt>Circuit Breakers</dt><dd>Hard upstream caps on max_connections, max_pending_requests, and max_requests to prevent queue collapse.</dd></div><div class="cheat-item"><dt>Request Shadowing</dt><dd>Fire-and-forget asynchronous mirroring of live production traffic to a dark-launch cluster.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="nginx.html">Nginx</a> <span class="muted">alternative</span></li><li><a href="load-balancing.html">Load Balancing &amp; Traffic Routing</a> <span class="muted">related</span></li><li><a href="grpc.html">gRPC</a> <span class="muted">pairs with</span></li><li><a href="kubernetes.html">Kubernetes</a> <span class="muted">pairs with</span></li><li><a href="zero-trust.html">Zero-Trust Security</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="nginx.html">Nginx</a> <span class="muted">(alternative → Envoy Proxy)</span></li><li><a href="load-balancing.html">Load Balancing &amp; Traffic Routing</a> <span class="muted">(related → Envoy Proxy)</span></li><li><a href="ebpf.html">eBPF</a> <span class="muted">(pairs with → Envoy Proxy)</span></li><li><a href="open-policy-agent.html">Open Policy Agent (OPA)</a> <span class="muted">(pairs with → Envoy Proxy)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        <a class="pill" href="../compare.html#nginx-vs-envoy">Matchup: Nginx vs Envoy Proxy</a>
+        <a class="pill" href="../stacks.html#zero-trust-cloud-mesh">Stack: Zero-Trust Cloud-Native Service Mesh &amp; GitOps Platform</a>
+        <a class="pill" href="../roadmaps.html#cloud-infrastructure-sre">Roadmap: Cloud Infrastructure, DevOps &amp; SRE</a><a class="pill" href="../roadmaps.html#security-platform-identity">Roadmap: Security &amp; Platform Identity Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="envoy" placeholder="Record architecture notes, production gotchas, or links for Envoy Proxy (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://www.envoyproxy.io/docs">Official documentation for Envoy Proxy ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="wasm.html">WebAssembly (WASM)</a></span>
+        <span><a data-next-entry href="nats.html">NATS &amp; JetStream</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/envoy">Open Envoy Proxy in Learn</a></p></main>
+</body>
+</html>

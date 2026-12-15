@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kafka · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Kafka</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#231F20"><circle cx="6.5" cy="12" r="3"/><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="17.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M9.5 12h5M9.2 10.5l5.5-4M9.2 13.5l5.5 4"/></svg><h1>Kafka</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">apache kafka</span></div>
+    
+    <div class="categories"><span>Data Pipelines</span></div>
+    <p class="lead">Distributed event-streaming platform for high-throughput data pipelines.</p>
+    <p class="description">Kafka is a durable, partitioned commit log. Producers append events to topics; consumers read at their own offset. It decouples services and underpins event-driven and streaming architectures at scale.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>High-throughput event pipelines, CDC, and fan-out between many producers and consumers.</li><li>When you need durable replay and independent consumer progress (offsets).</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Simple request/response RPC or low-volume task queues where a lighter broker or DB outbox is enough.</li><li>Per-message priority queues or selective delayed retry per job where RabbitMQ or Temporal fit better.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Set <code>acks=all</code>, <code>enable.idempotence=true</code>, and <code>min.insync.replicas &gt;= 2</code> on critical topics.</li><li>Route poison payloads to a Dead-Letter Topic after bounded retries instead of blocking the partition.</li><li>Track consumer group lag and rebalance frequency in alerts.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Produce a keyed record (conceptual)</strong>
+        <div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-kafka-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-kafka-0">producer.send(new ProducerRecord&lt;&gt;(&quot;orders&quot;, orderId, payload));</code></pre>
+      <p>The key picks the partition so same-key records stay ordered.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Idempotent Kafka consumer handler (pseudo-TypeScript)</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-kafka-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-kafka-1">async function handleOrderEvent(event: { id: string; orderId: string }) {
+  await db.tx(async (tx) =&gt; {
+    const inserted = await tx.tryInsertProcessedEvent(event.id);
+    if (!inserted) return; // duplicate delivery ignored cleanly
+    await tx.markOrderPaid(event.orderId);
+  });
+}</code></pre>
+      <p>Pairs at-least-once Kafka delivery with database-enforced deduplication.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Assuming global ordering</summary><p>Ordering is per partition only; keys choose the partition.</p></details><details><summary>At-least-once duplicates</summary><p>Consumers must be idempotent unless you design for exactly-once end to end.</p></details><details><summary>Unbounded consumer rebalance storms from slow processing</summary><p>Exceeding <code>max.poll.interval.ms</code> evicts the consumer from the group, triggering repeated partition rebalances and duplicate processing.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A consumer writes to a database and crashes before committing its offset. What happens next?</summary><p>The record may be delivered again. Make the database effect idempotent, for example with an event identifier and transactional deduplication. Committing before processing trades duplicates for possible loss. Kafka transaction guarantees do not automatically cover an unrelated database. Ordering is scoped to partitions. Follow-up: how would a rebalance affect in-flight processing?</p></details><details><summary>Explain partitions, keys, and consumer groups.</summary><p>Partitions parallelize; keys co-locate; groups share partition assignment.</p></details><details><summary>How do you get exactly-once semantics with Kafka?</summary><p>Idempotent producers + transactions or idempotent sinks; know the caveats.</p></details><details><summary>Where have you used Kafka, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Kafka fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Partitions and keys”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Topic</dt><dd>Named stream of records, split into partitions.</dd></div><div class="cheat-item"><dt>Offset</dt><dd>Position of a consumer within a partition.</dd></div><div class="cheat-item"><dt>Consumer group</dt><dd>Set of consumers that share partition work for a topic.</dd></div><div class="cheat-item"><dt>Dead-Letter Topic (DLT)</dt><dd>Captures poison messages cleanly instead of halting a partition forever.</dd></div><div class="cheat-item"><dt>acks=all + min.insync.replicas=2</dt><dd>Prevents committed-write data loss on single-broker crash.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="spark.html">Spark</a> <span class="muted">related</span></li><li><a href="redis.html">Redis</a> <span class="muted">related</span></li><li><a href="microservices.html">Microservices</a> <span class="muted">related</span></li><li><a href="cdc.html">Change Data Capture (CDC)</a> <span class="muted">related</span></li><li><a href="event-driven.html">Event-Driven Architecture</a> <span class="muted">related</span></li><li><a href="rabbitmq.html">RabbitMQ</a> <span class="muted">related</span></li><li><a href="clickhouse.html">ClickHouse</a> <span class="muted">related</span></li><li><a href="nats.html">NATS &amp; JetStream</a> <span class="muted">related</span></li><li><a href="flink.html">Apache Flink</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://kafka.apache.org/documentation/">Official documentation for Kafka ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="redis.html">Redis</a></span>
+        <span><a data-next-entry href="elasticsearch.html">Elasticsearch</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

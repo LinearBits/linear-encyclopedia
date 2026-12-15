@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>System Design · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>System Design</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#6366F1"><rect x="3.5" y="3.5" width="7" height="5.5" rx="1"/><rect x="13.5" y="3.5" width="7" height="5.5" rx="1"/><rect x="8.5" y="15" width="7" height="5.5" rx="1"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M7 9v2.5h10V9M12 11.5V15"/></svg><h1>System Design</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill">distributed systems design</span></div>
+    
+    <div class="categories"><span>System Design</span></div>
+    <p class="lead">Designing scalable, reliable software systems and the tradeoffs that shape them.</p>
+    <p class="description">System design is the practice of decomposing requirements into services, data stores, APIs, and operational concerns (scale, latency, consistency, cost). Interviews and real architecture both reward clear requirements, bottlenecks, and evolutionary design — not buzzword bingo.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Greenfield products, major rewrites, and capacity/reliability planning.</li><li>Interview loops and design docs that must justify tradeoffs explicitly.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Tiny features where an existing pattern already fits — over-designing wastes time.</li><li>Adding distributed queues, shards, or multi-region replication before measuring single-node capacity and actual failure modes.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Quantify read/write QPS, payload sizes, and p99 latency targets before choosing storage or sharding.</li><li>Isolate synchronous critical paths from asynchronous side effects with durable queues and idempotency keys.</li><li>Design graceful degradation and circuit breaking for every downstream dependency.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>System design back-of-the-envelope capacity check</strong>
+        <div><span class="pill">text</span> <button type="button" class="copy-btn" data-copy-target="ex-system-design-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-system-design-0">Writes: 10M events/day -&gt; ~115 avg writes/s, ~1,000 peak writes/s
+Payload: 1 KB/event -&gt; 10 GB/day raw (~3.6 TB/year)
+Read cache: 80/20 rule -&gt; top 20% hot keys (~200 MB) fit in single Redis RAM
+Storage: Single partitioned Postgres + S3 cold archive handles years cleanly</code></pre>
+      <p>Concrete math immediately distinguishes real bottlenecks from premature sharding.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Circuit-breaker &amp; timeout layering across hops</strong>
+        <div><span class="pill">text</span> <button type="button" class="copy-btn" data-copy-target="ex-system-design-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-system-design-1">Edge Gateway (timeout: 5s, rate-limit: 100 rps/tenant)
+  -&gt; API Service (budget propagated: 4s, bulkhead pool: 64)
+    -&gt; Primary DB (statement_timeout: 1500ms) + Cache (timeout: 50ms, fail-open)</code></pre>
+      <p>Nested timeouts prevent slow dependencies from consuming caller budgets indefinitely.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Skipping requirements</summary><p>Jumping to Kafka/k8s without QPS, consistency, or failure modes.</p></details><details><summary>Ignoring operability</summary><p>No mention of monitoring, deploys, or multi-AZ failure is incomplete design.</p></details><details><summary>Designing happy-path boxes with zero backpressure, SPOF, or migration strategy</summary><p>Every design review must name single points of failure, retry amplification, data-retention limits, and rollback safety.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>What should you establish before drawing services for a system-design interview?</summary><p>Clarify users, core operations, traffic shape, data size, latency, durability, and consistency requirements. State assumptions, sketch the simplest viable data flow, then identify bottlenecks and failure modes. Tie each component to a requirement. Follow-up: what design decision changes first if traffic or durability requirements increase by an order of magnitude?</p></details><details><summary>Walk through designing a URL shortener.</summary><p>Estimate capacity, key generation, storage, redirects, cache, analytics.</p></details><details><summary>How do you choose SQL vs NoSQL in a design interview?</summary><p>Access patterns, transactions, query flexibility, scale shape.</p></details><details><summary>Where have you used System Design, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why System Design fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Clarify constraints”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Bottleneck</dt><dd>The resource that limits throughput (CPU, disk, lock, network).</dd></div><div class="cheat-item"><dt>SLA/SLO</dt><dd>Availability/latency targets that drive redundancy and budgets.</dd></div><div class="cheat-item"><dt>CAP tradeoff</dt><dd>Under partition, choose consistency or availability for a system.</dd></div><div class="cheat-item"><dt>Back-of-Envelope QPS</dt><dd>1M daily active ops ≈ ~12 avg QPS; peak often 5–10x average.</dd></div><div class="cheat-item"><dt>Idempotency &amp; Outbox</dt><dd>Core reliability pattern linking DB state and async side effects.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="caching.html">Caching</a> <span class="muted">related</span></li><li><a href="microservices.html">Microservices</a> <span class="muted">related</span></li><li><a href="observability.html">Observability</a> <span class="muted">related</span></li><li><a href="kafka.html">Kafka</a> <span class="muted">related</span></li><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">related</span></li><li><a href="distributed-systems.html">Distributed Systems</a> <span class="muted">related</span></li><li><a href="load-balancing.html">Load Balancing &amp; Traffic Routing</a> <span class="muted">related</span></li><li><a href="rate-limiting.html">Rate Limiting &amp; Backpressure</a> <span class="muted">related</span></li><li><a href="big-o.html">Big-O</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://sre.google/sre-book/table-of-contents/">Official documentation for System Design ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="websocket.html">WebSocket</a></span>
+        <span><a data-next-entry href="concurrency.html">Concurrency</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

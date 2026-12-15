@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>C++ · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"C++","termCode":"cpp","description":"High-performance systems language for engines, trading, embedded, and OS work.","alternateName":["cplusplus","c++","cpp20"],"url":"https://linearbits.com/learn/tech/cpp","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/language.html">Languages</a> <span aria-hidden="true">/</span> <span>C++</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#00599C"><path d="M11.2 2.4 3.1 7.1v9.8l8.1 4.7 8.1-4.7V7.1zm0 2.3 5.8 3.4v1.7l-1.3-.8v-1l-4.5 2.6v1.5l4.5-2.6 1.3.8v6.6l-5.8 3.4-5.8-3.4v-6.8zm1.8 5.5v1.4h-1.4v1.4H10v-1.4H8.6v-1.4H10V8.8h1.4v1.4zm4.2 0v1.4h-1.4v1.4h-1.4v-1.4h-1.4v-1.4h1.4V8.8h1.4v1.4z"/></svg><h1>C++</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">cplusplus</span><span class="pill">c++</span><span class="pill">cpp20</span></div>
+    <div class="entry-toolbar" data-entry-actions="cpp">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#cpp">Compare ⇄</a>
+        <a href="../graph.html#cpp">Ecosystem Graph</a>
+        <a href="../adr.html#cpp">Draft ADR</a>
+        <a href="../audit.html#cpp">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/language.html">Languages</a></div>
+    <p class="lead">High-performance systems language for engines, trading, embedded, and OS work.</p>
+    <p class="description">C++ offers low-level control over memory and performance with zero-cost abstractions. Modern C++ (11–23) adds RAII, smart pointers, move semantics, and a stronger standard library. It remains the default for game engines, HFT, embedded, and performance-critical native code.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>sub-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>steep</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>foundational</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Latency-sensitive systems, engines, and native libraries where every cycle matters.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Latency-sensitive systems, engines, and native libraries where every cycle matters.</li><li>Interfacing with OS/hardware APIs or extending codebases already written in C/C++.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Typical web CRUD or application glue — memory safety and productivity costs are rarely worth it.</li><li>Internet-facing text/JSON parsers where memory-safe languages prevent entire classes of security exploits.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Run CI unit tests under AddressSanitizer (-fsanitize=address) and UndefinedBehaviorSanitizer.</li><li>Manage heap memory and locks exclusively via RAII wrappers (unique_ptr, scoped_lock) rather than raw new/delete.</li><li>Reserve std::vector capacity ahead of known inserts to prevent reallocation churn and iterator invalidation.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Manual memory mistakes.</strong><p><strong>Root cause:</strong> Prefer RAII and smart pointers; raw <code>new</code>/<code>delete</code> is a smell in modern C++.</p><p><strong>Immediate mitigation:</strong> Run CI unit tests under AddressSanitizer (-fsanitize=address) and UndefinedBehaviorSanitizer.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Undefined behavior.</strong><p><strong>Root cause:</strong> Out-of-bounds, use-after-free, and data races can &quot;work&quot; until they do not.</p><p><strong>Immediate mitigation:</strong> Manage heap memory and locks exclusively via RAII wrappers (unique_ptr, scoped_lock) rather than raw new/delete.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>RAII unique_ptr</strong>
+        <div><span class="pill">cpp</span> <button type="button" class="copy-btn" data-copy-target="ex-cpp-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-cpp-0">#include &lt;memory&gt;
+
+std::unique_ptr&lt;Widget&gt; make_widget() {
+  return std::make_unique&lt;Widget&gt;(&quot;ok&quot;);
+}</code></pre>
+      <p>Allocating via <code>std::make_unique</code> ties object lifetime deterministically to scope exit, preventing leaks across exception paths.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Exception-safe mutex lock with std::scoped_lock</strong>
+        <div><span class="pill">cpp</span> <button type="button" class="copy-btn" data-copy-target="ex-cpp-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-cpp-1">#include &lt;mutex&gt;
+
+void transfer(std::mutex&amp; a, std::mutex&amp; b) {
+  std::scoped_lock guard(a, b); // deadlock-free acquisition + RAII unlock
+  // critical section
+}</code></pre>
+      <p>Acquires multiple locks without lock-order deadlock and unlocks automatically on any return or exception.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Manual memory mistakes</summary><p>Prefer RAII and smart pointers; raw <code>new</code>/<code>delete</code> is a smell in modern C++.</p></details><details><summary>Undefined behavior</summary><p>Out-of-bounds, use-after-free, and data races can &quot;work&quot; until they do not.</p></details><details><summary>Dangling string_view / iterator invalidation after vector reallocation</summary><p>push_back on std::vector invalidates pointers, references, and views into its buffer when capacity grows.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>RAII</summary><p>Bind resource lifetime to object scope; prefer smart pointers over raw new/delete.</p></details><details><summary>Move semantics</summary><p>Transfer ownership cheaply; understand lvalues vs rvalues.</p></details><details><summary>Undefined behavior</summary><p>Memory errors and data races are UB — tools (ASan/TSan) catch many of them.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>An exception exits a function halfway through acquiring resources. How do you prevent leaks?</summary><p>Bind resources to RAII objects so destructors release them on scope exit. Prefer unique ownership by default; use shared ownership only when the lifetime is truly shared. Distinguish resource safety from a strong exception guarantee: a container or transaction may still need rollback to preserve its invariant. Follow-up: why should destructors generally avoid throwing?</p></details><details><summary>Explain RAII and why it matters for resource safety.</summary><p>Acquire in constructors, release in destructors — exceptions still clean up.</p></details><details><summary>Move semantics vs copy — what problem does <code>std::move</code> solve?</summary><p>Transfer ownership of resources without deep-copying expensive objects.</p></details><details><summary>Where have you used C++, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why C++ fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “RAII”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>RAII</dt><dd>Resource lifetime tied to object lifetime via ctor/dtor.</dd></div><div class="cheat-item"><dt>smart pointer</dt><dd><code>unique_ptr</code>/<code>shared_ptr</code> automate ownership.</dd></div><div class="cheat-item"><dt>undefined behavior</dt><dd>The standard imposes no requirements — bugs can be silent.</dd></div><div class="cheat-item"><dt>std::span / string_view</dt><dd>Non-owning slice view; caller guarantees underlying lifetime.</dd></div><div class="cheat-item"><dt>std::move</dt><dd>Casts to rvalue reference so move constructor transfers ownership.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="rust.html">Rust</a> <span class="muted">alternative</span></li><li><a href="concurrency.html">Concurrency</a> <span class="muted">related</span></li><li><a href="system-design.html">System Design</a> <span class="muted">related</span></li><li><a href="c.html">C</a> <span class="muted">related</span></li><li><a href="linux.html">Linux</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="rust.html">Rust</a> <span class="muted">(alternative → C++)</span></li><li><a href="big-o.html">Big-O</a> <span class="muted">(related → C++)</span></li><li><a href="c.html">C</a> <span class="muted">(related → C++)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="cpp" placeholder="Record architecture notes, production gotchas, or links for C++ (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://en.cppreference.com/">Official documentation for C++ ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="swift.html">Swift</a></span>
+        <span><a data-next-entry href="csharp.html">C#</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/cpp">Open C++ in Learn</a></p></main>
+</body>
+</html>

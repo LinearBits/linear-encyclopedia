@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rails · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Rails","termCode":"rails","description":"Ruby's convention-over-configuration full-stack web framework.","alternateName":["ruby on rails","ror","active record"],"url":"https://linearbits.com/learn/tech/rails","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/backend.html">Backend</a> <span aria-hidden="true">/</span> <span>Rails</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#CC0000"><path d="M4.2 7.5c2.5-2 6-3.2 9.8-3.2 2.2 0 4.2.4 5.8 1.1L18 8.2c-1.2-.5-2.8-.8-4.5-.8-3 0-5.7.9-7.5 2.3zm-.8 3.2c2.2-1.7 5.3-2.8 8.8-2.8 1.8 0 3.5.3 4.9.8l-1.5 2.5c-1-.4-2.2-.6-3.5-.6-2.6 0-4.9.8-6.4 2zm.5 3.4c1.8-1.3 4.2-2.1 6.9-2.1 1.3 0 2.5.2 3.5.6l-1.4 2.4c-.7-.2-1.4-.3-2.2-.3-1.9 0-3.5.6-4.5 1.5zm12.6-8.4c.4 2.3.2 5-.7 7.5-.8 2.3-2.2 4.3-4 5.7l-1.8-2c1.4-1.1 2.5-2.7 3.1-4.5.7-2 .8-4.1.5-6z"/></svg><h1>Rails</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">ruby on rails</span><span class="pill">ror</span><span class="pill">active record</span></div>
+    <div class="entry-toolbar" data-entry-actions="rails">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#rails">Compare ⇄</a>
+        <a href="../graph.html#rails">Ecosystem Graph</a>
+        <a href="../adr.html#rails">Draft ADR</a>
+        <a href="../audit.html#rails">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/backend.html">Backend</a></div>
+    <p class="lead">Ruby&#39;s convention-over-configuration full-stack web framework.</p>
+    <p class="description">Rails popularized convention over configuration: scaffolds, Active Record, migrations, and a strong MVC defaults path. Hotwire/Turbo modernize the full-stack story without a heavy SPA. It remains a productivity powerhouse for CRUD products.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> CRUD products and marketplaces where Rails conventions accelerate delivery.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>CRUD products and marketplaces where Rails conventions accelerate delivery.</li><li>Teams that want server-rendered HTML with progressive enhancement (Hotwire).</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Polyglot microservice estates standardized on JVM/Go/Node with little Ruby ops support.</li><li>Low-memory edge workers or CPU-bound numerical processing pipelines.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Enable <code>strict_loading</code> in development/test suites to fail fast on N+1 queries.</li><li>Configure <code>enqueue_after_transaction_commit</code> so jobs never race uncommitted transactions.</li><li>Use strong parameters (<code>params.require(...).permit(...)</code>) on every controller mutation.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: N+1 queries.</strong><p><strong>Root cause:</strong> <code>includes</code>/<code>preload</code> associations; bullet gem helps catch them in dev.</p><p><strong>Immediate mitigation:</strong> Enable <code>strict_loading</code> in development/test suites to fail fast on N+1 queries.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Callbacks spaghetti.</strong><p><strong>Root cause:</strong> ActiveRecord callbacks hide control flow — prefer explicit service objects for complex flows.</p><p><strong>Immediate mitigation:</strong> Configure <code>enqueue_after_transaction_commit</code> so jobs never race uncommitted transactions.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Controller action</strong>
+        <div><span class="pill">ruby</span> <button type="button" class="copy-btn" data-copy-target="ex-rails-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-rails-0">class UsersController &lt; ApplicationController
+  def show
+    @user = User.find(params[:id])
+  end
+end</code></pre>
+      <p>Guard ActiveRecord queries with <code>includes(...)</code> on associations or strong parameters (<code>params.expect</code>) on mutating actions.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Preventing N+1 and outbox-safe job enqueue</strong>
+        <div><span class="pill">ruby</span> <button type="button" class="copy-btn" data-copy-target="ex-rails-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-rails-1">ActiveRecord::Base.transaction do
+  order.update!(status: &quot;paid&quot;)
+  OrderReceiptJob.set(wait: 1.second).perform_later(order.id) if order.previous_changes.key?(&quot;status&quot;)
+end
+# Prefer Rails 7.2+ enqueue_after_transaction_commit = true</code></pre>
+      <p>Ensures background workers always observe committed database state.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>N+1 queries</summary><p><code>includes</code>/<code>preload</code> associations; bullet gem helps catch them in dev.</p></details><details><summary>Callbacks spaghetti</summary><p>ActiveRecord callbacks hide control flow — prefer explicit service objects for complex flows.</p></details><details><summary>Enqueueing Sidekiq jobs inside an uncommitted DB transaction</summary><p>A fast worker picks up the job before Postgres commits and fails with RecordNotFound; use <code>after_commit</code> or transactional outbox.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>MVC + conventions</summary><p>Routes, controllers, models, and views follow predictable paths.</p></details><details><summary>Active Record</summary><p>Productivity ORM — watch query count and callback complexity.</p></details><details><summary>Background jobs</summary><p>Push slow work to queues; keep request paths short.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>How can a background job safely retry after it created a record but before it acknowledged completion?</summary><p>Design the operation around a stable idempotency key and enforce uniqueness in the database. Keep transaction boundaries explicit and enqueue reliably after the relevant commit or through an outbox. Application-level validation alone can race. Follow-up: how would you handle an external side effect that cannot join the database transaction?</p></details><details><summary>What does convention over configuration mean in Rails?</summary><p>Sensible defaults (naming, folders, AR mappings) reduce boilerplate decisions.</p></details><details><summary>How do you scale a Rails monolith?</summary><p>Caching, background jobs (Sidekiq), read replicas, extract services only when needed.</p></details><details><summary>Where have you used Rails, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Rails fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “MVC + conventions”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Active Record</dt><dd>ORM mapping tables to models with rich callbacks/validations.</dd></div><div class="cheat-item"><dt>migration</dt><dd>Schema change script versioned with the app.</dd></div><div class="cheat-item"><dt>Hotwire</dt><dd>Turbo/Stimulus approach for modern Rails UIs with less custom JS.</dd></div><div class="cheat-item"><dt>includes / strict_loading</dt><dd>Preloads associations and raises in dev/test on accidental N+1 loads.</dd></div><div class="cheat-item"><dt>after_commit</dt><dd>Fires background jobs only after the surrounding SQL transaction commits.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="ruby.html">Ruby</a> <span class="muted">depends on</span></li><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">pairs with</span></li><li><a href="redis.html">Redis</a> <span class="muted">pairs with</span></li><li><a href="django.html">Django</a> <span class="muted">alternative</span></li><li><a href="mysql.html">MySQL</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="ruby.html">Ruby</a> <span class="muted">(pairs with → Rails)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="rails" placeholder="Record architecture notes, production gotchas, or links for Rails (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://guides.rubyonrails.org/">Official documentation for Rails ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="django.html">Django</a></span>
+        <span><a data-next-entry href="spring.html">Spring</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/rails">Open Rails in Learn</a></p></main>
+</body>
+</html>

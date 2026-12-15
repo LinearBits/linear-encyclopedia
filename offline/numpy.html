@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NumPy · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>NumPy</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#4DABCF"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="m12 2.6 8.2 4.7v9.4L12 21.4l-8.2-4.7V7.3z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 2.6v9.4m0 9.4V12m8.2-4.7L12 12m-8.2-4.7L12 12"/></svg><h1>NumPy</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill">ndarray</span></div>
+    
+    <div class="categories"><span>AI &amp; ML</span></div>
+    <p class="lead">Fundamental Python library for N-dimensional arrays, vectorized broadcasting, and linear algebra.</p>
+    <p class="description">NumPy provides the contiguous C/Fortran ndarray memory model and BLAS/LAPACK linear algebra kernels that underpin Pandas, scikit-learn, SciPy, and the entire scientific Python ecosystem.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Vectorized numerical computing, matrix algebra, signal processing, and custom ML math in Python</li><li>Performing element-wise operations on large datasets for scientific computing.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>GPU-accelerated automatic differentiation and deep neural network training (use PyTorch or JAX)</li><li>Labeled relational joins and heterogeneous string/timestamp tables where Pandas or DuckDB fit far more naturally.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Assert expected <code>.shape</code> and <code>.dtype</code> at function boundaries to catch accidental <code>(N,) * (N, 1)</code> broadcasting bugs.</li><li>Use <code>np.random.default_rng(seed)</code> isolated generators instead of legacy global <code>np.random.seed()</code>.</li><li>Copy sliced arrays explicitly (<code>.copy()</code>) before in-place mutations if caller owns the source buffer.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Basic array operations</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-numpy-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-numpy-0">import numpy as np
+array = np.array([1, 2, 3])
+result = array * 2</code></pre>
+      <p>This example demonstrates creating a NumPy array and performing a simple element-wise multiplication.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Vectorized pairwise cosine similarity via matrix multiplication</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-numpy-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-numpy-1">import numpy as np
+
+def batch_cosine(A: np.ndarray, B: np.ndarray) -&gt; np.ndarray:
+    A_norm = A / np.linalg.norm(A, axis=1, keepdims=True)
+    B_norm = B / np.linalg.norm(B, axis=1, keepdims=True)
+    return A_norm @ B_norm.T</code></pre>
+      <p>Replaces nested Python loops with BLAS-accelerated matrix multiplication.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Unintended array broadcasting changing tensor shapes</summary><p>Multiplying (N, 1) by (N,) silently broadcasts into an (N, N) matrix, blowing up memory.</p></details><details><summary>Precision issues with floating-point arithmetic</summary><p>Floating-point operations in NumPy can lead to precision errors; consider using higher precision data types if necessary.</p></details><details><summary>Silent integer overflow or precision loss in fixed-width dtypes (<code>uint8</code>, <code>float16</code>)</summary><p>Summing large <code>int32</code>/<code>uint8</code> arrays overflows quietly unless cast via <code>dtype=np.float64</code> or <code>np.int64</code>.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why can changing a sliced array unexpectedly change the original?</summary><p>Many slicing operations return a view sharing the original buffer; other indexing operations create copies. Be explicit about ownership when mutating, and inspect shape, strides, and dtype. Broadcasting avoids some copies but can still produce a very large output. Follow-up: what would you measure before forcing contiguous copies?</p></details><details><summary>How do NumPy array strides, views vs copies, and broadcasting rules work under the hood?</summary><p>Views share the underlying data buffer with modified strides/shape; broadcasting aligns trailing dimensions.</p></details><details><summary>How do you optimize NumPy code for performance, and what tools can assist in profiling?</summary><p>Discuss techniques like using Cython, Numba, and profiling tools like line_profiler to enhance performance.</p></details><details><summary>Where have you used NumPy, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why NumPy fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand ndarray properties”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>ndarray</dt><dd>Homogeneous, strided N-dimensional contiguous memory buffer</dd></div><div class="cheat-item"><dt>Broadcasting</dt><dd>Zero-copy expansion of size-1 dimensions during elementwise math</dd></div><div class="cheat-item"><dt>arr.copy() vs view</dt><dd>Slices share memory buffers; call <code>.copy()</code> before mutating slices independently.</dd></div><div class="cheat-item"><dt>np.vectorize vs ufunc</dt><dd><code>np.vectorize</code> is a Python loop wrapper—use native ufuncs/einsum for real C speed.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="python.html">Python</a> <span class="muted">related</span></li><li><a href="pandas.html">Pandas</a> <span class="muted">related</span></li><li><a href="scikit-learn.html">scikit-learn</a> <span class="muted">related</span></li><li><a href="pytorch.html">PyTorch</a> <span class="muted">related</span></li><li><a href="machine-learning.html">Machine Learning</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://numpy.org/doc/">Official documentation for NumPy ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="pandas.html">Pandas</a></span>
+        <span><a data-next-entry href="scikit-learn.html">scikit-learn</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

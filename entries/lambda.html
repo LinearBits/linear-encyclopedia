@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AWS Lambda · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"AWS Lambda","termCode":"lambda","description":"Event-driven serverless compute service on AWS that runs code in microVMs with automatic scaling to zero.","alternateName":["lambda","aws lambda"],"url":"https://linearbits.com/learn/tech/lambda","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/cloud.html">Cloud</a> <span aria-hidden="true">/</span> <span>AWS Lambda</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#FF9900"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M7 5h3.2l5.8 14h2.5M11.6 10.8 6.5 19"/></svg><h1>AWS Lambda</h1></div>
+    <div class="meta-row"><span class="pill">cloud</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">Lexicon: Lambda</span><span class="pill">lambda</span><span class="pill">aws lambda</span></div>
+    <div class="entry-toolbar" data-entry-actions="lambda">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#lambda">Compare ⇄</a>
+        <a href="../graph.html#lambda">Ecosystem Graph</a>
+        <a href="../adr.html#lambda">Draft ADR</a>
+        <a href="../audit.html#lambda">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/cloud.html">Cloud</a> <a href="../categories/backend.html">Backend</a></div>
+    <p class="lead">Event-driven serverless compute service on AWS that runs code in microVMs with automatic scaling to zero.</p>
+    <p class="description">AWS Lambda executes functions inside Firecracker microVMs in response to API Gateway, SQS, EventBridge, S3, or DynamoDB Streams events, billing per millisecond of execution.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>tens-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Event-driven webhooks, async queue consumers, spiky APIs, and scheduled cloud automation</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Event-driven webhooks, async queue consumers, spiky APIs, and scheduled cloud automation</li><li>Real-time file processing and transformation in response to S3 upload events.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Sustained high-CPU/GPU workloads or stateful long-lived WebSocket servers</li><li>Sustained steady-state high-RPS microservices or workloads exceeding 15-minute execution caps (ECS/Fargate/GKE cost far less).</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Hoist SDK, HTTP, and pooled DB clients outside the handler and route relational DB traffic through RDS Proxy.</li><li>Configure <code>ReservedConcurrentExecutions</code> and SQS <code>ReportBatchItemFailures</code> + Dead-Letter Queues.</li><li>Set timeouts matching downstream SLA and tree-shake bundles tightly to keep cold starts low.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Cold-start latency and exhausting RDS connection pools.</strong><p><strong>Root cause:</strong> Initialize SDK clients outside the handler and use RDS Proxy or DynamoDB to prevent connection storms.</p><p><strong>Immediate mitigation:</strong> Hoist SDK, HTTP, and pooled DB clients outside the handler and route relational DB traffic through RDS Proxy.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Limited execution time.</strong><p><strong>Root cause:</strong> AWS Lambda functions have a maximum execution time of 15 minutes, which can be a constraint for long-running tasks.</p><p><strong>Immediate mitigation:</strong> Configure <code>ReservedConcurrentExecutions</code> and SQS <code>ReportBatchItemFailures</code> + Dead-Letter Queues.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Warm-reused client + idempotent SQS partial batch failure</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-lambda-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-lambda-0">const ddb = new DynamoDBClient({}); // initialized once per microVM cold start
+
+export const handler = async (event: SQSEvent): Promise&lt;SQSBatchResponse&gt; =&gt; {
+  const batchItemFailures: SQSBatchResponse[&quot;batchItemFailures&quot;] = [];
+  for (const record of event.Records) {
+    try { await processIdempotently(ddb, record); }
+    catch { batchItemFailures.push({ itemIdentifier: record.messageId }); }
+  }
+  return { batchItemFailures };
+};</code></pre>
+      <p>Reuses TCP/TLS pools across warm calls and retries only failed SQS items instead of the entire batch.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Reserved concurrency + DLQ SAM/Terraform safeguard</strong>
+        <div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-lambda-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-lambda-1">MyWorker:
+  Type: AWS::Serverless::Function
+  Properties:
+    Timeout: 30
+    MemorySize: 512
+    ReservedConcurrentExecutions: 25
+    DeadLetterQueue: { Type: SQS, TargetArn: !GetAtt WorkerDLQ.Arn }</code></pre>
+      <p>Caps downstream fan-out to 25 concurrent workers and preserves poison events in a DLQ.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Cold-start latency and exhausting RDS connection pools</summary><p>Initialize SDK clients outside the handler and use RDS Proxy or DynamoDB to prevent connection storms.</p></details><details><summary>Limited execution time</summary><p>AWS Lambda functions have a maximum execution time of 15 minutes, which can be a constraint for long-running tasks.</p></details><details><summary>Opening new Postgres connections inside the handler on every Lambda burst</summary><p>Concurrent Lambda invocations exhaust Postgres <code>max_connections</code> in seconds; route through RDS Proxy or HTTP-pooled serverless DBs.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Understand the billing model</summary><p>AWS Lambda charges based on the number of requests and the duration of execution, measured in milliseconds.</p></details><details><summary>Optimize function memory allocation</summary><p>Memory allocation affects both performance and cost; higher memory can reduce execution time but increase cost.</p></details><details><summary>Leverage environment variables</summary><p>Use environment variables to manage configuration settings and secrets securely within Lambda functions.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A retried function invocation duplicates a business operation. How do you design for it?</summary><p>Understand the trigger’s delivery and retry contract, use a stable operation key, and make side effects idempotent. Bound concurrency to protect downstream systems and inspect timeout and partial-failure handling. Warm execution state may be reused but is not durable storage. Follow-up: where would you store deduplication state and how long must it live?</p></details><details><summary>Explain the AWS Lambda execution environment lifecycle (Init, Invoke, Shutdown) and how to optimize cold starts.</summary><p>Keep bundle sizes small, hoist DB/SDK initialization to global scope, or use Provisioned Concurrency / SnapStart.</p></details><details><summary>Discuss the security implications of using AWS Lambda in a multi-tenant environment.</summary><p>Consider the isolation provided by Firecracker microVMs and the importance of IAM roles and policies.</p></details><details><summary>Where have you used AWS Lambda, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why AWS Lambda fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand the billing model”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Firecracker</dt><dd>KVM-based microVM technology isolating Lambda execution environments</dd></div><div class="cheat-item"><dt>Provisioned Concurrency</dt><dd>Pre-warms a fixed number of execution environments to eliminate cold starts</dd></div><div class="cheat-item"><dt>Init Phase Reuse</dt><dd>Clients instantiated outside <code>handler()</code> persist across warm invocations.</dd></div><div class="cheat-item"><dt>Reserved Concurrency</dt><dd>Caps max parallel instances for a function to protect downstream DBs.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="aws.html">AWS</a> <span class="muted">depends on</span></li><li><a href="serverless.html">Serverless Architecture</a> <span class="muted">related</span></li><li><a href="dynamodb.html">Amazon DynamoDB</a> <span class="muted">pairs with</span></li><li><a href="nodejs.html">Node.js</a> <span class="muted">pairs with</span></li><li><a href="rate-limiting.html">Rate Limiting &amp; Backpressure</a> <span class="muted">related</span></li></ul><h3>Referenced by</h3><ul><li><a href="aws.html">AWS</a> <span class="muted">(pairs with → AWS Lambda)</span></li><li><a href="dynamodb.html">Amazon DynamoDB</a> <span class="muted">(pairs with → AWS Lambda)</span></li><li><a href="serverless.html">Serverless Architecture</a> <span class="muted">(related → AWS Lambda)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="lambda" placeholder="Record architecture notes, production gotchas, or links for AWS Lambda (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://docs.aws.amazon.com/lambda/">Official documentation for AWS Lambda ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="helm.html">Helm</a></span>
+        <span><a data-next-entry href="serverless.html">Serverless Architecture</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/lambda">Open AWS Lambda in Learn</a></p></main>
+</body>
+</html>

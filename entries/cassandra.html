@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Apache Cassandra · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Apache Cassandra","termCode":"cassandra","description":"Masterless wide-column NoSQL store engineered for linear write scalability and multi-region availability.","alternateName":["cassandra","cql","scylladb"],"url":"https://linearbits.com/learn/tech/cassandra","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/database.html">Databases</a> <span aria-hidden="true">/</span> <span>Apache Cassandra</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#1287B1"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M2.8 12c2.2-3.4 5.5-5.2 9.2-5.2s7 1.8 9.2 5.2c-2.2 3.4-5.5 5.2-9.2 5.2S5 15.4 2.8 12z"/><circle cx="12" cy="12" r="3"/><path stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M12 3.5v1.8M12 18.7v1.8M6.2 4.8l1.2 1.4M17.8 4.8l-1.2 1.4"/></svg><h1>Apache Cassandra</h1></div>
+    <div class="meta-row"><span class="pill">database</span><span class="pill pill-ops-high">Ops: high</span><span class="pill">Lexicon: Cassandra</span><span class="pill">cassandra</span><span class="pill">cql</span><span class="pill">scylladb</span></div>
+    <div class="entry-toolbar" data-entry-actions="cassandra">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#cassandra">Compare ⇄</a>
+        <a href="../graph.html#cassandra">Ecosystem Graph</a>
+        <a href="../adr.html#cassandra">Draft ADR</a>
+        <a href="../audit.html#cassandra">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/database.html">Databases</a> <a href="../categories/data.html">Data &amp; Streaming</a></div>
+    <p class="lead">Masterless wide-column NoSQL store engineered for linear write scalability and multi-region availability.</p>
+    <p class="description">Apache Cassandra combines Dynamo-style consistent hashing with Bigtable LSM-tree storage. Every node is equal (no single primary), enabling continuous availability across data centers with tunable quorum consistency.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>high</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>steep</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>foundational</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Write-heavy, petabyte-scale time-series, messaging, or audit workloads requiring multi-region active-active replication</p></section>
+    <section id="course-lessons" class="entry-section"><h2>Learn it in a course</h2><div class="course-grid"><a class="course-card" href="https://linearbits.com/learn/studio?item=design-consistent-hashing"><strong>Partitioning keys with consistent hashing ↗</strong><span>Design</span></a><a class="course-card" href="https://linearbits.com/learn/studio?item=design-replication-quorums"><strong>Replicas, versions, and quorum reads ↗</strong><span>Design</span></a></div></section>
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Write-heavy, petabyte-scale time-series, messaging, or audit workloads requiring multi-region active-active replication</li><li>Applications requiring high write throughput with predictable latency across distributed nodes.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Ad-hoc relational joins, multi-table ACID transactions, or small datasets</li><li>Workloads needing flexible ad-hoc secondary indexes, multi-row ACID updates, or unbounded partition growth.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Bound every partition below ~100 MB (e.g., via date/hash buckets) and never run <code>ALLOW FILTERING</code> in prod.</li><li>Run scheduled <code>nodetool repair</code> within <code>gc_grace_seconds</code> to avoid resurrected (&quot;zombie&quot;) deleted data.</li><li>Use TTL expirations for time-series data rather than mass <code>DELETE</code> statements that pile up tombstones.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Unbounded partitions and tombstone accumulation.</strong><p><strong>Root cause:</strong> Designing partition keys with skewed cardinality or heavy deletes degrades read latencies via tombstone scans.</p><p><strong>Immediate mitigation:</strong> Bound every partition below ~100 MB (e.g., via date/hash buckets) and never run <code>ALLOW FILTERING</code> in prod.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Inadequate data modeling.</strong><p><strong>Root cause:</strong> Poorly designed data models can lead to inefficient queries and increased latency. Focus on query-driven design.</p><p><strong>Immediate mitigation:</strong> Run scheduled <code>nodetool repair</code> within <code>gc_grace_seconds</code> to avoid resurrected (&quot;zombie&quot;) deleted data.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Time-bucketed CQL schema bounding partition growth</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-cassandra-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-cassandra-0">CREATE TABLE metrics_by_day (
+  tenant_id uuid,
+  day_bucket date,
+  ts timestamp,
+  metric_name text,
+  value double,
+  PRIMARY KEY ((tenant_id, day_bucket), ts, metric_name)
+) WITH CLUSTERING ORDER BY (ts DESC);</code></pre>
+      <p>Splits infinite time-series streams into bounded daily partitions with fast newest-first scans.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Quorum read/write consistency guarantee</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-cassandra-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-cassandra-1">-- With Replication Factor RF = 3:
+CONSISTENCY LOCAL_QUORUM;
+INSERT INTO metrics_by_day (tenant_id, day_bucket, ts, metric_name, value)
+VALUES (?, &#39;2026-11-29&#39;, toTimestamp(now()), &#39;latency_ms&#39;, 18.4) USING TTL 2592000;</code></pre>
+      <p>Uses LOCAL_QUORUM (2/3 replicas) and TTL auto-expiration to avoid manual delete tombstones.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Unbounded partitions and tombstone accumulation</summary><p>Designing partition keys with skewed cardinality or heavy deletes degrades read latencies via tombstone scans.</p></details><details><summary>Inadequate data modeling</summary><p>Poorly designed data models can lead to inefficient queries and increased latency. Focus on query-driven design.</p></details><details><summary>Using <code>ALLOW FILTERING</code> or large <code>BATCH</code> statements across distinct partitions</summary><p>Cross-partition <code>BATCH</code> puts heavy coordinator coordination overhead on one node; <code>ALLOW FILTERING</code> scans the whole cluster.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Partition key design</summary><p>Design partition keys to evenly distribute data and avoid hotspots, ensuring balanced load across nodes.</p></details><details><summary>Tunable consistency</summary><p>Understand the trade-offs between consistency and availability, and configure R + W &gt; N for desired consistency.</p></details><details><summary>Compaction strategies</summary><p>Implement appropriate compaction strategies to manage SSTable size and read performance.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why can a schema that works well in a relational database perform poorly in Cassandra?</summary><p>Cassandra modeling starts with queries and partition keys, often duplicating data to serve access paths. Bound partition size and avoid designs that require broad filtering or cross-partition joins. Explain consistency choices per operation and repair requirements. Follow-up: how would a time bucket change both partition growth and query fan-out?</p></details><details><summary>Explain Cassandra’s write path (Memtable, CommitLog, SSTable) and how tunable consistency (R + W &gt; N) works.</summary><p>Cover sequential append speed, compaction strategies, hinted handoffs, and read repair.</p></details><details><summary>How does Cassandra handle multi-region replication and consistency?</summary><p>Discuss replication strategies, consistency levels, and the impact on latency and availability.</p></details><details><summary>Where have you used Apache Cassandra, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Apache Cassandra fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Partition key design”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Partition Key</dt><dd>Hashed key determining which ring node replica set owns the row</dd></div><div class="cheat-item"><dt>LOCAL_QUORUM</dt><dd>Majority ack within the local datacenter for low-latency strong reads/writes</dd></div><div class="cheat-item"><dt>R + W &gt; N</dt><dd>Strong quorum condition ensuring reads always intersect the newest write replica.</dd></div><div class="cheat-item"><dt>Time-Bucketed PK</dt><dd>Composite partition key <code>((tenant_id, day), ts)</code> preventing multi-GB unbounded partitions.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="dynamodb.html">Amazon DynamoDB</a> <span class="muted">alternative</span></li><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">related</span></li><li><a href="distributed-systems.html">Distributed Systems</a> <span class="muted">related</span></li><li><a href="kafka.html">Kafka</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="dynamodb.html">Amazon DynamoDB</a> <span class="muted">(alternative → Apache Cassandra)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="cassandra" placeholder="Record architecture notes, production gotchas, or links for Apache Cassandra (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://cassandra.apache.org/doc/latest/">Official documentation for Apache Cassandra ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="ios.html">iOS</a></span>
+        <span><a data-next-entry href="dynamodb.html">Amazon DynamoDB</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#course-lessons">Learn it in a course</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/cassandra">Open Apache Cassandra in Learn</a></p></main>
+</body>
+</html>

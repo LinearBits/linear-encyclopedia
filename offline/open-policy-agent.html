@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Open Policy Agent (OPA) · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Open Policy Agent (OPA)</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#5666E2"><polygon points="12,2.6 19.8,7.1 19.8,16.9 12,21.4 4.2,16.9 4.2,7.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="11.2" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 14.2v3.4"/></svg><h1>Open Policy Agent (OPA)</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">Lexicon: Open Policy Agent</span><span class="pill">opa</span><span class="pill">rego</span><span class="pill">gatekeeper</span><span class="pill">policy as code</span></div>
+    
+    <div class="categories"><span>Security &amp; Auth</span></div>
+    <p class="lead">CNCF general-purpose policy engine decoupling fine-grained authorization and compliance guardrails into version-controlled Rego policies.</p>
+    <p class="description">Open Policy Agent (OPA) unifies authorization and infrastructure policy-as-code across Kubernetes admission control (Gatekeeper), Envoy external authz filters, Terraform plan gates (Conftest), and microservice RBAC/ABAC APIs. Applications pass structured JSON input (<code>subject</code>, <code>action</code>, <code>resource</code>, <code>context</code>) to a co-located OPA sidecar, Go library, or compiled WASM bundle, receiving deterministic millisecond allow/deny/reason decisions.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Kubernetes Gatekeeper admission policies blocking privileged pods, <code>:latest</code> tags, missing resource limits, or untrusted registries.</li><li>Centralized ABAC / fine-grained authorization evaluated consistently across polyglot Go, Java, Python, and Envoy services.</li><li>Shifting compliance left in CI by gating Terraform plans, Dockerfiles, and OpenAPI specs with <code>opa test</code> and <code>conftest</code>.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Google Zanzibar-style relationship graphs over hundreds of millions of document ACL tuples changing every millisecond (use SpiceDB/OpenFGA).</li><li>Simple 3-role (<code>admin</code>, <code>member</code>, <code>viewer</code>) CRUD apps where 20 lines of in-process middleware is clearer than operating policy bundles.</li><li>Performing synchronous remote SQL/HTTP calls inside Rego <code>http.send</code> on hot API paths.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Enforce <code>opa check --strict</code> and <code>opa test --coverage</code> in CI, and sign production OPA Bundles stored on HA object storage.</li><li>Roll out new Gatekeeper/admission policies in dryrun/warn mode before switching to deny, exempting critical kube-system control-plane namespaces.</li><li>Enable redacted OPA decision logs and monitor bundle download age, evaluation p99 latency, and heap usage.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Rego microservice ABAC policy with explicit default deny and structured reasons</strong>
+        <div><span class="pill">rego</span> <button type="button" class="copy-btn" data-copy-target="ex-open-policy-agent-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-open-policy-agent-0">package authz.invoices
+import rego.v1
+
+default allow := false
+
+allow if {
+  input.user.tenant_id == input.resource.tenant_id
+  &quot;billing:write&quot; in input.user.scopes
+  not input.user.mfa_expired
+}
+
+deny_reasons contains &quot;cross-tenant access denied&quot; if {
+  input.user.tenant_id != input.resource.tenant_id
+}</code></pre>
+      <p>Pairs closed-by-default <code>default allow := false</code> with auditable human-readable denial reasons.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Running Rego unit tests and coverage gate in CI</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-open-policy-agent-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-open-policy-agent-1">opa check --strict policies/ &amp;&amp; opa test policies/ -v --coverage --threshold 90</code></pre>
+      <p>Enforces strict Rego v1 linting and &gt;=90% rule branch coverage before bundle publication.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Calling http.send() synchronously inside Rego on latency-critical request paths</summary><p>Network fetches during policy evaluation wreck p99 tail latency and availability; push reference data asynchronously via signed OPA Bundles or JWT claims.</p></details><details><summary>Fail-open Kubernetes ValidatingWebhookConfiguration or missing namespace exclusions</summary><p>Blocking kube-system / gatekeeper-system pods during cluster bootstrap can deadlock node recovery, while failurePolicy: Ignore silently bypasses security gates.</p></details><details><summary>Forgetting <code>default allow := false</code> and returning undefined instead of explicit deny</summary><p>In Rego, rules with no matching body evaluate to undefined rather than false; always anchor entrypoints with <code>default allow := false</code> and unit-test negative cases.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>After adding <code>http.send()</code> inside a Rego policy to look up user roles from an internal service, API p99 latency jumps from 8ms to 600ms and outages cascade. How do you re-architect this?</summary><p>Policy evaluation sits synchronously on every API call—making live outbound HTTP queries inside Rego adds network RTT and turns the role service into a cluster-wide SPOF. Embed short-lived role claims in verified JWTs or replicate reference entitlements asynchronously into local OPA memory via signed periodic S3 Bundles or OPAL push streams. Follow-up: what happens in Kubernetes if a Gatekeeper webhook fails closed on <code>kube-system</code> pods?</p></details><details><summary>How do you distribute policy and reference-data updates to 500 microservice pods with sub-millisecond evaluation latency and zero external SPOF?</summary><p>Run OPA as a local sidecar (or embedded WASM policy) pulling signed, versioned tar.gz Bundles from S3/CDN asynchronously, evaluating all requests against local memory in &lt;1ms even if the control plane blips.</p></details><details><summary>When should an architecture choose OPA (ABAC/policy-as-code) versus a Zanzibar ReBAC engine?</summary><p>OPA excels at attribute/context rules (JWT claims, IP, time, K8s manifests, Terraform ASTs) over bounded local bundles; Zanzibar excels at deep transitive graph relationships (user -&gt; group -&gt; parent_folder -&gt; doc) across massive mutable ACL datasets.</p></details><details><summary>Where have you used Open Policy Agent (OPA), and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Open Policy Agent (OPA) fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Explicit default false &amp; strict mode”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>default allow := false</dt><dd>Closed-by-default Rego anchor guaranteeing unmatched inputs evaluate to false.</dd></div><div class="cheat-item"><dt>OPA Bundles</dt><dd>Signed, versioned archives of Rego rules + JSON data pulled periodically from object storage.</dd></div><div class="cheat-item"><dt>Gatekeeper ConstraintTemplate</dt><dd>Kubernetes CRD wrapping Rego logic into reusable cluster admission constraints.</dd></div><div class="cheat-item"><dt>Decision Logs</dt><dd>Structured audit stream recording input, bundle revision, and allow/deny result for compliance.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="zero-trust.html">Zero-Trust Security</a> <span class="muted">related</span></li><li><a href="kubernetes.html">Kubernetes</a> <span class="muted">related</span></li><li><a href="terraform.html">Terraform</a> <span class="muted">related</span></li><li><a href="envoy.html">Envoy Proxy</a> <span class="muted">related</span></li><li><a href="auth-oauth.html">Auth &amp; OAuth</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://www.openpolicyagent.org/docs/latest/">Official documentation for Open Policy Agent (OPA) ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="zig.html">Zig</a></span>
+        <span><a data-next-entry href="k6.html">Grafana k6</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

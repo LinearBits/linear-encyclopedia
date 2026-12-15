@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GitHub Actions · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"GitHub Actions","termCode":"github-actions","description":"Event-driven CI/CD and repository automation platform integrated natively into GitHub.","alternateName":["gha","github workflows"],"url":"https://linearbits.com/learn/tech/github-actions","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/devops.html">DevOps &amp; Infra</a> <span aria-hidden="true">/</span> <span>GitHub Actions</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#2088FF"><circle cx="7" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m6 10.2 3 1.8-3 1.8z"/><circle cx="18" cy="6.5" r="2.2"/><circle cx="18" cy="17.5" r="2.2"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M10.8 10.6 16 7.4M10.8 13.4 16 16.6"/></svg><h1>GitHub Actions</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">gha</span><span class="pill">github workflows</span></div>
+    <div class="entry-toolbar" data-entry-actions="github-actions">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#github-actions">Compare ⇄</a>
+        <a href="../graph.html#github-actions">Ecosystem Graph</a>
+        <a href="../adr.html#github-actions">Draft ADR</a>
+        <a href="../audit.html#github-actions">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/devops.html">DevOps &amp; Infra</a></div>
+    <p class="lead">Event-driven CI/CD and repository automation platform integrated natively into GitHub.</p>
+    <p class="description">GitHub Actions executes YAML workflows triggered by pushes, PRs, releases, or schedules across managed or self-hosted runners, supporting matrix builds, OIDC keyless cloud auth, and reusable workflows.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>compile-time</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Automating tests, linting, container builds, and OIDC cloud deployments directly from GitHub repositories</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Automating tests, linting, container builds, and OIDC cloud deployments directly from GitHub repositories</li><li>A GitHub repository needs repeatable build and test workflows for pull requests and releases.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Complex multi-repo release DAGs requiring a dedicated GitOps controller like Argo CD</li><li>Long-running heavy GPU training jobs or proprietary hardware-in-the-loop rigs better run on dedicated self-hosted build fleets.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Set explicit least-privilege <code>permissions:</code> on every workflow and never mix <code>pull_request_target</code> with PR code checkout.</li><li>Pin third-party actions to full 40-character commit SHAs and replace static cloud keys with OIDC federation.</li><li>Configure <code>concurrency.cancel-in-progress</code> on PR branches and <code>timeout-minutes</code> on every job.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Using unpinned third-party actions and long-lived cloud secrets.</strong><p><strong>Root cause:</strong> Pin third-party actions to full commit SHAs and use OIDC federation instead of static AWS/GCP keys.</p><p><strong>Immediate mitigation:</strong> Set explicit least-privilege <code>permissions:</code> on every workflow and never mix <code>pull_request_target</code> with PR code checkout.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Ignoring Workflow Reusability.</strong><p><strong>Root cause:</strong> Failing to create reusable workflows can lead to duplicated effort and maintenance challenges across repositories.</p><p><strong>Immediate mitigation:</strong> Pin third-party actions to full 40-character commit SHAs and replace static cloud keys with OIDC federation.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Least-privilege CI workflow with concurrency cancellation</strong>
+        <div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-github-actions-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-github-actions-0">name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version-file: &quot;.nvmrc&quot;, cache: &quot;npm&quot; }
+      - run: npm ci &amp;&amp; npm test</code></pre>
+      <p>Sets read-only <code>GITHUB_TOKEN</code>, cancels redundant PR pushes, pins action SHAs, and enforces a timeout.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Keyless OIDC cloud deploy step gated on protected environment</strong>
+        <div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-github-actions-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-github-actions-1">deploy:
+  needs: test
+  environment: production
+  permissions: { id-token: write, contents: read }
+  runs-on: ubuntu-latest
+  steps:
+    - uses: aws-actions/configure-aws-credentials@e3dd6a429d7300a6a4c196c26e071d42e0343502
+      with: { role-to-assume: &quot;${{ vars.DEPLOY_ROLE_ARN }}&quot;, aws-region: us-east-1 }</code></pre>
+      <p>Obtains short-lived STS credentials only after protected environment approval and tests pass.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Using unpinned third-party actions and long-lived cloud secrets</summary><p>Pin third-party actions to full commit SHAs and use OIDC federation instead of static AWS/GCP keys.</p></details><details><summary>Ignoring Workflow Reusability</summary><p>Failing to create reusable workflows can lead to duplicated effort and maintenance challenges across repositories.</p></details><details><summary>Using <code>pull_request_target</code> with <code>actions/checkout</code> on untrusted PR head ref</summary><p>Executes attacker PR code with repository write permissions and secrets (<code>pwn request</code>); always use <code>pull_request</code> for untrusted code.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Pin Third-Party Actions</summary><p>Always pin third-party actions to specific commit SHAs to ensure reliability and security.</p></details><details><summary>Leverage OIDC for Cloud Auth</summary><p>Use OIDC federation for secure, keyless authentication to cloud providers, reducing the risk of credential leaks.</p></details><details><summary>Optimize Workflow Performance</summary><p>Utilize caching and parallel jobs to reduce build times and improve workflow efficiency.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>What security boundary matters when a workflow runs on pull-request code?</summary><p>Distinguish untrusted contribution code from trusted release automation. Minimize token permissions, avoid exposing secrets to untrusted steps, and pin third-party actions appropriately. Review event context and checkout behavior before combining privileged events with pull-request code. Follow-up: how would you publish an artifact without trusting a contributor-controlled script with release credentials?</p></details><details><summary>How does OIDC federation in GitHub Actions eliminate static cloud deployment keys?</summary><p>GitHub issues a short-lived signed JWT exchanged with AWS STS / GCP Workload Identity.</p></details><details><summary>How can GitHub Actions be used to implement a CI/CD pipeline for a microservices architecture?</summary><p>Explore the use of matrix builds and reusable workflows to manage multiple services efficiently.</p></details><details><summary>Where have you used GitHub Actions, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why GitHub Actions fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Pin Third-Party Actions”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>OIDC Token</dt><dd>Short-lived cryptographic identity assertion for keyless cloud deployments</dd></div><div class="cheat-item"><dt>Matrix Strategy</dt><dd>Fans out a job across multiple OS, language, or target combinations</dd></div><div class="cheat-item"><dt>concurrency:</dt><dd>Cancels superseded CI runs automatically on rapid PR pushes.</dd></div><div class="cheat-item"><dt>SHA-pinned uses:</dt><dd>Pins <code>uses: owner/action@&lt;40-char-sha&gt;</code> against upstream tag hijacking.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="ci-cd.html">CI/CD</a> <span class="muted">related</span></li><li><a href="git.html">Git</a> <span class="muted">depends on</span></li><li><a href="docker.html">Docker</a> <span class="muted">pairs with</span></li><li><a href="secrets-management.html">Secrets Management &amp; KMS</a> <span class="muted">pairs with</span></li><li><a href="jenkins.html">Jenkins</a> <span class="muted">alternative</span></li></ul><h3>Referenced by</h3><ul><li><a href="docker.html">Docker</a> <span class="muted">(pairs with → GitHub Actions)</span></li><li><a href="ci-cd.html">CI/CD</a> <span class="muted">(pairs with → GitHub Actions)</span></li><li><a href="git.html">Git</a> <span class="muted">(pairs with → GitHub Actions)</span></li><li><a href="jenkins.html">Jenkins</a> <span class="muted">(alternative → GitHub Actions)</span></li><li><a href="jira.html">Jira</a> <span class="muted">(pairs with → GitHub Actions)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        
+        <a class="pill" href="../roadmaps.html#cloud-infrastructure-sre">Roadmap: Cloud Infrastructure, DevOps &amp; SRE</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="github-actions" placeholder="Record architecture notes, production gotchas, or links for GitHub Actions (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://docs.github.com/en/actions">Official documentation for GitHub Actions ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="jenkins.html">Jenkins</a></span>
+        <span><a data-next-entry href="helm.html">Helm</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/github-actions">Open GitHub Actions in Learn</a></p></main>
+</body>
+</html>

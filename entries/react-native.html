@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>React Native · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"React Native","termCode":"react-native","description":"Build mobile apps with React — native widgets driven by JavaScript/TypeScript.","alternateName":["rn","expo","jsi","fabric"],"url":"https://linearbits.com/learn/tech/react-native","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/mobile.html">Mobile</a> <span aria-hidden="true">/</span> <span>React Native</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#61DAFB"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" fill="none" stroke="currentColor" stroke-width="1.3"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" fill="none" stroke="currentColor" stroke-width="1.3" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" fill="none" stroke="currentColor" stroke-width="1.3" transform="rotate(120 12 12)"/><rect x="8.5" y="5" width="7" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><h1>React Native</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">rn</span><span class="pill">expo</span><span class="pill">jsi</span><span class="pill">fabric</span></div>
+    <div class="entry-toolbar" data-entry-actions="react-native">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#react-native">Compare ⇄</a>
+        <a href="../graph.html#react-native">Ecosystem Graph</a>
+        <a href="../adr.html#react-native">Draft ADR</a>
+        <a href="../audit.html#react-native">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/mobile.html">Mobile</a> <a href="../categories/frontend.html">Frontend</a></div>
+    <p class="lead">Build mobile apps with React — native widgets driven by JavaScript/TypeScript.</p>
+    <p class="description">React Native lets you write React components that render to native UI primitives on iOS and Android. The New Architecture (JSI/Fabric/TurboModules) improves performance vs the older bridge. You share a lot of code with React web, but navigation, gestures, and native modules are mobile-specific.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Teams with strong React skills shipping iOS + Android with high code reuse.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Teams with strong React skills shipping iOS + Android with high code reuse.</li><li>Products that already have a React web app and want shared UI logic/patterns.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Graphics-heavy or highly platform-specific apps better done in Swift/Kotlin or Flutter.</li><li>High-frame-rate 3D games or metal/Vulkan custom shader pipelines.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Test scrolling, cold start, and memory on release builds (<code>--variant release</code>), not dev JS bundles.</li><li>Virtualize long feeds with <code>FlatList</code> / <code>FlashList</code> and stable <code>keyExtractor</code> IDs.</li><li>Handle <code>SafeAreaView</code>, keyboard avoidance, and screen-reader accessibility labels consistently.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Bridge/native module bottlenecks.</strong><p><strong>Root cause:</strong> Chatty crossing into native code hurts FPS — batch and profile.</p><p><strong>Immediate mitigation:</strong> Test scrolling, cold start, and memory on release builds (<code>--variant release</code>), not dev JS bundles.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Assuming web React APIs.</strong><p><strong>Root cause:</strong> No DOM; styling and navigation differ — do not copy-paste web components blindly.</p><p><strong>Immediate mitigation:</strong> Virtualize long feeds with <code>FlatList</code> / <code>FlashList</code> and stable <code>keyExtractor</code> IDs.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Core components</strong>
+        <div><span class="pill">tsx</span> <button type="button" class="copy-btn" data-copy-target="ex-react-native-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-react-native-0">import { Text, View } from &quot;react-native&quot;;
+
+export function Hello() {
+  return (
+    &lt;View&gt;
+      &lt;Text&gt;Hello&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+}</code></pre>
+      <p>Wrap scrollable datasets in <code>FlatList</code>/<code>FlashList</code> with stable <code>keyExtractor</code> IDs instead of mapping arrays inside a plain <code>View</code>.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Memoized virtualized FlatList with stable keyExtractor</strong>
+        <div><span class="pill">tsx</span> <button type="button" class="copy-btn" data-copy-target="ex-react-native-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-react-native-1">&lt;FlatList
+  data={skills}
+  keyExtractor={(item) =&gt; item.id}
+  initialNumToRender={12}
+  renderItem={({ item }) =&gt; &lt;SkillRow skill={item} /&gt;}
+/&gt;</code></pre>
+      <p>Keeps scroll memory bounded and avoids unmounting visible rows on updates.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Bridge/native module bottlenecks</summary><p>Chatty crossing into native code hurts FPS — batch and profile.</p></details><details><summary>Assuming web React APIs</summary><p>No DOM; styling and navigation differ — do not copy-paste web components blindly.</p></details><details><summary>Missing keyboard/safe-area handling and unmemoized FlatList rows</summary><p>Inline renderItem closures re-render visible list rows continuously; memoize row items and wrap inputs in SafeAreaView.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>React mental model</summary><p>Components, hooks, and state — applied to native views.</p></details><details><summary>Platform APIs</summary><p>Permissions, navigation, and device features need mobile-specific libraries.</p></details><details><summary>Performance profiling</summary><p>Use RN/Flipper/platform tools; watch JS thread vs UI thread work.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A large feed feels smooth until new data arrives. What would you measure?</summary><p>Measure JavaScript work, native rendering, image decoding, and list virtualization separately. Keep item identity stable, limit unnecessary rerenders, and avoid heavy synchronous transformations during interaction. Test on a representative device in a release build. Follow-up: how do you preserve scroll position and accessible focus when items are inserted?</p></details><details><summary>How does React Native render UI differently from React DOM?</summary><p>Host components map to native views, not HTML; Yoga handles layout.</p></details><details><summary>What problems does the New Architecture aim to solve?</summary><p>Less async bridge overhead; synchronous access via JSI; better concurrent rendering.</p></details><details><summary>Where have you used React Native, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why React Native fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “React mental model”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>host component</dt><dd><code>View</code>/<code>Text</code> map to native UI primitives.</dd></div><div class="cheat-item"><dt>bridge / JSI</dt><dd>JS↔native communication layers (legacy vs new).</dd></div><div class="cheat-item"><dt>Expo</dt><dd>Common toolchain that simplifies RN workflows and native modules.</dd></div><div class="cheat-item"><dt>FlatList / FlashList</dt><dd>Virtualizes mobile scroll items to keep memory flat.</dd></div><div class="cheat-item"><dt>Reanimated Worklet</dt><dd>Runs 60/120fps gesture animations directly on the native UI thread.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="react.html">React</a> <span class="muted">depends on</span></li><li><a href="typescript.html">TypeScript</a> <span class="muted">pairs with</span></li><li><a href="flutter.html">Flutter</a> <span class="muted">alternative</span></li><li><a href="javascript.html">JavaScript</a> <span class="muted">depends on</span></li><li><a href="ios.html">iOS</a> <span class="muted">related</span></li><li><a href="android.html">Android</a> <span class="muted">related</span></li><li><a href="expo.html">Expo</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="swift.html">Swift</a> <span class="muted">(alternative → React Native)</span></li><li><a href="dart.html">Dart</a> <span class="muted">(alternative → React Native)</span></li><li><a href="react.html">React</a> <span class="muted">(related → React Native)</span></li><li><a href="flutter.html">Flutter</a> <span class="muted">(alternative → React Native)</span></li><li><a href="ios.html">iOS</a> <span class="muted">(alternative → React Native)</span></li><li><a href="expo.html">Expo</a> <span class="muted">(depends on → React Native)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        <a class="pill" href="../stacks.html#mobile-first-offline-sync">Stack: Mobile-First Local-First Offline Sync Architecture</a>
+        <a class="pill" href="../roadmaps.html#frontend-web-platform">Roadmap: Frontend &amp; Web Platform Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="react-native" placeholder="Record architecture notes, production gotchas, or links for React Native (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://reactnative.dev/docs/getting-started">Official documentation for React Native ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="flutter.html">Flutter</a></span>
+        <span><a data-next-entry href="pytorch.html">PyTorch</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/react-native">Open React Native in Learn</a></p></main>
+</body>
+</html>

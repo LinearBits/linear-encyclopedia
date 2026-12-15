@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Serverless Architecture · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Serverless Architecture</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#FD5750"><path d="M3 5.2h5.2L6.6 8H3zm0 5.4h3.6l-1.6 2.8H3zm0 5.4h2l-1.6 2.8H3zm8-10.8H21V8H9.4zm-1.6 5.4H21v2.8H6.2zm-1.6 5.4H21v2.8H4.6z"/></svg><h1>Serverless Architecture</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill">Lexicon: Serverless</span><span class="pill">faas</span><span class="pill">serverless computing</span></div>
+    
+    <div class="categories"><span>Cloud &amp; Edge</span></div>
+    <p class="lead">Cloud execution model where infrastructure provisioning, scaling-to-zero, and patching are fully managed per request.</p>
+    <p class="description">Serverless encompasses Function-as-a-Service (AWS Lambda, Cloud Run, Cloudflare Workers) and managed data services (DynamoDB, Neon, Aurora Serverless) that scale elastically with consumption-based pricing.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Variable or bursty traffic workloads, rapid product launches, and event-driven integration pipelines</li><li>Prototyping new applications quickly without worrying about infrastructure management.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Predictable 24/7 saturated compute where reserved instances or Kubernetes nodes cost significantly less</li><li>Stateful low-latency in-memory caches, long-lived TCP brokers, or predictable high-utilization batch clusters.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Compare steady-state unit economics vs container/VM clusters once baseline utilization passes ~40–50%.</li><li>Enforce idempotency keys, max concurrency limits, and DLQs on every async event trigger.</li><li>Set billing anomaly alarms so infinite retry loops or DDoS bursts cannot produce surprise cloud bills.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Async outbox/queue decoupling instead of synchronous FaaS chains</strong>
+        <div><span class="pill">text</span> <button type="button" class="copy-btn" data-copy-target="ex-serverless-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-serverless-0">Client -&gt; API Function (validate + store order + enqueue SQS, ~25ms) -&gt; 202 Accepted
+       -&gt; Worker Function (process receipt/inventory idempotently with DLQ)</code></pre>
+      <p>Keeps user-facing function latency low and isolates downstream retry delays.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Serverless Cloud Run container manifest with min-scale guard</strong>
+        <div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-serverless-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-serverless-1">apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: api-edge
+  annotations:
+    autoscaling.knative.dev/minScale: &quot;1&quot;
+    autoscaling.knative.dev/maxScale: &quot;50&quot;</code></pre>
+      <p>Maintains 1 warm instance for latency-sensitive endpoints while retaining elastic burst scaling.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Distributed monoliths with synchronous function-to-function chains</summary><p>Chaining synchronous FaaS calls compounds latency, cold starts, and double billing; decouple via queues.</p></details><details><summary>Vendor lock-in</summary><p>Relying heavily on a specific cloud provider&#39;s serverless offerings can make it difficult to migrate to another provider.</p></details><details><summary>Over-chaining synchronous FaaS → API Gateway → FaaS pipelines</summary><p>Compounds cold starts, double-bills idle waiting time, and amplifies cascading timeout failures; orchestrate async with queues or Step Functions/Temporal.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>When can serverless reduce operations work but increase architectural complexity?</summary><p>Managed execution removes some server management while introducing event contracts, concurrency limits, cold starts, and distributed failure handling. Compare latency, runtime duration, traffic shape, cost, and observability needs. Serverless does not mean no servers or no operational ownership. Follow-up: what workload would you keep on a long-running service instead?</p></details><details><summary>What are the architectural trade-offs between Serverless FaaS and container orchestration (Kubernetes)?</summary><p>Compare operational overhead, cold starts, execution time limits, statefulness, and unit cost at scale.</p></details><details><summary>How do you ensure observability and monitoring in a serverless architecture?</summary><p>Discuss the use of distributed tracing, logging, and metrics aggregation to monitor serverless applications.</p></details><details><summary>Where have you used Serverless Architecture, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Serverless Architecture fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Evaluate cost-effectiveness”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Scale-to-Zero</dt><dd>Idles compute resources completely when no requests are active</dd></div><div class="cheat-item"><dt>Cold Start</dt><dd>Initial latency incurred when provisioning a new runtime container/microVM</dd></div><div class="cheat-item"><dt>Scale-to-Zero vs Provisioned</dt><dd>Trades zero idle cost against cold-start tail latency budgets.</dd></div><div class="cheat-item"><dt>Event-Driven Fan-out</dt><dd>Decouples producers from spiky downstream serverless consumers.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="lambda.html">AWS Lambda</a> <span class="muted">related</span></li><li><a href="cloudflare.html">Cloudflare Workers &amp; Edge</a> <span class="muted">related</span></li><li><a href="temporal.html">Temporal &amp; Durable Execution</a> <span class="muted">related</span></li><li><a href="event-driven.html">Event-Driven Architecture</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://martinfowler.com/articles/serverless.html">Official documentation for Serverless Architecture ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="lambda.html">AWS Lambda</a></span>
+        <span><a data-next-entry href="datadog.html">Datadog</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

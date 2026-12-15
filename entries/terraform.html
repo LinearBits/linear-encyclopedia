@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Terraform · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Terraform","termCode":"terraform","description":"Infrastructure-as-code tool for declaratively provisioning cloud resources.","alternateName":["iac","opentofu","tfstate","hcl"],"url":"https://linearbits.com/learn/tech/terraform","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/devops.html">DevOps &amp; Infra</a> <span aria-hidden="true">/</span> <span>Terraform</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#7B42BC"><path d="M8.8 2.5v6.4l5.5 3.2V5.7zm6.2 9.6v6.4L20.5 21V12.1zM2.5 5.7v6.4l5.5 3.2V8.9zm6.3 9.6v6.4l5.5 3.2v-6.4z"/></svg><h1>Terraform</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">iac</span><span class="pill">opentofu</span><span class="pill">tfstate</span><span class="pill">hcl</span></div>
+    <div class="entry-toolbar" data-entry-actions="terraform">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#terraform">Compare ⇄</a>
+        <a href="../graph.html#terraform">Ecosystem Graph</a>
+        <a href="../adr.html#terraform">Draft ADR</a>
+        <a href="../audit.html#terraform">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/devops.html">DevOps &amp; Infra</a> <a href="../categories/cloud.html">Cloud</a></div>
+    <p class="lead">Infrastructure-as-code tool for declaratively provisioning cloud resources.</p>
+    <p class="description">Terraform describes cloud infrastructure as code and uses a plan/apply workflow against a state file. Providers cover AWS, GCP, Azure, Kubernetes, and many SaaS APIs so teams can review infra changes like application PRs.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>compile-time</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Provisioning and changing cloud resources with reviewable, repeatable plans.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Provisioning and changing cloud resources with reviewable, repeatable plans.</li><li>Multi-environment infrastructure that should not be clicked together in consoles.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>One-off experiments where the state/ops overhead exceeds the benefit of a console change.</li><li>Application-level Kubernetes releases or runtime feature configuration better handled by Argo CD or Helm.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Store state in an encrypted, versioned, locked remote backend—never commit <code>terraform.tfstate</code> to Git.</li><li>Protect production databases, KMS keys, and buckets with <code>lifecycle { prevent_destroy = true }</code>.</li><li>Review <code>terraform plan</code> output in PRs before applying and split blast-radius stacks by environment.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: State mismanagement.</strong><p><strong>Root cause:</strong> Local state, missing locks, or manual console edits cause drift and corruption.</p><p><strong>Immediate mitigation:</strong> Store state in an encrypted, versioned, locked remote backend—never commit <code>terraform.tfstate</code> to Git.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Giant root modules.</strong><p><strong>Root cause:</strong> Monoliths make blast radius huge; split by domain with clear interfaces.</p><p><strong>Immediate mitigation:</strong> Protect production databases, KMS keys, and buckets with <code>lifecycle { prevent_destroy = true }</code>.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>S3 bucket resource</strong>
+        <div><span class="pill">hcl</span> <button type="button" class="copy-btn" data-copy-target="ex-terraform-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-terraform-0">resource &quot;aws_s3_bucket&quot; &quot;logs&quot; {
+  bucket = &quot;acme-app-logs&quot;
+
+  tags = {
+    env = &quot;prod&quot;
+  }
+}</code></pre>
+      <p>Pair bucket definitions with public-access-block, encryption, and versioning resources stored in locked remote state.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Remote encrypted state backend + destroy protection</strong>
+        <div><span class="pill">hcl</span> <button type="button" class="copy-btn" data-copy-target="ex-terraform-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-terraform-1">terraform {
+  backend &quot;s3&quot; {
+    bucket       = &quot;acme-tf-state&quot;
+    key          = &quot;prod/network.tfstate&quot;
+    region       = &quot;us-east-1&quot;
+    encrypt      = true
+    use_lockfile = true
+  }
+}
+
+resource &quot;aws_db_instance&quot; &quot;primary&quot; {
+  lifecycle { prevent_destroy = true }
+}</code></pre>
+      <p>Locks concurrent state edits, encrypts sensitive state, and blocks accidental database deletion.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>State mismanagement</summary><p>Local state, missing locks, or manual console edits cause drift and corruption.</p></details><details><summary>Giant root modules</summary><p>Monoliths make blast radius huge; split by domain with clear interfaces.</p></details><details><summary>Blindly applying destructive plan diffs (<code>-/+ replace</code>) on stateful databases</summary><p>Changing immutable RDS/disk attributes triggers destroy-and-recreate unless guarded with <code>lifecycle { prevent_destroy = true }</code>.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Declarative state</summary><p>The state file tracks real resources; plan/apply reconciles desired vs actual.</p></details><details><summary>Idempotency</summary><p>Re-applying an unchanged config is a no-op.</p></details><details><summary>Remote state and locking</summary><p>Use backend + lock (e.g. S3+DynamoDB) for team safety.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A plan proposes replacing a production resource unexpectedly. What should happen before apply?</summary><p>Inspect the changed attribute, provider behavior, state, and any out-of-band drift. Verify workspace and target account, understand replacement ordering and dependencies, and use review and state locking. State may contain sensitive values and requires protected storage. Follow-up: how would you adopt an existing resource without accidentally recreating it?</p></details><details><summary>What does terraform plan show, and why is state required?</summary><p>Diff of desired vs actual; state maps resources to real IDs.</p></details><details><summary>How do you handle secrets in Terraform?</summary><p>Avoid plaintext in state; use secret managers and sensitive flags carefully.</p></details><details><summary>Where have you used Terraform, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Terraform fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Declarative state”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>State</dt><dd>JSON mapping of resource addresses to real cloud IDs/attributes.</dd></div><div class="cheat-item"><dt>Plan</dt><dd>Dry-run diff of create/update/destroy actions.</dd></div><div class="cheat-item"><dt>Provider</dt><dd>Plugin that talks to a cloud or API (aws, google, …).</dd></div><div class="cheat-item"><dt>prevent_destroy = true</dt><dd>Lifecycle safety block failing plans that attempt to destroy critical stateful resources.</dd></div><div class="cheat-item"><dt>terraform import</dt><dd>Adopts an existing cloud resource into state without recreating it.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="aws.html">AWS</a> <span class="muted">pairs with</span></li><li><a href="gcp.html">GCP</a> <span class="muted">pairs with</span></li><li><a href="azure.html">Azure</a> <span class="muted">pairs with</span></li><li><a href="kubernetes.html">Kubernetes</a> <span class="muted">pairs with</span></li><li><a href="ansible.html">Ansible</a> <span class="muted">related</span></li><li><a href="devops.html">DevOps Engineering</a> <span class="muted">pairs with</span></li><li><a href="secrets-management.html">Secrets Management &amp; KMS</a> <span class="muted">related</span></li></ul><h3>Referenced by</h3><ul><li><a href="aws.html">AWS</a> <span class="muted">(pairs with → Terraform)</span></li><li><a href="gcp.html">GCP</a> <span class="muted">(pairs with → Terraform)</span></li><li><a href="azure.html">Azure</a> <span class="muted">(pairs with → Terraform)</span></li><li><a href="kubernetes.html">Kubernetes</a> <span class="muted">(pairs with → Terraform)</span></li><li><a href="ansible.html">Ansible</a> <span class="muted">(related → Terraform)</span></li><li><a href="devops.html">DevOps Engineering</a> <span class="muted">(pairs with → Terraform)</span></li><li><a href="open-policy-agent.html">Open Policy Agent (OPA)</a> <span class="muted">(pairs with → Terraform)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        <a class="pill" href="../compare.html#terraform-vs-ansible-vs-argocd">Matchup: Terraform vs Ansible vs Argo CD</a>
+        <a class="pill" href="../stacks.html#zero-trust-cloud-mesh">Stack: Zero-Trust Cloud-Native Service Mesh &amp; GitOps Platform</a>
+        <a class="pill" href="../roadmaps.html#cloud-infrastructure-sre">Roadmap: Cloud Infrastructure, DevOps &amp; SRE</a><a class="pill" href="../roadmaps.html#security-platform-identity">Roadmap: Security &amp; Platform Identity Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="terraform" placeholder="Record architecture notes, production gotchas, or links for Terraform (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://developer.hashicorp.com/terraform/docs">Official documentation for Terraform ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="docker.html">Docker</a></span>
+        <span><a data-next-entry href="ci-cd.html">CI/CD</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/terraform">Open Terraform in Learn</a></p></main>
+</body>
+</html>

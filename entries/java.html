@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Java · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Java","termCode":"java","description":"Long-standing enterprise language for backend services, Android, and big data.","alternateName":["jdk","jvm","java21","spring java"],"url":"https://linearbits.com/learn/tech/java","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/language.html">Languages</a> <span aria-hidden="true">/</span> <span>Java</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#ED8B00"><path d="M9.3 16.6c0 .5 1.6.9 3.5.9s3.5-.4 3.5-.9-1.6-.9-3.5-.9-3.5.4-3.5.9zm7.4-1.1c-.4.3-2.2.6-4.2.6s-3.8-.3-4.2-.6c0 0 .1.4.1.5 0 .7 1.8 1.2 4.1 1.2s4.1-.5 4.1-1.2c0-.1.1-.5.1-.5zm-4.2-9.3c-.9 0-1.7.3-1.7.8 0 .4.5.6 1.2.8l.6.2c1.1.3 1.8.7 1.8 1.5 0 1-1.1 1.7-2.8 1.7-1.3 0-2.3-.4-3-.9l.6-1.1c.5.4 1.4.8 2.3.8.7 0 1.2-.2 1.2-.6 0-.4-.5-.6-1.3-.8l-.6-.2c-1-.3-1.7-.8-1.7-1.6 0-1 1-1.7 2.6-1.7 1.1 0 2 .3 2.6.7l-.6 1.1c-.5-.3-1.2-.5-2-.5zm-3.3 12.4c0 .4 1.7.8 3.8.8s3.8-.3 3.8-.8-1.7-.8-3.8-.8-3.8.4-3.8.8z"/><path d="M12.5 2.2s-.4 1.4 1.1 3c1.6 1.6 2.3 2.9 2.3 4.2 0 1.7-1.1 2.9-1.1 2.9s2.1-1.1 2.1-3.7c0-2.4-2.1-4.4-4.4-6.4z"/><path d="M11.5 3.5S9.8 5.6 9.8 7.8c0 1.9 1.1 3.2 1.1 3.2S9.2 9.8 9.2 7.7c0-2.1 2.3-4.2 2.3-4.2z"/></svg><h1>Java</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">jdk</span><span class="pill">jvm</span><span class="pill">java21</span><span class="pill">spring java</span></div>
+    <div class="entry-toolbar" data-entry-actions="java">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#java">Compare ⇄</a>
+        <a href="../graph.html#java">Ecosystem Graph</a>
+        <a href="../adr.html#java">Draft ADR</a>
+        <a href="../audit.html#java">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/language.html">Languages</a> <a href="../categories/backend.html">Backend</a></div>
+    <p class="lead">Long-standing enterprise language for backend services, Android, and big data.</p>
+    <p class="description">Java is a statically typed, object-oriented language that runs on the JVM (&quot;write once, run anywhere&quot;). It anchors enterprise backends (Spring), big-data engines (Spark, Kafka, Hadoop), and Android. Modern Java adds records, pattern matching, virtual threads, and strong tooling.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>foundational</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Large enterprise services, Spring ecosystems, and teams standardized on the JVM.</p></section>
+    <section id="course-lessons" class="entry-section"><h2>Learn it in a course</h2><div class="course-grid"><a class="course-card" href="https://linearbits.com/learn/studio?item=java-micro-program-shape-output"><strong>A runnable Java program has one clear entry point ↗</strong><span>Java (Micro)</span></a><a class="course-card" href="https://linearbits.com/learn/studio?item=java-micro-primitives-references-wrappers"><strong>Primitives copy values; references share objects ↗</strong><span>Java (Micro)</span></a><a class="course-card" href="https://linearbits.com/learn/studio?item=java-micro-casts-constants-enums"><strong>Casts, wide constants, and enums make intent explicit ↗</strong><span>Java (Micro)</span></a><a class="course-card" href="https://linearbits.com/learn/studio?item=java-micro-arraylist-operations"><strong>ArrayList grows, inserts, removes, and copies ↗</strong><span>Java (Micro)</span></a><a class="course-card" href="https://linearbits.com/learn/studio?item=java-micro-compute-merge-maps"><strong>ComputeIfAbsent and merge update grouped maps in one lookup ↗</strong><span>Java (Micro)</span></a><a class="course-card" href="https://linearbits.com/learn/studio?item=java-micro-lambdas-captured-state"><strong>Lambdas capture effectively-final names ↗</strong><span>Java (Micro)</span></a><a class="course-card" href="https://linearbits.com/learn/studio?item=java-micro-object-reference-identity"><strong>Object references preserve identity across aliases ↗</strong><span>Java (Micro)</span></a><a class="course-card" href="https://linearbits.com/learn/studio?item=java-micro-interfaces-comparators"><strong>Interfaces expose behavior; comparators choose order ↗</strong><span>Java (Micro)</span></a><a class="course-card" href="https://linearbits.com/learn/studio?item=java-micro-arraydeque-stack"><strong>ArrayDeque is a compact LIFO stack ↗</strong><span>Java (Micro)</span></a><a class="course-card" href="https://linearbits.com/learn/studio?item=java-micro-unicode-builders-parsing"><strong>Code points, builders, and parsing clarify text work ↗</strong><span>Java (Micro)</span></a><a class="course-card" href="https://linearbits.com/learn/studio?item=java-micro-io-exceptions-tests"><strong>Input, exceptions, cleanup, and tiny checks ↗</strong><span>Java (Micro)</span></a></div></section>
+    <section id="course-bridges" class="entry-section"><h2>Interactive LinearBits courses</h2><div class="course-grid"><a class="course-card" href="https://linearbits.com/learn/map/java-micro-coding"><strong>Java (Micro) ↗</strong><span>Primitives and references, ArrayList, maps and ArrayDeque, lambdas, comparators, Unicode strings, and exceptions.</span></a></div></section>
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Large enterprise services, Spring ecosystems, and teams standardized on the JVM.</li><li>Data platforms that integrate with Spark, Kafka, or other JVM-centric tooling.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Lightweight scripts or tiny services where JVM startup and verbosity are unnecessary cost.</li><li>Short-lived CLI tools or scale-to-zero serverless lambdas sensitive to cold-start latency unless using GraalVM native images.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Compare boxed Integer and String values with .equals() rather than == reference identity.</li><li>Use ArrayDeque instead of legacy java.util.Stack or LinkedList for stack and queue hot paths.</li><li>Size HashMap initial capacity when element count is known to avoid rehash pauses.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Equals/hashCode drift.</strong><p><strong>Root cause:</strong> Override both together or collection lookups break silently.</p><p><strong>Immediate mitigation:</strong> Compare boxed Integer and String values with .equals() rather than == reference identity.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Unchecked shared mutability.</strong><p><strong>Root cause:</strong> Prefer immutability or java.util.concurrent primitives over ad-hoc locks.</p><p><strong>Immediate mitigation:</strong> Use ArrayDeque instead of legacy java.util.Stack or LinkedList for stack and queue hot paths.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Stream pipeline</strong>
+        <div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-java-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-java-0">List&lt;String&gt; names = users.stream()
+    .filter(u -&gt; u.isActive())
+    .map(User::getName)
+    .toList();</code></pre>
+      <p><code>.toList()</code> (Java 16+) returns an unmodifiable list concisely without allocating an extra intermediate <code>Collectors.toList()</code>.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Atomic ConcurrentHashMap compute without read-then-write race</strong>
+        <div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-java-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-java-1">ConcurrentMap&lt;String, Integer&gt; counts = new ConcurrentHashMap&lt;&gt;();
+counts.merge(eventKey, 1, Integer::sum);</code></pre>
+      <p>merge() updates the bucket atomically instead of racy get() followed by put().</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Equals/hashCode drift</summary><p>Override both together or collection lookups break silently.</p></details><details><summary>Unchecked shared mutability</summary><p>Prefer immutability or java.util.concurrent primitives over ad-hoc locks.</p></details><details><summary>Comparing boxed Integer/String with == instead of .equals()</summary><p>Integer cache only covers -128..127; reference identity == passes in tests and breaks on larger IDs.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>JVM &amp; GC</summary><p>Bytecode runs on the JVM; garbage collection reclaims memory automatically.</p></details><details><summary>Checked exceptions</summary><p>Callers must handle or declare checked exceptions.</p></details><details><summary>Equals/hashCode</summary><p>Override both together for correct collection behavior.</p></details><details><summary>Concurrency</summary><p>Threads, <code>synchronized</code>, and <code>java.util.concurrent</code> (executors, concurrent maps).</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A shared HashMap occasionally loses updates. Would replacing it with ConcurrentHashMap fix every race?</summary><p>A concurrent map makes its supported operations thread-safe, but a separate read-then-write sequence can still race. Use atomic operations such as compute or merge when their semantics fit, or synchronize the larger invariant. Avoid assuming visibility implies atomicity. Test contended updates and inspect lock contention. Follow-up: what invariant spans more than one key?</p></details><details><summary>How does the JVM garbage collector affect latency-sensitive services?</summary><p>Discuss pause times, generational GC, and tuning vs allocation discipline.</p></details><details><summary>Checked vs unchecked exceptions — when use each?</summary><p>Checked for recoverable API contracts; unchecked for programming errors.</p></details><details><summary>Where have you used Java, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Java fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “JVM &amp; GC”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>JVM</dt><dd>Runtime that executes bytecode and provides GC, JIT, and portability.</dd></div><div class="cheat-item"><dt>checked exception</dt><dd>Must be handled or declared; part of the method signature.</dd></div><div class="cheat-item"><dt>virtual threads</dt><dd>Lightweight threads (Project Loom) for high-concurrency I/O.</dd></div><div class="cheat-item"><dt>record</dt><dd>Compact immutable data carrier auto-generating equals, hashCode, and accessors.</dd></div><div class="cheat-item"><dt>ArrayDeque</dt><dd>Cache-friendly double-ended queue replacing legacy Stack and LinkedList.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="spring.html">Spring</a> <span class="muted">pairs with</span></li><li><a href="kotlin.html">Kotlin</a> <span class="muted">alternative</span></li><li><a href="scala.html">Scala</a> <span class="muted">related</span></li><li><a href="kafka.html">Kafka</a> <span class="muted">pairs with</span></li><li><a href="elasticsearch.html">Elasticsearch</a> <span class="muted">related</span></li><li><a href="selenium.html">Selenium</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="kotlin.html">Kotlin</a> <span class="muted">(alternative → Java)</span></li><li><a href="csharp.html">C#</a> <span class="muted">(alternative → Java)</span></li><li><a href="scala.html">Scala</a> <span class="muted">(related → Java)</span></li><li><a href="spring.html">Spring</a> <span class="muted">(depends on → Java)</span></li><li><a href="big-o.html">Big-O</a> <span class="muted">(related → Java)</span></li><li><a href="selenium.html">Selenium</a> <span class="muted">(pairs with → Java)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        <a class="pill" href="../compare.html#go-vs-rust-vs-java">Matchup: Go vs Rust vs Java</a>
+        
+        
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="java" placeholder="Record architecture notes, production gotchas, or links for Java (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://docs.oracle.com/en/java/">Official documentation for Java ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="rust.html">Rust</a></span>
+        <span><a data-next-entry href="kotlin.html">Kotlin</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#course-lessons">Learn it in a course</a></li><li><a href="#course-bridges">LinearBits courses</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/java">Open Java in Learn</a></p></main>
+</body>
+</html>

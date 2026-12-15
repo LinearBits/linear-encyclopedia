@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Elixir · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Elixir</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#4B275F"><path d="M12 2.2c-1.5 2.2-4.8 6.2-4.8 10.2 0 3.2 2.2 5.8 4.8 5.8s4.8-2.6 4.8-5.8c0-4-3.3-8-4.8-10.2zm0 14.5c-1.4 0-2.5-1.4-2.5-3.2 0-1.5.8-3.3 2.5-5.5 1.7 2.2 2.5 4 2.5 5.5 0 1.8-1.1 3.2-2.5 3.2z"/></svg><h1>Elixir</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill">ex</span><span class="pill">phoenix</span><span class="pill">otp</span></div>
+    
+    <div class="categories"><span>Languages</span></div>
+    <p class="lead">Functional language on the Erlang VM for highly concurrent, fault-tolerant systems.</p>
+    <p class="description">Elixir runs on the BEAM (Erlang VM), giving lightweight processes, preemptive scheduling, and &quot;let it crash&quot; supervision trees. Phoenix makes it a strong web/real-time choice. Immutability and message passing replace shared-memory concurrency.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Soft-real-time systems, chat, IoT, and high-connection WebSocket services.</li><li>Fault-tolerant backends where supervision trees and hot code patterns matter.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Number-crunching or CPU-bound pipelines better served by native/JVM data stacks.</li><li>Tight numerical SIMD/matrix loops where C++, Rust, or Python+NumPy/PyTorch run orders of magnitude faster.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Ensure no single global GenServer serializes hot multi-tenant requests—shard per key or use ETS.</li><li>Bound message mailbox growth with backpressure and synchronous <code>GenServer.call</code> timeouts.</li><li>Persist durable state outside volatile process memory before acknowledging critical work.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Pipe pipeline</strong>
+        <div><span class="pill">elixir</span> <button type="button" class="copy-btn" data-copy-target="ex-elixir-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-elixir-0">users
+|&gt; Enum.filter(&amp; &amp;1.active)
+|&gt; Enum.map(&amp; &amp;1.name)</code></pre>
+      <p>Piping immutable transformations left-to-right works cleanly here; switch to <code>Stream</code> when lazy large-collection passes avoid intermediate lists.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Fault-tolerant GenServer state with explicit timeout</strong>
+        <div><span class="pill">elixir</span> <button type="button" class="copy-btn" data-copy-target="ex-elixir-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-elixir-1">defmodule RateBucket do
+  use GenServer
+
+  def init(limit), do: {:ok, %{limit: limit, count: 0}}
+
+  def handle_call(:allow, _from, %{limit: max, count: c} = state) when c &lt; max do
+    {:reply, true, %{state | count: c + 1}}
+  end
+  def handle_call(:allow, _from, state), do: {:reply, false, state}
+end</code></pre>
+      <p>Pattern matching on state keeps message handlers concise and isolated.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Process mailbox growth</summary><p>Unbounded message queues blow memory — backpressure and selective receives matter.</p></details><details><summary>Thinking in shared memory</summary><p>BEAM processes do not share mutable state; redesign around messages and ETS carefully.</p></details><details><summary>Single GenServer bottleneck serializing unrelated requests</summary><p>One global named GenServer processes messages sequentially; shard by entity key via Registry/DynamicSupervisor or use ETS.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>What does a supervisor restart recover, and what does it not recover?</summary><p>Supervision restores a failed process according to its strategy; it does not automatically restore lost in-memory business state or undo external side effects. Choose restart boundaries, persist important state, and make repeated messages safe. Inspect mailbox growth and retry storms. Follow-up: how do you distinguish a transient crash from permanently invalid input?</p></details><details><summary>What is OTP and why do supervision trees matter?</summary><p>Behaviors (GenServer) + supervisors restart failed processes with defined strategies.</p></details><details><summary>How does Elixir concurrency differ from OS threads?</summary><p>Millions of isolated light processes, scheduled by the BEAM, communicating by messages.</p></details><details><summary>Where have you used Elixir, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Elixir fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Actor-style processes”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>BEAM</dt><dd>Erlang VM that runs Elixir with preemptive process scheduling.</dd></div><div class="cheat-item"><dt>GenServer</dt><dd>OTP behavior for a process with call/cast state.</dd></div><div class="cheat-item"><dt>supervisor</dt><dd>Restarts child processes according to a strategy.</dd></div><div class="cheat-item"><dt>ETS</dt><dd>In-memory concurrent key-value table shared across BEAM processes.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="websocket.html">WebSocket</a> <span class="muted">related</span></li><li><a href="concurrency.html">Concurrency</a> <span class="muted">related</span></li><li><a href="microservices.html">Microservices</a> <span class="muted">related</span></li><li><a href="distributed-systems.html">Distributed Systems</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://elixir-lang.org/docs.html">Official documentation for Elixir ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="scala.html">Scala</a></span>
+        <span><a data-next-entry href="sql.html">SQL</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

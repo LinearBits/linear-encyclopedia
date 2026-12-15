@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Apache Parquet · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Apache Parquet</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#14B8A6"><rect x="3.5" y="3.5" width="4.5" height="17" rx="1"/><rect x="9.8" y="3.5" width="4.5" height="17" rx="1" opacity=".72"/><rect x="16" y="3.5" width="4.5" height="17" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><h1>Apache Parquet</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">columnar storage</span><span class="pill">parquet footer</span><span class="pill">predicate pushdown</span></div>
+    
+    <div class="categories"><span>Data Pipelines</span></div>
+    <p class="lead">Open columnar storage file format combining hybrid RLE/dictionary encoding, row-group min/max statistics, and bloom filters for lakehouse analytics.</p>
+    <p class="description">Apache Parquet is the universal physical storage layer underneath Apache Iceberg, Delta Lake, DuckDB, Spark, Snowflake external tables, and BigQuery/Athena object-store scans. By storing values column-by-column inside horizontal Row Groups (~128–512 MB) and Column Chunks with embedded min/max zone maps, dictionary pages, and Zstandard compression, analytical engines read only the exact columns and row groups matching a query—slashing S3 I/O and cloud scan bills by 10–100x over CSV or JSON.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Data lakes, Apache Iceberg tables, ML training feature datasets, and archival cold storage on S3, GCS, or R2.</li><li>Analytical queries scanning 3–5 columns out of 200-column wide fact tables with Zstandard compression and predicate pushdown.</li><li>Zero-ETL interchange shared directly across DuckDB, Polars, PyArrow, Spark, Flink, ClickHouse, and Snowflake.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>OLTP point row updates or millisecond single-record lookups by ID (Parquet files are immutable write-once objects—use PostgreSQL/DynamoDB).</li><li>Streaming micro-batches writing thousands of 50 KB files per hour without compaction (causes catastrophic S3 LIST/GET metadata latency).</li><li>Human-editable configuration files or tiny single-row HTTP API payloads.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Sort batches on primary query predicates before write, use ZSTD compression, and enable Bloom filters on high-cardinality ID columns.</li><li>Schedule compaction jobs so object-store Parquet files stay in the 128–512 MB sweet spot without small-file metadata sprawl.</li><li>Manage multi-file datasets behind Apache Iceberg catalogs to guarantee atomic commits, time travel, and safe schema evolution.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Writing sorted, Zstd-compressed Parquet with Bloom filters via DuckDB</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-parquet-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-parquet-0">COPY (
+  SELECT tenant_id, event_date, trace_id, latency_ms
+  FROM staging_events
+  ORDER BY tenant_id, event_date
+) TO &#39;s3://lake/events_2026_11.parquet&#39; (
+  FORMAT PARQUET,
+  COMPRESSION &#39;ZSTD&#39;,
+  ROW_GROUP_SIZE 122880
+);</code></pre>
+      <p>Sorting by (tenant_id, event_date) maximizes RLE/Zstd compression and row-group zone-map pruning.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Inspecting Parquet row-group statistics and column encodings with PyArrow</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-parquet-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-parquet-1">import pyarrow.parquet as pq
+
+meta = pq.read_metadata(&#39;events_2026_11.parquet&#39;)
+for rg in range(meta.num_row_groups):
+    col = meta.row_group(rg).column(0)
+    print(rg, col.path_in_schema, col.total_compressed_size, col.statistics.min, col.statistics.max)</code></pre>
+      <p>Reads only the compact file footer to verify row-group sizing and non-overlapping min/max bounds.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Small-file explosion crippling S3 GET latency and query planning</summary><p>Writing millions of 1 MB Parquet files turns fast sequential scans into thousands of high-RTT S3 HEAD/GET requests for file footers; compact files toward 128–512 MB.</p></details><details><summary>Writing unsorted data so row-group min/max statistics overlap everywhere</summary><p>If every row group spans <code>2020-01-01</code> to <code>2026-12-31</code>, engines cannot prune a single row group; sort/cluster writers by primary filter columns (<code>tenant_id</code>, <code>event_date</code>).</p></details><details><summary>Incompatible schema evolution (e.g., int32 -&gt; string) across partition files</summary><p>Ad-hoc raw Parquet directories lack atomic schema metadata; govern table evolution through Apache Iceberg and enforce Arrow/Parquet writer contracts.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Your Kafka consumer flushes a new Parquet file to S3 every 10 seconds per partition, and within two weeks DuckDB/Athena queries take 4 minutes just to scan one day of data. Why?</summary><p>Writing <code>6 * 60 * 24 = 8,640</code> tiny Parquet files per partition per day triggers the classic small-file problem: query engines spend minutes issuing tens of thousands of high-latency S3 LIST and footer GET requests instead of streaming large sequential column chunks. Buffer or compact files via Apache Iceberg <code>rewrite_data_files</code> into sorted 128–512 MB Parquet files. Follow-up: how do row-group min/max zone maps skip reading irrelevant bytes?</p></details><details><summary>Trace step-by-step how DuckDB or Spark answers <code>SELECT sum(amount) FROM events WHERE tenant_id = &#39;acme&#39;</code> over a 10 GB Parquet file on S3 while downloading &lt;50 MB.</summary><p>It issues an HTTP Range read for the trailing Parquet footer, inspects Row Group min/max + Bloom filter metadata for <code>tenant_id</code> to skip non-matching row groups, and issues targeted byte-range reads solely for the <code>tenant_id</code> and <code>amount</code> column chunks of surviving row groups.</p></details><details><summary>Why does sorting rows before writing Parquet simultaneously improve compression ratio AND query speed?</summary><p>Sorting clusters identical values together—boosting Run-Length and Dictionary encoding ratios—while tightening per-row-group [min, max] bounds so predicate pushdown skips 95%+ of row groups.</p></details><details><summary>Where have you used Apache Parquet, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Apache Parquet fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Target file size (128–512 MB) &amp; row-group sizing”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Row Group &amp; Column Chunk</dt><dd>Horizontal slice (~128–512 MB) storing each column contiguously for projection + predicate pruning.</dd></div><div class="cheat-item"><dt>Footer &amp; Zone Maps</dt><dd>Trailing metadata block indexing schema, byte offsets, null counts, and min/max stats per chunk.</dd></div><div class="cheat-item"><dt>RLE + Dictionary Encoding</dt><dd>Replaces repeated low-cardinality strings with compact integer IDs and run lengths before Zstd.</dd></div><div class="cheat-item"><dt>Bloom Filter Page</dt><dd>Probabilistic bitset skipping row groups on high-cardinality point lookups (UUIDs, trace_ids).</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="iceberg.html">Apache Iceberg</a> <span class="muted">related</span></li><li><a href="duckdb.html">DuckDB</a> <span class="muted">related</span></li><li><a href="spark.html">Spark</a> <span class="muted">related</span></li><li><a href="clickhouse.html">ClickHouse</a> <span class="muted">related</span></li><li><a href="snowflake.html">Snowflake</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://parquet.apache.org/docs/">Official documentation for Apache Parquet ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="expo.html">Expo</a></span>
+        <span><a data-next-entry href="crdts.html">CRDTs &amp; Local-First Sync</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Observability · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Observability","termCode":"observability","description":"Understanding system behavior from metrics, logs, and traces.","alternateName":["monitoring","o11y"],"url":"https://linearbits.com/learn/tech/observability","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/concept.html">Concepts</a> <span aria-hidden="true">/</span> <span>Observability</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#EF4444"><circle cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9 18 18M18 6l-2.1 2.1M8.1 15.9 6 18"/></svg><h1>Observability</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">monitoring</span><span class="pill">o11y</span></div>
+    <div class="entry-toolbar" data-entry-actions="observability">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#observability">Compare ⇄</a>
+        <a href="../graph.html#observability">Ecosystem Graph</a>
+        <a href="../adr.html#observability">Draft ADR</a>
+        <a href="../audit.html#observability">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/concept.html">Concepts</a> <a href="../categories/devops.html">DevOps &amp; Infra</a> <a href="../categories/observability.html">Observability &amp; SRE</a></div>
+    <p class="lead">Understanding system behavior from metrics, logs, and traces.</p>
+    <p class="description">Observability is the ability to ask new questions about production without shipping new code. Metrics, structured logs, and distributed traces (plus profiling) let teams detect, diagnose, and prevent failures — ideally tied to SLOs.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Any production service — instrument golden signals and critical user journeys.</p></section>
+    <section id="course-lessons" class="entry-section"><h2>Learn it in a course</h2><div class="course-grid"><a class="course-card" href="https://linearbits.com/learn/studio?item=design-slos-and-percentiles"><strong>Metrics, percentiles, and error budgets ↗</strong><span>Design</span></a></div></section>
+    <section id="course-bridges" class="entry-section"><h2>Interactive LinearBits courses</h2><div class="course-grid"><a class="course-card" href="https://linearbits.com/learn/map/design"><strong>Design ↗</strong><span>Rate, error, and duration counters, latency histograms read as p50, p95, and p99, and SLIs measured as good over valid requests.</span></a></div></section>
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Any production service — instrument golden signals and critical user journeys.</li><li>Debugging distributed failures where logs alone cannot show request paths.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Skipping instrumentation until after launch — you will fly blind during the first outage.</li><li>Logging sensitive PII, passwords, bearer tokens, or raw credit cards into unredacted central log aggregators.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Instrument RED metrics (Rate, Errors, Duration histograms) on every service boundary.</li><li>Propagate trace context IDs across HTTP, gRPC, and queue hops for end-to-end latency attribution.</li><li>Alert on user-facing SLO burn rates rather than noisy single-host CPU spikes.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Metrics without context.</strong><p><strong>Root cause:</strong> Dashboards that do not map to user journeys waste on-call time.</p><p><strong>Immediate mitigation:</strong> Instrument RED metrics (Rate, Errors, Duration histograms) on every service boundary.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: High-cardinality everything.</strong><p><strong>Root cause:</strong> Unbounded labels/fields explode cost and query latency.</p><p><strong>Immediate mitigation:</strong> Propagate trace context IDs across HTTP, gRPC, and queue hops for end-to-end latency attribution.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Structured JSON log with trace correlation and safe fields</strong>
+        <div><span class="pill">json</span> <button type="button" class="copy-btn" data-copy-target="ex-observability-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-observability-0">{
+  &quot;ts&quot;: &quot;2026-11-29T22:10:04.122Z&quot;,
+  &quot;level&quot;: &quot;error&quot;,
+  &quot;service&quot;: &quot;checkout-api&quot;,
+  &quot;trace_id&quot;: &quot;4bf92f3577b34da6a3ce929d0e0e4736&quot;,
+  &quot;route&quot;: &quot;POST /api/orders&quot;,
+  &quot;status&quot;: 503,
+  &quot;duration_ms&quot;: 1504
+}</code></pre>
+      <p>Enables instant log-to-trace correlation without logging request secrets or PII.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Propagate W3C traceparent header across outbound fetches</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-observability-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-observability-1">const span = tracer.startSpan(&quot;inventory.reserve&quot;);
+await context.with(trace.setSpan(context.active(), span), async () =&gt; {
+  const headers = {};
+  propagation.inject(context.active(), headers); // injects traceparent
+  await fetch(inventoryUrl, { headers });
+});</code></pre>
+      <p>Connects parent and child service spans into a unified distributed flame graph.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Metrics without context</summary><p>Dashboards that do not map to user journeys waste on-call time.</p></details><details><summary>High-cardinality everything</summary><p>Unbounded labels/fields explode cost and query latency.</p></details><details><summary>Using <code>console.log</code> unstructured text with no request/trace correlation IDs</summary><p>Emit structured JSON logs carrying <code>trace_id</code>, <code>span_id</code>, <code>service</code>, and <code>status</code> so logs jump directly to traces.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Three pillars</summary><p>Metrics, logs, and traces — correlate them during incidents.</p></details><details><summary>Golden signals</summary><p>Latency, traffic, errors, saturation (RED/USE).</p></details><details><summary>Cardinality control</summary><p>Instrument carefully; exemplars beat infinite labels.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>How would you diagnose a latency regression across several services?</summary><p>Start with user-visible latency and error signals, correlate request traces across boundaries, and inspect dependency timing, saturation, and recent changes. Use logs for detailed events with safe identifiers. Sampling and missing context can hide evidence. Follow-up: what telemetry would distinguish time spent queued from time spent executing?</p></details><details><summary>Metrics vs logs vs traces — what is each best for?</summary><p>Metrics for aggregates/alerts; logs for events; traces for request path latency.</p></details><details><summary>How do SLIs/SLOs relate to alerting?</summary><p>Alert on burn rate of error budgets, not every CPU blip.</p></details><details><summary>Where have you used Observability, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Observability fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Three pillars”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>SLI</dt><dd>Service level indicator — a measured signal (e.g. success rate).</dd></div><div class="cheat-item"><dt>SLO</dt><dd>Target for an SLI over a window (e.g. 99.9% availability).</dd></div><div class="cheat-item"><dt>Trace</dt><dd>End-to-end request spans across services.</dd></div><div class="cheat-item"><dt>RED Method</dt><dd>Request Rate, Error Rate, Duration histograms for user-facing services.</dd></div><div class="cheat-item"><dt>USE Method</dt><dd>Utilization, Saturation, Errors for infrastructure queues, CPUs, and pools.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="prometheus.html">Prometheus</a> <span class="muted">pairs with</span></li><li><a href="grafana.html">Grafana</a> <span class="muted">pairs with</span></li><li><a href="microservices.html">Microservices</a> <span class="muted">related</span></li><li><a href="system-design.html">System Design</a> <span class="muted">related</span></li><li><a href="opentelemetry.html">OpenTelemetry</a> <span class="muted">pairs with</span></li><li><a href="datadog.html">Datadog</a> <span class="muted">pairs with</span></li><li><a href="sre.html">Site Reliability Engineering (SRE)</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="elasticsearch.html">Elasticsearch</a> <span class="muted">(related → Observability)</span></li><li><a href="prometheus.html">Prometheus</a> <span class="muted">(related → Observability)</span></li><li><a href="grafana.html">Grafana</a> <span class="muted">(related → Observability)</span></li><li><a href="system-design.html">System Design</a> <span class="muted">(related → Observability)</span></li><li><a href="microservices.html">Microservices</a> <span class="muted">(related → Observability)</span></li><li><a href="clickhouse.html">ClickHouse</a> <span class="muted">(pairs with → Observability)</span></li><li><a href="datadog.html">Datadog</a> <span class="muted">(related → Observability)</span></li><li><a href="sre.html">Site Reliability Engineering (SRE)</a> <span class="muted">(pairs with → Observability)</span></li><li><a href="opentelemetry.html">OpenTelemetry</a> <span class="muted">(depends on → Observability)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        
+        <a class="pill" href="../roadmaps.html#cloud-infrastructure-sre">Roadmap: Cloud Infrastructure, DevOps &amp; SRE</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="observability" placeholder="Record architecture notes, production gotchas, or links for Observability (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://opentelemetry.io/docs/">Official documentation for Observability ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="auth-oauth.html">Auth &amp; OAuth</a></span>
+        <span><a data-next-entry href="microservices.html">Microservices</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#course-lessons">Learn it in a course</a></li><li><a href="#course-bridges">LinearBits courses</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/observability">Open Observability in Learn</a></p></main>
+</body>
+</html>

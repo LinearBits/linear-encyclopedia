@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CI/CD · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>CI/CD</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#2088FF"><path d="M7.5 4.5a3 3 0 00-3 3v2h2.2V7.5a.8.8 0 01.8-.8h3.2V4.5zm9 0v2.2h3.2a.8.8 0 01.8.8v2H22.7v-2a3 3 0 00-3-3zM4.5 12.5v2a.8.8 0 00.8.8h3.2V17.5h-3.2a3 3 0 01-3-3v-2zm15.2 0H22.7v2a3 3 0 01-3 3h-3.2v-2.2h3.2a.8.8 0 00.8-.8zM9.5 10.2h5v3.6h-5z"/><circle cx="7.5" cy="12" r="1.5"/><circle cx="16.5" cy="12" r="1.5"/></svg><h1>CI/CD</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill">cicd</span><span class="pill">continuous integration</span><span class="pill">continuous delivery</span></div>
+    
+    <div class="categories"><span>DevOps &amp; Observability</span></div>
+    <p class="lead">Continuous integration and delivery — automated build, test, and deploy pipelines.</p>
+    <p class="description">CI/CD automates verifying every change (build, test, lint, security checks) and releasing it to environments. Good pipelines make small, reversible deploys the default and catch regressions before users do.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Any team shipping software more than rarely — automate the path from commit to environment.</li><li>When you need consistent quality gates (tests, lint, scans) on every change.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>One-person throwaway scripts with no regression risk — keep tooling proportional.</li><li>Shipping untested database drops or schema locks directly without migration dry-runs and staging verification.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Build and sign immutable artifacts once per commit SHA and promote the exact artifact across environments.</li><li>Gate merges on fast deterministic tests, typechecks, and security/dependency scans.</li><li>Automate staging smoke checks and maintain tested one-command rollback or roll-forward runbooks.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Multi-gate GitHub Actions CI + OIDC release pipeline</strong>
+        <div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-ci-cd-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-ci-cd-0">jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci &amp;&amp; npm run typecheck &amp;&amp; npm test
+  deploy:
+    needs: verify
+    if: github.ref == &#39;refs/heads/main&#39;
+    steps:
+      - run: ./scripts/deploy.sh &quot;${{ github.sha }}&quot;</code></pre>
+      <p>Blocks deploys unless tests and typechecks pass, then ships the exact immutable commit SHA.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Post-deploy automated smoke verification step</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-ci-cd-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-ci-cd-1">set -euo pipefail
+curl --fail --retry 5 --retry-delay 3 https://staging.example.com/healthz
+curl --fail https://staging.example.com/readyz</code></pre>
+      <p>Validates live health &amp; readiness immediately after rollout before promoting to production.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Flaky tests blocking merges</summary><p>Unreliable gates train people to ignore or bypass the pipeline.</p></details><details><summary>Deploy without rollback</summary><p>Pipelines that only go forward leave you stranded on bad releases.</p></details><details><summary>Using <code>latest</code> mutable tags instead of immutable commit-SHA artifacts</summary><p>Tagging builds <code>:latest</code> makes rollback unpredictable and prevents knowing what code is running across pods.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A deployment succeeds technically but breaks users. What should a delivery pipeline verify?</summary><p>Build and test a reproducible artifact, check migration compatibility and runtime health, and validate a representative user flow after rollout. Separate deployment from feature exposure where useful. Define rollback or roll-forward procedures for both code and data. Follow-up: what evidence would stop a progressive rollout before all users are affected?</p></details><details><summary>What is the difference between continuous delivery and continuous deployment?</summary><p>Delivery keeps release ready; deployment auto-ships to production.</p></details><details><summary>How would you design a pipeline for a microservice?</summary><p>Build → unit/integration → artifact → staged deploys with smoke tests and rollback.</p></details><details><summary>Where have you used CI/CD, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why CI/CD fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “CI vs CD”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>CI</dt><dd>Merge + build + test on every change to mainline.</dd></div><div class="cheat-item"><dt>CD</dt><dd>Automated release path to environments (delivery or deployment).</dd></div><div class="cheat-item"><dt>Artifact</dt><dd>Immutable build output (image, package) promoted across stages.</dd></div><div class="cheat-item"><dt>Immutable Artifact</dt><dd>Built once from a commit SHA and promoted identically through staging and prod.</dd></div><div class="cheat-item"><dt>Blue-Green / Canary</dt><dd>Progressive traffic shift validating metrics before 100% rollout.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="git.html">Git</a> <span class="muted">related</span></li><li><a href="docker.html">Docker</a> <span class="muted">related</span></li><li><a href="kubernetes.html">Kubernetes</a> <span class="muted">related</span></li><li><a href="github-actions.html">GitHub Actions</a> <span class="muted">related</span></li><li><a href="jenkins.html">Jenkins</a> <span class="muted">related</span></li><li><a href="argocd.html">Argo CD</a> <span class="muted">related</span></li><li><a href="devops.html">DevOps Engineering</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://martinfowler.com/articles/continuousIntegration.html">Official documentation for CI/CD ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="terraform.html">Terraform</a></span>
+        <span><a data-next-entry href="git.html">Git</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

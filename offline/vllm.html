@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>vLLM · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>vLLM</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#3B82F6"><rect x="3.2" y="4.2" width="7.2" height="4.4" rx="1"/><rect x="13.6" y="4.2" width="7.2" height="4.4" rx="1" opacity=".75"/><rect x="3.2" y="10.4" width="7.2" height="4.4" rx="1" opacity=".75"/><rect x="13.6" y="10.4" width="7.2" height="4.4" rx="1"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 18.8h16m-3-2.2 3 2.2-3 2.2"/></svg><h1>vLLM</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill">pagedattention</span><span class="pill">continuous batching</span><span class="pill">llm serving engine</span></div>
+    
+    <div class="categories"><span>AI &amp; ML</span></div>
+    <p class="lead">High-throughput open-weight LLM inference and serving engine powered by PagedAttention, continuous batching, and OpenAI-compatible APIs.</p>
+    <p class="description">vLLM is the industry-standard GPU serving engine for open-weight Large Language Models (Llama, Qwen, Mistral, DeepSeek). By managing transformer KV-cache tensors in non-contiguous fixed-size blocks modeled on OS virtual memory paging (PagedAttention) and scheduling token iterations dynamically via continuous batching, vLLM eliminates 60–80% of VRAM fragmentation and multiplies token throughput per GPU.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Self-hosting open-weight LLMs or embedding/reranker models behind an OpenAI-compatible HTTP/gRPC gateway at high concurrency.</li><li>Workloads sharing long system prompts or RAG context prefixes via Automatic Prefix Caching (APC).</li><li>Multi-GPU tensor-parallel inference with FP8/AWQ/GPTQ quantization, speculative decoding, and guided JSON decoding.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Low-volume prototypes under a few thousand requests/day where managed pay-per-token APIs cost far less than idle GPUs.</li><li>On-device laptop/mobile CPU quantized inference where llama.cpp or MLX targets unified consumer memory.</li><li>Training or full-parameter gradient fine-tuning jobs (use PyTorch FSDP / DeepSpeed / Ray Train instead).</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Pin exact model weights on fast local/shared storage, set --max-model-len to actual workload bounds, and enable chunked prefill.</li><li>Scrape vLLM /metrics in Prometheus for gpu_cache_usage_perc, num_requests_waiting, time_to_first_token_seconds, and time_per_output_token_seconds.</li><li>Enforce upstream token-based rate limiting and per-request max_tokens + timeout cancellation.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Production vLLM OpenAI-compatible server launch with prefix caching and FP8</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-vllm-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-vllm-0">vllm serve Qwen/Qwen2.5-32B-Instruct \
+  --tensor-parallel-size 2 \
+  --quantization fp8 \
+  --max-model-len 16384 \
+  --gpu-memory-utilization 0.90 \
+  --enable-prefix-caching \
+  --enable-chunked-prefill</code></pre>
+      <p>Bounds context length to 16k, shares system-prompt KV blocks, and prevents long prefills from stalling active token streams.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Calling vLLM guided JSON structured output via OpenAI SDK</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-vllm-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-vllm-1">resp = await client.chat.completions.create(
+    model=&quot;Qwen/Qwen2.5-32B-Instruct&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: ticket_text}],
+    response_format={&quot;type&quot;: &quot;json_schema&quot;, &quot;json_schema&quot;: {&quot;name&quot;: &quot;triage&quot;, &quot;schema&quot;: TicketTriage.model_json_schema()}},
+    max_tokens=512,
+    temperature=0.0,
+)</code></pre>
+      <p>Enforces finite-state grammar masking during token sampling so output always conforms to the Pydantic JSON Schema.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Leaving max-model-len at 128k default and starving concurrent KV-cache slots</summary><p>Supporting 128k context reserves massive KV-cache headroom and slashes batch concurrency; cap --max-model-len to your true product p99 context window.</p></details><details><summary>Measuring total throughput while ignoring TTFT vs ITL latency SLOs</summary><p>Stuffing huge batches maximizes tokens/sec at the expense of Time-To-First-Token (prefill queuing) and Inter-Token Latency; enable chunked prefill and cap max-num-seqs.</p></details><details><summary>Tensor parallelism across non-NVLink PCIe nodes collapsing token latency</summary><p>Tensor parallelism performs all-reduce synchronization every layer; keep TP within a single NVLink node (2/4/8 GPUs) and scale across nodes via data-parallel replicas.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Your vLLM GPU cluster achieves great tokens/sec throughput in benchmarks, yet interactive chat users complain it takes 9 seconds before the first word streams back. What is happening?</summary><p>Time-To-First-Token (TTFT) is starving behind long-context prefill batches and over-full <code>num_requests_waiting</code> queues. Enable <code>--enable-chunked-prefill</code> so long prefills interleave cleanly with decode steps, turn on <code>--enable-prefix-caching</code> for shared system prompts, cap <code>--max-model-len</code>, and autoscale replicas on queue depth + KV-cache utilization. Follow-up: why shouldn’t you span tensor parallelism across slow non-NVLink Ethernet nodes?</p></details><details><summary>How do PagedAttention and Continuous Batching solve the two biggest GPU utilization bottlenecks in LLM serving?</summary><p>Static batching pads sequences to max length and waits for the longest response to finish, while contiguous KV-cache pre-allocation wastes &gt;60% of VRAM. PagedAttention allocates fixed token blocks on demand with copy-on-write prefix sharing, and continuous batching swaps finished sequences at every decode step.</p></details><details><summary>How do you tune vLLM separately for interactive chat (low TTFT/ITL) versus offline batch extraction (max tokens/sec)?</summary><p>Chat prioritizes chunked prefill, Automatic Prefix Caching, speculative decoding, and conservative concurrency limits; offline batch maximizes GPU memory utilization and batch size.</p></details><details><summary>Where have you used vLLM, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why vLLM fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Bounded max-model-len and max_tokens”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>PagedAttention</dt><dd>Partitions KV-cache into fixed-size virtual memory blocks to eliminate GPU VRAM fragmentation.</dd></div><div class="cheat-item"><dt>Continuous Batching</dt><dd>Iteration-level scheduling inserting new prompts and evicting EOS-completed requests every token step.</dd></div><div class="cheat-item"><dt>TTFT vs ITL</dt><dd>Time To First Token (prefill compute bound) vs Inter-Token Latency (decode memory-bandwidth bound).</dd></div><div class="cheat-item"><dt>Prefix Caching (APC)</dt><dd>Reuses computed KV blocks across requests sharing identical system prompts or few-shot examples.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="llms.html">LLMs</a> <span class="muted">related</span></li><li><a href="pytorch.html">PyTorch</a> <span class="muted">related</span></li><li><a href="ray.html">Ray</a> <span class="muted">related</span></li><li><a href="pydantic.html">Pydantic</a> <span class="muted">related</span></li><li><a href="rag.html">Retrieval-Augmented Generation (RAG)</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://docs.vllm.ai/">Official documentation for vLLM ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="pydantic.html">Pydantic</a></span>
+        <span><a data-next-entry href="ray.html">Ray</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

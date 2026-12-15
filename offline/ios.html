@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>iOS · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>iOS</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#111827"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="10" y="4.8" width="4" height="1.3" rx=".65"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M9.8 18.6h4.4"/></svg><h1>iOS</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">ios sdk</span><span class="pill">uikit</span><span class="pill">swiftui</span></div>
+    
+    <div class="categories"><span>Frontend &amp; Mobile</span></div>
+    <p class="lead">Apple’s mobile platform powered by Swift, SwiftUI, UIKit, and GCD/Swift Concurrency.</p>
+    <p class="description">Native iOS engineering combines Swift, declarative SwiftUI (and UIKit interoperability), ARC memory management, and structured async/await concurrency to deliver 120Hz ProMotion mobile experiences.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>High-craft iPhone and iPad apps leveraging Apple Silicon frameworks (CoreData, Metal, WidgetKit, Live Activities)</li><li>Apps requiring seamless integration with Apple Watch or other Apple ecosystem devices.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Simultaneous web + Android + iOS launches with a single web-only engineering team</li><li>Android-first enterprise utilities or web-centric admin tools where native App Store review cycles add friction.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Store auth tokens and cryptographic credentials in Keychain—never in <code>UserDefaults</code> or plists.</li><li>Tie async loads to SwiftUI <code>.task(id:)</code> or cancel stored <code>Task</code> handles in <code>deinit</code>.</li><li>Profile retention graphs and main-thread hangs with Xcode Instruments (Leaks &amp; Time Profiler).</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Simple SwiftUI View</strong>
+        <div><span class="pill">swift</span> <button type="button" class="copy-btn" data-copy-target="ex-ios-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-ios-0">struct ContentView: View { var body: some View { Text(&quot;Hello, iOS!&quot;) } }</code></pre>
+      <p>Illustrates a basic SwiftUI view displaying a text label.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Lifecycle-canceled SwiftUI async load with .task(id:)</strong>
+        <div><span class="pill">swift</span> <button type="button" class="copy-btn" data-copy-target="ex-ios-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-ios-1">struct SkillDetailView: View {
+  let skillId: String
+  @State private var skill: Skill?
+
+  var body: some View {
+    ContentView(skill: skill)
+      .task(id: skillId) {
+        skill = try? await api.fetchSkill(id: skillId)
+      }
+  }
+}</code></pre>
+      <p>Automatically cancels the previous fetch if <code>skillId</code> changes or the user pops the view.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Retain cycles in escaping closures and delegates</summary><p>Always capture [weak self] in long-lived closures and mark delegate protocols AnyObject + weak.</p></details><details><summary>Mismanagement of SwiftUI state</summary><p>Improper use of @State and @Binding can lead to unexpected UI behavior. Ensure state is correctly managed and updated.</p></details><details><summary>Using <code>ObservableObject</code> heavy properties causing whole-screen SwiftUI redraws</summary><p>Prefer <code>@Observable</code> (iOS 17+) and split view structs into fine-grained subviews so unrelated state updates skip unchanged subtrees.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A network request finishes after the user leaves a screen. How do you avoid updating stale UI?</summary><p>Tie task ownership and cancellation to the screen or model lifecycle, verify the response still belongs to the active request, and perform UI updates on the appropriate actor. Cancellation is cooperative and does not guarantee a remote operation was undone. Follow-up: how would you preserve useful work without retaining a dismissed screen?</p></details><details><summary>How does Automatic Reference Counting (ARC) differ from garbage collection, and how do Actors prevent data races?</summary><p>Cover strong/weak/unowned references, @MainActor UI isolation, and SwiftUI @State/@Observable.</p></details><details><summary>How do SwiftUI and UIKit coexist in a single application?</summary><p>Discuss interoperability strategies, including UIViewRepresentable and UIHostingController.</p></details><details><summary>Where have you used iOS, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why iOS fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “SwiftUI declarative syntax”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>ARC</dt><dd>Compile-time reference counting that deterministically frees unreferenced objects</dd></div><div class="cheat-item"><dt>@MainActor</dt><dd>Compile-time guarantee that UI mutations execute on the main thread</dd></div><div class="cheat-item"><dt>.task(id: ...)</dt><dd>SwiftUI modifier launching async Tasks tied automatically to view lifecycle and ID.</dd></div><div class="cheat-item"><dt>Keychain Services</dt><dd>Hardware-backed encrypted store for tokens and secrets (never UserDefaults).</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="swift.html">Swift</a> <span class="muted">related</span></li><li><a href="android.html">Android</a> <span class="muted">related</span></li><li><a href="react-native.html">React Native</a> <span class="muted">related</span></li><li><a href="sqlite.html">SQLite</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://developer.apple.com/ios/">Official documentation for iOS ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="android.html">Android</a></span>
+        <span><a data-next-entry href="cassandra.html">Apache Cassandra</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

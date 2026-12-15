@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Prisma · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Prisma</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0C344B"><path fill-rule="evenodd" d="M20.2 17 13 3.4c-.4-.8-1.6-.8-2 .1L3.8 17.8c-.3.7.2 1.6 1 1.6h.2l6.3-1.7 7.4 1.7c1 .2 1.9-.9 1.5-2.4zm-8.6-9.7 5.2 9.7-5.2-1.2z"/></svg><h1>Prisma</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill">prisma orm</span><span class="pill">prisma client</span><span class="pill">Prisma Migrate</span></div>
+    
+    <div class="categories"><span>Backend &amp; APIs</span></div>
+    <p class="lead">Schema-first TypeScript and Node.js ORM generating end-to-end type-safe database queries and migrations.</p>
+    <p class="description">Prisma uses a declarative schema.prisma file to manage SQL migrations and generate a fully type-safe client where nested includes, selects, and filters are validated at TypeScript compile time.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>TypeScript/Node.js backends where compile-time query result types and automated schema migrations speed up delivery</li><li>A TypeScript service needs typed database queries and a migration workflow for a supported database.</li><li>Rapidly iterating on CRUD/OLTP TypeScript applications where generated types and declarative <code>schema.prisma</code> migrations prevent schema drift.</li><li>Needing readable nested relation queries and <code>$transaction</code> support across PostgreSQL or SQLite.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Complex analytical window functions, CTEs, or ultra-low-overhead edge queries better written in raw SQL</li><li>Analytical reports, complex CTE window functions, bulk upserts/merges, or strict plan optimization (write parameterized SQL via <code>$queryRaw</code> or Drizzle/pg).</li><li>Using <code>prisma db push</code> in staging/production instead of versioned <code>prisma migrate deploy</code>.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Share a single <code>PrismaClient</code> singleton per Node process and size <code>connection_limit</code> for total container replica count.</li><li>Apply migrations strictly with <code>prisma migrate deploy</code> and audit generated DDL for locks on hot tables.</li><li>Enable slow-query logging and replace wide <code>include</code> graphs with focused <code>select</code> projections.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Interactive Prisma transaction preventing negative balance race</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-prisma-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-prisma-0">await prisma.$transaction(async (tx) =&gt; {
+  const updated = await tx.wallet.updateMany({
+    where: { userId, balanceCents: { gte: amountCents } },
+    data: { balanceCents: { decrement: amountCents } },
+  });
+  if (updated.count === 0) {
+    throw new InsufficientFundsError(userId);
+  }
+  await tx.ledgerEntry.create({
+    data: { userId, deltaCents: -amountCents, referenceId },
+  });
+});</code></pre>
+      <p>Using an atomic conditional <code>updateMany</code> inside <code>$transaction</code> prevents check-then-act lost updates.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Parameterized raw SQL report alongside typed Prisma models</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-prisma-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-prisma-1">import { Prisma } from &#39;@prisma/client&#39;;
+
+type DailyTotal = { day: Date; revenue_cents: bigint };
+
+export async function getDailyRevenue(since: Date): Promise&lt;DailyTotal[]&gt; {
+  return prisma.$queryRaw&lt;DailyTotal[]&gt;(
+    Prisma.sql`
+      SELECT date_trunc(&#39;day&#39;, created_at) AS day, SUM(amount_cents)::bigint AS revenue_cents
+      FROM invoices
+      WHERE status = &#39;paid&#39; AND created_at &gt;= ${since}
+      GROUP BY 1
+      ORDER BY 1 ASC
+    `,
+  );
+}</code></pre>
+      <p>Keep analytical CTEs/aggregations in parameterized <code>Prisma.sql</code> queries rather than fetching raw rows into Node memory.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Over-fetching wide relations or falling back to sequential loop queries</summary><p>Use explicit select projections and interactive $transaction batches.</p></details><details><summary>Ignoring Prisma&#39;s introspection capabilities</summary><p>Prisma&#39;s introspection can be used to generate a schema from an existing database, which helps in maintaining consistency between the database and the application.</p></details><details><summary>Multiple <code>new PrismaClient()</code> instances exhausting DB connections</summary><p>Instantiating <code>PrismaClient</code> per request or hot-reload opens separate connection pools until PostgreSQL hits <code>max_connections</code>. Fix: Keep a single singleton instance (attached cleanly to <code>globalThis</code> in dev) and size <code>connection_limit</code> per worker.</p></details><details><summary>Implicit N+1 queries or over-fetching entire tables via <code>include</code></summary><p>Looping <code>findUnique</code> outside DataLoader/batching or nesting <code>include</code> without <code>select</code> pulls excessive columns and rows. Fix: Prefer tight <code>select</code> projections, batch via <code>findMany({ where: { id: { in: ids } } })</code>, and verify SQL with <code>log: [&quot;query&quot;]</code>.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why can a typed ORM query still violate a business invariant under concurrency?</summary><p>Generated types check query shape, not concurrent business behavior. Use database constraints and suitable transaction boundaries, handle conflicts and retries, and inspect generated queries for performance. Plan schema migrations for existing data. Follow-up: how would you roll out a new required field without breaking older application instances?</p></details><details><summary>How does Prisma’s schema-driven code generation prevent runtime SQL/TypeScript drift?</summary><p>Generated types reflect the exact subset of selected and included fields per query call.</p></details><details><summary>How does Prisma handle database migrations compared to traditional ORM tools?</summary><p>Prisma uses a declarative approach with schema.prisma, allowing for automated and deterministic migrations, reducing human error.</p></details><details><summary>Where have you used Prisma, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Prisma fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand the role of schema.prisma”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>schema.prisma</dt><dd>Single source of truth for models, relations, indexes, and generators</dd></div><div class="cheat-item"><dt>prisma migrate deploy</dt><dd>Applies pending SQL migrations deterministically in CI/CD</dd></div><div class="cheat-item"><dt>Select Tight</dt><dd>Use <code>select: { id: true, name: true }</code> instead of broad <code>include</code></dd></div><div class="cheat-item"><dt>Prod Migrate</dt><dd><code>npx prisma migrate deploy</code> (never <code>migrate dev</code> or <code>db push</code> in prod)</dd></div><div class="cheat-item"><dt>Safe Raw SQL</dt><dd>Tagged template `<code>prisma.$queryRaw</code>SELECT ... WHERE id = ${id}<code> </code>`</dd></div><div class="cheat-item"><dt>Interactive Tx</dt><dd><code>await prisma.$transaction(async (tx) =&gt; { ... }, { timeout: 5000 })</code></dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="typescript.html">TypeScript</a> <span class="muted">related</span></li><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">related</span></li><li><a href="nodejs.html">Node.js</a> <span class="muted">related</span></li><li><a href="zod.html">Zod</a> <span class="muted">related</span></li><li><a href="supabase.html">Supabase</a> <span class="muted">related</span></li><li><a href="drizzle-orm.html">Drizzle ORM</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://www.prisma.io/docs">Official documentation for Prisma ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="pytest.html">Pytest</a></span>
+        <span><a data-next-entry href="trpc.html">tRPC</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

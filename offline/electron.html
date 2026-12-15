@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Electron · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Electron</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#47848F"><ellipse cx="12" cy="12" rx="8.8" ry="3.6" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(32 12 12)"/><ellipse cx="12" cy="12" rx="8.8" ry="3.6" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-32 12 12)"/><circle cx="12" cy="12" r="2.2"/><circle cx="18.2" cy="7.8" r="1.3"/><circle cx="5.8" cy="16.2" r="1.3"/></svg><h1>Electron</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill">electronjs</span></div>
+    
+    <div class="categories"><span>Frontend &amp; Mobile</span></div>
+    <p class="lead">Cross-platform desktop framework combining Chromium rendering with a Node.js main process.</p>
+    <p class="description">Electron powers desktop applications like VS Code, Slack, and Linear by pairing a privileged Node.js main process with sandboxed Chromium renderer windows communicating over typed IPC.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Cross-platform desktop apps sharing a web codebase that need native OS menus, file system, or tray access</li><li>A desktop app needs OS menus, file access, and a web-based renderer across macOS, Windows, and Linux.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Ultra-lightweight utilities where bundling a full Chromium runtime is prohibitive</li><li>Thin single-screen tools where a progressive web app or lighter Tauri WebView binary cuts 100+ MB footprint.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Enforce <code>sandbox: true</code>, <code>contextIsolation: true</code>, and <code>nodeIntegration: false</code> on every <code>BrowserWindow</code>.</li><li>Validate IPC sender URLs and payload types in <code>ipcMain.handle</code> before touching files or OS APIs.</li><li>Intercept <code>will-navigate</code> and <code>setWindowOpenHandler</code> to restrict external links strictly to <code>https:</code>.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Hardened BrowserWindow + strict preload contextBridge</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-electron-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-electron-0">// main.ts
+const win = new BrowserWindow({
+  webPreferences: {
+    contextIsolation: true,
+    nodeIntegration: false,
+    sandbox: true,
+    preload: path.join(__dirname, &quot;preload.js&quot;),
+  },
+});</code></pre>
+      <p>Enforces Chromium sandboxing and blocks raw Node/Electron globals inside the renderer.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Validated IPC handler in main process</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-electron-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-electron-1">// preload.ts -&gt; contextBridge.exposeInMainWorld(&quot;appApi&quot;, { openDoc: (id: string) =&gt; ipcRenderer.invoke(&quot;doc:open&quot;, id) });
+ipcMain.handle(&quot;doc:open&quot;, async (event, id: unknown) =&gt; {
+  if (!isAllowedSender(event.senderFrame)) throw new Error(&quot;Untrusted frame&quot;);
+  if (typeof id !== &quot;string&quot; || !/^[a-z0-9-]+$/.test(id)) throw new Error(&quot;Invalid ID&quot;);
+  return readSafeDoc(id);
+});</code></pre>
+      <p>Validates both IPC sender origin and payload schema inside the privileged main process.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Exposing nodeIntegration in renderer processes</summary><p>Always enable contextIsolation and expose a minimal preload bridge via contextBridge.</p></details><details><summary>Large Application Size</summary><p>Electron apps can be large due to bundling Chromium; optimize assets and code to reduce size.</p></details><details><summary>Allowing arbitrary <code>shell.openExternal(url)</code> or <code>&lt;webview&gt;</code> navigation without URL allowlists</summary><p>An XSS bug combined with unvalidated <code>openExternal</code> (<code>file://</code> / <code>smb://</code>) turns into remote command execution; validate <code>https:</code> scheme first.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why should a renderer displaying remote content not receive unrestricted Node access?</summary><p>Renderer compromise could become filesystem or process access. Keep a narrow, validated IPC interface, isolate contexts, and restrict navigation and exposed capabilities. Treat messages as untrusted even when they come from your UI. Follow-up: how would you authorize a file operation in the main process?</p></details><details><summary>How do you secure IPC communication between Electron’s main and renderer processes?</summary><p>Discuss contextIsolation, sandbox: true, preload scripts, and validating IPC senders.</p></details><details><summary>What are the security considerations when developing an Electron application?</summary><p>Discuss contextIsolation, secure IPC, and minimizing nodeIntegration to protect against vulnerabilities.</p></details><details><summary>Where have you used Electron, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Electron fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “IPC Security”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Main Process</dt><dd>Privileged Node.js entry point managing OS windows and native APIs</dd></div><div class="cheat-item"><dt>contextBridge</dt><dd>Safely exposes whitelisted APIs from preload to the renderer window</dd></div><div class="cheat-item"><dt>contextIsolation: true</dt><dd>Separates preload script globals from untrusted renderer page scripts.</dd></div><div class="cheat-item"><dt>ipcMain.handle / ipcRenderer.invoke</dt><dd>Typed async request/response IPC channel across process boundary.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="nodejs.html">Node.js</a> <span class="muted">related</span></li><li><a href="typescript.html">TypeScript</a> <span class="muted">related</span></li><li><a href="web-security.html">Web &amp; API Security (OWASP)</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://www.electronjs.org/docs/latest">Official documentation for Electron ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="webpack.html">Webpack</a></span>
+        <span><a data-next-entry href="laravel.html">Laravel</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

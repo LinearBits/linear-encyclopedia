@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Swift · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Swift","termCode":"swift","description":"Apple's language for iOS, iPadOS, and macOS apps.","alternateName":["swift6","swiftui"],"url":"https://linearbits.com/learn/tech/swift","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/language.html">Languages</a> <span aria-hidden="true">/</span> <span>Swift</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#F05138"><path d="M20.4 16.3c-1.8 2.3-5.1 3.4-8.6 2.7-.1 0-.8-.2-1.1-.2 2.4 1.4 5.5 1.6 7.7.4 1-.5 1.9-1.3 2.4-2.2a5.3 5.3 0 01-1.4-.3c.3.2.6.3 1 .4zM5.4 18.1C3 16.3 1.7 13.5 2.1 10.5c.1-.5.2-1 .4-1.4C1.6 11 1.6 13.2 2.6 15c1.1 2.1 3 3.6 5.2 4.3-1-.3-1.8-.7-2.4-1.2zm12.5-1.2c-2.5 1.2-5.7 1-8.1-.4a9.4 9.4 0 01-3.2-3.1C4.3 10.7 4.5 7.3 6.7 5c-.7 1.5-.7 3.2.1 4.9.8 1.8 2.3 3.3 4.2 4.3 1.9 1 3.7 1.4 5.3 1.2.6-.1 1.1-.2 1.6-.5zM7.5 3.8c1.4-.9 3.1-1.3 4.8-1.2C14 2.7 15.6 3.4 17 4.6c1.3 1.2 2.1 2.8 2.3 4.5.1.9 0 1.8-.3 2.6 1.2-1.8 1.5-4.1.6-6.1C18.5 3.2 16.4 2 14.1 1.7c-2.3-.3-4.6.4-6.3 1.8-.1.1-.2.2-.3.3z"/></svg><h1>Swift</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">swift6</span><span class="pill">swiftui</span></div>
+    <div class="entry-toolbar" data-entry-actions="swift">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#swift">Compare ⇄</a>
+        <a href="../graph.html#swift">Ecosystem Graph</a>
+        <a href="../adr.html#swift">Draft ADR</a>
+        <a href="../audit.html#swift">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/language.html">Languages</a> <a href="../categories/mobile.html">Mobile</a></div>
+    <p class="lead">Apple&#39;s language for iOS, iPadOS, and macOS apps.</p>
+    <p class="description">Swift is a modern, safe language for Apple platforms with value types, optionals, and a strong type system. Combined with SwiftUI or UIKit it is the standard for native iOS development. Protocol-oriented design and ARC memory management are core to everyday Swift.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Native iOS/macOS apps that need full platform APIs and best performance.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Native iOS/macOS apps that need full platform APIs and best performance.</li><li>Shared Apple-ecosystem libraries where Swift Package Manager is the distribution path.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Cross-platform mobile MVPs where Flutter or React Native ship faster to both stores.</li><li>Cross-platform server/CLI backends targeting Linux Windows ecosystems where Go or Rust have richer server tooling.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Capture [weak self] in long-lived closures and cancel pending Tasks in deinit / onDisappear.</li><li>Isolate shared mutable caches with Swift <code>actor</code> types and UI updates with <code>@MainActor</code>.</li><li>Replace force unwraps (<code>!</code>) and <code>try!</code> with typed error handling and <code>guard let</code>.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Retain cycles.</strong><p><strong>Root cause:</strong> Closures capturing <code>self</code> strongly can leak — use <code>[weak self]</code> when needed.</p><p><strong>Immediate mitigation:</strong> Capture [weak self] in long-lived closures and cancel pending Tasks in deinit / onDisappear.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Force unwrap habit.</strong><p><strong>Root cause:</strong> <code>!</code> crashes on nil; prefer <code>guard let</code> / <code>if let</code> and meaningful defaults.</p><p><strong>Immediate mitigation:</strong> Isolate shared mutable caches with Swift <code>actor</code> types and UI updates with <code>@MainActor</code>.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Guard unwrap</strong>
+        <div><span class="pill">swift</span> <button type="button" class="copy-btn" data-copy-target="ex-swift-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-swift-0">func title(for user: User?) -&gt; String {
+  guard let name = user?.name, !name.isEmpty else {
+    return &quot;Anonymous&quot;
+  }
+  return name
+}</code></pre>
+      <p>Using <code>guard let</code> enforces early returns at the top of the function while keeping the happy path unindented.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Cancelable Task with [weak self]</strong>
+        <div><span class="pill">swift</span> <button type="button" class="copy-btn" data-copy-target="ex-swift-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-swift-1">func refresh() {
+  loadTask?.cancel()
+  loadTask = Task { [weak self] in
+    let items = try await api.fetchItems()
+    guard !Task.isCancelled else { return }
+    await MainActor.run { self?.items = items }
+  }
+}</code></pre>
+      <p>Cancels superseded requests and avoids strong retain cycles if the screen dismisses.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Retain cycles</summary><p>Closures capturing <code>self</code> strongly can leak — use <code>[weak self]</code> when needed.</p></details><details><summary>Force unwrap habit</summary><p><code>!</code> crashes on nil; prefer <code>guard let</code> / <code>if let</code> and meaningful defaults.</p></details><details><summary>UI updates dispatched off the main actor</summary><p>Mutating UIKit or Observable UI state on background DispatchQueues causes undefined visual glitches and crashes; annotate view models @MainActor.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Optionals</summary><p>Absence is typed; force-unwrap is a last resort.</p></details><details><summary>Value vs reference</summary><p>Structs copy; classes share identity — pick based on semantics.</p></details><details><summary>Protocol-oriented design</summary><p>Compose behavior via protocols and extensions more than deep class hierarchies.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A view model stays in memory after its screen closes. How do you reason about the leak?</summary><p>Draw the ownership graph and look for strong reference cycles, including closures captured by an object the view model owns. Use weak captures when the task should not keep the owner alive, and cancel work at the correct lifecycle boundary. Unowned references require a valid lifetime guarantee. Verify with memory tools rather than adding weak everywhere. Follow-up: how does asynchronous work change the lifetime?</p></details><details><summary>Value types vs reference types in Swift — when choose each?</summary><p>Structs/enums copy (safer sharing); classes for identity and shared mutable state.</p></details><details><summary>Explain ARC and a common retain-cycle scenario.</summary><p>Closures and delegates often need weak/unowned to break cycles.</p></details><details><summary>Where have you used Swift, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Swift fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Optionals”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>optional</dt><dd><code>T?</code> — explicit absence; unwrap with guard/if let.</dd></div><div class="cheat-item"><dt>protocol</dt><dd>Interface that types conform to; basis of protocol-oriented design.</dd></div><div class="cheat-item"><dt>ARC</dt><dd>Automatic Reference Counting manages class instance lifetimes.</dd></div><div class="cheat-item"><dt>actor</dt><dd>Reference type isolating mutable state against concurrent data races.</dd></div><div class="cheat-item"><dt>@MainActor</dt><dd>Schedules view-state mutations safely on the main UI thread.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="kotlin.html">Kotlin</a> <span class="muted">alternative</span></li><li><a href="react-native.html">React Native</a> <span class="muted">alternative</span></li><li><a href="flutter.html">Flutter</a> <span class="muted">alternative</span></li><li><a href="ios.html">iOS</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="dart.html">Dart</a> <span class="muted">(alternative → Swift)</span></li><li><a href="flutter.html">Flutter</a> <span class="muted">(alternative → Swift)</span></li><li><a href="ios.html">iOS</a> <span class="muted">(depends on → Swift)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="swift" placeholder="Record architecture notes, production gotchas, or links for Swift (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://developer.apple.com/documentation/swift">Official documentation for Swift ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="kotlin.html">Kotlin</a></span>
+        <span><a data-next-entry href="cpp.html">C++</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/swift">Open Swift in Learn</a></p></main>
+</body>
+</html>

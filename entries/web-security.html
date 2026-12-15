@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Web &amp; API Security (OWASP) · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Web & API Security (OWASP)","termCode":"web-security","description":"Application security defenses protecting web UIs and APIs from XSS, CSRF, SSRF, injection, and broken object authorization.","alternateName":["owasp","owasp top 10","appsec","xss","csrf","ssrf"],"url":"https://linearbits.com/learn/tech/web-security","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/security.html">Security &amp; Identity</a> <span aria-hidden="true">/</span> <span>Web &amp; API Security (OWASP)</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#DC2626"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 2.8 19.5 6v6c0 4.5-3.2 7.8-7.5 9.2C7.7 19.8 4.5 16.5 4.5 12V6z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m9.2 9.2 5.6 5.6M14.8 9.2l-5.6 5.6"/></svg><h1>Web &amp; API Security (OWASP)</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">Lexicon: Web Security</span><span class="pill">owasp</span><span class="pill">owasp top 10</span><span class="pill">appsec</span><span class="pill">xss</span><span class="pill">csrf</span><span class="pill">ssrf</span></div>
+    <div class="entry-toolbar" data-entry-actions="web-security">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#web-security">Compare ⇄</a>
+        <a href="../graph.html#web-security">Ecosystem Graph</a>
+        <a href="../adr.html#web-security">Draft ADR</a>
+        <a href="../audit.html#web-security">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/security.html">Security &amp; Identity</a> <a href="../categories/frontend.html">Frontend</a> <a href="../categories/backend.html">Backend</a></div>
+    <p class="lead">Application security defenses protecting web UIs and APIs from XSS, CSRF, SSRF, injection, and broken object authorization.</p>
+    <p class="description">Modern application security layers browser defenses (Content Security Policy, HttpOnly/SameSite cookies, safe HTML sanitization) with server-side invariants (parameterized SQL, strict BOLA/IDOR ownership checks, SSRF egress filtering, and rate limiting). Security fails when controls rely on client validation or obscurity.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Reviewing any endpoint, upload handler, webhook consumer, or rich-text/HTML renderer before shipping.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Reviewing any endpoint, upload handler, webhook consumer, or rich-text/HTML renderer before shipping.</li><li>Hardening session cookies, authentication flows, and multi-tenant data access layers.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Relying on client-side checks, regex blacklists, or CORS alone as an authorization boundary.</li><li>Rendering raw HTML/SVG from untrusted users via dangerouslySetInnerHTML without a strict allowlist sanitizer.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Enforce owner/tenant authorization predicates in every repository query or PostgreSQL RLS policy.</li><li>Configure HttpOnly, Secure, SameSite cookies and a restrictive Content-Security-Policy on web responses.</li><li>Validate and block private/metadata IP ranges (after DNS resolution) for any outbound URL fetcher.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Broken Object Level Authorization (BOLA / IDOR).</strong><p><strong>Root cause:</strong> Validating a session token without verifying row ownership lets users read/mutate other tenants by swapping IDs.</p><p><strong>Immediate mitigation:</strong> Enforce owner/tenant authorization predicates in every repository query or PostgreSQL RLS policy.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Server-Side Request Forgery (SSRF) on user-supplied URLs.</strong><p><strong>Root cause:</strong> Fetching arbitrary webhook or avatar URLs without blocking link-local/RFC1918 IPs exposes cloud instance metadata (169.254.169.254).</p><p><strong>Immediate mitigation:</strong> Configure HttpOnly, Secure, SameSite cookies and a restrictive Content-Security-Policy on web responses.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Tenant-scoped SQL query (stops BOLA &amp; SQLi)</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-web-security-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-web-security-0">-- Bind BOTH resource id and authenticated tenant/owner id
+UPDATE documents
+SET title = $1, updated_at = now()
+WHERE id = $2 AND owner_id = $3
+RETURNING id, title;</code></pre>
+      <p>Parameterized query prevents SQL injection while the owner_id predicate enforces object-level authorization atomically.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Strict Content Security Policy &amp; cookie flags</strong>
+        <div><span class="pill">http</span> <button type="button" class="copy-btn" data-copy-target="ex-web-security-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-web-security-1">Set-Cookie: sid=...; Path=/; HttpOnly; Secure; SameSite=Lax
+Content-Security-Policy: default-src &#39;self&#39;; script-src &#39;self&#39;; object-src &#39;none&#39;; frame-ancestors &#39;none&#39;</code></pre>
+      <p>Keeps session tokens unreadable from JavaScript while blocking clickjacking and inline script injection.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Broken Object Level Authorization (BOLA / IDOR)</summary><p>Validating a session token without verifying row ownership lets users read/mutate other tenants by swapping IDs.</p></details><details><summary>Server-Side Request Forgery (SSRF) on user-supplied URLs</summary><p>Fetching arbitrary webhook or avatar URLs without blocking link-local/RFC1918 IPs exposes cloud instance metadata (169.254.169.254).</p></details><details><summary>Stored XSS via unsanitized SVG or markdown uploads</summary><p>Inline SVGs execute embedded &lt;script&gt; and onload handlers unless sanitized or served with Content-Security-Policy sandbox headers.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Defense in depth</summary><p>Combine input validation, parameterized queries, output escaping, CSP, and least privilege.</p></details><details><summary>Per-record authorization</summary><p>Every read/write must verify both authentication and resource ownership.</p></details><details><summary>Trust boundaries</summary><p>Treat URLs, webhooks, filenames, headers, and HTML uploads as untrusted attacker input.</p></details><details><summary>Safe defaults</summary><p>Default-deny CORS, HttpOnly/Secure cookies, and allowlist sanitizers beat ad-hoc blocklists.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A user submits an avatar URL and your backend downloads it to create a thumbnail. What security vulnerability does this introduce and how do you neutralize it?</summary><p>This exposes Server-Side Request Forgery (SSRF), allowing attackers to probe internal VPC services or cloud metadata endpoints (169.254.169.254). Allow only HTTP/HTTPS, resolve DNS to IPs, deny private/loopback/link-local ranges on both the resolved IP and any redirects, and isolate egress. Follow-up: how would you serve uploaded SVGs safely without introducing stored XSS?</p></details><details><summary>Explain XSS vs CSRF and how HttpOnly cookies, SameSite, and CSP interact to prevent them.</summary><p>XSS runs attacker JS in the origin (stealing DOM/localStorage; mitigated by output encoding, sanitization, and CSP). CSRF abuses ambient cookies on cross-site requests (mitigated by SameSite=Lax/Strict, CSRF tokens, and Origin checks).</p></details><details><summary>How do you safely fetch user-provided URLs (webhooks, link previews) without exposing SSRF?</summary><p>Allow only https/http, resolve DNS first, block loopback/private/link-local CIDRs after resolution, disable HTTP redirects or revalidate each hop, and isolate egress through a dedicated proxy.</p></details><details><summary>Where have you used Web &amp; API Security (OWASP), and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Web &amp; API Security (OWASP) fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Defense in depth”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>XSS</dt><dd>Injecting executable script into trusted DOM; mitigate via escaping, sanitization, and CSP.</dd></div><div class="cheat-item"><dt>CSRF</dt><dd>Forging state-changing requests via victim cookies; mitigate via SameSite + anti-CSRF tokens.</dd></div><div class="cheat-item"><dt>SSRF</dt><dd>Tricking the backend into calling internal metadata or private VPC endpoints.</dd></div><div class="cheat-item"><dt>BOLA / IDOR</dt><dd>Missing per-object ownership check on authenticated API routes.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="zero-trust.html">Zero-Trust Security</a> <span class="muted">pairs with</span></li><li><a href="auth-oauth.html">Auth &amp; OAuth</a> <span class="muted">pairs with</span></li><li><a href="jwt.html">JSON Web Tokens (JWT)</a> <span class="muted">related</span></li><li><a href="tls-pki.html">TLS &amp; PKI</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="auth-oauth.html">Auth &amp; OAuth</a> <span class="muted">(pairs with → Web &amp; API Security (OWASP))</span></li><li><a href="electron.html">Electron</a> <span class="muted">(pairs with → Web &amp; API Security (OWASP))</span></li><li><a href="jwt.html">JSON Web Tokens (JWT)</a> <span class="muted">(pairs with → Web &amp; API Security (OWASP))</span></li><li><a href="zero-trust.html">Zero-Trust Security</a> <span class="muted">(pairs with → Web &amp; API Security (OWASP))</span></li><li><a href="rate-limiting.html">Rate Limiting &amp; Backpressure</a> <span class="muted">(pairs with → Web &amp; API Security (OWASP))</span></li><li><a href="passkeys-webauthn.html">Passkeys &amp; WebAuthn</a> <span class="muted">(related → Web &amp; API Security (OWASP))</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        <a class="pill" href="../stacks.html#edge-first-global-web">Stack: Edge-First Global Web Application</a>
+        <a class="pill" href="../roadmaps.html#frontend-web-platform">Roadmap: Frontend &amp; Web Platform Engineer</a><a class="pill" href="../roadmaps.html#security-platform-identity">Roadmap: Security &amp; Platform Identity Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="web-security" placeholder="Record architecture notes, production gotchas, or links for Web &amp; API Security (OWASP) (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://owasp.org/www-project-top-ten/">Official documentation for Web &amp; API Security (OWASP) ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="tls-pki.html">TLS &amp; PKI</a></span>
+        <span><a data-next-entry href="secrets-management.html">Secrets Management &amp; KMS</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/web-security">Open Web &amp; API Security (OWASP) in Learn</a></p></main>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TLS &amp; PKI · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"TLS & PKI","termCode":"tls-pki","description":"Transport Layer Security and Public Key Infrastructure providing encryption, integrity, and cryptographic identity over untrusted networks.","alternateName":["tls","ssl","mtls","x509","https"],"url":"https://linearbits.com/learn/tech/tls-pki","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/security.html">Security &amp; Identity</a> <span aria-hidden="true">/</span> <span>TLS &amp; PKI</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#059669"><rect x="5.5" y="10.2" width="13" height="9.8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M8.2 10.2V7.4a3.8 3.8 0 017.6 0v2.8"/><circle cx="12" cy="14.6" r="1.4"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M12 16v1.8"/></svg><h1>TLS &amp; PKI</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">tls</span><span class="pill">ssl</span><span class="pill">mtls</span><span class="pill">x509</span><span class="pill">https</span></div>
+    <div class="entry-toolbar" data-entry-actions="tls-pki">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#tls-pki">Compare ⇄</a>
+        <a href="../graph.html#tls-pki">Ecosystem Graph</a>
+        <a href="../adr.html#tls-pki">Draft ADR</a>
+        <a href="../audit.html#tls-pki">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/security.html">Security &amp; Identity</a> <a href="../categories/architecture.html">Architecture &amp; Systems</a> <a href="../categories/devops.html">DevOps &amp; Infra</a></div>
+    <p class="lead">Transport Layer Security and Public Key Infrastructure providing encryption, integrity, and cryptographic identity over untrusted networks.</p>
+    <p class="description">TLS combines asymmetric cryptography (ECDHE key exchange + certificate signature verification) during the handshake with fast AEAD symmetric ciphers (AES-GCM, ChaCha20-Poly1305) for bulk traffic. Mutual TLS (mTLS) authenticates both server and client identities across zero-trust service meshes.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>foundational</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Securing every public HTTPS endpoint, database connection, and east-west internal service link.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Securing every public HTTPS endpoint, database connection, and east-west internal service link.</li><li>Authenticating workload-to-workload traffic with short-lived mTLS X.509 certificates.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Disabling certificate verification (InsecureSkipVerify / rejectUnauthorized: false) even in staging.</li><li>Managing long-lived static certificates manually instead of automated ACME/SPIFFE rotation.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Disable TLS 1.0/1.1 and weak ciphers; enforce TLS 1.2+ (preferring TLS 1.3) everywhere.</li><li>Automate certificate issuance and monitor expiry alerts at least 30 days ahead of expiration.</li><li>Ensure full intermediate chains are served and hostname verification is never disabled in client SDKs.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Expired leaf or missing intermediate certificates.</strong><p><strong>Root cause:</strong> Omitting intermediate CA chains passes browsers with cached intermediates while breaking curl and backend SDKs.</p><p><strong>Immediate mitigation:</strong> Disable TLS 1.0/1.1 and weak ciphers; enforce TLS 1.2+ (preferring TLS 1.3) everywhere.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Disabling hostname or chain validation.</strong><p><strong>Root cause:</strong> Skipping verification allows trivial active man-in-the-middle interception.</p><p><strong>Immediate mitigation:</strong> Automate certificate issuance and monitor expiry alerts at least 30 days ahead of expiration.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Enforce TLS 1.2+ and verify client certs in Go</strong>
+        <div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-tls-pki-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-tls-pki-0">tlsCfg := &amp;tls.Config{
+  MinVersion: tls.VersionTLS13,
+  ClientAuth: tls.RequireAndVerifyClientCert,
+  ClientCAs:  internalCAPool,
+}</code></pre>
+      <p>Requires TLS 1.3 and cryptographic client identity verification against the trusted CA pool.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Inspect live certificate chain and expiry</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-tls-pki-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-tls-pki-1">openssl s_client -connect api.example.com:443 -servername api.example.com &lt;/dev/null 2&gt;/dev/null \
+  | openssl x509 -noout -subject -issuer -dates</code></pre>
+      <p>Verifies SNI routing, full issuer chain, and expiration timestamps from the shell.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Expired leaf or missing intermediate certificates</summary><p>Omitting intermediate CA chains passes browsers with cached intermediates while breaking curl and backend SDKs.</p></details><details><summary>Disabling hostname or chain validation</summary><p>Skipping verification allows trivial active man-in-the-middle interception.</p></details><details><summary>Confusing TLS termination with end-to-end encryption</summary><p>Terminating TLS at an edge LB leaves cleartext inside the cluster unless re-encrypted to upstream workloads.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Asymmetric handshake, symmetric data</summary><p>PKI verifies identity and negotiates keys; AEAD encrypts the payload stream.</p></details><details><summary>Forward secrecy</summary><p>Ephemeral ECDHE keys ensure past traffic cannot be decrypted if a private key leaks.</p></details><details><summary>Automated rotation</summary><p>Use ACME / cert-manager with short lifetimes instead of annual manual renewals.</p></details><details><summary>SNI &amp; ALPN</summary><p>Server Name Indication selects the certificate; ALPN negotiates HTTP/2 or h2c.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Browsers load your HTTPS API fine, but Go and Python clients fail certificate verification. What is misconfigured?</summary><p>The server is likely serving only the leaf certificate without the intermediate CA chain; browsers cache or fetch intermediates via AIA while programmatic TLS clients require the full chain. Verify with openssl s_client and check SNI/SAN matching. Follow-up: how do you automate rotation for internal mTLS workload certificates?</p></details><details><summary>Walk through a TLS 1.3 handshake and why it saves round trips over TLS 1.2.</summary><p>ClientHello sends key share + supported ciphers up front; server responds with ServerHello, encrypted Certificate, Finished in 1-RTT while deriving ephemeral forward-secret keys via ECDHE.</p></details><details><summary>How does mutual TLS (mTLS) authenticate microservices without static API keys?</summary><p>Both sides present X.509 certificates signed by an internal CA (e.g., SPIFFE/SPIRE or cert-manager) carrying SAN workload identities verified during the handshake.</p></details><details><summary>Where have you used TLS &amp; PKI, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why TLS &amp; PKI fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Asymmetric handshake, symmetric data”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>ECDHE</dt><dd>Ephemeral key exchange providing Perfect Forward Secrecy (PFS).</dd></div><div class="cheat-item"><dt>SAN (Subject Alternative Name)</dt><dd>DNS/URI identity field verified against the requested host or SPIFFE ID.</dd></div><div class="cheat-item"><dt>mTLS</dt><dd>Mutual TLS where client and server both verify X.509 certificates.</dd></div><div class="cheat-item"><dt>HSTS</dt><dd>Strict-Transport-Security header forcing browsers onto HTTPS without downgrade.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="zero-trust.html">Zero-Trust Security</a> <span class="muted">pairs with</span></li><li><a href="http-networking.html">HTTP, DNS &amp; TCP/IP</a> <span class="muted">pairs with</span></li><li><a href="nginx.html">Nginx</a> <span class="muted">pairs with</span></li><li><a href="secrets-management.html">Secrets Management &amp; KMS</a> <span class="muted">related</span></li></ul><h3>Referenced by</h3><ul><li><a href="nginx.html">Nginx</a> <span class="muted">(pairs with → TLS &amp; PKI)</span></li><li><a href="cloudflare.html">Cloudflare Workers &amp; Edge</a> <span class="muted">(pairs with → TLS &amp; PKI)</span></li><li><a href="jwt.html">JSON Web Tokens (JWT)</a> <span class="muted">(pairs with → TLS &amp; PKI)</span></li><li><a href="zero-trust.html">Zero-Trust Security</a> <span class="muted">(pairs with → TLS &amp; PKI)</span></li><li><a href="http-networking.html">HTTP, DNS &amp; TCP/IP</a> <span class="muted">(pairs with → TLS &amp; PKI)</span></li><li><a href="web-security.html">Web &amp; API Security (OWASP)</a> <span class="muted">(pairs with → TLS &amp; PKI)</span></li><li><a href="secrets-management.html">Secrets Management &amp; KMS</a> <span class="muted">(pairs with → TLS &amp; PKI)</span></li><li><a href="passkeys-webauthn.html">Passkeys &amp; WebAuthn</a> <span class="muted">(depends on → TLS &amp; PKI)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        <a class="pill" href="../stacks.html#edge-first-global-web">Stack: Edge-First Global Web Application</a><a class="pill" href="../stacks.html#zero-trust-cloud-mesh">Stack: Zero-Trust Cloud-Native Service Mesh &amp; GitOps Platform</a>
+        <a class="pill" href="../roadmaps.html#cloud-infrastructure-sre">Roadmap: Cloud Infrastructure, DevOps &amp; SRE</a><a class="pill" href="../roadmaps.html#security-platform-identity">Roadmap: Security &amp; Platform Identity Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="tls-pki" placeholder="Record architecture notes, production gotchas, or links for TLS &amp; PKI (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://datatracker.ietf.org/doc/html/rfc8446">Official documentation for TLS &amp; PKI ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="http-networking.html">HTTP, DNS &amp; TCP/IP</a></span>
+        <span><a data-next-entry href="web-security.html">Web &amp; API Security (OWASP)</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/tls-pki">Open TLS &amp; PKI in Learn</a></p></main>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Scala · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Scala","termCode":"scala","description":"JVM language blending OO and functional styles; strong in data engineering (Spark).","alternateName":["scala3","zio","pekko"],"url":"https://linearbits.com/learn/tech/scala","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/language.html">Languages</a> <span aria-hidden="true">/</span> <span>Scala</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#DC322F"><path d="M4.5 4.8c3.5 1.5 7 1.5 10.5 0v3.2c-3.5 1.5-7 1.5-10.5 0zm0 5.6c3.5 1.5 7 1.5 10.5 0v3.2c-3.5 1.5-7 1.5-10.5 0zm0 5.6c3.5 1.5 7 1.5 10.5 0V19c-3.5 1.5-7 1.5-10.5 0z"/><path d="M15 4.8c3.5 1.5 4.5 1.5 4.5 1.5v3.2S18.5 9 15 8zm0 5.6c3.5 1.5 4.5 1.5 4.5 1.5v3.2s-1-.5-4.5-1.5zm0 5.6c3.5 1.5 4.5 1.5 4.5 1.5V21s-1-.5-4.5-1.5z"/></svg><h1>Scala</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">scala3</span><span class="pill">zio</span><span class="pill">pekko</span></div>
+    <div class="entry-toolbar" data-entry-actions="scala">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#scala">Compare ⇄</a>
+        <a href="../graph.html#scala">Ecosystem Graph</a>
+        <a href="../adr.html#scala">Draft ADR</a>
+        <a href="../audit.html#scala">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/language.html">Languages</a> <a href="../categories/data.html">Data &amp; Streaming</a> <a href="../categories/backend.html">Backend</a></div>
+    <p class="lead">JVM language blending OO and functional styles; strong in data engineering (Spark).</p>
+    <p class="description">Scala combines object-oriented and functional programming on the JVM. It is the historic language of Apache Spark and remains common in data engineering and high-throughput services. Immutability, pattern matching, and a powerful type system are everyday tools.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>steep</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Spark jobs and data platforms that already standardize on Scala APIs.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Spark jobs and data platforms that already standardize on Scala APIs.</li><li>JVM services that want stronger FP abstractions than typical Java style.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Teams without Scala expertise — compile times and language complexity can slow delivery.</li><li>Small teams prioritizing fast onboarding and minimal compile-time overhead over type-level expressiveness.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Isolate blocking JDBC/HTTP calls onto a dedicated bounded thread pool separate from compute Futures.</li><li>Wrap Java null returns at boundaries in Option(...) immediately.</li><li>Use immutable collections and explicit Either/Result error ADTs in domain APIs.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Implicit complexity.</strong><p><strong>Root cause:</strong> Implicits/givens are powerful and easy to overuse — keep them local and documented.</p><p><strong>Immediate mitigation:</strong> Isolate blocking JDBC/HTTP calls onto a dedicated bounded thread pool separate from compute Futures.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Java null interop.</strong><p><strong>Root cause:</strong> Java APIs may return null; wrap boundaries in Option and validate early.</p><p><strong>Immediate mitigation:</strong> Wrap Java null returns at boundaries in Option(...) immediately.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Case class + match</strong>
+        <div><span class="pill">scala</span> <button type="button" class="copy-btn" data-copy-target="ex-scala-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-scala-0">sealed trait Result
+case class Ok(value: Int) extends Result
+case class Err(msg: String) extends Result
+
+def describe(r: Result): String = r match {
+  case Ok(v)  =&gt; s&quot;ok=$v&quot;
+  case Err(m) =&gt; s&quot;err=$m&quot;
+}</code></pre>
+      <p>Exhaustive pattern matching over <code>sealed</code> traits lets the compiler warn immediately if a new variant goes unhandled.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Composing typed Either errors without exceptions</strong>
+        <div><span class="pill">scala</span> <button type="button" class="copy-btn" data-copy-target="ex-scala-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-scala-1">def parsePort(raw: String): Either[String, Int] =
+  raw.toIntOption.toRight(&quot;not an int&quot;).filterOrElse(p =&gt; p &gt; 0 &amp;&amp; p &lt; 65536, &quot;out of range&quot;)</code></pre>
+      <p>Keeps validation failures pure, composable, and visible in the return signature.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Implicit complexity</summary><p>Implicits/givens are powerful and easy to overuse — keep them local and documented.</p></details><details><summary>Java null interop</summary><p>Java APIs may return null; wrap boundaries in Option and validate early.</p></details><details><summary>Blocking I/O on the default global ExecutionContext</summary><p>Starves CPU-bound Futures across the JVM; isolate blocking JDBC/file calls onto a dedicated bounded dispatcher.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>FP + OO</summary><p>Compose with immutable values and traits while still using JVM objects.</p></details><details><summary>Pattern matching</summary><p>Destructure ADTs safely; aim for exhaustive matches.</p></details><details><summary>Spark affinity</summary><p>Strong ecosystem fit for large-scale data processing on the JVM.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why can blocking work inside Futures degrade unrelated requests?</summary><p>Futures use an execution context, and blocking occupies its threads. Isolate blocking work on an appropriate bounded executor, keep asynchronous composition explicit, and apply timeouts at I/O boundaries. A failed Future is a value representing failure, not automatic retry or cancellation of other work. Follow-up: how would you bound a traversal over thousands of inputs?</p></details><details><summary>How do case classes and pattern matching improve domain modeling?</summary><p>Algebraic data types, exhaustive matches, and immutable values.</p></details><details><summary>Why is Scala historically paired with Spark?</summary><p>Spark was written in Scala; Dataset/DataFrame APIs expose Scala idioms.</p></details><details><summary>Where have you used Scala, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Scala fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “FP + OO”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>case class</dt><dd>Immutable product type with auto equals/copy/pattern match.</dd></div><div class="cheat-item"><dt>Option</dt><dd>Explicit presence/absence instead of null.</dd></div><div class="cheat-item"><dt>Future</dt><dd>Async computation on an ExecutionContext.</dd></div><div class="cheat-item"><dt>for-comprehension</dt><dd>Syntactic sugar chaining map/flatMap across Option, Either, and Future.</dd></div><div class="cheat-item"><dt>Either[E, A]</dt><dd>Typed error channel modeling recoverable failure explicitly without exceptions.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="spark.html">Spark</a> <span class="muted">pairs with</span></li><li><a href="java.html">Java</a> <span class="muted">related</span></li><li><a href="kafka.html">Kafka</a> <span class="muted">pairs with</span></li><li><a href="bigquery.html">BigQuery</a> <span class="muted">related</span></li></ul><h3>Referenced by</h3><ul><li><a href="java.html">Java</a> <span class="muted">(related → Scala)</span></li><li><a href="spark.html">Spark</a> <span class="muted">(pairs with → Scala)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="scala" placeholder="Record architecture notes, production gotchas, or links for Scala (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://docs.scala-lang.org/">Official documentation for Scala ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="php.html">PHP</a></span>
+        <span><a data-next-entry href="elixir.html">Elixir</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/scala">Open Scala in Learn</a></p></main>
+</body>
+</html>

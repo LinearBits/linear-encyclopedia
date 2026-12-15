@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OpenTelemetry · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"OpenTelemetry","termCode":"opentelemetry","description":"CNCF vendor-neutral standard and SDK suite for instrumenting, collecting, and exporting traces, metrics, and logs.","alternateName":["otel","otlp","Distributed Tracing","Traceparent"],"url":"https://linearbits.com/learn/tech/opentelemetry","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/observability.html">Observability &amp; SRE</a> <span aria-hidden="true">/</span> <span>OpenTelemetry</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#425CC7"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m4.5 13.5 10-8.2 3.8 3.8-8.2 10zM12 13.8l-2.6 6.7M13.5 13.8l2.6 6.7M16.5 3.8l3.7 3.7"/></svg><h1>OpenTelemetry</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">Lexicon: OpenTelemetry (OTel)</span><span class="pill">otel</span><span class="pill">otlp</span><span class="pill">Distributed Tracing</span><span class="pill">Traceparent</span></div>
+    <div class="entry-toolbar" data-entry-actions="opentelemetry">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#opentelemetry">Compare ⇄</a>
+        <a href="../graph.html#opentelemetry">Ecosystem Graph</a>
+        <a href="../adr.html#opentelemetry">Draft ADR</a>
+        <a href="../audit.html#opentelemetry">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/observability.html">Observability &amp; SRE</a> <a href="../categories/devops.html">DevOps &amp; Infra</a></div>
+    <p class="lead">CNCF vendor-neutral standard and SDK suite for instrumenting, collecting, and exporting traces, metrics, and logs.</p>
+    <p class="description">OpenTelemetry (OTel) unifies telemetry instrumentation across languages with W3C TraceContext propagation and the OTLP wire protocol, decoupling application code from backend vendors like Datadog, Grafana Tempo, or Honeycomb.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>sub-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Instrumenting polyglot microservices once with vendor-neutral distributed tracing, metrics, and correlated logs</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Instrumenting polyglot microservices once with vendor-neutral distributed tracing, metrics, and correlated logs</li><li>Standardizing observability practices across diverse teams and technologies to ensure consistent monitoring and alerting.</li><li>Standardizing traces, metrics, and correlated logs via vendor-neutral OTLP across polyglot Go, Python, Node, and browser services.</li><li>Decoupling application telemetry instrumentation from SaaS backends (Datadog, Grafana Tempo/Prometheus, Jaeger) via the OTel Collector.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Leaving head-based 100% trace sampling enabled at massive scale without tail-sampling collectors</li><li>Blindly exporting <code>100%</code> of high-QPS trace spans directly to expensive commercial APM ingestion without tail/head sampling.</li><li>Putting unbounded cardinality values (<code>user_id</code>, <code>request_id</code>, UUIDs) into OTel metric attributes.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Propagate W3C <code>traceparent</code> across all HTTP calls, gRPC interceptors, and message brokers.</li><li>Keep high-cardinality user/request IDs off metric attributes; reserve them cleanly for spans and correlated JSON logs.</li><li>Route telemetry through an OTel Collector configured with PII scrubbing, batching, and error-aware sampling.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Broken trace context propagation across async queues or HTTP boundaries.</strong><p><strong>Root cause:</strong> Ensure W3C traceparent headers are injected and extracted across HTTP clients and message broker headers.</p><p><strong>Immediate mitigation:</strong> Propagate W3C <code>traceparent</code> across all HTTP calls, gRPC interceptors, and message brokers.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Inconsistent instrumentation across services.</strong><p><strong>Root cause:</strong> Ensure all services are consistently instrumented with OpenTelemetry to provide a complete view of system performance.</p><p><strong>Immediate mitigation:</strong> Keep high-cardinality user/request IDs off metric attributes; reserve them cleanly for spans and correlated JSON logs.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Injecting and extracting W3C traceparent across async queue boundaries</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-opentelemetry-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-opentelemetry-0">import { context, propagation, trace } from &#39;@opentelemetry/api&#39;;
+
+export function publishWithTrace(queueHeaders: Record&lt;string, string&gt;, payload: unknown) {
+  const tracer = trace.getTracer(&#39;orders-worker&#39;);
+  return tracer.startActiveSpan(&#39;orders.publish&#39;, (span) =&gt; {
+    try {
+      propagation.inject(context.active(), queueHeaders);
+      return sendMessage(queueHeaders, payload);
+    } finally {
+      span.end();
+    }
+  });
+}
+
+export function consumeWithTrace(queueHeaders: Record&lt;string, string&gt;, fn: () =&gt; Promise&lt;void&gt;) {
+  const parentCtx = propagation.extract(context.active(), queueHeaders);
+  return context.with(parentCtx, fn);
+}</code></pre>
+      <p>Propagating context explicitly across message headers keeps distributed waterfalls unbroken through Kafka or SQS.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>OTel Collector tail-sampling errors &amp; slow traces while keeping 5% baseline</strong>
+        <div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-opentelemetry-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-opentelemetry-1">processors:
+  batch:
+    timeout: 2s
+  tail_sampling:
+    decision_wait: 10s
+    policies:
+      - name: keep-errors
+        type: status_code
+        status_code: { status_codes: [ERROR] }
+      - name: keep-slow
+        type: latency
+        latency: { threshold_ms: 800 }
+      - name: baseline
+        type: probabilistic
+        probabilistic: { sampling_percentage: 5 }</code></pre>
+      <p>Tail sampling captures 100% of slow/failing traces without paying for 100% baseline healthy traffic.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Broken trace context propagation across async queues or HTTP boundaries</summary><p>Ensure W3C traceparent headers are injected and extracted across HTTP clients and message broker headers.</p></details><details><summary>Inconsistent instrumentation across services</summary><p>Ensure all services are consistently instrumented with OpenTelemetry to provide a complete view of system performance.</p></details><details><summary>Broken trace context across async queues and HTTP workers</summary><p>Kafka/SQS producers or custom HTTP clients drop <code>traceparent</code>, leaving fragments as disconnected root spans. Fix: Propagate W3C <code>traceparent</code>/<code>tracestate</code> explicitly in HTTP headers and queue message headers using OTel propagators.</p></details><details><summary>High-cardinality metric attributes blowing up TSDB memory</summary><p>Adding <code>path=/users/12345</code> or <code>email</code> as a metric dimension creates millions of active time series and OOMs collectors. Fix: Normalize route templates (<code>/users/{id}</code>) on metrics and keep high-cardinality IDs in traces and structured logs.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>W3C TraceContext Propagation</summary><p>Ensure trace context is consistently propagated across service boundaries to maintain trace continuity.</p></details><details><summary>OTLP Wire Protocol</summary><p>Use the OpenTelemetry Protocol (OTLP) for efficient, vendor-neutral telemetry data transmission.</p></details><details><summary>Tail-Based Sampling</summary><p>Implement tail-based sampling to retain high-value traces, such as errors or high-latency requests, for detailed analysis.</p></details><details><summary>Route templating and PII scrubbing inside Collector/SDK</summary><p>Verify auth tokens, cookies, emails, and raw SQL literals are scrubbed before spans leave service boundaries.</p></details><details><summary>Latency histograms use explicit buckets aligned to SLO targets</summary><p>Confirm server histograms define buckets covering millisecond/SLO thresholds rather than coarse defaults.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A trace stops at a queue boundary. What must be propagated?</summary><p>Carry appropriate trace context through the message and extract it in the consumer, representing asynchronous work with parentage or links as appropriate. Preserve semantic meaning, sampling decisions, and privacy boundaries. OpenTelemetry instruments and transports telemetry; a backend stores and analyzes it. Follow-up: what happens when a batch contains messages from several traces?</p></details><details><summary>Explain the difference between head-based and tail-based trace sampling in OpenTelemetry Collector pipelines.</summary><p>Tail-based sampling buffers spans in the collector so 100% of error and high-latency traces are kept.</p></details><details><summary>How does OpenTelemetry facilitate vendor-neutral observability?</summary><p>OpenTelemetry decouples instrumentation from backend systems, allowing flexibility in choosing or switching observability tools.</p></details><details><summary>Where have you used OpenTelemetry, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why OpenTelemetry fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “W3C TraceContext Propagation”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>traceparent</dt><dd>W3C HTTP header propagating trace-id, parent-span-id, and sampling flags</dd></div><div class="cheat-item"><dt>OTel Collector</dt><dd>Vendor-agnostic proxy receiving, batching, sampling, and exporting OTLP data</dd></div><div class="cheat-item"><dt>3 Signals</dt><dd>Traces (request path) + Metrics (aggregates) + Logs (with <code>trace_id</code>)</dd></div><div class="cheat-item"><dt>W3C Header</dt><dd><code>traceparent: 00-&lt;trace_id&gt;-&lt;span_id&gt;-01</code> across HTTP &amp; queues</dd></div><div class="cheat-item"><dt>Cardinality Rule</dt><dd>User/Order UUIDs -&gt; Trace attributes/logs ONLY, never metric labels</dd></div><div class="cheat-item"><dt>Collector Flow</dt><dd>App OTLP -&gt; OTel Collector (scrub/tail-sample/batch) -&gt; Backend</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="observability.html">Observability</a> <span class="muted">depends on</span></li><li><a href="datadog.html">Datadog</a> <span class="muted">pairs with</span></li><li><a href="prometheus.html">Prometheus</a> <span class="muted">pairs with</span></li><li><a href="sre.html">Site Reliability Engineering (SRE)</a> <span class="muted">pairs with</span></li><li><a href="ebpf.html">eBPF</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="prometheus.html">Prometheus</a> <span class="muted">(pairs with → OpenTelemetry)</span></li><li><a href="grafana.html">Grafana</a> <span class="muted">(pairs with → OpenTelemetry)</span></li><li><a href="observability.html">Observability</a> <span class="muted">(pairs with → OpenTelemetry)</span></li><li><a href="datadog.html">Datadog</a> <span class="muted">(pairs with → OpenTelemetry)</span></li><li><a href="sre.html">Site Reliability Engineering (SRE)</a> <span class="muted">(pairs with → OpenTelemetry)</span></li><li><a href="ebpf.html">eBPF</a> <span class="muted">(pairs with → OpenTelemetry)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        <a class="pill" href="../stacks.html#high-throughput-event-streaming">Stack: High-Throughput Event Streaming &amp; Real-Time Analytics</a><a class="pill" href="../stacks.html#multi-tenant-b2b-saas">Stack: Multi-Tenant B2B SaaS Platform</a><a class="pill" href="../stacks.html#production-rag-llm-inference">Stack: Production Hybrid RAG &amp; High-Throughput LLM Inference</a><a class="pill" href="../stacks.html#zero-trust-cloud-mesh">Stack: Zero-Trust Cloud-Native Service Mesh &amp; GitOps Platform</a>
+        <a class="pill" href="../roadmaps.html#backend-distributed-systems">Roadmap: Backend &amp; Distributed Systems Engineer</a><a class="pill" href="../roadmaps.html#cloud-infrastructure-sre">Roadmap: Cloud Infrastructure, DevOps &amp; SRE</a><a class="pill" href="../roadmaps.html#data-streaming-engineering">Roadmap: Data &amp; Streaming Platform Engineer</a><a class="pill" href="../roadmaps.html#applied-ai-ml-systems">Roadmap: Applied AI &amp; ML Systems Engineer</a><a class="pill" href="../roadmaps.html#security-platform-identity">Roadmap: Security &amp; Platform Identity Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="opentelemetry" placeholder="Record architecture notes, production gotchas, or links for OpenTelemetry (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://opentelemetry.io/docs/">Official documentation for OpenTelemetry ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="sre.html">Site Reliability Engineering (SRE)</a></span>
+        <span><a data-next-entry href="argocd.html">Argo CD</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/opentelemetry">Open OpenTelemetry in Learn</a></p></main>
+</body>
+</html>

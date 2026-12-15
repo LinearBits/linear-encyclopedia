@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vector Databases · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Vector Databases</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0EA5E9"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2.5 2"/><circle cx="12" cy="12" r="2.4"/><circle cx="7.2" cy="7.4" r="1.6"/><circle cx="16.8" cy="7.6" r="1.6"/><circle cx="15.5" cy="17.2" r="1.6"/><path stroke="currentColor" stroke-width="1.3" d="m8.4 8.6 2.2 2M15.6 8.8l-2.2 2M14.6 15.6l-1.5-2"/></svg><h1>Vector Databases</h1></div>
+    <div class="meta-row"><span class="pill">database</span><span class="pill">pgvector</span><span class="pill">pinecone</span><span class="pill">qdrant</span><span class="pill">weaviate</span><span class="pill">milvus</span><span class="pill">vector db</span></div>
+    
+    <div class="categories"><span>Databases</span></div>
+    <p class="lead">Storage engines indexing high-dimensional embeddings with HNSW/IVF graphs for sub-millisecond semantic similarity search.</p>
+    <p class="description">Vector databases (including PostgreSQL pgvector, Qdrant, Pinecone, and Milvus) store dense and sparse embeddings alongside metadata filters, executing Approximate Nearest Neighbor (ANN) searches using cosine, dot-product, or L2 distance.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Semantic search, RAG chunk retrieval, recommendation engines, and deduplication over text or multimodal embeddings</li><li>Implementing real-time recommendation systems that require fast similarity searches over large datasets.</li><li>Serving nearest-neighbor similarity search over millions of high-dimensional embeddings alongside metadata predicates.</li><li>Adding semantic recall directly inside PostgreSQL with <code>pgvector</code> when scale is under ~10M vectors and transactional consistency matters.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Exact primary-key lookups or relational joins without a vector similarity component</li><li>Small datasets (&lt;100k vectors) where in-memory NumPy/FAISS or exact scan runs in milliseconds without extra infrastructure.</li><li>Exact relational joins, range aggregations, or transactional invariants—keep primary truth in PostgreSQL and treat vectors as derived indexes.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Measure Recall@10 vs exact brute-force baseline before deploying HNSW or quantization changes.</li><li>Keep vector RAM budget within available page cache (<code>maintenance_work_mem</code> sized for HNSW build time).</li><li>Tag every stored embedding with model ID so dual-write/re-index migrations never mix vector spaces.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>pgvector schema with half-precision HNSW index and filtered search</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-vector-databases-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-vector-databases-0">CREATE EXTENSION IF NOT EXISTS vector;
+
+CREATE TABLE knowledge_chunks (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  tenant_id UUID NOT NULL,
+  embedding halfvec(1536) NOT NULL,
+  content TEXT NOT NULL
+);
+
+CREATE INDEX idx_chunks_hnsw
+  ON knowledge_chunks USING hnsw (embedding halfvec_cosine_ops)
+  WITH (m = 16, ef_construction = 128);</code></pre>
+      <p><code>halfvec</code> halves memory consumption versus 32-bit float vectors with negligible Recall@10 loss.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Tuning search recall safely inside a PostgreSQL transaction</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-vector-databases-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-vector-databases-1">BEGIN;
+SET LOCAL hnsw.ef_search = 100;
+SET LOCAL hnsw.iterative_scan = relaxed_order;
+
+SELECT id, content, 1 - (embedding &lt;=&gt; $1::halfvec) AS score
+FROM knowledge_chunks
+WHERE tenant_id = $2
+ORDER BY embedding &lt;=&gt; $1::halfvec
+LIMIT 10;
+COMMIT;</code></pre>
+      <p><code>SET LOCAL</code> adjusts recall per query without mutating session defaults across pooled connections.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Mixing embeddings from different models or dimensions in the same index</summary><p>Track embedding_model and embedding_dimensions per row and re-index when switching embedding providers.</p></details><details><summary>Neglecting metadata filters in queries</summary><p>Utilize metadata filters to narrow down search results and improve query relevance and performance.</p></details><details><summary>Mismatched embedding model versions inside one index</summary><p>Comparing vectors produced by two different models or normalization schemes yields meaningless cosine distances. Fix: Bind index partitions to <code>(embedding_model, dims)</code> and run blue/green table or collection swaps during re-embedding.</p></details><details><summary>Highly selective metadata filters breaking HNSW graph traversal</summary><p>When a metadata predicate matches 0.5% of rows during post-filtering or unindexed pre-filtering, HNSW either returns empty sets or degrades to slow scans. Fix: Use iterative/filtered HNSW indexes (<code>pgvector &gt;= 0.8</code> iterative scan), payload indexes, or partition tables by tenant.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why can the nearest embedding match still be an unsuitable search result?</summary><p>Similarity is not truth, authorization, freshness, or exact keyword matching. Evaluate the embedding model, distance metric, metadata filters, approximate-search recall, and hybrid retrieval where appropriate. Rebuild or version embeddings when the representation changes. Follow-up: how would you measure the latency-versus-recall trade-off?</p></details><details><summary>How does an HNSW (Hierarchical Navigable Small World) index trade memory for query latency and recall?</summary><p>Explain multi-layer proximity graphs, ef_construction, ef_search, and metadata pre-filtering vs post-filtering.</p></details><details><summary>What considerations should be made when choosing between different vector similarity metrics?</summary><p>Discuss the trade-offs between cosine similarity, dot-product, and L2 distance in terms of performance and application suitability.</p></details><details><summary>Where have you used Vector Databases, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Vector Databases fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand the role of ANN search”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Cosine Similarity</dt><dd>Measures angle between L2-normalized vectors (-1 to 1, invariant to magnitude)</dd></div><div class="cheat-item"><dt>HNSW</dt><dd>Multi-layer graph index delivering logarithmic-time approximate nearest neighbor search</dd></div><div class="cheat-item"><dt>HNSW vs IVFFlat</dt><dd>HNSW gives better recall/latency without clustering stalls; uses more RAM</dd></div><div class="cheat-item"><dt>Metric Match</dt><dd>Use cosine (<code>&lt;=&gt;</code>) or inner product (<code>&lt;#&gt;</code>) for normalized OpenAI/Cohere vectors</dd></div><div class="cheat-item"><dt>Recall Check</dt><dd>Compare <code>ef_search</code> tuned ANN results against exact linear scan on sample queries</dd></div><div class="cheat-item"><dt>pgvector 0.8+</dt><dd>Enable <code>hnsw.iterative_scan = relaxed_order</code> for selective <code>WHERE</code> filters</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">related</span></li><li><a href="rag.html">Retrieval-Augmented Generation (RAG)</a> <span class="muted">related</span></li><li><a href="llms.html">LLMs</a> <span class="muted">related</span></li><li><a href="huggingface.html">Hugging Face</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://github.com/pgvector/pgvector">Official documentation for Vector Databases ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="rag.html">Retrieval-Augmented Generation (RAG)</a></span>
+        <span><a data-next-entry href="huggingface.html">Hugging Face</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

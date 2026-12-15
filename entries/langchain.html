@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LangChain · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"LangChain","termCode":"langchain","description":"Orchestration framework for building LLM applications, tool-calling agents, and RAG pipelines.","alternateName":["langgraph","langchain.js"],"url":"https://linearbits.com/learn/tech/langchain","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/ai-ml.html">AI &amp; ML</a> <span aria-hidden="true">/</span> <span>LangChain</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0F766E"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9.5 14.5 7 17a3.2 3.2 0 01-4.5-4.5L5 10a3.2 3.2 0 014.5 0m5-0.5L17 7a3.2 3.2 0 014.5 4.5L19 14a3.2 3.2 0 01-4.5 0M9 15l6-6"/></svg><h1>LangChain</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">langgraph</span><span class="pill">langchain.js</span></div>
+    <div class="entry-toolbar" data-entry-actions="langchain">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#langchain">Compare ⇄</a>
+        <a href="../graph.html#langchain">Ecosystem Graph</a>
+        <a href="../adr.html#langchain">Draft ADR</a>
+        <a href="../audit.html#langchain">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/ai-ml.html">AI &amp; ML</a> <a href="../categories/backend.html">Backend</a></div>
+    <p class="lead">Orchestration framework for building LLM applications, tool-calling agents, and RAG pipelines.</p>
+    <p class="description">LangChain and LangGraph provide composable abstractions for prompt templates, structured output parsing, document chunking/retrievers, vector store integrations, and stateful cyclic agent graphs.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>tens-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>emerging</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Prototyping multi-provider LLM chains, stateful LangGraph agent workflows, and document retrieval pipelines</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Prototyping multi-provider LLM chains, stateful LangGraph agent workflows, and document retrieval pipelines</li><li>Integrating multiple LLM providers to compare performance and cost-effectiveness in a unified workflow.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Single-prompt structured JSON calls where the native provider SDK is simpler and easier to debug</li><li>Simple 1-step structured extraction or classification where calling the provider SDK + Zod/Pydantic directly eliminates abstraction overhead.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Cap agent <code>recursion_limit</code> / max tool hops and log raw rendered prompts + token counts per step.</li><li>Authorize every tool call on the server using the authenticated user context—never trust LLM arguments.</li><li>Pin LangChain/LangGraph versions and verify regression golden sets before upgrading packages.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Opaque abstraction layers hiding prompt and token budgets.</strong><p><strong>Root cause:</strong> Inspect exact wire prompts and token counts; prefer explicit state graphs (LangGraph) over unconstrained agent loops.</p><p><strong>Immediate mitigation:</strong> Cap agent <code>recursion_limit</code> / max tool hops and log raw rendered prompts + token counts per step.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Over-reliance on default configurations.</strong><p><strong>Root cause:</strong> Default settings may not suit all use cases. Customize prompt templates and agent logic to fit specific application needs.</p><p><strong>Immediate mitigation:</strong> Authorize every tool call on the server using the authenticated user context—never trust LLM arguments.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Bounded structured-output chain with schema validation</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-langchain-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-langchain-0">from pydantic import BaseModel
+from langchain_openai import ChatOpenAI
+
+class TicketTriage(BaseModel):
+    severity: str
+    team: str
+
+llm = ChatOpenAI(model=&quot;gpt-4.1-mini&quot;, timeout=15).with_structured_output(TicketTriage)
+result = llm.invoke(f&quot;Classify ticket: {safe_text}&quot;)</code></pre>
+      <p>Constrains output directly to a typed Pydantic contract with an explicit HTTP timeout.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>LangGraph bounded agent loop with recursion_limit</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-langchain-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-langchain-1">from langgraph.graph import StateGraph, END
+
+# Compile stateful workflow and cap maximum state transitions cleanly
+app = graph_builder.compile(checkpointer=postgres_saver)
+out = app.invoke({&quot;query&quot;: user_q}, config={&quot;recursion_limit&quot;: 8, &quot;configurable&quot;: {&quot;thread_id&quot;: tid}})</code></pre>
+      <p>Persists state across turns while guaranteeing the agent halts within 8 graph transitions.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Opaque abstraction layers hiding prompt and token budgets</summary><p>Inspect exact wire prompts and token counts; prefer explicit state graphs (LangGraph) over unconstrained agent loops.</p></details><details><summary>Over-reliance on default configurations</summary><p>Default settings may not suit all use cases. Customize prompt templates and agent logic to fit specific application needs.</p></details><details><summary>Allowing unbounded recursive ReAct agent loops without max_iterations or budget caps</summary><p>A confused model can spin through dozens of expensive tool calls; enforce strict step limits, timeouts, and human approval for destructive tools.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Understand the role of prompt templates</summary><p>Explain how prompt templates standardize input formatting and improve consistency across LLM calls.</p></details><details><summary>Explain document chunking strategies</summary><p>Discuss how effective chunking can optimize retrieval and reduce token usage in RAG pipelines.</p></details><details><summary>Differentiate between LangGraph and ReAct loops</summary><p>Be able to articulate when to use deterministic state graphs versus open-ended agent loops for specific tasks.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>When would you use an orchestration framework instead of calling a model API directly?</summary><p>Use it when its composition, integrations, or state abstractions reduce real complexity. Keep prompts, tool schemas, retries, tracing, and evaluation inspectable; avoid hiding a simple request behind unnecessary machinery. Persist workflow state deliberately. Follow-up: how would you prevent a retry from repeating a tool’s irreversible side effect?</p></details><details><summary>When should you use a deterministic state graph (LangGraph) vs a single LLM call or open-ended ReAct loop?</summary><p>Discuss bounded retries, schema validation, latency budgets, and observability.</p></details><details><summary>How can LangChain facilitate the integration of external APIs within an LLM workflow?</summary><p>Discuss the use of tool-calling agents and how they can be orchestrated within LangChain to enhance LLM capabilities.</p></details><details><summary>Where have you used LangChain, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why LangChain fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand the role of prompt templates”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>LangGraph</dt><dd>Stateful graph runtime for controllable, cyclical multi-step LLM agents</dd></div><div class="cheat-item"><dt>Retriever</dt><dd>Interface returning top-K relevant document chunks for a user query</dd></div><div class="cheat-item"><dt>with_structured_output</dt><dd>Binds a Zod/Pydantic schema directly to constrained model JSON output.</dd></div><div class="cheat-item"><dt>Checkpointer (LangGraph)</dt><dd>Persists agent graph state per thread so workflows resume or pause for human approval.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="llms.html">LLMs</a> <span class="muted">depends on</span></li><li><a href="rag.html">Retrieval-Augmented Generation (RAG)</a> <span class="muted">pairs with</span></li><li><a href="openai.html">OpenAI API</a> <span class="muted">pairs with</span></li><li><a href="python.html">Python</a> <span class="muted">pairs with</span></li><li><a href="vector-databases.html">Vector Databases</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="llms.html">LLMs</a> <span class="muted">(pairs with → LangChain)</span></li><li><a href="openai.html">OpenAI API</a> <span class="muted">(pairs with → LangChain)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="langchain" placeholder="Record architecture notes, production gotchas, or links for LangChain (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://python.langchain.com/docs/">Official documentation for LangChain ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="scikit-learn.html">scikit-learn</a></span>
+        <span><a data-next-entry href="openai.html">OpenAI API</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/langchain">Open LangChain in Learn</a></p></main>
+</body>
+</html>

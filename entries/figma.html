@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Figma · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Figma","termCode":"figma","description":"Collaborative interface design and prototyping platform bridging design tokens, Auto Layout, and frontend code.","alternateName":["figma design","auto layout","design systems","Figma Tokens","Code Connect"],"url":"https://linearbits.com/learn/tech/figma","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/frontend.html">Frontend</a> <span aria-hidden="true">/</span> <span>Figma</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#F24E1E"><path d="M9 3.2h3v5.6H9a2.8 2.8 0 110-5.6zm3 0h3a2.8 2.8 0 110 5.6h-3zm-3 5.6h3v5.6H9a2.8 2.8 0 110-5.6zm3 0a2.8 2.8 0 115.6 0 2.8 2.8 0 01-5.6 0zm-3 5.6h3V17a2.8 2.8 0 11-3-2.6z"/></svg><h1>Figma</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">figma design</span><span class="pill">auto layout</span><span class="pill">design systems</span><span class="pill">Figma Tokens</span><span class="pill">Code Connect</span></div>
+    <div class="entry-toolbar" data-entry-actions="figma">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#figma">Compare ⇄</a>
+        <a href="../graph.html#figma">Ecosystem Graph</a>
+        <a href="../adr.html#figma">Draft ADR</a>
+        <a href="../audit.html#figma">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/frontend.html">Frontend</a> <a href="../categories/concept.html">Concepts</a></div>
+    <p class="lead">Collaborative interface design and prototyping platform bridging design tokens, Auto Layout, and frontend code.</p>
+    <p class="description">Figma is the shared canvas for product designers and frontend engineers. Mastery of Auto Layout (Flexbox), Design Variables (CSS custom properties), variants, and Dev Mode accelerates pixel-accurate UI engineering.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Translating component systems, design tokens, responsive constraints, and interactive states into production UI</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Translating component systems, design tokens, responsive constraints, and interactive states into production UI</li><li>Collaborating on interactive prototypes and user testing sessions to gather feedback and iterate on design concepts before final implementation.</li><li>Aligning product engineering and design on semantic design tokens (color, spacing, typography), responsive Auto Layout constraints, and interactive states.</li><li>Syncing component APIs between Figma variants and React/mobile code via Variables and REST/Token pipelines.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Treating static mockups as complete specs without designing loading, empty, error, and overflow states</li><li>Blindly copying raw absolute pixel CSS generated from vector mockups into responsive production layouts.</li><li>Treating static happy-path frames as complete specs without loading, empty, error, long-text truncation, and keyboard focus states.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Bind UI colors, radii, and spacing to semantic Figma Variables matched to production CSS/native tokens.</li><li>Automate SVG icon optimization (<code>currentColor</code> + clean <code>viewBox</code>) instead of exporting bitmaps for UI icons.</li><li>Audit contrast ratios and keyboard focus states across both light and dark themes before handoff.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Hardcoding pixel values instead of mapping Figma Variables to CSS design tokens.</strong><p><strong>Root cause:</strong> Align spacing, typography, and semantic color variables 1:1 between Figma and CSS/Tailwind.</p><p><strong>Immediate mitigation:</strong> Bind UI colors, radii, and spacing to semantic Figma Variables matched to production CSS/native tokens.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Neglecting responsive design principles.</strong><p><strong>Root cause:</strong> Ensure that designs are responsive by using Auto Layout and Design Variables to adapt to different screen sizes and orientations.</p><p><strong>Immediate mitigation:</strong> Automate SVG icon optimization (<code>currentColor</code> + clean <code>viewBox</code>) instead of exporting bitmaps for UI icons.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Transforming exported Figma Variables JSON into CSS custom properties</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-figma-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-figma-0">type TokenMap = Record&lt;string, Record&lt;string, string&gt;&gt;;
+
+export function toCssVariables(themeName: string, tokens: TokenMap): string {
+  const lines = Object.entries(tokens).flatMap(([group, entries]) =&gt;
+    Object.entries(entries).map(([key, value]) =&gt; `  --${group}-${key}: ${value};`),
+  );
+  return `[data-theme=&quot;${themeName}&quot;] {\n${lines.join(&#39;\n&#39;)}\n}`;
+}</code></pre>
+      <p>Automated token generation keeps Figma Variables and <code>tokens.css</code> synchronized without manual hex edits.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Fetching scoped Figma Variables via REST API</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-figma-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-figma-1">curl -sS -H &quot;X-Figma-Token: $FIGMA_PAT&quot; \
+  &quot;https://api.figma.com/v1/files/$FIGMA_FILE_KEY/variables/local&quot; \
+  | jq &#39;.meta.variables | keys&#39;</code></pre>
+      <p>Read-only personal access tokens scoped to token sync pipelines automate CI drift checks against <code>design-tokens.json</code>.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Hardcoding pixel values instead of mapping Figma Variables to CSS design tokens</summary><p>Align spacing, typography, and semantic color variables 1:1 between Figma and CSS/Tailwind.</p></details><details><summary>Neglecting responsive design principles</summary><p>Ensure that designs are responsive by using Auto Layout and Design Variables to adapt to different screen sizes and orientations.</p></details><details><summary>Hardcoded hex values in Figma diverging from CSS tokens</summary><p>When designers detach color styles or inspect raw hex <code>#3B82F6</code>, dark mode and accessible theme overrides break immediately. Fix: Bind every Figma color/spacing/radius value to Figma Variables aligned 1:1 with semantic CSS custom properties.</p></details><details><summary>Designing only happy-path 1440px viewports</summary><p>Components without min/max width rules, wrapping rules, or skeleton/error variants break during engineering implementation. Fix: Use Figma Auto Layout (<code>Fill container</code> / <code>Hug</code>) and require error, empty, overflow, and mobile frames in design handoff.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Understand Auto Layout in Figma</summary><p>Auto Layout is Figma&#39;s equivalent of CSS Flexbox, allowing for responsive and flexible design layouts.</p></details><details><summary>Leverage Design Variables for consistency</summary><p>Design Variables ensure consistency in colors, spacing, and themes across designs, aligning with CSS/Tailwind.</p></details><details><summary>Utilize Figma for prototyping</summary><p>Figma&#39;s prototyping tools enable interactive design testing, providing a realistic preview of user interactions.</p></details><details><summary>1:1 parity between Figma component props and code props</summary><p>Ensure Figma variant names (<code>variant</code>, <code>size</code>, <code>disabled</code>) match the frontend React/SwiftUI/RN component interface.</p></details><details><summary>WCAG AA contrast and keyboard focus ring visibility checked upfront</summary><p>Confirm text/icon contrast &gt;= 4.5:1 (or 3:1 large text) and focus indicators are designed explicitly across light and dark modes.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>What information must a design handoff include beyond a polished happy-path screen?</summary><p>Specify interaction states, loading and error behavior, responsive constraints, content extremes, focus order, and accessible semantics. Use shared components and tokens where they express real consistency. Validate the implemented behavior with the designer. Follow-up: how would the design adapt to long translations or increased text size?</p></details><details><summary>How do you collaborate with designers in Figma to build a resilient, accessible component library?</summary><p>Discuss design tokens, compound component APIs, keyboard/focus states, and responsive container behavior.</p></details><details><summary>How does Figma facilitate collaboration between design and development teams?</summary><p>Figma&#39;s shared canvas and design tokens bridge the gap between design and code, ensuring consistency and collaboration.</p></details><details><summary>Where have you used Figma, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Figma fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand Auto Layout in Figma”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Auto Layout</dt><dd>Figma’s visual equivalent of CSS Flexbox (direction, gap, padding, hug/fill)</dd></div><div class="cheat-item"><dt>Design Variables</dt><dd>Reusable tokens for colors, spacing, and themes (light/dark mode)</dd></div><div class="cheat-item"><dt>Variables -&gt; CSS</dt><dd>Export Figma semantic collections (<code>surface.card</code>, <code>text.muted</code>) to CSS vars</dd></div><div class="cheat-item"><dt>States Required</dt><dd>Default, Hover, Focus-Visible, Disabled, Loading, Empty, Error</dd></div><div class="cheat-item"><dt>Assets</dt><dd>Export icons cleanly as optimized SVG (<code>currentColor</code>) with explicit viewBox</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="css.html">CSS</a> <span class="muted">pairs with</span></li><li><a href="react.html">React</a> <span class="muted">pairs with</span></li><li><a href="tailwind.html">Tailwind</a> <span class="muted">pairs with</span></li><li><a href="web-performance.html">Web Performance &amp; Core Web Vitals</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="tailwind.html">Tailwind</a> <span class="muted">(pairs with → Figma)</span></li><li><a href="css.html">CSS</a> <span class="muted">(pairs with → Figma)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="figma" placeholder="Record architecture notes, production gotchas, or links for Figma (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://help.figma.com/">Official documentation for Figma ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="jira.html">Jira</a></span>
+        <span><a data-next-entry href="devops.html">DevOps Engineering</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/figma">Open Figma in Learn</a></p></main>
+</body>
+</html>

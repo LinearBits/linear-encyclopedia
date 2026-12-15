@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Playwright · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Playwright","termCode":"playwright","description":"Cross-browser end-to-end testing and automation framework driving Chromium, WebKit, and Firefox over DevTools protocols.","alternateName":["playwright test","@playwright/test","Browser E2E","POM"],"url":"https://linearbits.com/learn/tech/playwright","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/testing.html">Testing &amp; Quality</a> <span aria-hidden="true">/</span> <span>Playwright</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#2EAD33"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3.5 6.5c3-1.2 6-.8 8 .8v6.2c0 3.2-2.2 5.4-4.5 5.4S3.5 16.7 3.5 13.5z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12.5 5.3c2-1.4 5-1.6 8-.4v6.6c0 3.2-2.2 5.4-4.5 5.4-1.7 0-3-1-3.5-2.6"/><circle cx="6.2" cy="10.5" r="1"/><circle cx="9.2" cy="10.5" r="1"/><circle cx="15.2" cy="9.2" r="1"/><circle cx="18" cy="9.2" r="1"/></svg><h1>Playwright</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">playwright test</span><span class="pill">@playwright/test</span><span class="pill">Browser E2E</span><span class="pill">POM</span></div>
+    <div class="entry-toolbar" data-entry-actions="playwright">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#playwright">Compare ⇄</a>
+        <a href="../graph.html#playwright">Ecosystem Graph</a>
+        <a href="../adr.html#playwright">Draft ADR</a>
+        <a href="../audit.html#playwright">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/testing.html">Testing &amp; Quality</a> <a href="../categories/frontend.html">Frontend</a></div>
+    <p class="lead">Cross-browser end-to-end testing and automation framework driving Chromium, WebKit, and Firefox over DevTools protocols.</p>
+    <p class="description">Playwright communicates out-of-process over browser debugging protocols to automate Chromium, Firefox, and WebKit with isolated BrowserContexts, auto-waiting locators, trace viewers, and multi-tab/multi-user support.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>compile-time</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Production-grade E2E testing across Chromium/Firefox/WebKit, trace-based CI debugging, and authenticated browser flows</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Production-grade E2E testing across Chromium/Firefox/WebKit, trace-based CI debugging, and authenticated browser flows</li><li>A web application needs browser-level checks across Chromium, Firefox, and WebKit.</li><li>Cross-browser E2E validation across Chromium, Firefox, and WebKit, including multi-tab flows, file downloads, and real WebSockets.</li><li>Catching hydration bugs, CSS layout overlaps, CORS headers, and client-server integration defects before release.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Pure function unit tests that run in milliseconds in Vitest/Jest without browser startup</li><li>Testing pure business rules, parsers, or formatters where hundreds of fast cases run in Vitest or Go unit tests.</li><li>Brittle full-stack journeys when contract/API tests plus focused component tests give stronger signal in a fraction of the time.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Configure <code>forbidOnly: !!process.env.CI</code>, <code>retries: process.env.CI ? 2 : 0</code>, and <code>trace: &quot;on-first-retry&quot;</code>.</li><li>Use <code>getByRole</code> / <code>getByLabel</code> / <code>getByTestId</code> locators and web-first assertions with zero <code>waitForTimeout</code> calls.</li><li>Capture console errors and uncaught <code>pageerror</code> exceptions to fail tests on runtime client crashes.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Fragile CSS/XPath selectors instead of role-based Locators.</strong><p><strong>Root cause:</strong> Prefer page.getByRole() and page.getByLabel() which verify accessibility and resist styling refactors.</p><p><strong>Immediate mitigation:</strong> Configure <code>forbidOnly: !!process.env.CI</code>, <code>retries: process.env.CI ? 2 : 0</code>, and <code>trace: &quot;on-first-retry&quot;</code>.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Complex test setup.</strong><p><strong>Root cause:</strong> Ensure proper setup and teardown of browser contexts and pages to avoid resource leaks and ensure test isolation.</p><p><strong>Immediate mitigation:</strong> Use <code>getByRole</code> / <code>getByLabel</code> / <code>getByTestId</code> locators and web-first assertions with zero <code>waitForTimeout</code> calls.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Role-first Playwright E2E flow with API response verification</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-playwright-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-playwright-0">import { expect, test } from &#39;@playwright/test&#39;;
+
+test(&#39;saves profile display name and persists across reload&#39;, async ({ page }) =&gt; {
+  await page.goto(&#39;/settings/profile&#39;);
+
+  const nameInput = page.getByLabel(&#39;Display name&#39;);
+  await nameInput.fill(&#39;Ada Lovelace&#39;);
+
+  const saveResp = page.waitForResponse((r) =&gt; r.url().endsWith(&#39;/api/profile&#39;) &amp;&amp; r.request().method() === &#39;PATCH&#39;);
+  await page.getByRole(&#39;button&#39;, { name: &#39;Save changes&#39; }).click();
+  expect((await saveResp).status()).toBe(200);
+
+  await page.reload();
+  await expect(page.getByLabel(&#39;Display name&#39;)).toHaveValue(&#39;Ada Lovelace&#39;);
+});</code></pre>
+      <p>Register <code>waitForResponse</code> before the click that triggers the request so fast responses are never missed.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Playwright fixture injecting isolated authenticated user context</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-playwright-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-playwright-1">import { test as base } from &#39;@playwright/test&#39;;
+
+export const test = base.extend&lt;{ authedPage: import(&#39;@playwright/test&#39;).Page }&gt;({
+  authedPage: async ({ browser, request }, use) =&gt; {
+    const email = `qa-${crypto.randomUUID()}@example.test`;
+    await request.post(&#39;/api/test/seed-user&#39;, { data: { email } });
+    const context = await browser.newContext();
+    await context.request.post(&#39;/api/test/login&#39;, { data: { email } });
+    const page = await context.newPage();
+    await use(page);
+    await context.close();
+  },
+});</code></pre>
+      <p>Per-test isolated contexts and unique users allow high parallelism with zero cross-test interference.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Fragile CSS/XPath selectors instead of role-based Locators</summary><p>Prefer page.getByRole() and page.getByLabel() which verify accessibility and resist styling refactors.</p></details><details><summary>Complex test setup</summary><p>Ensure proper setup and teardown of browser contexts and pages to avoid resource leaks and ensure test isolation.</p></details><details><summary>Using <code>page.$</code> snapshots instead of auto-waiting Locators</summary><p>Imperative element handles capture stale DOM nodes and skip actionability checks (visibility, stability, enabled state). Fix: Use role-first <code>page.getByRole(...)</code> locators with web-first <code>await expect(locator).toBeVisible()</code>.</p></details><details><summary>Shared mutable database fixtures causing parallel worker collisions</summary><p>Parallel Playwright workers editing the same seeded user/row trigger non-deterministic order-dependent failures. Fix: Isolate per-worker tenants/users via API setup fixtures or ephemeral namespaces.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Understand Playwright&#39;s auto-waiting mechanism</summary><p>Playwright automatically waits for elements to be ready before performing actions, reducing flakiness in tests.</p></details><details><summary>Utilize Playwright&#39;s trace viewer</summary><p>The trace viewer provides detailed insights into test execution, helping diagnose failures and performance issues.</p></details><details><summary>Leverage Playwright&#39;s BrowserContext</summary><p>BrowserContext allows for isolated sessions within a single browser instance, enabling parallel test execution.</p></details><details><summary>Web-first assertions everywhere (<code>await expect(loc)...</code>)</summary><p>Verify assertions wait automatically rather than calling instant boolean checks like <code>expect(await loc.isVisible()).toBe(true)</code>.</p></details><details><summary>Trace-on-first-retry enabled in CI</summary><p>Ensure <code>trace: &quot;on-first-retry&quot;</code> records DOM snapshots, network logs, and console errors whenever CI flakes occur.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why use role-based locators and isolated browser contexts for end-to-end tests?</summary><p>Role-based locators exercise accessible semantics, while separate contexts prevent cookies and storage from leaking between tests. Use auto-waiting assertions for observable states and preserve traces on failure. Avoid relying on test order. Follow-up: how would you test two users without accidentally sharing authentication?</p></details><details><summary>How do Playwright BrowserContexts and Trace Viewer speed up parallel E2E test suites?</summary><p>BrowserContexts provide incognito-like isolation in milliseconds within a single browser instance.</p></details><details><summary>How does Playwright&#39;s multi-browser support enhance cross-browser testing?</summary><p>Playwright supports Chromium, Firefox, and WebKit, allowing comprehensive cross-browser testing with a single API.</p></details><details><summary>Where have you used Playwright, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Playwright fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand Playwright&#39;s auto-waiting mechanism”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>BrowserContext</dt><dd>Lightweight isolated session (cookies/storage) inside a shared browser process</dd></div><div class="cheat-item"><dt>getByRole()</dt><dd>Resilient locator querying the browser Accessibility Tree</dd></div><div class="cheat-item"><dt>Accessible Locator</dt><dd><code>page.getByRole(&quot;button&quot;, { name: &quot;Save&quot; })</code> mirrors user semantics</dd></div><div class="cheat-item"><dt>Web-First Assert</dt><dd><code>await expect(page.getByText(&quot;Saved&quot;)).toBeVisible()</code> auto-retries cleanly</dd></div><div class="cheat-item"><dt>Auth Reuse</dt><dd>Persist <code>storageState</code> in setup project instead of logging in per test</dd></div><div class="cheat-item"><dt>Debug CI</dt><dd><code>npx playwright show-trace trace.zip</code> replays timeline, network, &amp; DOM</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="cypress.html">Cypress</a> <span class="muted">alternative</span></li><li><a href="selenium.html">Selenium</a> <span class="muted">alternative</span></li><li><a href="typescript.html">TypeScript</a> <span class="muted">pairs with</span></li><li><a href="vitest.html">Vitest</a> <span class="muted">pairs with</span></li><li><a href="k6.html">Grafana k6</a> <span class="muted">related</span></li></ul><h3>Referenced by</h3><ul><li><a href="jest.html">Jest</a> <span class="muted">(pairs with → Playwright)</span></li><li><a href="vitest.html">Vitest</a> <span class="muted">(pairs with → Playwright)</span></li><li><a href="cypress.html">Cypress</a> <span class="muted">(alternative → Playwright)</span></li><li><a href="selenium.html">Selenium</a> <span class="muted">(alternative → Playwright)</span></li><li><a href="pytest.html">Pytest</a> <span class="muted">(pairs with → Playwright)</span></li><li><a href="k6.html">Grafana k6</a> <span class="muted">(related → Playwright)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        <a class="pill" href="../compare.html#jest-vs-vitest-vs-playwright">Matchup: Jest vs Vitest vs Playwright</a>
+        
+        <a class="pill" href="../roadmaps.html#frontend-web-platform">Roadmap: Frontend &amp; Web Platform Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="playwright" placeholder="Record architecture notes, production gotchas, or links for Playwright (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://playwright.dev/docs/intro">Official documentation for Playwright ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="cypress.html">Cypress</a></span>
+        <span><a data-next-entry href="selenium.html">Selenium</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/playwright">Open Playwright in Learn</a></p></main>
+</body>
+</html>

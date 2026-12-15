@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Go · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Go</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#00ADD8"><path d="M4.2 10.2c-.2 0-.2.1-.2.2l.3 1.1c0 .1.1.2.2.2h7.7c.1 0 .2-.1.2-.2l-.2-1.1c0-.1-.1-.2-.2-.2zm10.2.4c-.5 0-.8.3-.8.7 0 .4.3.7.8.7s.8-.3.8-.7-.3-.7-.8-.7zm3.3 0c-.5 0-.8.3-.8.7 0 .4.3.7.8.7s.8-.3.8-.7-.3-.7-.8-.7zM2.8 12.8c-.2 0-.3.1-.2.3l1.5 4.1c.1.2.2.3.4.3h2.2c.2 0 .3-.2.2-.3l-1.5-4.1c-.1-.2-.2-.3-.4-.3zm6.4 0c-.2 0-.3.1-.2.3l1.5 4.1c.1.2.2.3.4.3h2.1c.2 0 .3-.2.2-.3l-1.5-4.1c-.1-.2-.2-.3-.4-.3zm5.8-.2c-1.7 0-3 1.2-3 2.8 0 1.7 1.4 2.8 3.2 2.8 1.1 0 1.9-.3 2.6-.9l-.6-1c-.5.4-1.1.7-1.9.7-.9 0-1.5-.5-1.6-1.2h4.5c0-.1.1-.3.1-.5 0-1.6-1.1-2.7-3.3-2.7zm-9.5.1c-.2 0-.3.2-.2.3l.8 2.1h-.1l-.9-2.1c-.1-.2-.2-.3-.4-.3H4.1c-.2 0-.3.2-.2.3l1.7 4c.1.2.2.3.4.3h1.4c.2 0 .3-.1.4-.3l1.7-4c.1-.2 0-.3-.2-.3zm12.8 0c-.9 0-1.5.4-1.8 1.1l1.1.5c.1-.3.4-.5.8-.5.5 0 .7.3.7.6v.2h-1.1c-1.1 0-1.7.5-1.7 1.4 0 .8.6 1.4 1.5 1.4.6 0 1.1-.3 1.3-.7v.6h1.2v-2.7c0-1.1-.8-1.9-2-1.9zm-3.3 2.5c.1.6.6 1 1.3 1 .4 0 .7-.1.9-.3v-.9h-2.2z"/></svg><h1>Go</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill">golang</span><span class="pill">go1</span><span class="pill">gopher</span></div>
+    
+    <div class="categories"><span>Languages</span></div>
+    <p class="lead">Google&#39;s compiled language for fast, concurrent backend services and cloud tooling.</p>
+    <p class="description">Go compiles to a single static binary, starts instantly, and makes concurrency ergonomic with goroutines and channels. It powers much of cloud infrastructure (Docker, Kubernetes, Terraform). The language is deliberately small: explicit errors, simple packages, and fast builds.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Network services, CLIs, and cloud-native tools that need simple deployable binaries.</li><li>High-concurrency I/O services where goroutines beat heavyweight thread models.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Rich generics-heavy domain models or GUI apps — Go favors simplicity over expressiveness.</li><li>Rapid data-science exploration or deep GPU tensor training better served by Python/PyTorch.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Pass context.Context into every blocking goroutine or I/O call so canceled requests release goroutines.</li><li>Pre-size slices with make([]T, 0, n) on hot paths to avoid repeated backing-array reallocations.</li><li>Never read or write a shared map concurrently without a sync.RWMutex or single-owner channel.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Goroutine + channel</strong>
+        <div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-go-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-go-0">ch := make(chan int)
+go func() { ch &lt;- compute() }()
+result := &lt;-ch</code></pre>
+      <p>Goroutines are cheap; channels coordinate them.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Context-aware channel select preventing goroutine leaks</strong>
+        <div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-go-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-go-1">func sendResult(ctx context.Context, out chan&lt;- string, val string) error {
+  select {
+  case out &lt;- val:
+    return nil
+  case &lt;-ctx.Done():
+    return ctx.Err()
+  }
+}</code></pre>
+      <p>Guarantees worker goroutines exit immediately if the caller cancels or times out.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Goroutine leaks</summary><p>Always provide cancellation (context) and ensure senders/receivers exit.</p></details><details><summary>Ignoring errors</summary><p>Blank-identifying <code>err</code> hides failures; handle or wrap every error path.</p></details><details><summary>Concurrent map read/write panic and unbuffered channel deadlocks</summary><p>Maps are not goroutine-safe; guard with sync.RWMutex and run <code>go test -race</code> in CI.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Requests time out, but goroutine counts keep growing. What would you inspect?</summary><p>Look for goroutines blocked on sends, receives, locks, or I/O after their caller has returned. Propagate context cancellation, select on cancellation around blocking channel operations, and give each goroutine a clear lifetime. Bound fan-out and inspect goroutine profiles. A context does not automatically interrupt arbitrary code. Follow-up: who owns closing each channel?</p></details><details><summary>How do goroutines differ from OS threads?</summary><p>Lightweight green threads multiplexed onto a smaller pool of OS threads by the runtime.</p></details><details><summary>When prefer channels vs a mutex?</summary><p>Channels for ownership transfer/coordination; mutexes for protecting shared state.</p></details><details><summary>Where have you used Go, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Go fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Goroutines vs threads”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>goroutine</dt><dd>Cheap concurrent function managed by the Go runtime.</dd></div><div class="cheat-item"><dt>channel</dt><dd>Typed conduit for sending values between goroutines.</dd></div><div class="cheat-item"><dt>context</dt><dd>Carries deadlines/cancellation across API boundaries.</dd></div><div class="cheat-item"><dt>errgroup.WithContext</dt><dd>Runs bounded sibling goroutines and cancels peers on first error.</dd></div><div class="cheat-item"><dt>go test -race</dt><dd>Dynamic race detector catching unsynchronized shared memory access.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="kubernetes.html">Kubernetes</a> <span class="muted">related</span></li><li><a href="docker.html">Docker</a> <span class="muted">related</span></li><li><a href="concurrency.html">Concurrency</a> <span class="muted">related</span></li><li><a href="grpc.html">gRPC</a> <span class="muted">related</span></li><li><a href="temporal.html">Temporal &amp; Durable Execution</a> <span class="muted">related</span></li><li><a href="consensus-raft.html">Consensus &amp; Raft</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://go.dev/doc/">Official documentation for Go ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="python.html">Python</a></span>
+        <span><a data-next-entry href="rust.html">Rust</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

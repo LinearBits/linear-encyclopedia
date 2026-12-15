@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Concurrency · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Concurrency</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#F59E0B"><path d="M7 4.5v15M12 4.5v15M17 4.5v15" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="7" cy="9" r="2"/><circle cx="12" cy="14" r="2"/><circle cx="17" cy="8" r="2"/></svg><h1>Concurrency</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill">parallelism</span><span class="pill">multithreading</span></div>
+    
+    <div class="categories"><span>System Design</span></div>
+    <p class="lead">Structuring programs to make progress on multiple tasks safely and efficiently.</p>
+    <p class="description">Concurrency overlaps waiting and work (threads, async, actors) so systems stay responsive under load. Correctness requires understanding shared state, races, locks, memory models, and when parallelism actually helps.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>I/O-bound servers, parallel CPU work, and pipelines that overlap waiting with computation.</li><li>When latency hides behind network/disk and you can handle more in-flight work.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Simple sequential scripts where synchronization complexity buys nothing.</li><li>Wrapping uncontended single-threaded batch scripts in complex lock hierarchies that add overhead without throughput gains.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Acquire multiple locks in a globally consistent order to eliminate lock-inversion deadlocks.</li><li>Bound worker pools and queues to apply backpressure instead of spawning unbounded tasks.</li><li>Prefer immutable value snapshots or confined thread ownership over fine-grained shared mutable state.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Bounded worker pool with clean shutdown (Go)</strong>
+        <div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-concurrency-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-concurrency-0">jobs := make(chan Job, 64)
+var wg sync.WaitGroup
+for w := 0; w &lt; 8; w++ {
+  wg.Add(1)
+  go func() {
+    defer wg.Done()
+    for job := range jobs { handle(ctx, job) }
+  }()
+}
+// Producer closes jobs, then wg.Wait() drains all active workers cleanly</code></pre>
+      <p>Bounds concurrency to 8 workers and drains every in-flight item before shutdown.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Deadlock-free multi-account lock ordering (pseudocode)</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-concurrency-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-concurrency-1">async function transfer(fromId: string, toId: string, cents: number) {
+  const [first, second] = fromId &lt; toId ? [fromId, toId] : [toId, fromId];
+  await withLock(first, () =&gt; withLock(second, () =&gt; moveFunds(fromId, toId, cents)));
+}</code></pre>
+      <p>Global lexicographical ordering makes circular lock waits mathematically impossible.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Race conditions and shared mutable state</summary><p>Bugs appear under load; prefer immutability, message passing, or clear locking.</p></details><details><summary>Confusing concurrency with parallelism</summary><p>Async can overlap I/O without using multiple cores; CPU-bound needs real parallelism.</p></details><details><summary>Lock inversion deadlocks and unbounded task spawning</summary><p>Acquiring lock A→B in one path and B→A in another deadlocks; enforce global lock order and bound worker queues.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>How can individually thread-safe operations still violate a business invariant?</summary><p>A compound read-check-write sequence may interleave with another operation. Define the shared invariant and make the necessary scope atomic with a lock, transaction, compare-and-swap loop, or ownership model. Visibility, atomicity, and ordering are different concerns. Follow-up: how would you test a race that rarely reproduces?</p></details><details><summary>Mutex vs semaphore vs channel — when each?</summary><p>Mutex exclusive critical section; semaphore counts; channels for ownership transfer.</p></details><details><summary>How do you avoid deadlock?</summary><p>Lock ordering, timeouts, try-lock, or lock-free/message-passing designs.</p></details><details><summary>Where have you used Concurrency, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Concurrency fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Shared state”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Race</dt><dd>Outcome depends on timing of concurrent accesses.</dd></div><div class="cheat-item"><dt>Deadlock</dt><dd>Cycle of waits — no progress possible.</dd></div><div class="cheat-item"><dt>Async I/O</dt><dd>Overlap waits without blocking a thread per request.</dd></div><div class="cheat-item"><dt>CAS (Compare-And-Swap)</dt><dd>Lock-free atomic CPU instruction underpinning atomic counters and mutexes.</dd></div><div class="cheat-item"><dt>Bounded Worker Pool</dt><dd>Fixed number of workers reading a capped channel/queue for natural backpressure.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="go.html">Go</a> <span class="muted">related</span></li><li><a href="rust.html">Rust</a> <span class="muted">related</span></li><li><a href="system-design.html">System Design</a> <span class="muted">related</span></li><li><a href="caching.html">Caching</a> <span class="muted">related</span></li><li><a href="elixir.html">Elixir</a> <span class="muted">related</span></li><li><a href="rate-limiting.html">Rate Limiting &amp; Backpressure</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://go.dev/doc/effective_go#concurrency">Official documentation for Concurrency ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="system-design.html">System Design</a></span>
+        <span><a data-next-entry href="caching.html">Caching</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

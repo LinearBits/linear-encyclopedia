@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PHP · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"PHP","termCode":"php","description":"Server-side web language powering WordPress, Laravel, and much of the web.","alternateName":["php8","composer"],"url":"https://linearbits.com/learn/tech/php","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/language.html">Languages</a> <span aria-hidden="true">/</span> <span>PHP</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#777BB4"><ellipse cx="12" cy="12" rx="10.5" ry="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 9.8h2.1c1.2 0 2 .6 2 1.8 0 1.3-.9 1.9-2.2 1.9H8.3v2.3H7.2zm1.1 2.6h.8c.6 0 1-.3 1-.9s-.3-.8-.9-.8h-.9zm4.2-2.6h2.4c1.8 0 3 1.1 3 2.9s-1.2 3-3.1 3h-1.2v2.1h-1.1zm1.1 4.7h1.1c1.1 0 1.8-.6 1.8-1.8s-.7-1.8-1.8-1.8h-1.1zm5.2-1.4.4-1.3h1.9l-.4 1.3h1.1l-1.5 4.8h-1.2l-.9-3-.9 3h-1.2l-1.5-4.8h1.2l.4 1.3z"/></svg><h1>PHP</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">php8</span><span class="pill">composer</span></div>
+    <div class="entry-toolbar" data-entry-actions="php">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#php">Compare ⇄</a>
+        <a href="../graph.html#php">Ecosystem Graph</a>
+        <a href="../adr.html#php">Draft ADR</a>
+        <a href="../audit.html#php">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/language.html">Languages</a> <a href="../categories/backend.html">Backend</a></div>
+    <p class="lead">Server-side web language powering WordPress, Laravel, and much of the web.</p>
+    <p class="description">PHP is a server-side language designed for the web request lifecycle. Modern PHP (8+) has types, JIT, attributes, and strong frameworks like Laravel and Symfony. It still runs a huge share of CMS and e-commerce traffic worldwide.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> WordPress/Laravel/Symfony apps and teams maintaining large PHP estates.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>WordPress/Laravel/Symfony apps and teams maintaining large PHP estates.</li><li>Classic request/response web apps hosted on shared or PHP-FPM stacks.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Long-running workers or greenfield services where the org standard is Node, Go, or JVM.</li><li>Real-time WebSocket hubs or persistent stateful game loops better suited to Go, Elixir, or Node.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Enable OPcache in production and declare <code>strict_types=1</code> across domain modules.</li><li>Use prepared statements (PDO/ORM bindings) for 100% of queries and escape HTML outputs.</li><li>Offload slow emails, exports, and webhooks to durable background queue workers.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Loose comparisons.</strong><p><strong>Root cause:</strong> <code>==</code> coerces types; prefer <code>===</code> and strict types (<code>declare(strict_types=1)</code>).</p><p><strong>Immediate mitigation:</strong> Enable OPcache in production and declare <code>strict_types=1</code> across domain modules.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Request lifecycle assumptions.</strong><p><strong>Root cause:</strong> Shared-nothing per request is the default — do not stash unsafe global state.</p><p><strong>Immediate mitigation:</strong> Use prepared statements (PDO/ORM bindings) for 100% of queries and escape HTML outputs.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Typed function</strong>
+        <div><span class="pill">php</span> <button type="button" class="copy-btn" data-copy-target="ex-php-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-php-0">&lt;?php
+declare(strict_types=1);
+
+function greet(string $name): string {
+    return &quot;Hello, {$name}&quot;;
+}</code></pre>
+      <p>Declaring <code>strict_types=1</code> per file catches silent string-to-int coercions at call boundaries before runtime surprises.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Parameterized PDO query with strict types</strong>
+        <div><span class="pill">php</span> <button type="button" class="copy-btn" data-copy-target="ex-php-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-php-1">&lt;?php
+declare(strict_types=1);
+
+function findUserByEmail(PDO $pdo, string $email): ?array {
+    $stmt = $pdo-&gt;prepare(&quot;SELECT id, name FROM users WHERE email = :email LIMIT 1&quot;);
+    $stmt-&gt;execute([&quot;email&quot; =&gt; $email]);
+    $row = $stmt-&gt;fetch(PDO::FETCH_ASSOC);
+    return $row === false ? null : $row;
+}</code></pre>
+      <p>Enforces strict scalar types and parameterized SQL binding.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Loose comparisons</summary><p><code>==</code> coerces types; prefer <code>===</code> and strict types (<code>declare(strict_types=1)</code>).</p></details><details><summary>Request lifecycle assumptions</summary><p>Shared-nothing per request is the default — do not stash unsafe global state.</p></details><details><summary>Unprepared SQL string interpolation</summary><p>Interpolating variables directly into SQL opens trivial SQL injection; always bind parameters via PDO prepared statements.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Request lifecycle</summary><p>Typically shared-nothing per HTTP request via PHP-FPM or similar.</p></details><details><summary>Typing</summary><p>Use scalar/return types and strict_types for safer APIs.</p></details><details><summary>Composer &amp; PSR</summary><p>Modern PHP apps are Composer packages following PSR interfaces.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A PHP endpoint needs to return quickly while sending an email reliably. Where should the work live?</summary><p>Persist a durable job or outbox record and let a worker send the email with retries and idempotency. Do not rely on request lifetime or a successful HTTP response as proof the email was sent. Validate input and use parameterized database queries. Long-running workers also need explicit cleanup of per-job state. Follow-up: how do you avoid duplicate emails after a crash?</p></details><details><summary>What changed in modern PHP that matters for production apps?</summary><p>Typed properties, unions, attributes, enums, fibers, Composer/PSR ecosystems.</p></details><details><summary>How does PHP-FPM relate to concurrency?</summary><p>Process/worker pools handle requests; state does not persist across requests by default.</p></details><details><summary>Where have you used PHP, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why PHP fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Request lifecycle”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Composer</dt><dd>PHP dependency manager and autoloader standard.</dd></div><div class="cheat-item"><dt>strict_types</dt><dd>Disables coercive scalar typing at call sites.</dd></div><div class="cheat-item"><dt>PSR</dt><dd>PHP-FIG interoperability standards (HTTP, logging, autoloading).</dd></div><div class="cheat-item"><dt>PDO Prepare/Execute</dt><dd>Parameterized SQL queries separating query structure from untrusted data.</dd></div><div class="cheat-item"><dt>OPcache</dt><dd>Shared-memory bytecode cache essential for PHP production throughput.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="mysql.html">MySQL</a> <span class="muted">pairs with</span></li><li><a href="nginx.html">Nginx</a> <span class="muted">pairs with</span></li><li><a href="rest.html">REST</a> <span class="muted">pairs with</span></li><li><a href="laravel.html">Laravel</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="laravel.html">Laravel</a> <span class="muted">(depends on → PHP)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="php" placeholder="Record architecture notes, production gotchas, or links for PHP (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://www.php.net/docs.php">Official documentation for PHP ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="ruby.html">Ruby</a></span>
+        <span><a data-next-entry href="scala.html">Scala</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/php">Open PHP in Learn</a></p></main>
+</body>
+</html>

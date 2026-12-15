@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PyTorch · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>PyTorch</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#EE4C2C"><path d="M12.9 2.5c-.5-.3-1.1-.1-1.4.3L9.8 5.5c-.2.3-.1.7.2.9.3.2.7.1.9-.2l.5-.7c.5 4.1-1.5 7-4.2 8.7-2.5 1.5-3.5 3.5-3.5 5.4 0 3.2 3.1 5.5 6.8 5.5s6.8-2.3 6.8-5.5c0-4.3-3.5-7.3-4.4-12.1z"/></svg><h1>PyTorch</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill">torch</span><span class="pill">torch.compile</span></div>
+    
+    <div class="categories"><span>AI &amp; ML</span></div>
+    <p class="lead">The dominant deep-learning framework in research and increasingly in production.</p>
+    <p class="description">PyTorch provides tensor compute with strong GPU acceleration and a define-by-run autograd system that feels like ordinary Python. The ecosystem covers training (Lightning), export (TorchScript/ONNX), and deployment (torchserve, torch.compile). It is the default for most new research code.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Training and researching neural nets with flexible, Pythonic debugging.</li><li>Production ML that already standardizes on the PyTorch export/serving stack.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Teams locked into TensorFlow/TFX pipelines or edge runtimes that require TF-only tooling.</li><li>Simple tabular classification/regression baselines where LightGBM/scikit-learn train faster on CPU with higher interpretability.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Call <code>model.eval()</code> AND <code>with torch.inference_mode():</code> on all validation and serving paths.</li><li>Log <code>loss.item()</code> instead of retaining raw graph-attached loss tensors across batches.</li><li>Pin random seeds, preprocessing transforms, and weight checksums for reproducible inference.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Tensor + autograd</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-pytorch-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-pytorch-0">import torch
+
+x = torch.tensor([2.0], requires_grad=True)
+y = x * x + 3 * x
+y.backward()
+print(x.grad)  # tensor([7.])</code></pre>
+      <p>Zero optimizer gradients (<code>zero_grad(set_to_none=True)</code>) each step and wrap evaluation passes in <code>torch.inference_mode()</code>.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Leak-free training and inference step</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-pytorch-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-pytorch-1">optimizer.zero_grad(set_to_none=True)
+loss = criterion(model(x), y)
+loss.backward()
+optimizer.step()
+
+model.eval()
+with torch.inference_mode():
+    preds = model(val_x)</code></pre>
+      <p>set_to_none=True saves memory overhead and inference_mode() ensures fast, deterministic eval.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Silent device mismatches</summary><p>Tensors on CPU vs CUDA must align — <code>.to(device)</code> consistently.</p></details><details><summary>Train/eval mode bugs</summary><p>Forget <code>model.eval()</code> / <code>torch.no_grad()</code> and dropout/BN behave wrong at inference.</p></details><details><summary>Accumulating loss tensors across steps (<code>total_loss += loss</code>)</summary><p>Retains the entire autograd computation graph in VRAM until OOM; always extract scalars with <code>loss.item()</code> or <code>loss.detach()</code>.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why might validation metrics change when you forget to switch a model to evaluation mode?</summary><p>Some layers, including dropout and batch normalization, behave differently during training and evaluation. Use evaluation mode and disable gradient recording for inference when appropriate; these are separate controls. Keep preprocessing and data splits consistent, and avoid leakage. Follow-up: why does disabling gradients alone not switch layer behavior?</p></details><details><summary>What does autograd compute and how do you use it in a training step?</summary><p>Reverse-mode AD; zero grads, forward, loss.backward(), optimizer.step().</p></details><details><summary>Eager mode vs compiled graphs — tradeoffs?</summary><p>Eager for debug; compile/export for speed and deployment constraints.</p></details><details><summary>Where have you used PyTorch, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why PyTorch fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Tensors &amp; devices”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>tensor</dt><dd>N-dimensional array with device + dtype, core data structure.</dd></div><div class="cheat-item"><dt>autograd</dt><dd>Automatic differentiation for gradient-based training.</dd></div><div class="cheat-item"><dt>DataLoader</dt><dd>Iterable mini-batches with optional multiprocessing.</dd></div><div class="cheat-item"><dt>model.eval() + torch.inference_mode()</dt><dd>Freezes Dropout/BatchNorm and disables autograd graph overhead.</dd></div><div class="cheat-item"><dt>torch.amp.autocast</dt><dd>Mixed-precision fp16/bf16 compute cutting VRAM and speeding matrix ops.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="python.html">Python</a> <span class="muted">related</span></li><li><a href="tensorflow.html">TensorFlow</a> <span class="muted">related</span></li><li><a href="machine-learning.html">Machine Learning</a> <span class="muted">related</span></li><li><a href="computer-vision.html">Computer Vision</a> <span class="muted">related</span></li><li><a href="nlp.html">NLP</a> <span class="muted">related</span></li><li><a href="huggingface.html">Hugging Face</a> <span class="muted">related</span></li><li><a href="numpy.html">NumPy</a> <span class="muted">related</span></li><li><a href="llms.html">LLMs</a> <span class="muted">related</span></li><li><a href="ray.html">Ray</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://pytorch.org/docs/stable/index.html">Official documentation for PyTorch ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="react-native.html">React Native</a></span>
+        <span><a data-next-entry href="tensorflow.html">TensorFlow</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Android · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Android</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#3DDC84"><path d="M5.5 11.2a6.5 6.5 0 0113 0V17a1.5 1.5 0 01-1.5 1.5H7A1.5 1.5 0 015.5 17z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="m8.2 4.6 1.5 2.4M15.8 4.6l-1.5 2.4"/><circle cx="9.3" cy="9.6" r="1"/><circle cx="14.7" cy="9.6" r="1"/></svg><h1>Android</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">android sdk</span><span class="pill">jetpack compose</span><span class="pill">android development</span></div>
+    
+    <div class="categories"><span>Frontend &amp; Mobile</span></div>
+    <p class="lead">Google’s mobile operating system and native SDK built with Kotlin, Jetpack Compose, and Coroutines.</p>
+    <p class="description">Native Android development targets billions of devices using Kotlin, Jetpack Compose declarative UI, ViewModel lifecycle management, Room SQLite persistence, and WorkManager background execution.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>First-class Android apps needing deep OS integration, background services, or hardware sensors</li><li>Applications requiring advanced UI animations and transitions using Jetpack Compose.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Simple cross-platform CRUD apps with a small team where Flutter or React Native suffices</li><li>Simple companion apps targeting iOS and Android simultaneously on a tight single-team React/Dart budget.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Collect Flows in Compose with <code>collectAsStateWithLifecycle()</code> so backgrounded screens stop work.</li><li>Store critical screen arguments and unsaved drafts in <code>SavedStateHandle</code> or Room to survive process death.</li><li>Run R8/ProGuard shrinking on release builds and test Baseline Profiles + StrictMode in CI.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Basic Jetpack Compose UI</strong>
+        <div><span class="pill">kotlin</span> <button type="button" class="copy-btn" data-copy-target="ex-android-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-android-0">setContent { Text(text = &quot;Hello, Android!&quot;) }</code></pre>
+      <p>Demonstrates a simple text display using Jetpack Compose.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Lifecycle-safe ViewModel StateFlow + Compose collection</strong>
+        <div><span class="pill">kotlin</span> <button type="button" class="copy-btn" data-copy-target="ex-android-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-android-1">@Composable
+fun SkillScreen(vm: SkillViewModel) {
+  val state by vm.uiState.collectAsStateWithLifecycle()
+  LazyColumn {
+    items(state.items, key = { it.id }) { item -&gt; SkillRow(item) }
+  }
+}</code></pre>
+      <p>Stops Flow collection when backgrounded and stabilizes Compose diffing via <code>key = { it.id }</code>.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Leaking Activity/Context references across configuration changes</summary><p>Hold state in lifecycle-aware ViewModels and collect Flows with repeatOnLifecycle.</p></details><details><summary>Inefficient use of Coroutines in background tasks</summary><p>Misusing CoroutineScopes can lead to memory leaks or unnecessary resource consumption. Use structured concurrency and lifecycle-aware scopes.</p></details><details><summary>Holding ViewModels without SavedStateHandle across OS process death</summary><p>Backgrounded Android apps get killed under memory pressure; ViewModel survives rotation, not process death—persist drafts in SavedStateHandle or Room.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A screen reload loses user input after the operating system recreates it. Where should that state live?</summary><p>Separate transient view state, lifecycle-scoped state, saved restoration state, and durable storage. A ViewModel survives some configuration changes but is not permanent storage and does not alone survive process death. Restore only the necessary data and avoid leaking an Activity. Follow-up: what should happen after the account changes?</p></details><details><summary>How do Jetpack Compose recomposition and Android Activity/Fragment lifecycles interact?</summary><p>Explain state hoisting, remember/rememberSaveable, and structured concurrency in ViewModelScope.</p></details><details><summary>What are the benefits and challenges of using Kotlin Coroutines for asynchronous programming in Android?</summary><p>Discuss structured concurrency, CoroutineScope management, and handling exceptions in coroutines.</p></details><details><summary>Where have you used Android, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Android fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Jetpack Compose integration”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Jetpack Compose</dt><dd>Modern declarative UI toolkit for native Android interfaces</dd></div><div class="cheat-item"><dt>WorkManager</dt><dd>Deferrable, guaranteed background work scheduler respecting Doze mode</dd></div><div class="cheat-item"><dt>repeatOnLifecycle(STARTED)</dt><dd>Stops upstream Flow collection cleanly when UI moves to background.</dd></div><div class="cheat-item"><dt>SavedStateHandle</dt><dd>Restores navigation args and transient UI state across OS process death.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="kotlin.html">Kotlin</a> <span class="muted">related</span></li><li><a href="ios.html">iOS</a> <span class="muted">related</span></li><li><a href="flutter.html">Flutter</a> <span class="muted">related</span></li><li><a href="sqlite.html">SQLite</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://developer.android.com/">Official documentation for Android ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="laravel.html">Laravel</a></span>
+        <span><a data-next-entry href="ios.html">iOS</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

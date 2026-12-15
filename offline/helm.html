@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Helm · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Helm</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0F1689"><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 2.8v18.4M2.8 12h18.4M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg><h1>Helm</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">helm charts</span><span class="pill">helmfile</span></div>
+    
+    <div class="categories"><span>DevOps &amp; Observability</span></div>
+    <p class="lead">Package manager for Kubernetes that templates, versions, and manages multi-resource application releases.</p>
+    <p class="description">Helm packages Kubernetes manifests into reusable Charts parameterized by values.yaml, handling atomic upgrades, rollbacks, dependency charts, and OCI registry distribution.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Packaging and deploying parameterized Kubernetes applications across dev, staging, and production clusters</li><li>Standardizing the deployment of microservices across multiple Kubernetes clusters, ensuring consistent configuration and versioning through Helm Charts.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Simple environment overlays where plain Kustomize patches are clearer than Go templating</li><li>One-off simple manifests or minor per-env flag overrides where plain Kustomize keeps diffs obvious without template magic.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Render and validate manifests in CI (<code>helm lint</code> + <code>helm template | kubeconform</code>) on every PR.</li><li>Pass <code>--atomic</code> (or Argo CD sync waves) so failed readiness probes automatically halt or roll back.</li><li>Define <code>values.schema.json</code> and never store unencrypted secrets inside committed <code>values.yaml</code> files.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Safe atomic Helm upgrade with rendered lint check</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-helm-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-helm-0">helm lint ./charts/api -f values-prod.yaml
+helm template api ./charts/api -f values-prod.yaml | kubeconform -strict
+helm upgrade --install api ./charts/api \
+  --namespace prod --atomic --timeout 5m -f values-prod.yaml</code></pre>
+      <p>Validates templates against Kubernetes OpenAPI schemas locally before executing an atomic rollout.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Pre-upgrade DB migration hook Job manifest</strong>
+        <div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-helm-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-helm-1">apiVersion: batch/v1
+kind: Job
+metadata:
+  name: &quot;{{ include &quot;api.fullname&quot; . }}-migrate&quot;
+  annotations:
+    &quot;helm.sh/hook&quot;: pre-upgrade,pre-install
+    &quot;helm.sh/hook-delete-policy&quot;: before-hook-creation</code></pre>
+      <p>Runs schema migrations deterministically before updating Deployment pods.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Over-templating YAML into unreadable Go template spaghetti</summary><p>Keep templates declarative and validate rendered output in CI with helm template + kubeconform.</p></details><details><summary>Mismanaging Chart Dependencies</summary><p>Improper handling of chart dependencies can lead to version conflicts and deployment failures.</p></details><details><summary>Omitting <code>helm diff</code> / schema validation before <code>helm upgrade</code></summary><p>Unquoted YAML strings (like <code>&quot;no&quot;</code> parsed as <code>false</code> or version numbers turned into floats) break pods at apply time; validate with <code>values.schema.json</code> and <code>kubeconform</code>.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A Helm upgrade renders valid YAML but the application fails. What else needs validation?</summary><p>Validate values, rendered resources, API compatibility, configuration, and application health. Kubernetes accepting manifests does not prove the workload is ready or its data migration is safe. Understand hooks and rollback limitations. Follow-up: how would you test a chart against both a fresh install and an upgrade with existing state?</p></details><details><summary>How does Helm track release state inside a cluster, and how does helm rollback work?</summary><p>Stored as versioned Kubernetes Secrets in the release namespace; rollback applies a prior revision.</p></details><details><summary>What are the benefits of using Helm for managing Kubernetes applications?</summary><p>Discuss how Helm simplifies application deployment, versioning, and rollback in Kubernetes environments.</p></details><details><summary>Where have you used Helm, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Helm fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand Chart Structure”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>values.yaml</dt><dd>Environment-specific configuration injected into Chart templates</dd></div><div class="cheat-item"><dt>helm upgrade --atomic</dt><dd>Automatically rolls back the release if pods fail readiness probes</dd></div><div class="cheat-item"><dt>values.schema.json</dt><dd>JSON Schema validating required types/enums before rendering templates.</dd></div><div class="cheat-item"><dt>helm rollback &lt;rel&gt; &lt;rev&gt;</dt><dd>Reverts Kubernetes resources cleanly to a previous release revision.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="kubernetes.html">Kubernetes</a> <span class="muted">related</span></li><li><a href="argocd.html">Argo CD</a> <span class="muted">related</span></li><li><a href="ci-cd.html">CI/CD</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://helm.sh/docs/">Official documentation for Helm ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="github-actions.html">GitHub Actions</a></span>
+        <span><a data-next-entry href="lambda.html">AWS Lambda</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

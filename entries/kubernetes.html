@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kubernetes · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Kubernetes","termCode":"kubernetes","description":"Container orchestration standard for deploying and scaling services.","alternateName":["k8s","kube","kubectl","pods"],"url":"https://linearbits.com/learn/tech/kubernetes","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/devops.html">DevOps &amp; Infra</a> <span aria-hidden="true">/</span> <span>Kubernetes</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#326CE5"><path d="M12 2.3 3.8 7v10L12 21.7 20.2 17V7zm0 1.8 6.4 3.7v7.4L12 19.1l-6.4-3.7V7.8zm0 2.4-3.5 2v4l3.5 2 3.5-2v-4zm0 1.7 1.7 1v2l-1.7 1-1.7-1v-2z"/></svg><h1>Kubernetes</h1></div>
+    <div class="meta-row"><span class="pill">platform</span><span class="pill pill-ops-high">Ops: high</span><span class="pill">k8s</span><span class="pill">kube</span><span class="pill">kubectl</span><span class="pill">pods</span></div>
+    <div class="entry-toolbar" data-entry-actions="kubernetes">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#kubernetes">Compare ⇄</a>
+        <a href="../graph.html#kubernetes">Ecosystem Graph</a>
+        <a href="../adr.html#kubernetes">Draft ADR</a>
+        <a href="../audit.html#kubernetes">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/devops.html">DevOps &amp; Infra</a> <a href="../categories/cloud.html">Cloud</a></div>
+    <p class="lead">Container orchestration standard for deploying and scaling services.</p>
+    <p class="description">Kubernetes automates deploying, scaling, and healing containerized workloads across a cluster. You declare desired state (Deployments, Services); controllers continuously reconcile actual state toward it.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>high</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>steep</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Running many containerized services that need scheduling, scaling, and self-healing.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Running many containerized services that need scheduling, scaling, and self-healing.</li><li>Platform teams standardizing deploy/rollout patterns across environments.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>A single small app where a PaaS or one VM would be simpler and cheaper to operate.</li><li>Small teams shipping 1–3 web services where Kubernetes YAML and cluster upgrades steal time from product engineering.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Separate readiness probes (traffic gating) from liveness probes (container restart) to avoid cascading restarts.</li><li>Set explicit memory requests and limits so OOMKills and scheduler bin-packing remain predictable.</li><li>Use PodDisruptionBudgets and topology spread constraints to survive node drains without downtime.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Pods cycle in CrashLoopBackOff or intermittent 502 errors appear during every rolling deployment.</strong><p><strong>Root cause:</strong> Aggressive livenessProbe killing slow-starting/GC-paused pods, or missing preStop sleep causing pods to close sockets before Endpoints propagate.</p><p><strong>Immediate mitigation:</strong> Separate startupProbe from livenessProbe, strip downstream DB checks out of livenessProbe, and add a preStop lifecycle hook with graceful SIGTERM drain.</p></div><div class="playbook-card"><strong>Symptom: Critical service pods OOMKilled unexpectedly under traffic bursts.</strong><p><strong>Root cause:</strong> Container memory limit set equal to JVM/Node/Go heap without leaving 25-30% headroom for off-heap buffers, page cache, and runtime overhead.</p><p><strong>Immediate mitigation:</strong> Set GOMEMLIMIT / MaxRAMPercentage (~70-75% of cgroup memory limit), raise pod memory limits, and configure PodDisruptionBudgets + HPA scale-out.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Deployment manifest</strong>
+        <div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-kubernetes-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-kubernetes-0">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: web }
+  template:
+    metadata:
+      labels: { app: web }
+    spec:
+      containers:
+        - name: web
+          image: web:1.2.3</code></pre>
+      <p>Declares 3 replicas; the controller keeps that many pods running.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Separate readiness, liveness, and explicit resource bounds</strong>
+        <div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-kubernetes-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-kubernetes-1">readinessProbe:
+  httpGet: { path: /readyz, port: 8080 }
+  periodSeconds: 5
+livenessProbe:
+  httpGet: { path: /healthz, port: 8080 }
+  initialDelaySeconds: 15
+resources:
+  requests: { cpu: &quot;250m&quot;, memory: &quot;256Mi&quot; }
+  limits: { memory: &quot;512Mi&quot; }</code></pre>
+      <p>Prevents premature traffic routing and protects nodes from noisy-neighbor OOM crashes.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>No resource requests/limits</summary><p>Without them the scheduler cannot pack pods safely and noisy neighbors win.</p></details><details><summary>Config in images</summary><p>Bake env-specific config into images instead of ConfigMaps/Secrets and you cannot promote builds.</p></details><details><summary>Coupling liveness probes to downstream databases or cascading restarts</summary><p>When a DB hiccup makes <code>/healthz</code> fail, kubelet kills every pod simultaneously; reserve liveness for unrecoverable process deadlocks and readiness for dependency gating.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Pods vs Deployments</summary><p>A Pod is the smallest unit; a Deployment manages replica sets of pods.</p></details><details><summary>Services and networking</summary><p>ClusterIP/NodePort/LoadBalancer expose pods; DNS resolves service names.</p></details><details><summary>Reconciliation loop</summary><p>Controllers drive actual state toward declared desired state continuously.</p></details><details><summary>Probes and resources</summary><p>liveness/readiness probes + requests/limits govern scheduling and health.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A deployment repeatedly restarts healthy but slow-starting pods. What could be wrong with its probes?</summary><p>Liveness failures trigger restarts; readiness determines traffic eligibility; a startup probe can protect a slow startup phase. Check probe timeouts, resource limits, and dependency coupling. A liveness check should not turn a brief downstream outage into a restart storm. Follow-up: how would you test a rolling update with limited spare capacity?</p></details><details><summary>Pods vs Deployments vs Services — what does each own?</summary><p>Pod = runtime unit; Deployment = replica lifecycle; Service = stable networking.</p></details><details><summary>How do liveness and readiness probes differ?</summary><p>Liveness restarts broken pods; readiness removes them from Service endpoints.</p></details><details><summary>Where have you used Kubernetes, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Kubernetes fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Pods vs Deployments”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Pod</dt><dd>Smallest schedulable unit — one or more containers sharing network/volume.</dd></div><div class="cheat-item"><dt>Deployment</dt><dd>Declarative controller for replica sets and rolling updates.</dd></div><div class="cheat-item"><dt>Service</dt><dd>Stable virtual IP/DNS over a set of pod endpoints.</dd></div><div class="cheat-item"><dt>PodDisruptionBudget</dt><dd>Guarantees minimum available replicas during voluntary node drains/upgrades.</dd></div><div class="cheat-item"><dt>Startup Probe</dt><dd>Protects slow-booting JVM/ML pods from premature liveness kills.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="docker.html">Docker</a> <span class="muted">depends on</span></li><li><a href="terraform.html">Terraform</a> <span class="muted">pairs with</span></li><li><a href="aws.html">AWS</a> <span class="muted">pairs with</span></li><li><a href="prometheus.html">Prometheus</a> <span class="muted">pairs with</span></li><li><a href="helm.html">Helm</a> <span class="muted">pairs with</span></li><li><a href="argocd.html">Argo CD</a> <span class="muted">pairs with</span></li><li><a href="load-balancing.html">Load Balancing &amp; Traffic Routing</a> <span class="muted">pairs with</span></li><li><a href="open-policy-agent.html">Open Policy Agent (OPA)</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="go.html">Go</a> <span class="muted">(related → Kubernetes)</span></li><li><a href="aws.html">AWS</a> <span class="muted">(pairs with → Kubernetes)</span></li><li><a href="gcp.html">GCP</a> <span class="muted">(pairs with → Kubernetes)</span></li><li><a href="azure.html">Azure</a> <span class="muted">(pairs with → Kubernetes)</span></li><li><a href="docker.html">Docker</a> <span class="muted">(pairs with → Kubernetes)</span></li><li><a href="terraform.html">Terraform</a> <span class="muted">(pairs with → Kubernetes)</span></li><li><a href="ci-cd.html">CI/CD</a> <span class="muted">(pairs with → Kubernetes)</span></li><li><a href="linux.html">Linux</a> <span class="muted">(related → Kubernetes)</span></li><li><a href="nginx.html">Nginx</a> <span class="muted">(pairs with → Kubernetes)</span></li><li><a href="prometheus.html">Prometheus</a> <span class="muted">(pairs with → Kubernetes)</span></li><li><a href="grafana.html">Grafana</a> <span class="muted">(related → Kubernetes)</span></li><li><a href="microservices.html">Microservices</a> <span class="muted">(pairs with → Kubernetes)</span></li><li><a href="helm.html">Helm</a> <span class="muted">(depends on → Kubernetes)</span></li><li><a href="argocd.html">Argo CD</a> <span class="muted">(depends on → Kubernetes)</span></li><li><a href="load-balancing.html">Load Balancing &amp; Traffic Routing</a> <span class="muted">(pairs with → Kubernetes)</span></li><li><a href="consensus-raft.html">Consensus &amp; Raft</a> <span class="muted">(related → Kubernetes)</span></li><li><a href="ebpf.html">eBPF</a> <span class="muted">(pairs with → Kubernetes)</span></li><li><a href="envoy.html">Envoy Proxy</a> <span class="muted">(pairs with → Kubernetes)</span></li><li><a href="ray.html">Ray</a> <span class="muted">(pairs with → Kubernetes)</span></li><li><a href="open-policy-agent.html">Open Policy Agent (OPA)</a> <span class="muted">(pairs with → Kubernetes)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        <a class="pill" href="../compare.html#docker-vs-kubernetes">Matchup: Docker (Compose / Single-Host) vs Kubernetes</a>
+        <a class="pill" href="../stacks.html#high-throughput-event-streaming">Stack: High-Throughput Event Streaming &amp; Real-Time Analytics</a><a class="pill" href="../stacks.html#zero-trust-cloud-mesh">Stack: Zero-Trust Cloud-Native Service Mesh &amp; GitOps Platform</a>
+        <a class="pill" href="../roadmaps.html#cloud-infrastructure-sre">Roadmap: Cloud Infrastructure, DevOps &amp; SRE</a><a class="pill" href="../roadmaps.html#applied-ai-ml-systems">Roadmap: Applied AI &amp; ML Systems Engineer</a><a class="pill" href="../roadmaps.html#security-platform-identity">Roadmap: Security &amp; Platform Identity Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="kubernetes" placeholder="Record architecture notes, production gotchas, or links for Kubernetes (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://kubernetes.io/docs/">Official documentation for Kubernetes ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="azure.html">Azure</a></span>
+        <span><a data-next-entry href="docker.html">Docker</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/kubernetes">Open Kubernetes in Learn</a></p></main>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>C · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"C","termCode":"c","description":"Foundational systems programming language giving deterministic memory layout, zero-overhead abstractions, and direct OS/hardware ABI access.","alternateName":["c99","c11","ansi c"],"url":"https://linearbits.com/learn/tech/c","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/language.html">Languages</a> <span aria-hidden="true">/</span> <span>C</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#283593"><path fill-rule="evenodd" d="M12 2.2 20.5 7.1v9.8L12 21.8 3.5 16.9V7.1zm0 4.6a5.2 5.2 0 100 10.4c1.9 0 3.6-1 4.5-2.5l-2.3-1.3a2.6 2.6 0 110-2.8l2.3-1.3A5.2 5.2 0 0012 6.8z"/></svg><h1>C</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">c99</span><span class="pill">c11</span><span class="pill">ansi c</span></div>
+    <div class="entry-toolbar" data-entry-actions="c">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#c">Compare ⇄</a>
+        <a href="../graph.html#c">Ecosystem Graph</a>
+        <a href="../adr.html#c">Draft ADR</a>
+        <a href="../audit.html#c">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/language.html">Languages</a> <a href="../categories/backend.html">Backend</a></div>
+    <p class="lead">Foundational systems programming language giving deterministic memory layout, zero-overhead abstractions, and direct OS/hardware ABI access.</p>
+    <p class="description">C underpins operating system kernels, database engines, language runtimes, and embedded firmware. With manual heap management (malloc/free), explicit pointers, predictable struct layouts, and the universal C ABI, understanding C illuminates how stacks, heaps, syscalls, and FFI boundaries actually execute on hardware.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>sub-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>steep</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>foundational</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Operating system kernels, embedded firmware, device drivers, and ultra-constrained runtime targets.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Operating system kernels, embedded firmware, device drivers, and ultra-constrained runtime targets.</li><li>Shared native libraries and FFI boundaries consumed by Python, Go, Rust, or Node.js.</li><li>Low-level database storage engines and performance-critical parsers with deterministic memory control.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Application backends or web services where memory-safety bugs (buffer overflows, UAF) create unacceptable CVE risk.</li><li>Projects that benefit from algebraic types, slices, and package ecosystems in Rust or Go.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Compile CI targets with -Wall -Wextra -Werror and run AddressSanitizer + UBSan in test suites.</li><li>Check every malloc/calloc/realloc return for NULL and pass explicit buffer capacities into string/memory functions.</li><li>Pair every resource acquisition with a single cleanup path so error returns cannot leak descriptors or heap blocks.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Buffer overflows and out-of-bounds pointer arithmetic.</strong><p><strong>Root cause:</strong> Unbounded strcpy/sprintf or unchecked array indices corrupt adjacent stack/heap memory; use bounded snprintf and explicit length parameters.</p><p><strong>Immediate mitigation:</strong> Compile CI targets with -Wall -Wextra -Werror and run AddressSanitizer + UBSan in test suites.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Use-after-free and double-free lifetime bugs.</strong><p><strong>Root cause:</strong> Dereferencing freed heap pointers causes security vulnerabilities and non-deterministic crashes; null pointers on free and centralize ownership.</p><p><strong>Immediate mitigation:</strong> Check every malloc/calloc/realloc return for NULL and pass explicit buffer capacities into string/memory functions.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Bounds-checked dynamic buffer growth</strong>
+        <div><span class="pill">c</span> <button type="button" class="copy-btn" data-copy-target="ex-c-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-c-0">#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+char *dup_bounded(const char *src, size_t max_len) {
+  size_t len = strnlen(src, max_len);
+  char *out = malloc(len + 1);
+  if (!out) return NULL;
+  memcpy(out, src, len);
+  out[len] = &#39;\0&#39;;
+  return out;
+}</code></pre>
+      <p>Uses strnlen + explicit allocation check instead of unbounded strcpy.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Arena-style cleanup via single exit label</strong>
+        <div><span class="pill">c</span> <button type="button" class="copy-btn" data-copy-target="ex-c-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-c-1">int process_file(const char *path) {
+  int rc = -1;
+  FILE *fp = fopen(path, &quot;rb&quot;);
+  char *buf = NULL;
+  if (!fp) goto cleanup;
+  buf = malloc(4096);
+  if (!buf) goto cleanup;
+  rc = fread(buf, 1, 4096, fp) &gt; 0 ? 0 : -1;
+cleanup:
+  free(buf);
+  if (fp) fclose(fp);
+  return rc;
+}</code></pre>
+      <p>Idiomatic single-exit cleanup prevents resource leaks across multiple error paths.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Buffer overflows and out-of-bounds pointer arithmetic</summary><p>Unbounded strcpy/sprintf or unchecked array indices corrupt adjacent stack/heap memory; use bounded snprintf and explicit length parameters.</p></details><details><summary>Use-after-free and double-free lifetime bugs</summary><p>Dereferencing freed heap pointers causes security vulnerabilities and non-deterministic crashes; null pointers on free and centralize ownership.</p></details><details><summary>Ignoring undefined behavior (UB)</summary><p>Signed integer overflow, unaligned dereferences, and strict-aliasing violations allow optimizing compilers to elide safety checks.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Pointer &amp; memory model</summary><p>Distinguish stack frames, heap blocks, static data, and pointer lifetimes explicitly.</p></details><details><summary>Undefined behavior discipline</summary><p>Signed overflow, null dereference, and use-after-free invalidate compiler assumptions.</p></details><details><summary>C ABI &amp; struct layout</summary><p>Alignment padding and calling conventions enable cross-language FFI.</p></details><details><summary>Sanitizer-driven testing</summary><p>Compile tests with -fsanitize=address,undefined to catch memory bugs early.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A C service occasionally crashes under load with memory corruption that vanishes under a debugger. How do you isolate it?</summary><p>Timing differences alter heap layout and mask undefined behavior like use-after-free, out-of-bounds writes, or data races. Rebuild test suites with AddressSanitizer, UndefinedBehaviorSanitizer, and ThreadSanitizer, audit ownership boundaries and buffer lengths, and replace unbounded string/copy calls. Follow-up: how do you expose a safe C library boundary to another language via FFI?</p></details><details><summary>Explain stack vs heap allocation in C and what causes a dangling pointer.</summary><p>Stack frames automatically unwind on return (fast, LIFO, bounded); heap memory persists across calls until free(). Returning the address of a stack local creates a dangling pointer.</p></details><details><summary>Why is the C ABI the universal foreign-function interface across programming languages?</summary><p>Predictable struct padding, unmangled symbol names, and standard calling conventions let Python ctypes, Rust extern &quot;C&quot;, and cgo interoperate cleanly.</p></details><details><summary>Where have you used C, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why C fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Pointer &amp; memory model”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>sizeof(T)</dt><dd>Compile-time byte size of a type or expression including struct padding.</dd></div><div class="cheat-item"><dt>malloc / calloc / free</dt><dd>Explicit heap allocation, zero-initialized allocation, and deallocation.</dd></div><div class="cheat-item"><dt>const T * vs T * const</dt><dd>Pointer to immutable data vs immutable pointer address.</dd></div><div class="cheat-item"><dt>valgrind / ASan</dt><dd>Runtime sanitizers detecting leaks, use-after-free, and out-of-bounds reads.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="cpp.html">C++</a> <span class="muted">related</span></li><li><a href="rust.html">Rust</a> <span class="muted">alternative</span></li><li><a href="linux.html">Linux</a> <span class="muted">pairs with</span></li><li><a href="sqlite.html">SQLite</a> <span class="muted">related</span></li><li><a href="zig.html">Zig</a> <span class="muted">alternative</span></li></ul><h3>Referenced by</h3><ul><li><a href="rust.html">Rust</a> <span class="muted">(alternative → C)</span></li><li><a href="cpp.html">C++</a> <span class="muted">(related → C)</span></li><li><a href="linux.html">Linux</a> <span class="muted">(related → C)</span></li><li><a href="sqlite.html">SQLite</a> <span class="muted">(related → C)</span></li><li><a href="wasm.html">WebAssembly (WASM)</a> <span class="muted">(pairs with → C)</span></li><li><a href="zig.html">Zig</a> <span class="muted">(alternative → C)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="c" placeholder="Record architecture notes, production gotchas, or links for C (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://en.cppreference.com/w/c">Official documentation for C ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="zero-trust.html">Zero-Trust Security</a></span>
+        <span><a data-next-entry href="http-networking.html">HTTP, DNS &amp; TCP/IP</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/c">Open C in Learn</a></p></main>
+</body>
+</html>

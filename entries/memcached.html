@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Memcached · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Memcached","termCode":"memcached","description":"Multi-threaded volatile in-memory key-value cache engineered around deterministic slab allocation and predictable tail latency.","alternateName":["slab allocator cache","mcrouter","volatile kv cache"],"url":"https://linearbits.com/learn/tech/memcached","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/database.html">Databases</a> <span aria-hidden="true">/</span> <span>Memcached</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#10B981"><rect x="3.5" y="4.5" width="7.2" height="6.2" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.3" y="4.5" width="7.2" height="6.2" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.3" width="7.2" height="6.2" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.3" y="13.3" width="7.2" height="6.2" rx="1.2"/></svg><h1>Memcached</h1></div>
+    <div class="meta-row"><span class="pill">database</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">slab allocator cache</span><span class="pill">mcrouter</span><span class="pill">volatile kv cache</span></div>
+    <div class="entry-toolbar" data-entry-actions="memcached">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#memcached">Compare ⇄</a>
+        <a href="../graph.html#memcached">Ecosystem Graph</a>
+        <a href="../adr.html#memcached">Draft ADR</a>
+        <a href="../audit.html#memcached">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/database.html">Databases</a> <a href="../categories/backend.html">Backend</a> <a href="../categories/architecture.html">Architecture &amp; Systems</a></div>
+    <p class="lead">Multi-threaded volatile in-memory key-value cache engineered around deterministic slab allocation and predictable tail latency.</p>
+    <p class="description">Memcached is a battle-tested, multi-threaded volatile object cache designed to absorb massive read concurrency in front of relational and document stores. By partitioning RAM into fixed-size slab classes rather than calling general-purpose malloc/free per item, Memcached avoids heap fragmentation and scales linearly across all CPU cores on a single node.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>sub-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>foundational</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Pure look-aside key-value caching of serialized HTML fragments, API responses, or user profile blobs at extreme QPS.</p></section>
+    <section id="course-lessons" class="entry-section"><h2>Learn it in a course</h2><div class="course-grid"><a class="course-card" href="https://linearbits.com/learn/studio?item=design-cache-invalidation"><strong>Caching reads and invalidating on writes ↗</strong><span>Design</span></a><a class="course-card" href="https://linearbits.com/learn/studio?item=design-consistent-hashing"><strong>Partitioning keys with consistent hashing ↗</strong><span>Design</span></a></div></section>
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Pure look-aside key-value caching of serialized HTML fragments, API responses, or user profile blobs at extreme QPS.</li><li>Vertically scaling cache throughput across 16–64 vCPUs on a single instance without managing cluster shard slots.</li><li>Strict memory-ceiling environments requiring zero fragmentation and predictable sub-millisecond p99 latency.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Workloads needing native sorted sets, streams, pub/sub, geospatial indexes, or server-side Lua scripting (use Valkey/Redis).</li><li>State that cannot survive cold cache restarts—such as unbacked sessions, durable job queues, or financial counters.</li><li>Values routinely exceeding 1–5 MB where object storage or CDN edge caching is far better suited.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Disable UDP (-U 0), restrict port 11211 to private VPC security groups, and enable -o modern for slab automove and segmented LRU.</li><li>Configure client pools with ketama consistent hashing, bounded failover timeouts (&lt;50ms), and singleflight stampede protection.</li><li>Track slab evictions, evicted_unfetched, and listen_disabled_num per slab class to spot sizing imbalances early.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Slab calcification when value size distributions shift.</strong><p><strong>Root cause:</strong> Pages assigned to 2 KB slabs early in process life can starve new 16 KB payloads and cause premature evictions unless modern slab_reassign / automove is active.</p><p><strong>Immediate mitigation:</strong> Disable UDP (-U 0), restrict port 11211 to private VPC security groups, and enable -o modern for slab automove and segmented LRU.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Modulo hashing rehashing 90%+ of keys when a node dies.</strong><p><strong>Root cause:</strong> Using hash(key) % N invalidates almost the entire cache ring on node resize; always route clients via consistent hashing (ketama / Jump Hash).</p><p><strong>Immediate mitigation:</strong> Configure client pools with ketama consistent hashing, bounded failover timeouts (&lt;50ms), and singleflight stampede protection.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Optimistic read-modify-write cache update using gets + cas</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-memcached-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-memcached-0">for _ in range(3):
+    raw, cas_token = mc.gets(f&quot;profile:{user_id}&quot;)
+    if raw is None:
+        mc.add(f&quot;profile:{user_id}&quot;, serialize(fresh), expire=300)
+        break
+    updated = merge_badge(deserialize(raw), badge)
+    if mc.cas(f&quot;profile:{user_id}&quot;, serialize(updated), cas_token, expire=300):
+        break</code></pre>
+      <p>Retries cleanly on concurrent contention without holding blocking locks across network round-trips.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Hardened Memcached daemon startup flags</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-memcached-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-memcached-1">memcached -m 16384 -t 8 -c 8192 -U 0 -l 10.0.4.12 -o modern</code></pre>
+      <p>Allocates 16 GB across 8 worker threads, disables UDP (-U 0), and enables modern segmented LRU + slab automove.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Slab calcification when value size distributions shift</summary><p>Pages assigned to 2 KB slabs early in process life can starve new 16 KB payloads and cause premature evictions unless modern slab_reassign / automove is active.</p></details><details><summary>Modulo hashing rehashing 90%+ of keys when a node dies</summary><p>Using hash(key) % N invalidates almost the entire cache ring on node resize; always route clients via consistent hashing (ketama / Jump Hash).</p></details><details><summary>Unauthenticated UDP or plaintext port 11211 exposure</summary><p>Exposed Memcached ports have caused massive DDoS amplification and data leaks; disable UDP (-U 0), bind to private VPC interfaces, and enforce SASL/TLS.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Consistent hashing client configuration</summary><p>Confirm client pools use ketama consistent hashing with dead-server backoff rather than naive modulo routing.</p></details><details><summary>Payload compression threshold</summary><p>Compress JSON/protobuf values above ~1 KB client-side to fit lower slab classes and cut NIC egress.</p></details><details><summary>Cold-cache database survival</summary><p>Verify the backing database has circuit breakers or read-pool headroom if a Memcached fleet restarts cold.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Your Memcached cluster has 40% free total RAM, yet one crucial slab class is evicting thousands of hot user profiles per second. What happened?</summary><p>Slab calcification occurred: 1 MB memory pages were permanently assigned to older item size classes earlier in the process lifecycle, starving the slab class matching current profile sizes. Enable modern <code>-o modern</code> (slab_reassign + slab_automove) so background rebalancing moves idle pages across classes, and monitor per-slab eviction stats. Follow-up: how do you prevent a database meltdown when an entire Memcached AZ restarts cold?</p></details><details><summary>Why would a large-scale social graph or web tier still choose Memcached over Redis/Valkey for look-aside caching?</summary><p>True symmetric multi-threading across cores, simpler operational model with zero persistence/fork pauses, and slab allocation eliminating jemalloc fragmentation for pure get/set/cas workloads.</p></details><details><summary>How do Check-And-Set (CAS) tokens in Memcached prevent stale overwrites without distributed locks?</summary><p>gets returns a monotonic 64-bit cas_unique version token per key; cas succeeds only if no concurrent writer mutated that key since it was read.</p></details><details><summary>Where have you used Memcached, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Memcached fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Consistent hashing client configuration”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Slab Class</dt><dd>Pre-carved 1 MB memory pages divided into fixed-size chunks (growth factor -f) to prevent fragmentation.</dd></div><div class="cheat-item"><dt>gets / cas</dt><dd>Optimistic concurrency primitive verifying a 64-bit mutation token before updating a cached item.</dd></div><div class="cheat-item"><dt>Consistent Hashing</dt><dd>Ketama virtual-node ring limiting key remapping to ~1/N when adding or losing a cache node.</dd></div><div class="cheat-item"><dt>Lease / Gutter Pool</dt><dd>Pattern mitigating thundering herds and hot-shard failures when a primary cache node restarts.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="valkey.html">Valkey</a> <span class="muted">alternative</span></li><li><a href="redis.html">Redis</a> <span class="muted">alternative</span></li><li><a href="caching.html">Caching</a> <span class="muted">related</span></li><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="redis.html">Redis</a> <span class="muted">(alternative → Memcached)</span></li><li><a href="caching.html">Caching</a> <span class="muted">(related → Memcached)</span></li><li><a href="valkey.html">Valkey</a> <span class="muted">(alternative → Memcached)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        <a class="pill" href="../compare.html#redis-vs-valkey-vs-memcached">Matchup: Redis vs Valkey vs Memcached</a>
+        
+        
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="memcached" placeholder="Record architecture notes, production gotchas, or links for Memcached (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://memcached.org/">Official documentation for Memcached ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="valkey.html">Valkey</a></span>
+        <span><a data-next-entry href="cockroachdb.html">CockroachDB</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#course-lessons">Learn it in a course</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/memcached">Open Memcached in Learn</a></p></main>
+</body>
+</html>

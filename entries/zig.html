@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Zig · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Zig","termCode":"zig","description":"Low-level systems language with explicit allocators, compile-time code execution (comptime), zero hidden control flow, and drop-in C cross-compilation.","alternateName":["ziglang","comptime","zig cc"],"url":"https://linearbits.com/learn/tech/zig","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/language.html">Languages</a> <span aria-hidden="true">/</span> <span>Zig</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#F7A41D"><path d="M3 5.2h12.2l-2 2.8H6.5v8h-3.5zm6.8 0h11.2v10.8h-3.5V8H11.8zM5.8 18.8l12.4-13.6h2.8L8.6 18.8z"/></svg><h1>Zig</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">ziglang</span><span class="pill">comptime</span><span class="pill">zig cc</span></div>
+    <div class="entry-toolbar" data-entry-actions="zig">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#zig">Compare ⇄</a>
+        <a href="../graph.html#zig">Ecosystem Graph</a>
+        <a href="../adr.html#zig">Draft ADR</a>
+        <a href="../audit.html#zig">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/language.html">Languages</a> <a href="../categories/backend.html">Backend</a></div>
+    <p class="lead">Low-level systems language with explicit allocators, compile-time code execution (comptime), zero hidden control flow, and drop-in C cross-compilation.</p>
+    <p class="description">Zig modernizes low-level systems programming—powering TigerBeetle, Bun, and Ghostty—by stripping away C’s preprocessor macros, undefined-behavior traps, and hidden heap allocations without introducing a garbage collector. Every function that allocates memory receives an explicit <code>std.mem.Allocator</code>, generics and reflection execute as ordinary Zig code at compile time (<code>comptime</code>), and <code>zig cc</code> doubles as a zero-setup hermetic C/C++ cross-compiler.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>sub-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>steep</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>emerging</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Deterministic storage engines, financial ledgers (TigerBeetle style), JS/WASM runtimes, terminal emulators, and game/embedded k…</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Deterministic storage engines, financial ledgers (TigerBeetle style), JS/WASM runtimes, terminal emulators, and game/embedded kernels.</li><li>Gradually replacing or wrapping C/C++ modules via <code>@cImport</code> with zero FFI glue and hermetic <code>zig cc</code> cross-compilation.</li><li>Systems requiring arena/fixed-buffer allocation where out-of-memory must be handled explicitly as a typed error union.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Standard CRUD web APIs or SaaS backends where Go, TypeScript, or Python ship 5x faster with mature cloud SDKs.</li><li>Projects requiring compile-time borrow-checked memory-safety proofs across large teams without sanitizer discipline (prefer Rust).</li><li>Teams intolerant of minor stdlib/build.zig API migrations prior to Zig 1.0 stabilization.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Pin exact Zig compiler version in CI and build.zig.zon, and run zig build test with std.testing.allocator leak checks + fuzzing.</li><li>Default security-critical binaries to -OReleaseSafe unless profiling justifies isolated -OReleaseFast kernels.</li><li>Use per-request ArenaAllocator or startup pre-allocation (TigerBeetle pattern) to bound production latency and memory ceilings.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Compiling production binaries in ReleaseFast without evaluating ReleaseSafe bounds checks.</strong><p><strong>Root cause:</strong> ReleaseFast strips runtime slice-bounds and integer-overflow traps for peak speed, turning logic bugs into memory corruption; prefer ReleaseSafe on untrusted network/parser surfaces.</p><p><strong>Immediate mitigation:</strong> Pin exact Zig compiler version in CI and build.zig.zon, and run zig build test with std.testing.allocator leak checks + fuzzing.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Returning slices backed by stack arrays or freed ArenaAllocator buffers.</strong><p><strong>Root cause:</strong> Zig has no borrow checker—returning a slice pointing into a local stack frame or reset arena creates use-after-free bugs caught by GeneralPurposeAllocator / Valgrind in tests.</p><p><strong>Immediate mitigation:</strong> Default security-critical binaries to -OReleaseSafe unless profiling justifies isolated -OReleaseFast kernels.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Explicit allocator + errdefer resource safety in Zig</strong>
+        <div><span class="pill">zig</span> <button type="button" class="copy-btn" data-copy-target="ex-zig-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-zig-0">const std = @import(&quot;std&quot;);
+
+pub fn cloneHex(alloc: std.mem.Allocator, raw: []const u8) ![]u8 {
+    var out = try alloc.alloc(u8, raw.len * 2);
+    errdefer alloc.free(out);
+    _ = try std.fmt.bufPrint(out, &quot;{s}&quot;, .{std.fmt.fmtSliceHexLower(raw)});
+    return out;
+}</code></pre>
+      <p>Forces caller choice of allocator, propagates OOM via ![]u8, and frees partial buffers on error.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Zero-leak unit test using std.testing.allocator</strong>
+        <div><span class="pill">zig</span> <button type="button" class="copy-btn" data-copy-target="ex-zig-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-zig-1">test &quot;cloneHex frees cleanly without leaks&quot; {
+    const hex = try cloneHex(std.testing.allocator, &quot;ok&quot;);
+    defer std.testing.allocator.free(hex);
+    try std.testing.expectEqualStrings(&quot;6f6b&quot;, hex);
+}</code></pre>
+      <p>std.testing.allocator automatically fails the test if any allocated byte is leaked or double-freed.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Compiling production binaries in ReleaseFast without evaluating ReleaseSafe bounds checks</summary><p>ReleaseFast strips runtime slice-bounds and integer-overflow traps for peak speed, turning logic bugs into memory corruption; prefer ReleaseSafe on untrusted network/parser surfaces.</p></details><details><summary>Returning slices backed by stack arrays or freed ArenaAllocator buffers</summary><p>Zig has no borrow checker—returning a slice pointing into a local stack frame or reset arena creates use-after-free bugs caught by GeneralPurposeAllocator / Valgrind in tests.</p></details><details><summary>Ordering errdefer vs defer incorrectly during multi-step resource initialization</summary><p>defer and errdefer execute in reverse LIFO order of declaration; place errdefer immediately after each fallible acquisition so partial failures unwind cleanly.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>std.testing.allocator coverage on error paths</summary><p>Inject std.testing.checkAllAllocationFailures to prove every errdefer path cleans up under OOM.</p></details><details><summary>ReleaseSafe vs ReleaseFast threat modeling</summary><p>Default network-facing parsers to -OReleaseSafe so bounds/overflow checks remain active in production.</p></details><details><summary>Pinned Zig toolchain version</summary><p>Pin exact Zig compiler version in build.zig.zon (<code>minimum_zig_version</code>) and CI scripts.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A Zig network parser passes unit tests but crashes silently with corrupted state when compiled with <code>-OReleaseFast</code> against malformed fuzz inputs. What would you change immediately?</summary><p><code>-OReleaseFast</code> elides runtime slice-bounds, null, and integer-overflow safety checks, turning out-of-bounds bugs into exploitable undefined behavior. Switch untrusted parser binaries to <code>-OReleaseSafe</code> (keeping runtime safety traps active), run fuzz corpora under <code>std.testing.allocator</code>, and verify all <code>errdefer</code> lifecycles with <code>checkAllAllocationFailures</code>. Follow-up: how does passing <code>std.mem.Allocator</code> enable O(1) per-request memory cleanup?</p></details><details><summary>Compare Zig, Rust, and C across memory safety guarantees, allocator ergonomics, and C interoperability.</summary><p>C gives raw control with silent UB; Rust proves lifetime/alias safety statically via borrow checking at the cost of steeper complexity; Zig keeps explicit allocators, spatial bounds checks in ReleaseSafe, testing leak detection, and frictionless @cImport ABI compatibility.</p></details><details><summary>Why is passing std.mem.Allocator explicitly to functions a superpower for high-throughput servers?</summary><p>Callers can swap a per-request ArenaAllocator (freed in O(1) at response end) or FixedBufferAllocator (zero heap syscalls) into any library without global allocator hacks.</p></details><details><summary>Where have you used Zig, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Zig fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “std.testing.allocator coverage on error paths”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>std.mem.Allocator</dt><dd>Explicit interface passed to any memory-allocating function (Arena, FixedBuffer, GPA, c_allocator).</dd></div><div class="cheat-item"><dt>comptime</dt><dd>Executes ordinary Zig functions and types at compile time—replacing macros, templates, and codegen.</dd></div><div class="cheat-item"><dt>!T / try / errdefer</dt><dd>Typed error unions paired with scope-exit cleanup running only when a function returns an error.</dd></div><div class="cheat-item"><dt>zig cc</dt><dd>Bundled Clang/musl/glibc cross-compiler targeting Linux, macOS, Windows, and WASM out of the box.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="c.html">C</a> <span class="muted">alternative</span></li><li><a href="rust.html">Rust</a> <span class="muted">alternative</span></li><li><a href="wasm.html">WebAssembly (WASM)</a> <span class="muted">pairs with</span></li><li><a href="bun.html">Bun</a> <span class="muted">related</span></li></ul><h3>Referenced by</h3><ul><li><a href="rust.html">Rust</a> <span class="muted">(alternative → Zig)</span></li><li><a href="c.html">C</a> <span class="muted">(alternative → Zig)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="zig" placeholder="Record architecture notes, production gotchas, or links for Zig (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://ziglang.org/documentation/master/">Official documentation for Zig ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="bun.html">Bun</a></span>
+        <span><a data-next-entry href="open-policy-agent.html">Open Policy Agent (OPA)</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/zig">Open Zig in Learn</a></p></main>
+</body>
+</html>

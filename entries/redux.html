@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Redux · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Redux","termCode":"redux","description":"Predictable state container for JavaScript apps built around unidirectional data flow and reducers.","alternateName":["redux toolkit","rtk","rtk query"],"url":"https://linearbits.com/learn/tech/redux","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/frontend.html">Frontend</a> <span aria-hidden="true">/</span> <span>Redux</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#764ABC"><ellipse cx="12" cy="12" rx="8.5" ry="3.4" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-30 12 12)"/><ellipse cx="12" cy="12" rx="8.5" ry="3.4" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="8.5" ry="3.4" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(90 12 12)"/><circle cx="15.2" cy="16.4" r="1.7"/><circle cx="7.3" cy="14.2" r="1.7"/><circle cx="12" cy="7" r="1.7"/></svg><h1>Redux</h1></div>
+    <div class="meta-row"><span class="pill">library</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">redux toolkit</span><span class="pill">rtk</span><span class="pill">rtk query</span></div>
+    <div class="entry-toolbar" data-entry-actions="redux">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#redux">Compare ⇄</a>
+        <a href="../graph.html#redux">Ecosystem Graph</a>
+        <a href="../adr.html#redux">Draft ADR</a>
+        <a href="../audit.html#redux">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/frontend.html">Frontend</a></div>
+    <p class="lead">Predictable state container for JavaScript apps built around unidirectional data flow and reducers.</p>
+    <p class="description">Redux centralizes complex client state in a single store updated via pure reducer functions. Modern Redux Toolkit (RTK) eliminates boilerplate with Immer-powered slices and RTK Query for server caching.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Complex client-side workflows shared across many distant UI subtrees with time-travel debugging needs</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Complex client-side workflows shared across many distant UI subtrees with time-travel debugging needs</li><li>Deterministic state machines where every state transition must be auditable</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Simple server-fetched CRUD state better handled by React Query/SWR or local component state</li><li>Storing raw form typing inputs locally owned by one component or duplicating server responses managed by TanStack Query.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Normalize multi-item collections (<code>ids</code> + <code>entities</code> map) and memoize derived lists with <code>createSelector</code>.</li><li>Keep Redux state strictly JSON-serializable (no functions, Maps, or DOM nodes).</li><li>Offload remote API caching to RTK Query or TanStack Query rather than handwritten loading flags.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Mirroring all server and form state in global slices.</strong><p><strong>Root cause:</strong> Bloats reducers and triggers unnecessary re-renders when selectors are not memoized.</p><p><strong>Immediate mitigation:</strong> Normalize multi-item collections (<code>ids</code> + <code>entities</code> map) and memoize derived lists with <code>createSelector</code>.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Overcomplicating State Management.</strong><p><strong>Root cause:</strong> Avoid using Redux for simple state needs that could be managed with local component state or Context API.</p><p><strong>Immediate mitigation:</strong> Keep Redux state strictly JSON-serializable (no functions, Maps, or DOM nodes).</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Basic Redux Store Setup</strong>
+        <div><span class="pill">javascript</span> <button type="button" class="copy-btn" data-copy-target="ex-redux-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-redux-0">import { configureStore } from &#39;@reduxjs/toolkit&#39;;
+import rootReducer from &#39;./reducers&#39;;
+
+const store = configureStore({
+  reducer: rootReducer
+});
+
+export default store;</code></pre>
+      <p>Setting up a Redux store using Redux Toolkit for simplified configuration.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Typed Redux Toolkit slice + memoized selector</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-redux-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-redux-1">const cartSlice = createSlice({
+  name: &quot;cart&quot;,
+  initialState: { ids: [] as string[], byId: {} as Record&lt;string, number&gt; },
+  reducers: {
+    addItem(state, action: PayloadAction&lt;string&gt;) {
+      const id = action.payload;
+      if (!(id in state.byId)) state.ids.push(id);
+      state.byId[id] = (state.byId[id] ?? 0) + 1;
+    },
+  },
+});</code></pre>
+      <p>Immer lets reducers write clear mutable-looking code while emitting pure immutable updates.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Mirroring all server and form state in global slices</summary><p>Bloats reducers and triggers unnecessary re-renders when selectors are not memoized.</p></details><details><summary>Overcomplicating State Management</summary><p>Avoid using Redux for simple state needs that could be managed with local component state or Context API.</p></details><details><summary>Non-serializable values (Promises, Dates, class instances) stored inside Redux state</summary><p>Breaks DevTools time-travel, persistence, and RTK serializability checks; keep state strictly plain JSON data.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>State Normalization</summary><p>Normalize state shape to avoid nested structures and simplify updates and retrievals.</p></details><details><summary>Selector Memoization</summary><p>Use createSelector to memoize selectors and prevent unnecessary re-renders.</p></details><details><summary>Middleware Usage</summary><p>Leverage middleware like redux-thunk or redux-saga for handling asynchronous actions.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why store normalized entities instead of deeply nested copies of the same record?</summary><p>One canonical entity per ID reduces inconsistent updates and makes relationships explicit. Derive views with selectors, keep state updates immutable, and distinguish server cache from local UI state. Memoization helps only with appropriate stable inputs. Follow-up: when is a local component state simpler than global state?</p></details><details><summary>When does a React application genuinely need Redux vs Context or server-cache libraries?</summary><p>Distinguish high-frequency cross-tree client state from async server cache.</p></details><details><summary>What are the advantages of using Redux Toolkit over traditional Redux setup?</summary><p>Discuss reduced boilerplate, built-in middleware, and enhanced developer experience with Redux Toolkit.</p></details><details><summary>Where have you used Redux, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Redux fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “State Normalization”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>createSlice</dt><dd>RTK helper generating action creators and Immer-backed reducers</dd></div><div class="cheat-item"><dt>createSelector</dt><dd>Memoized selector preventing derived-state recalculation</dd></div><div class="cheat-item"><dt>createEntityAdapter</dt><dd>Normalizes <code>{ ids, entities }</code> collections with O(1) ID lookups.</dd></div><div class="cheat-item"><dt>RTK Query</dt><dd>Built-in Redux Toolkit server-cache slice replacing manual fetch thunks.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="react.html">React</a> <span class="muted">pairs with</span></li><li><a href="typescript.html">TypeScript</a> <span class="muted">pairs with</span></li><li><a href="tanstack-query.html">TanStack Query</a> <span class="muted">alternative</span></li></ul><h3>Referenced by</h3><ul><li><a href="react.html">React</a> <span class="muted">(pairs with → Redux)</span></li><li><a href="tanstack-query.html">TanStack Query</a> <span class="muted">(alternative → Redux)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="redux" placeholder="Record architecture notes, production gotchas, or links for Redux (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://redux-toolkit.js.org/">Official documentation for Redux ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="css.html">CSS</a></span>
+        <span><a data-next-entry href="webpack.html">Webpack</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/redux">Open Redux in Learn</a></p></main>
+</body>
+</html>

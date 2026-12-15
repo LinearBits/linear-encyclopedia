@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WebSocket · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>WebSocket</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0F172A"><path d="M4.5 9.5c2.5-2.5 6.5-2.5 9 0l-1.8 1.8c-1.5-1.5-3.9-1.5-5.4 0zm12.8 1.2c1.5 1.5 1.5 3.9 0 5.4l1.8 1.8c2.5-2.5 2.5-6.5 0-9zM7.2 12.2c.8-.8 2-.8 2.8 0l-1.4 1.4c0 0-.5-.2-.7 0zM14 14.8c-.8.8-2 .8-2.8 0l1.4-1.4c.2.2.5.2.7 0z"/></svg><h1>WebSocket</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill">websockets</span><span class="pill">ws</span></div>
+    
+    <div class="categories"><span>Backend &amp; APIs</span></div>
+    <p class="lead">Full-duplex persistent connections over a single TCP socket for real-time apps.</p>
+    <p class="description">WebSocket upgrades an HTTP connection to a long-lived bidirectional channel so servers can push events without polling. It powers chat, collaborative editing, live dashboards, and multiplayer-style updates.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Low-latency server push and frequent bidirectional messages (chat, collab, live feeds).</li><li>When HTTP polling/SSE is too chatty or one-directional for the product.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Simple request/response APIs — plain HTTP is simpler to cache, load-balance, and auth.</li><li>Unidirectional live feeds (stock tickers, LLM token streaming) where Server-Sent Events (SSE) work cleanly over plain HTTP.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Validate <code>Origin</code> on upgrade, enforce <code>wss://</code>, and bound max frame/message byte sizes.</li><li>Implement heartbeat ping/pong deadlines and bounded per-client send queues that evict stalled readers.</li><li>Pair horizontal replicas with Redis Pub/Sub or NATS backplane and sequence-based reconnect recovery.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Resumable reconnect with exponential backoff + jitter (TS)</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-websocket-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-websocket-0">let attempt = 0;
+function connect(cursor: number) {
+  const ws = new WebSocket(`wss://api.example.com/ws?after=${cursor}`);
+  ws.onopen = () =&gt; { attempt = 0; };
+  ws.onclose = () =&gt; {
+    const delay = Math.min(30_000, 500 * 2 ** attempt++) * (0.5 + Math.random() * 0.5);
+    setTimeout(() =&gt; connect(cursor), delay);
+  };
+}</code></pre>
+      <p>Passes a resume cursor and random jitter so server restarts do not trigger synchronized reconnect storms.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Verify Origin and enforce ping/pong heartbeat server-side</strong>
+        <div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-websocket-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-websocket-1">if origin != expectedOrigin {
+  http.Error(w, &quot;forbidden origin&quot;, http.StatusForbidden)
+  return
+}
+// Set SetReadDeadline(now + pongWait) and refresh inside SetPongHandler</code></pre>
+      <p>Stops cross-site WebSocket hijacking and reaps half-open dead sockets promptly.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Sticky sessions and scale-out</summary><p>Connections are stateful; need sticky LBs or a pub/sub backplane.</p></details><details><summary>Heartbeats and idle timeouts</summary><p>Proxies kill quiet connections; ping/pong and reconnect logic are mandatory.</p></details><details><summary>Broadcasting into unbounded per-client write buffers until OOM</summary><p>Slow mobile clients stall send queues; bound outbound channel buffers, drop/close slow consumers, and require heartbeats.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A client reconnects after losing a WebSocket connection. How does it recover missed updates?</summary><p>Define sequence identifiers or a resumable cursor and a snapshot or replay path. Heartbeats detect some dead connections, but reconnecting alone does not restore missed state. Bound buffers and handle slow consumers. Recheck authorization as needed. Follow-up: how would you handle an expired replay window?</p></details><details><summary>WebSocket vs SSE vs long polling?</summary><p>WS bidirectional; SSE server→client over HTTP; polling is simplest but wasteful.</p></details><details><summary>How do you authenticate a WebSocket connection?</summary><p>Often cookie/token on upgrade; refresh/reconnect story matters.</p></details><details><summary>Where have you used WebSocket, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why WebSocket fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Connection lifecycle”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Upgrade</dt><dd>HTTP handshake that switches the connection to WebSocket.</dd></div><div class="cheat-item"><dt>Frame</dt><dd>Unit of WS data (text/binary/control).</dd></div><div class="cheat-item"><dt>Backplane</dt><dd>Redis/Kafka/etc. to fan out events across WS servers.</dd></div><div class="cheat-item"><dt>Ping / Pong Frames</dt><dd>Control frames detecting silent dead TCP sockets across NATs/proxies.</dd></div><div class="cheat-item"><dt>Resumable Seq Cursor</dt><dd>Allows reconnecting clients to fetch only missed deltas instead of full snapshots.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="rest.html">REST</a> <span class="muted">related</span></li><li><a href="redis.html">Redis</a> <span class="muted">related</span></li><li><a href="nginx.html">Nginx</a> <span class="muted">related</span></li><li><a href="elixir.html">Elixir</a> <span class="muted">related</span></li><li><a href="http-networking.html">HTTP, DNS &amp; TCP/IP</a> <span class="muted">related</span></li><li><a href="load-balancing.html">Load Balancing &amp; Traffic Routing</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API">Official documentation for WebSocket ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="grpc.html">gRPC</a></span>
+        <span><a data-next-entry href="system-design.html">System Design</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ansible · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Ansible</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#EE0000"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m9.2 16.5 2.8-8.5h1.6l3.2 9.8h-2.1l-.7-2.1H9.9zm1.4-3.5h3.1l-1.5-4.5z"/></svg><h1>Ansible</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">ansible playbook</span><span class="pill">iac</span></div>
+    
+    <div class="categories"><span>DevOps &amp; Observability</span></div>
+    <p class="lead">Agentless automation for configuration management and app deployment.</p>
+    <p class="description">Ansible applies idempotent playbooks over SSH (or APIs) to configure servers and orchestrate operational tasks. It is popular for VM fleets, bootstrap, and hybrid environments where a full container platform is not the whole story.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Configuring fleets of VMs/bare metal without installing agents everywhere.</li><li>Procedural ops tasks (patch, bootstrap, app rollout) expressed as playbooks.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Cloud resource provisioning better owned by Terraform; keep Ansible for config/runtime.</li><li>Ephemeral immutable container fleets running in Kubernetes/ECS where rebuilding container images replaces in-place patching.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Test playbooks twice in staging to prove true idempotency (<code>changed=0</code> on the second pass).</li><li>Encrypt all credentials in <code>ansible-vault</code> or fetch dynamically from KMS/Vault at run time.</li><li>Use <code>serial:</code> rolling batches and <code>validate:</code> hooks when rolling config changes across live fleets.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Install and start Nginx</strong>
+        <div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-ansible-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-ansible-0">- hosts: web
+  become: true
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+    - name: Ensure nginx is running
+      service:
+        name: nginx
+        state: started
+        enabled: true</code></pre>
+      <p>Use idempotent declarative modules (<code>apt</code>, <code>service</code>, <code>template</code>) rather than raw <code>shell</code>/<code>command</code> scripts so reruns converge cleanly.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Idempotent config update triggering zero-downtime handler</strong>
+        <div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-ansible-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-ansible-1">- name: Deploy nginx site config
+  ansible.builtin.template:
+    src: api.conf.j2
+    dest: /etc/nginx/conf.d/api.conf
+    validate: &quot;nginx -t -c /etc/nginx/nginx.conf&quot;
+  notify: Reload nginx</code></pre>
+      <p>Validates rendered syntax before replacing the live config and reloads only when bytes change.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Non-idempotent tasks</summary><p>Shell scripts that are not safe to re-run defeat Ansible’s model.</p></details><details><summary>Inventory sprawl</summary><p>Unmaintained host lists and secrets in repos cause drift and leaks.</p></details><details><summary>Using <code>shell:</code> or <code>command:</code> modules without <code>creates:</code> / <code>changed_when:</code></summary><p>Raw shell steps defeat idempotency checks and silently mutate live servers on every playbook re-run.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>What makes an Ansible task idempotent, and how would you verify it?</summary><p>Describe the desired state and use modules that converge to it rather than running an unconditional shell command. A second run should report no change when the target already matches. Check mode is useful but not a universal proof. Follow-up: how would handlers and partial failure affect a rolling service update?</p></details><details><summary>Why is Ansible called agentless?</summary><p>Pushes over SSH/WinRM; no persistent agent on managed nodes.</p></details><details><summary>How do you keep Terraform and Ansible responsibilities clear?</summary><p>Terraform creates infra; Ansible configures what runs on it.</p></details><details><summary>Where have you used Ansible, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Ansible fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Push model”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Playbook</dt><dd>YAML list of plays mapping hosts to tasks.</dd></div><div class="cheat-item"><dt>Inventory</dt><dd>Hosts/groups Ansible targets.</dd></div><div class="cheat-item"><dt>Idempotent</dt><dd>Re-running converges to the same desired state.</dd></div><div class="cheat-item"><dt>--check --diff</dt><dd>Dry-run mode previewing file and state changes before mutating hosts.</dd></div><div class="cheat-item"><dt>ansible-vault</dt><dd>Encrypts sensitive inventory variables cleanly inside Git repositories.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="terraform.html">Terraform</a> <span class="muted">related</span></li><li><a href="linux.html">Linux</a> <span class="muted">related</span></li><li><a href="docker.html">Docker</a> <span class="muted">related</span></li><li><a href="bash.html">Bash &amp; Shell Scripting</a> <span class="muted">related</span></li><li><a href="devops.html">DevOps Engineering</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://docs.ansible.com/">Official documentation for Ansible ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="nginx.html">Nginx</a></span>
+        <span><a data-next-entry href="prometheus.html">Prometheus</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

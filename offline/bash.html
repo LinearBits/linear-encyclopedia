@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bash &amp; Shell Scripting · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Bash &amp; Shell Scripting</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#3E474A"><rect x="3" y="4.5" width="18" height="15" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m7.2 9.2 3.2 2.8-3.2 2.8M12 14.8h4.8"/></svg><h1>Bash &amp; Shell Scripting</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill">Lexicon: Bash</span><span class="pill">shell scripting</span><span class="pill">sh</span><span class="pill">zsh</span><span class="pill">posix shell</span></div>
+    
+    <div class="categories"><span>DevOps &amp; Observability</span></div>
+    <p class="lead">Unix command language and scripting shell for process composition, CI glue, and system automation.</p>
+    <p class="description">Bash (Bourne Again SHell) is the standard command interpreter across Linux and macOS systems, gluing together CLI streams (pipes, awk, sed, jq) and orchestrating deployment and build scripts.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Short, composable CLI automation, container entrypoints, and CI/CD pipeline steps</li><li>A short local script must combine file operations, process exit checks, and existing command-line tools.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Complex data structures, concurrent error handling, or scripts exceeding ~150 lines (use Python or Go)</li><li>Parsing nested JSON, maintaining state maps, or concurrent network calls—write Python or Go once scripts pass ~100 lines.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Begin production Bash scripts with <code>#!/usr/bin/env bash</code> and <code>set -euo pipefail</code> + <code>trap cleanup EXIT</code>.</li><li>Pass all shell scripts through <code>shellcheck</code> in CI and double-quote every <code>&quot;$variable&quot;</code> expansion.</li><li>Use <code>jq</code> or Python for structured JSON/YAML edits instead of brittle <code>sed</code>/<code>awk</code> regex scraping.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Production fail-fast script with temp dir trap cleanup</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-bash-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-bash-0">#!/usr/bin/env bash
+set -euo pipefail
+
+workdir=&quot;$(mktemp -d)&quot;
+cleanup() { rm -rf &quot;$workdir&quot;; }
+trap cleanup EXIT
+
+for file in &quot;$@&quot;; do
+  printf &quot;Processing: %s\n&quot; &quot;$file&quot;
+done</code></pre>
+      <p>Handles spaces in filenames safely and deletes temporary directories even on failure.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Safe newline-delimited iteration without word splitting</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-bash-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-bash-1">while IFS= read -r -d &#39;&#39; path; do
+  echo &quot;Found SQL: $path&quot;
+done &lt; &lt;(find ./db/migrations -name &quot;*.sql&quot; -print0)</code></pre>
+      <p>NUL-delimited <code>-print0</code> + <code>read -r -d &quot;&quot;</code> works even on filenames containing spaces or newlines.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Missing set -euo pipefail and unquoted variables</summary><p>Without strict mode and &quot;$var&quot; quoting, silent command failures and word-splitting bugs corrupt state.</p></details><details><summary>Portability issues across different Unix-like systems</summary><p>Bash scripts may not be portable across different systems due to variations in shell features and utilities.</p></details><details><summary>Iterating over <code>$(ls)</code> or unquoted <code>$var</code> with spaces/globs</summary><p>Filenames with spaces or <code>*</code> split and glob-expand disastrously; iterate <code>for f in ./*.log; do ... &quot;$f&quot; ...; done</code> cleanly.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why does a shell script fail on filenames containing spaces or wildcard characters?</summary><p>Unquoted expansion can split words and expand patterns. Quote variable expansions, use arrays for argument lists, and handle exit statuses deliberately. Avoid parsing human-oriented command output when a structured interface exists. Follow-up: why can piping to a loop change where variable updates are visible?</p></details><details><summary>What does set -euo pipefail do in a production Bash script, and how do stdout/stderr redirections work?</summary><p>Explain -e (exit on error), -u (unset vars fail), -o pipefail (catch pipe stage failures), and 2&gt;&amp;1.</p></details><details><summary>How do you handle errors and logging in a Bash script?</summary><p>Discuss the use of error handling techniques, logging best practices, and the importance of exit codes.</p></details><details><summary>Where have you used Bash &amp; Shell Scripting, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Bash &amp; Shell Scripting fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Master basic shell commands”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>set -euo pipefail</dt><dd>Fail-fast strict mode for safe production shell scripts</dd></div><div class="cheat-item"><dt>trap cleanup EXIT</dt><dd>Guarantees temporary files/processes are cleaned up on script termination</dd></div><div class="cheat-item"><dt>&quot;${var}&quot;</dt><dd>Always double-quote expansions so spaces and empty strings never split arguments.</dd></div><div class="cheat-item"><dt>shellcheck</dt><dd>Static analyzer catching quoting, subshell, and POSIX traps before production.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="linux.html">Linux</a> <span class="muted">related</span></li><li><a href="git.html">Git</a> <span class="muted">related</span></li><li><a href="docker.html">Docker</a> <span class="muted">related</span></li><li><a href="ci-cd.html">CI/CD</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://www.gnu.org/software/bash/manual/">Official documentation for Bash &amp; Shell Scripting ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="datadog.html">Datadog</a></span>
+        <span><a data-next-entry href="pandas.html">Pandas</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

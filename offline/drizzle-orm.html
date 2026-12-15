@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Drizzle ORM · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Drizzle ORM</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#C5F74F"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="4.2"/><path stroke="#111827" stroke-width="2.2" stroke-linecap="round" d="m8.2 7.5-2 4.5m6.8-4.5-2 4.5m6.8-4.5-2 4.5m-6.6 2-2 4.5m6.8-4.5-2 4.5"/></svg><h1>Drizzle ORM</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill">drizzle</span><span class="pill">drizzle-kit</span><span class="pill">sql-first typescript orm</span></div>
+    
+    <div class="categories"><span>Backend &amp; APIs</span></div>
+    <p class="lead">Zero-codegen, SQL-mirroring TypeScript ORM compiling relational queries to single predictable SQL statements across server and edge runtimes.</p>
+    <p class="description">Drizzle ORM models PostgreSQL, MySQL, and SQLite schemas directly in TypeScript without separate DSL files or Rust query-engine binaries. Its query builder mirrors ANSI SQL 1:1 while its relational query API compiles nested includes into a single lateral/JSON-aggregated SQL query—eliminating hidden N+1 round-trips and booting instantaneously inside AWS Lambda, Cloudflare Workers, and Bun.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>TypeScript backends wanting strict end-to-end SQL type inference without code-generation steps or binary engine cold starts.</li><li>Serverless and V8 isolate edge runtimes (Cloudflare Workers + D1/Hyperdrive, Vercel Edge, Lambda) with strict bundle budgets.</li><li>Performance-sensitive services where engineers want full control over joins, CTEs, partial indexes, and generated SQL.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Polyglot organizations sharing database access across Go, Python, and Java where SQL-first codegen like sqlc or OpenAPI services fit better.</li><li>Teams preferring opinionated Active-Record lifecycle hooks or visual admin studios out of the box without writing SQL concepts.</li><li>Dynamic user-defined ad-hoc reporting builders where raw parameterized AST/SQL compilers are clearer than typed ORM schemas.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Commit drizzle-kit generated SQL migrations to version control and inspect lock impact before production rollout.</li><li>Pair underlying database drivers with connection pooling, statement_timeout, and query-duration OpenTelemetry hooks.</li><li>Derive runtime API schemas (drizzle-zod) directly from table definitions so validation and DB constraints never drift.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>TypeScript PostgreSQL schema with composite index and inferred types</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-drizzle-orm-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-drizzle-orm-0">import { pgTable, uuid, text, integer, timestamp, index } from &#39;drizzle-orm/pg-core&#39;;
+
+export const invoices = pgTable(&#39;invoices&#39;, {
+  id: uuid(&#39;id&#39;).defaultRandom().primaryKey(),
+  orgId: uuid(&#39;org_id&#39;).notNull(),
+  status: text(&#39;status&#39;, { enum: [&#39;draft&#39;, &#39;paid&#39;, &#39;void&#39;] }).notNull(),
+  totalCents: integer(&#39;total_cents&#39;).notNull(),
+  createdAt: timestamp(&#39;created_at&#39;, { withTimezone: true }).defaultNow().notNull(),
+}, (t) =&gt; [index(&#39;invoices_org_status_idx&#39;).on(t.orgId, t.status)]);
+
+export type Invoice = typeof invoices.$inferSelect;</code></pre>
+      <p>Keeps column types, composite indexes, and TypeScript domain types in a single source of truth.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Transactional upsert with RETURNING and parameterized conflict handling</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-drizzle-orm-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-drizzle-orm-1">import { eq, sql } from &#39;drizzle-orm&#39;;
+
+const [updated] = await db
+  .insert(quotas)
+  .values({ orgId, usedTokens: delta })
+  .onConflictDoUpdate({
+    target: quotas.orgId,
+    set: { usedTokens: sql`${quotas.usedTokens} + ${delta}` },
+  })
+  .returning();</code></pre>
+      <p>Compiles to a single atomic INSERT ... ON CONFLICT DO UPDATE ... RETURNING statement.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Running drizzle-kit push directly against production databases</summary><p>Schema push bypasses reviewed SQL migration history and can drop or recreate columns destructively; always run drizzle-kit generate, review the SQL diff, and apply versioned migrations.</p></details><details><summary>Omitting .where() on update() or delete() builders</summary><p>Like raw SQL, db.update(users).set(...) without a .where(...) mutates every row in the table; wrap mutations in repository helpers or lint rules requiring predicates.</p></details><details><summary>Opening unpooled TCP connections per request in serverless functions</summary><p>Drizzle is a thin wrapper over your driver (pg / postgres.js); pair serverless deployments with PgBouncer, RDS Proxy, or HTTP/WebSocket poolers.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A developer runs <code>drizzle-kit push</code> in a deployment script after renaming a column, wiping 2 million customer records in that column. What workflow prevents this?</summary><p><code>drizzle-kit push</code> prototypes schema state directly and may resolve a rename as <code>DROP COLUMN</code> + <code>ADD COLUMN</code>. Ban <code>push</code> outside local dev; use <code>drizzle-kit generate</code> to emit explicit versioned <code>.sql</code> migrations, enforce CI + human PR review on destructive DDL (<code>DROP</code>, locking <code>ALTER</code>), and follow expand-backfill-contract phases. Follow-up: how does Drizzle execute nested relational queries without N+1 round-trips?</p></details><details><summary>How does Drizzle’s relational query API avoid the N+1 query problem compared to naive ORM lazy loading?</summary><p>db.query.posts.findMany({ with: { comments: true } }) compiles nested relations into a single SQL query using LATERAL joins and JSON array aggregation, guaranteeing exactly one database round-trip.</p></details><details><summary>Compare Prisma and Drizzle ORM across cold-start latency, SQL transparency, and schema workflow.</summary><p>Drizzle uses pure TypeScript schemas with zero codegen and ~7 KB footprint ideal for serverless/edge and explicit SQL control; Prisma offers a dedicated .prisma DSL and polished ergonomics.</p></details><details><summary>Where have you used Drizzle ORM, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Drizzle ORM fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Reviewed SQL migrations over push”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>pgTable / sqliteTable</dt><dd>TypeScript-native table declarations inferring $inferSelect and $inferInsert types automatically.</dd></div><div class="cheat-item"><dt>db.query.* (RQB)</dt><dd>Relational Query Builder compiling nested relations into a single SQL round-trip.</dd></div><div class="cheat-item"><dt>sql<code>...</code> tag</dt><dd>Parameterized SQL escape hatch composing safely inside select, where, and CTE clauses.</dd></div><div class="cheat-item"><dt>drizzle-kit generate</dt><dd>Diffs TypeScript schema snapshots into auditable, version-controlled SQL migration files.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="prisma.html">Prisma</a> <span class="muted">related</span></li><li><a href="typescript.html">TypeScript</a> <span class="muted">related</span></li><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">related</span></li><li><a href="sqlite.html">SQLite</a> <span class="muted">related</span></li><li><a href="zod.html">Zod</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://orm.drizzle.team/docs/overview">Official documentation for Drizzle ORM ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="nats.html">NATS &amp; JetStream</a></span>
+        <span><a data-next-entry href="pydantic.html">Pydantic</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

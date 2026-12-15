@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Jest · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Jest</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#C21325"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M5.5 17.5 4.2 8l4.8 3.8L12 5l3 6.8L19.8 8l-1.3 9.5z"/><circle cx="4.2" cy="6.5" r="1.4"/><circle cx="12" cy="3.8" r="1.4"/><circle cx="19.8" cy="6.5" r="1.4"/></svg><h1>Jest</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">jestjs</span><span class="pill">ts-jest</span><span class="pill">jest-mock</span></div>
+    
+    <div class="categories"><span>Testing &amp; QA</span></div>
+    <p class="lead">JavaScript and TypeScript testing framework with built-in assertions, mocking, snapshots, and parallel workers.</p>
+    <p class="description">Jest provides an all-in-one test runner, expect() assertion library, module/timer mocking, and code coverage reporting widely used across React, Node.js, and TypeScript codebases.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Unit and component testing in JavaScript/TypeScript repositories using Jest or React Testing Library</li><li>Testing asynchronous code with built-in fake timers and async matchers.</li><li>Testing existing Node/TypeScript or React Native workspaces already invested in Jest transform pipelines and custom reporters.</li><li>Running unit tests with fake timers, deterministic module spies, and isolated JSDOM environments.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Real browser cross-engine E2E flows (use Playwright) or Vite-native repos where Vitest is faster</li><li>Greenfield Vite or native ESM codebases where Vitest avoids Babel/CJS transform friction and starts faster.</li><li>Verifying real browser CSS layout, WebSockets, or cross-tab auth flows (use Playwright instead of JSDOM).</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Enable <code>clearMocks: true</code> and <code>restoreMocks: true</code> in <code>jest.config</code> to stop cross-test state pollution.</li><li>Fail CI if tests emit unhandled promise rejections or open handles (<code>--detectOpenHandles</code> in nightly/CI smoke).</li><li>Keep JSDOM suites fast by limiting heavy DOM mounts to behavior-critical tests and mocking network boundaries via MSW.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Basic Jest Test</strong>
+        <div><span class="pill">javascript</span> <button type="button" class="copy-btn" data-copy-target="ex-jest-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-jest-0">test(&#39;adds 1 + 2 to equal 3&#39;, () =&gt; { expect(1 + 2).toBe(3); });</code></pre>
+      <p>This example demonstrates a simple unit test using Jest&#39;s expect() assertion.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Testing debounced retry logic with async fake timers</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-jest-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-jest-1">describe(&#39;retryAfterDelay&#39;, () =&gt; {
+  afterEach(() =&gt; jest.useRealTimers());
+
+  it(&#39;invokes callback once after backoff window&#39;, async () =&gt; {
+    jest.useFakeTimers();
+    const onRun = jest.fn().mockResolvedValue(&#39;ok&#39;);
+
+    const promise = retryAfterDelay(onRun, 500);
+    await jest.advanceTimersByTimeAsync(499);
+    expect(onRun).not.toHaveBeenCalled();
+
+    await jest.advanceTimersByTimeAsync(1);
+    await expect(promise).resolves.toBe(&#39;ok&#39;);
+  });
+});</code></pre>
+      <p>Always restore real timers in <code>afterEach</code> and use <code>advanceTimersByTimeAsync</code> when promises resolve inside timer callbacks.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Injecting explicit clocks instead of patching globals</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-jest-2">Copy</button></div>
+      </div>
+      <pre><code id="ex-jest-2">export function isExpired(expiresAtMs: number, now: () =&gt; number = Date.now): boolean {
+  return now() &gt;= expiresAtMs;
+}
+
+test(&#39;treats boundary timestamp as expired&#39;, () =&gt; {
+  expect(isExpired(1_000, () =&gt; 1_000)).toBe(true);
+  expect(isExpired(1_000, () =&gt; 999)).toBe(false);
+});</code></pre>
+      <p>Injecting dependencies beats heavyweight module mocks in speed, clarity, and refactor safety.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Over-mocking implementation details and brittle large snapshots</summary><p>Assert user-visible behavior and public contracts rather than internal private method calls.</p></details><details><summary>Ignoring test isolation</summary><p>Ensure each test runs independently by resetting state and mocks to avoid cross-test interference.</p></details><details><summary>Mocking modules globally without resetting implementations</summary><p><code>jest.spyOn</code> or <code>mockReturnValue</code> leaks state into sibling tests when <code>restoreMocks</code> is false. Fix: Enable <code>restoreMocks: true</code> and <code>clearMocks: true</code> in <code>jest.config</code> and prefer explicit dependency injection where possible.</p></details><details><summary>Giant inline snapshots turning into rubber-stamped diffs</summary><p>Huge JSON/HTML snapshots pass code review automatically via <code>-u</code>, hiding unintended regressions. Fix: Assert explicit semantic invariants (<code>toEqual</code>, accessible roles via Testing Library) and keep snapshots tiny.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A test passes alone but fails when run with the suite. What shared state would you inspect?</summary><p>Look for mocks, timers, modules, globals, storage, or external fixtures that are not reset between tests. Await asynchronous work and isolate ownership rather than adding delays. Fake timers require deliberate advancement and cleanup. Follow-up: how would you verify an error path without mocking away the behavior being tested?</p></details><details><summary>How do module mocks, fake timers, and jsdom differ from running tests in a real browser?</summary><p>jsdom simulates DOM APIs in Node but lacks real layout, painting, and navigation behavior.</p></details><details><summary>What are the benefits of using Jest&#39;s snapshot testing?</summary><p>Snapshot testing captures the rendered output of components, allowing for easy regression testing by comparing against stored snapshots.</p></details><details><summary>Where have you used Jest, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Jest fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand Jest&#39;s mocking capabilities”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>jest.spyOn</dt><dd>Tracks calls to an object method while optionally preserving its real implementation</dd></div><div class="cheat-item"><dt>jest.useFakeTimers()</dt><dd>Replaces setTimeout/Date with deterministic controllable virtual clocks</dd></div><div class="cheat-item"><dt>Async Rejects</dt><dd><code>await expect(fn()).rejects.toThrow(/pattern/)</code></dd></div><div class="cheat-item"><dt>Fake Timers</dt><dd><code>jest.useFakeTimers()</code> + <code>await jest.advanceTimersByTimeAsync(ms)</code></dd></div><div class="cheat-item"><dt>Mock Hygiene</dt><dd>Set <code>restoreMocks: true</code> &amp; <code>clearMocks: true</code> globally</dd></div><div class="cheat-item"><dt>Leak Debug</dt><dd><code>npx jest --runInBand --detectOpenHandles</code></dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="vitest.html">Vitest</a> <span class="muted">related</span></li><li><a href="typescript.html">TypeScript</a> <span class="muted">related</span></li><li><a href="react.html">React</a> <span class="muted">related</span></li><li><a href="playwright.html">Playwright</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://jestjs.io/docs/getting-started">Official documentation for Jest ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="huggingface.html">Hugging Face</a></span>
+        <span><a data-next-entry href="vitest.html">Vitest</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

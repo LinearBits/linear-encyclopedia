@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pandas · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Pandas","termCode":"pandas","description":"Python’s foundational tabular data manipulation library built around indexed DataFrames and Series.","alternateName":["dataframe","pandas dataframe"],"url":"https://linearbits.com/learn/tech/pandas","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/data.html">Data &amp; Streaming</a> <span aria-hidden="true">/</span> <span>Pandas</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#150458"><path d="M5.5 4.2h2.4v15.6H5.5zm4.1-1.2H12v5.8H9.6zm0 7.7H12v2.6H9.6zm0 4.4H12v5.9H9.6zm4.1-10.9h2.4v15.6h-2.4zm4.1 6.3h2.4v4.8h-2.4z"/></svg><h1>Pandas</h1></div>
+    <div class="meta-row"><span class="pill">library</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">dataframe</span><span class="pill">pandas dataframe</span></div>
+    <div class="entry-toolbar" data-entry-actions="pandas">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#pandas">Compare ⇄</a>
+        <a href="../graph.html#pandas">Ecosystem Graph</a>
+        <a href="../adr.html#pandas">Draft ADR</a>
+        <a href="../audit.html#pandas">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/data.html">Data &amp; Streaming</a> <a href="../categories/ai-ml.html">AI &amp; ML</a></div>
+    <p class="lead">Python’s foundational tabular data manipulation library built around indexed DataFrames and Series.</p>
+    <p class="description">Pandas provides expressive in-memory relational operations—group-by aggregations, time-series resampling, joins, pivoting, and missing-data imputation—backed by NumPy and Apache Arrow.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>tens-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Exploratory data analysis, feature engineering, and cleaning structured datasets that fit in RAM</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Exploratory data analysis, feature engineering, and cleaning structured datasets that fit in RAM</li><li>Performing data wrangling and transformation tasks in data science projects.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Iterating row-by-row with .iterrows() or processing multi-hundred-GB datasets (use DuckDB, Polars, or Spark)</li><li>Distributed multi-TB ETL pipelines or low-memory microservices where DuckDB, Polars, or Spark avoid OOM.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Specify <code>validate=</code> on every <code>pd.merge()</code> call and assert expected row counts after joins.</li><li>Replace <code>.iterrows()</code> / row <code>.apply()</code> loops with vectorized column expressions or DuckDB SQL.</li><li>Prefer Parquet/Arrow storage over CSV to preserve dtypes and shrink memory by 3–10x.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Python-level row loops (.iterrows / .apply) instead of vectorized operations.</strong><p><strong>Root cause:</strong> Row iteration drops into slow Python loops; always use vectorized column expressions or Arrow backends.</p><p><strong>Immediate mitigation:</strong> Specify <code>validate=</code> on every <code>pd.merge()</code> call and assert expected row counts after joins.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Memory inefficiency with large datasets.</strong><p><strong>Root cause:</strong> Pandas can consume a lot of memory when handling large datasets; consider using chunking or alternative libraries.</p><p><strong>Immediate mitigation:</strong> Replace <code>.iterrows()</code> / row <code>.apply()</code> loops with vectorized column expressions or DuckDB SQL.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Basic DataFrame manipulation</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-pandas-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-pandas-0">import pandas as pd
+data = {&#39;A&#39;: [1, 2, 3], &#39;B&#39;: [4, 5, 6]}
+df = pd.DataFrame(data)
+df[&#39;C&#39;] = df[&#39;A&#39;] + df[&#39;B&#39;]</code></pre>
+      <p>This example demonstrates creating a DataFrame and performing a simple column-wise operation.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Validated merge + vectorized aggregation with PyArrow backend</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-pandas-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-pandas-1">orders = pd.read_parquet(&quot;orders.parquet&quot;, dtype_backend=&quot;pyarrow&quot;)
+users = pd.read_parquet(&quot;users.parquet&quot;, dtype_backend=&quot;pyarrow&quot;)
+joined = orders.merge(users[[&quot;id&quot;, &quot;country&quot;]], left_on=&quot;user_id&quot;, right_on=&quot;id&quot;, how=&quot;left&quot;, validate=&quot;many_to_one&quot;)
+summary = joined.groupby(&quot;country&quot;, as_index=False)[&quot;amount&quot;].sum()</code></pre>
+      <p>Enforces join cardinality (<code>many_to_one</code>) and avoids slow boxed Python string columns.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Python-level row loops (.iterrows / .apply) instead of vectorized operations</summary><p>Row iteration drops into slow Python loops; always use vectorized column expressions or Arrow backends.</p></details><details><summary>Memory inefficiency with large datasets</summary><p>Pandas can consume a lot of memory when handling large datasets; consider using chunking or alternative libraries.</p></details><details><summary>Silent many-to-many row multiplication in <code>pd.merge()</code></summary><p>Pass <code>validate=&quot;one_to_one&quot;</code> or <code>&quot;many_to_one&quot;</code> to <code>pd.merge()</code> so duplicate join keys fail loudly instead of inflating metrics.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Understand DataFrame operations</summary><p>Master operations like filtering, grouping, and merging to manipulate data efficiently in Pandas.</p></details><details><summary>Optimize performance with vectorization</summary><p>Use vectorized operations instead of loops to leverage Pandas&#39; performance benefits and reduce execution time.</p></details><details><summary>Handle time-series data effectively</summary><p>Utilize Pandas&#39; time-series capabilities for resampling, rolling windows, and time zone conversions.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A merge unexpectedly multiplies the number of rows. What happened?</summary><p>Duplicate join keys on both sides create a many-to-many expansion. Check key uniqueness and null behavior, validate the expected relationship, and reconcile row counts and aggregates. Vectorization does not fix an incorrect join. Follow-up: when should you aggregate before merging, and when would that discard meaningful data?</p></details><details><summary>Why is vectorized Pandas/NumPy code 50–100x faster than df.iterrows(), and how do you avoid SettingWithCopyWarning?</summary><p>Explain contiguous C/SIMD array operations vs boxed Python objects, and explicit .loc[] indexing.</p></details><details><summary>How do you handle missing data in Pandas, and what are the trade-offs of different methods?</summary><p>Discuss methods like fillna(), dropna(), and interpolation, and their impact on data analysis.</p></details><details><summary>Where have you used Pandas, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Pandas fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand DataFrame operations”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>df.loc[row, col]</dt><dd>Label-based indexing that avoids chained-indexing copy ambiguities</dd></div><div class="cheat-item"><dt>dtype_backend=&quot;pyarrow&quot;</dt><dd>Uses Apache Arrow memory layout for faster strings and nullable types</dd></div><div class="cheat-item"><dt>merge(..., validate=)</dt><dd>Asserts key uniqueness assumptions during joins to catch fan-out bugs.</dd></div><div class="cheat-item"><dt>method chaining (.assign)</dt><dd>Builds readable immutable transformation pipelines without copy warnings.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="python.html">Python</a> <span class="muted">depends on</span></li><li><a href="numpy.html">NumPy</a> <span class="muted">depends on</span></li><li><a href="duckdb.html">DuckDB</a> <span class="muted">pairs with</span></li><li><a href="machine-learning.html">Machine Learning</a> <span class="muted">pairs with</span></li><li><a href="scikit-learn.html">scikit-learn</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="python.html">Python</a> <span class="muted">(pairs with → Pandas)</span></li><li><a href="machine-learning.html">Machine Learning</a> <span class="muted">(pairs with → Pandas)</span></li><li><a href="duckdb.html">DuckDB</a> <span class="muted">(pairs with → Pandas)</span></li><li><a href="numpy.html">NumPy</a> <span class="muted">(pairs with → Pandas)</span></li><li><a href="scikit-learn.html">scikit-learn</a> <span class="muted">(pairs with → Pandas)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        
+        <a class="pill" href="../roadmaps.html#applied-ai-ml-systems">Roadmap: Applied AI &amp; ML Systems Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="pandas" placeholder="Record architecture notes, production gotchas, or links for Pandas (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://pandas.pydata.org/docs/">Official documentation for Pandas ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="bash.html">Bash &amp; Shell Scripting</a></span>
+        <span><a data-next-entry href="numpy.html">NumPy</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/pandas">Open Pandas in Learn</a></p></main>
+</body>
+</html>

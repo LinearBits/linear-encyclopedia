@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Django · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Django","termCode":"django","description":"Python's batteries-included web framework with ORM and admin out of the box.","alternateName":["drf","django rest framework"],"url":"https://linearbits.com/learn/tech/django","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/backend.html">Backend</a> <span aria-hidden="true">/</span> <span>Django</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#092E20"><path d="M8.2 2.5h2.6v13.2c0 3.3-1.5 4.5-4.1 4.5-.9 0-1.9-.2-2.6-.5l.4-2.1c.4.2 1 .3 1.5.3 1.2 0 1.8-.5 1.8-2.2V2.5h.4zm5.5 4.2c.8-.3 1.8-.5 2.9-.5 2.9 0 4.8 1.5 4.8 4.7v8.4h-2.6v-8.1c0-1.8-.8-2.7-2.4-2.7-.8 0-1.5.2-2 .5v10.3h-2.6V6.7h1.9z"/></svg><h1>Django</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">drf</span><span class="pill">django rest framework</span></div>
+    <div class="entry-toolbar" data-entry-actions="django">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#django">Compare ⇄</a>
+        <a href="../graph.html#django">Ecosystem Graph</a>
+        <a href="../adr.html#django">Draft ADR</a>
+        <a href="../audit.html#django">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/backend.html">Backend</a></div>
+    <p class="lead">Python&#39;s batteries-included web framework with ORM and admin out of the box.</p>
+    <p class="description">Django follows MTV (model–template–view) with an ORM, migrations, auth, admin, and a strong security defaults story. It excels at content-heavy and CRUD apps that want structure. Django REST Framework is the common API layer on top.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Full-featured Python web apps that benefit from ORM, admin, and batteries-included auth.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Full-featured Python web apps that benefit from ORM, admin, and batteries-included auth.</li><li>Content platforms and internal tools where productivity beats micro-framework minimalism.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Tiny JSON microservices where FastAPI/Flask and a thinner stack are clearer.</li><li>High-concurrency WebSocket/streaming services where async-native Go or FastAPI scales with smaller footprint.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Audit hot endpoints with <code>assertNumQueries</code> in tests to catch N+1 regressions early.</li><li>Keep <code>DEBUG = False</code>, <code>ALLOWED_HOSTS</code>, and secure cookie flags configured from environment config.</li><li>Separate heavy background work into Celery/RQ tasks triggered via <code>transaction.on_commit()</code>.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: N+1 ORM queries.</strong><p><strong>Root cause:</strong> Use <code>select_related</code> / <code>prefetch_related</code> — the ORM makes chatty SQL easy.</p><p><strong>Immediate mitigation:</strong> Audit hot endpoints with <code>assertNumQueries</code> in tests to catch N+1 regressions early.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Fat models/views.</strong><p><strong>Root cause:</strong> Keep domain logic organized; god models become untestable.</p><p><strong>Immediate mitigation:</strong> Keep <code>DEBUG = False</code>, <code>ALLOWED_HOSTS</code>, and secure cookie flags configured from environment config.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Simple view</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-django-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-django-0">from django.http import JsonResponse
+
+def health(_request):
+    return JsonResponse({&quot;ok&quot;: True})</code></pre>
+      <p>Pair lightweight health endpoints cleanly with DB/cache deep checks separated onto internal-only readiness probes.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Eliminate N+1 queries and lock rows safely</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-django-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-django-1">from django.db import transaction
+
+def recent_orders(org_id: int):
+    return (
+        Order.objects.filter(org_id=org_id)
+        .select_related(&quot;customer&quot;)
+        .prefetch_related(&quot;items&quot;)
+        .only(&quot;id&quot;, &quot;total_cents&quot;, &quot;customer__email&quot;)[:50]
+    )</code></pre>
+      <p>Combines JOINs, batched prefetch, and column projection into 2 predictable SQL queries.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>N+1 ORM queries</summary><p>Use <code>select_related</code> / <code>prefetch_related</code> — the ORM makes chatty SQL easy.</p></details><details><summary>Fat models/views</summary><p>Keep domain logic organized; god models become untestable.</p></details><details><summary>Destructive migrations locking busy tables in production</summary><p>Adding NOT NULL columns with volatile defaults or dropping columns while old replicas still read them causes 500s; use expand-and-contract.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Batteries included</summary><p>Admin, auth, sessions, and forms ship with the framework.</p></details><details><summary>ORM &amp; migrations</summary><p>QuerySets + migration files are the default persistence workflow.</p></details><details><summary>Security defaults</summary><p>CSRF, XSS escaping, and clickjacking protections are on by default.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A list page becomes slower in direct proportion to its row count. What ORM behavior do you suspect?</summary><p>Inspect SQL counts for N+1 related-object access. Use select_related for suitable single-valued joins and prefetch_related for suitable collections, then verify queries and memory on realistic data. Paginate and select only needed fields. Follow-up: how do transaction boundaries and lazy query evaluation affect the result?</p></details><details><summary>Explain Django’s request/response cycle and middleware.</summary><p>Middleware wraps requests; URLConf routes to views; ORM talks to the DB.</p></details><details><summary>How do migrations work and what can go wrong in production?</summary><p>Expand/contract patterns; locking; data migrations vs schema migrations.</p></details><details><summary>Where have you used Django, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Django fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Batteries included”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>ORM</dt><dd>Object layer over SQL tables with QuerySets.</dd></div><div class="cheat-item"><dt>migration</dt><dd>Versioned schema change applied by Django.</dd></div><div class="cheat-item"><dt>MTV</dt><dd>Model–Template–View structure (Django’s MVC variant).</dd></div><div class="cheat-item"><dt>select_related</dt><dd>SQL JOIN for single-valued ForeignKey/OneToOne relations.</dd></div><div class="cheat-item"><dt>prefetch_related</dt><dd>Separate batched IN query for ManyToMany and reverse ForeignKey relations.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="python.html">Python</a> <span class="muted">depends on</span></li><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">pairs with</span></li><li><a href="fastapi.html">FastAPI</a> <span class="muted">alternative</span></li><li><a href="flask.html">Flask</a> <span class="muted">alternative</span></li><li><a href="pytest.html">Pytest</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="python.html">Python</a> <span class="muted">(pairs with → Django)</span></li><li><a href="rails.html">Rails</a> <span class="muted">(alternative → Django)</span></li><li><a href="fastapi.html">FastAPI</a> <span class="muted">(alternative → Django)</span></li><li><a href="flask.html">Flask</a> <span class="muted">(alternative → Django)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="django" placeholder="Record architecture notes, production gotchas, or links for Django (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://docs.djangoproject.com/">Official documentation for Django ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="nodejs.html">Node.js</a></span>
+        <span><a data-next-entry href="rails.html">Rails</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/django">Open Django in Learn</a></p></main>
+</body>
+</html>

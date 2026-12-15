@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Temporal &amp; Durable Execution · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Temporal &amp; Durable Execution</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#6D28D9"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 7.2v5l3.5 2"/></svg><h1>Temporal &amp; Durable Execution</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">Lexicon: Temporal</span><span class="pill">temporal.io</span><span class="pill">durable execution</span><span class="pill">workflow engine</span></div>
+    
+    <div class="categories"><span>Backend &amp; APIs</span></div>
+    <p class="lead">Durable execution platform turning long-running multi-step workflows, retries, timers, and sagas into fault-tolerant deterministic code.</p>
+    <p class="description">Temporal records every workflow step (timers, activity completions, signals) in an append-only event history. If a worker crashes mid-execution—minutes or months into a workflow—another worker replays the deterministic workflow function from history to recover exact local variables and continue seamlessly.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Multi-service billing, onboarding, provisioning, and saga compensations requiring days-long waits and exact retry state.</li><li>Replacing fragile cron + database state-machine polling loops with inspectable durable workflows.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Sub-10ms synchronous user-facing CRUD reads or bulk streaming ETL pipelines.</li><li>Performing non-deterministic calls (Date.now(), Math.random(), direct HTTP) inside workflow code instead of Activities.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Ensure every Activity performing external mutations uses an idempotency key derived from WorkflowID + ActivityID.</li><li>Gate workflow logic changes with Temporal Patching / Worker Versioning when old executions are still in flight.</li><li>Set explicit StartToCloseTimeout, ScheduleToCloseTimeout, and retry policies (non-retryable error types) on every activity.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Order saga with compensation in Go</strong>
+        <div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-temporal-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-temporal-0">func OrderWorkflow(ctx workflow.Context, order OrderInput) error {
+  ao := workflow.ActivityOptions{StartToCloseTimeout: 30 * time.Second}
+  ctx = workflow.WithActivityOptions(ctx, ao)
+  if err := workflow.ExecuteActivity(ctx, ReserveInventory, order).Get(ctx, nil); err != nil {
+    return err
+  }
+  if err := workflow.ExecuteActivity(ctx, ChargeCard, order).Get(ctx, nil); err != nil {
+    _ = workflow.ExecuteActivity(ctx, ReleaseInventory, order).Get(ctx, nil)
+    return err
+  }
+  return nil
+}</code></pre>
+      <p>If the worker crashes between ReserveInventory and ChargeCard, replay resumes directly at ChargeCard.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Idempotent Activity with StartToClose + Heartbeat</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-temporal-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-temporal-1">export async function transcodeVideo(jobId: string): Promise&lt;void&gt; {
+  for (let pct = 0; pct &lt;= 100; pct += 20) {
+    await processChunk(jobId, pct);
+    Context.current().heartbeat(pct); // detects stalled worker quickly
+  }
+}</code></pre>
+      <p>Heartbeats let Temporal detect hung long-running activities in seconds rather than waiting for full timeout.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Non-deterministic edits breaking active workflow history replay</summary><p>Changing control flow for already-running workflows causes Nondeterminism errors unless gated with workflow.Patched / versioning.</p></details><details><summary>Direct I/O inside workflow functions instead of Activities</summary><p>During replay after crash, workflow functions re-execute; all network/DB side effects must live inside Activities.</p></details><details><summary>Unbounded event history growth on infinite loops</summary><p>Long-running actor loops must periodically call ContinueAsNew to truncate history size.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>You ship a bugfix to a Temporal workflow while thousands of 30-day onboarding executions are still sleeping in production. What breaks if you just overwrite the function?</summary><p>Temporal replays recorded Event History through the updated code; altering branching/activity order breaks determinism and stalls open workflows with Nondeterminism errors. Use workflow versioning (Patched / Worker Build IDs) so historical runs follow the original branch while new runs use the updated code. Follow-up: why must network and DB calls run in Activities instead of directly in workflow functions?</p></details><details><summary>How does Temporal replay recover in-flight local code state after a worker process crashes?</summary><p>The server stores an ordered Event History of activity results and timers; a new worker re-executes the deterministic workflow code, feeding recorded results from history without re-running completed activities.</p></details><details><summary>When would you choose Temporal over Kafka + database state machines for a Saga?</summary><p>Temporal provides built-in durable timers, retries, heartbeats, cancellation/compensation stacks, and visual execution traces without hand-building outboxes and cron sweepers.</p></details><details><summary>Where have you used Temporal &amp; Durable Execution, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Temporal &amp; Durable Execution fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Determinism invariant”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Workflow</dt><dd>Deterministic orchestration code whose state survives crashes via event replay.</dd></div><div class="cheat-item"><dt>Activity</dt><dd>Side-effecting I/O step (API/DB call) with automatic retries and timeouts.</dd></div><div class="cheat-item"><dt>Signal / Query</dt><dd>Send external state updates into or read state out of a running workflow.</dd></div><div class="cheat-item"><dt>ContinueAsNew</dt><dd>Atomically resets event history for perpetual/cyclic workflows.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="microservices.html">Microservices</a> <span class="muted">related</span></li><li><a href="event-driven.html">Event-Driven Architecture</a> <span class="muted">related</span></li><li><a href="go.html">Go</a> <span class="muted">related</span></li><li><a href="typescript.html">TypeScript</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://docs.temporal.io/">Official documentation for Temporal &amp; Durable Execution ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="cdc.html">Change Data Capture (CDC)</a></span>
+        <span><a data-next-entry href="iceberg.html">Apache Iceberg</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cypress · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Cypress","termCode":"cypress","description":"Browser-based E2E and component testing runner with interactive time-travel DOM snapshots and network stubbing.","alternateName":["cypress.io","cypress e2e","Cypress Component Testing"],"url":"https://linearbits.com/learn/tech/cypress","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/testing.html">Testing &amp; Quality</a> <span aria-hidden="true">/</span> <span>Cypress</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#04C38E"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18.2 7.8A7.6 7.6 0 1018.2 16.2"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m9.5 12.2 2 2.1 4.2-4.6"/></svg><h1>Cypress</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">cypress.io</span><span class="pill">cypress e2e</span><span class="pill">Cypress Component Testing</span></div>
+    <div class="entry-toolbar" data-entry-actions="cypress">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#cypress">Compare ⇄</a>
+        <a href="../graph.html#cypress">Ecosystem Graph</a>
+        <a href="../adr.html#cypress">Draft ADR</a>
+        <a href="../audit.html#cypress">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/testing.html">Testing &amp; Quality</a> <a href="../categories/frontend.html">Frontend</a></div>
+    <p class="lead">Browser-based E2E and component testing runner with interactive time-travel DOM snapshots and network stubbing.</p>
+    <p class="description">Cypress executes tests directly inside the browser run loop alongside the application, providing automatic waiting, cy.intercept() network control, and visual step-by-step DOM inspection.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>compile-time</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Interactive frontend E2E and component tests with rich visual debugging and network fixture stubbing</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Interactive frontend E2E and component tests with rich visual debugging and network fixture stubbing</li><li>Testing single-page applications (SPAs) with complex client-side logic.</li><li>Maintaining existing Cypress frontend E2E suites where interactive time-travel DOM snapshots accelerate local debugging.</li><li>Intercepting browser XHR/Fetch calls cleanly with <code>cy.intercept()</code> in single-origin web applications.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Multi-tab, multi-origin, or WebKit/Safari matrix automation where Playwright is stronger</li><li>Complex multi-tab OAuth redirects, iframes, Safari/WebKit matrix requirements, or parallel worker orchestration (Playwright fits better).</li><li>Pure domain calculation logic that finishes in milliseconds in Vitest or Jest.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Replace all arbitrary <code>cy.wait(ms)</code> sleeps with <code>cy.intercept</code> route aliases or retryable DOM assertions.</li><li>Capture videos only on failure (<code>video: false</code> + screenshots on failure) to keep CI artifacts lean.</li><li>Reuse authenticated sessions via <code>cy.session</code> and seed isolated per-spec test data cleanly.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Using arbitrary cy.wait(5000) instead of aliased route/DOM assertions.</strong><p><strong>Root cause:</strong> Fixed sleeps cause slow, flaky CI runs; await explicit cy.wait(&quot;@apiCall&quot;) aliases.</p><p><strong>Immediate mitigation:</strong> Replace all arbitrary <code>cy.wait(ms)</code> sleeps with <code>cy.intercept</code> route aliases or retryable DOM assertions.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Over-reliance on UI interactions.</strong><p><strong>Root cause:</strong> Avoid excessive UI interactions in tests; instead, use direct API calls or stubs to set up test conditions.</p><p><strong>Immediate mitigation:</strong> Capture videos only on failure (<code>video: false</code> + screenshots on failure) to keep CI artifacts lean.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Deterministic network intercept and assertion retry</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-cypress-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-cypress-0">describe(&#39;Project creation&#39;, () =&gt; {
+  it(&#39;submits form and shows created badge&#39;, () =&gt; {
+    cy.intercept(&#39;POST&#39;, &#39;/api/projects&#39;, { statusCode: 201, body: { id: &#39;p-1&#39;, name: &#39;Atlas&#39; } }).as(&#39;createProject&#39;);
+
+    cy.visit(&#39;/projects/new&#39;);
+    cy.get(&#39;[data-testid=&quot;project-name&quot;]&#39;).type(&#39;Atlas&#39;);
+    cy.contains(&#39;button&#39;, &#39;Create project&#39;).click();
+
+    cy.wait(&#39;@createProject&#39;).its(&#39;request.body.name&#39;).should(&#39;eq&#39;, &#39;Atlas&#39;);
+    cy.get(&#39;[data-testid=&quot;project-badge&quot;]&#39;).should(&#39;contain.text&#39;, &#39;Atlas&#39;);
+  });
+});</code></pre>
+      <p>Inspect <code>@createProject</code> payload and use retryable <code>.should(...)</code> assertions so DOM updates never race.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Fast API authentication inside `cy.session()`</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-cypress-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-cypress-1">Cypress.Commands.add(&#39;loginAs&#39;, (email: string) =&gt; {
+  cy.session(email, () =&gt; {
+    cy.request(&#39;POST&#39;, &#39;/api/test-auth/session&#39;, { email }).then((resp) =&gt; {
+      expect(resp.status).to.eq(204);
+    });
+  });
+});</code></pre>
+      <p>Using <code>cy.session</code> with a test-only API endpoint cuts suite runtime dramatically compared to repeated UI login flows.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Using arbitrary cy.wait(5000) instead of aliased route/DOM assertions</summary><p>Fixed sleeps cause slow, flaky CI runs; await explicit cy.wait(&quot;@apiCall&quot;) aliases.</p></details><details><summary>Over-reliance on UI interactions</summary><p>Avoid excessive UI interactions in tests; instead, use direct API calls or stubs to set up test conditions.</p></details><details><summary>Assigning return values from queued Cypress commands</summary><p><code>const text = cy.get(&quot;.title&quot;).text()</code> fails because Cypress commands enqueue asynchronously onto a command chain. Fix: Chain <code>.then(...)</code> or assert directly with built-in retryable assertions (<code>should(&quot;have.text&quot;, ...)</code>).</p></details><details><summary>Using <code>cy.wait(3000)</code> instead of network alias waits</summary><p>Fixed millisecond sleeps bake flakiness under noisy CI runners and bloat suite duration. Fix: Alias routes (<code>cy.intercept(...).as(&quot;save&quot;)</code>) and <code>cy.wait(&quot;@save&quot;)</code> before asserting DOM completion.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Understand Cypress&#39;s automatic waiting</summary><p>Cypress automatically waits for commands and assertions to pass, reducing the need for explicit waits.</p></details><details><summary>Utilize Cypress&#39;s time-travel debugging</summary><p>Cypress provides a time-travel feature that allows developers to step through each command and inspect the DOM at each step.</p></details><details><summary>Leverage Cypress&#39;s network stubbing</summary><p>Use cy.intercept() to stub network requests, allowing for controlled test environments and faster test execution.</p></details><details><summary>Stable <code>data-testid</code> or accessible selectors over CSS chains</summary><p>Avoid brittle styling selectors like <code>.btn-primary &gt; span:nth-child(2)</code> that break on layout refactors.</p></details><details><summary>Session caching via <code>cy.session()</code></summary><p>Check that specs reuse authenticated browser sessions via <code>cy.session()</code> instead of repeating UI login forms before every test.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A browser test uses fixed sleeps and still flakes. What should it wait for instead?</summary><p>Wait for observable application state or a specific network operation and use stable, user-relevant selectors. Keep test data isolated and understand command queuing and retry behavior. A longer sleep can hide a race without proving readiness. Follow-up: how would you test a failure response deterministically?</p></details><details><summary>How do you eliminate flakiness in browser E2E tests?</summary><p>Use stable data-testid selectors, deterministic network/DB seeding, and auto-retrying assertions.</p></details><details><summary>What strategies can be used to improve the performance of Cypress tests?</summary><p>Optimize test performance by reducing unnecessary page loads, using cy.intercept() for network stubbing, and parallelizing test execution.</p></details><details><summary>Where have you used Cypress, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Cypress fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand Cypress&#39;s automatic waiting”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>cy.intercept()</dt><dd>Spies on or stubs HTTP requests matching a URL/method pattern</dd></div><div class="cheat-item"><dt>Automatic Retry</dt><dd>Re-evaluates DOM queries and assertions until timeout before failing</dd></div><div class="cheat-item"><dt>Alias Intercept</dt><dd><code>cy.intercept(&quot;POST&quot;, &quot;/api/items&quot;).as(&quot;create&quot;); ... cy.wait(&quot;@create&quot;)</code></dd></div><div class="cheat-item"><dt>Session Reuse</dt><dd><code>cy.session(user, () =&gt; apiLogin(user))</code> caches cookies across specs</dd></div><div class="cheat-item"><dt>Auto-Retry Query</dt><dd><code>cy.findByRole(&quot;button&quot;, { name: /save/i }).should(&quot;be.enabled&quot;)</code></dd></div><div class="cheat-item"><dt>No Hard Waits</dt><dd>Never use <code>cy.wait(ms)</code>; await deterministic route aliases or DOM assertions</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="playwright.html">Playwright</a> <span class="muted">alternative</span></li><li><a href="javascript.html">JavaScript</a> <span class="muted">depends on</span></li><li><a href="vitest.html">Vitest</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="playwright.html">Playwright</a> <span class="muted">(alternative → Cypress)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="cypress" placeholder="Record architecture notes, production gotchas, or links for Cypress (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://docs.cypress.io/">Official documentation for Cypress ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="vitest.html">Vitest</a></span>
+        <span><a data-next-entry href="playwright.html">Playwright</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/cypress">Open Cypress in Learn</a></p></main>
+</body>
+</html>

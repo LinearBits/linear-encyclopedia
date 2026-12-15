@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ecosystem Knowledge Graph · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog-data.js" defer></script>
+  <script src="search.js" defer></script>
+  <script src="tools.js" defer></script>
+</head>
+<body data-home="" data-tool-page="graph">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="compare.html">Compare</a><a href="graph.html" aria-current="page">Graph</a><a href="stacks.html">Stacks</a><a href="roadmaps.html">Roadmaps</a><a href="adr.html">ADR</a><a href="audit.html">Audit</a><a href="interview.html">Interview</a><a href="flashcards.html">Flashcards</a><a href="glossary.html">Glossary</a><a href="snippets.html">Snippets</a>
+      <a href="offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Knowledge Graph</span></nav>
+<h1>Interactive Ecosystem &amp; Dependency Graph</h1>
+<p class="lead">Explore how all 160 languages, databases, runtimes, and architectural patterns connect via <code>depends_on</code>, <code>pairs_with</code>, <code>alternative</code>, and <code>prerequisite</code> edges. Drag to pan, scroll to zoom, and click any node to inspect.</p>
+<div class="panel">
+  <div class="form-row">
+    <label class="field-label">Highlight / Filter Node<input type="search" id="graph-search" class="input-field" placeholder="e.g. postgresql, envoy, vllm…"></label>
+    <label class="field-label">Category
+      <select id="graph-cat" class="input-field">
+        <option value="all">All 15 categories</option>
+        <option value="language">Languages</option><option value="frontend">Frontend</option><option value="backend">Backend</option><option value="api">APIs</option><option value="database">Databases</option><option value="data">Data &amp; Streaming</option><option value="cloud">Cloud</option><option value="devops">DevOps &amp; Infra</option><option value="ai-ml">AI &amp; ML</option><option value="mobile">Mobile</option><option value="architecture">Architecture &amp; Systems</option><option value="security">Security &amp; Identity</option><option value="testing">Testing &amp; Quality</option><option value="observability">Observability &amp; SRE</option><option value="concept">Concepts</option>
+      </select>
+    </label>
+    <label class="field-label">Relation Kind
+      <select id="graph-rel" class="input-field">
+        <option value="all">All relation types</option>
+        <option value="depends_on">depends on</option>
+        <option value="pairs_with">pairs with</option>
+        <option value="alternative">alternative</option>
+        <option value="prerequisite">prerequisite</option>
+        <option value="related">related</option>
+      </select>
+    </label>
+    <div style="display:flex;gap:.6rem;align-items:center">
+      <label style="font-size:.86rem"><input type="checkbox" id="graph-ego"> Ego network only</label>
+      <button type="button" id="graph-reset" class="btn">Reset View</button>
+    </div>
+  </div>
+</div>
+<div class="graph-shell">
+  <div class="graph-canvas-box"><canvas id="knowledge-graph-canvas" aria-label="Interactive technology knowledge graph"></canvas></div>
+  <aside class="panel" id="graph-inspector" aria-live="polite"></aside>
+</div></main>
+</body>
+</html>

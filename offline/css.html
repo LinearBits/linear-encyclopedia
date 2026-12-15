@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CSS · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>CSS</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#1572B6"><path fill-rule="evenodd" d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8zm3 4.2.2 2h7.6l-.2 1.8H8.4l.2 1.9h5.8l-.3 2.7-2.1.6-2.1-.6-.1-1.4H7.7l.3 3.2 4 1.1 4-1.1.8-8.2H7z"/></svg><h1>CSS</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill">css3</span><span class="pill">cascading style sheets</span></div>
+    
+    <div class="categories"><span>Frontend &amp; Mobile</span></div>
+    <p class="lead">Stylesheet language governing layout, typography, responsive design, and animations on the web.</p>
+    <p class="description">CSS (Cascading Style Sheets) controls visual layout and presentation across viewports. Modern CSS includes Grid, Flexbox, Custom Properties (variables), Container Queries, :has(), and View Transitions.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Building responsive, fluid layouts with Grid, Flexbox, and Container Queries</li><li>Implementing design tokens with CSS custom properties and hardware-accelerated transitions</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Mutating layout geometries on every animation frame instead of using transform/opacity</li><li>Driving JavaScript DOM animations via <code>top</code>/<code>left</code>/<code>width</code> instead of compositor-friendly <code>transform</code> and <code>opacity</code>.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Verify responsive wrapping at 320px width and 200% zoom without horizontal overflow (<code>min-width: 0</code>).</li><li>Respect <code>prefers-reduced-motion: reduce</code> by disabling non-essential transitions and scroll animations.</li><li>Verify WCAG AA contrast (4.5:1 text, 3:1 UI borders/icons) across both light and dark color schemes.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Responsive Grid Layout</strong>
+        <div><span class="pill">css</span> <button type="button" class="copy-btn" data-copy-target="ex-css-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-css-0">.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+.item {
+  background-color: #f0f0f0;
+  padding: 20px;
+  border-radius: 8px;
+}</code></pre>
+      <p>A responsive grid layout using CSS Grid with auto-fill and minmax for flexible item sizing.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Container query component card with cascade layers</strong>
+        <div><span class="pill">css</span> <button type="button" class="copy-btn" data-copy-target="ex-css-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-css-1">@layer components {
+  .card-wrap { container-type: inline-size; }
+  .card { display: grid; gap: 0.75rem; }
+  @container (min-width: 30rem) {
+    .card { grid-template-columns: 1fr auto; align-items: center; }
+  }
+}</code></pre>
+      <p>Adapts component layout to its container slot width regardless of viewport media queries.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Specificity wars and !important escalation</summary><p>Deeply nested selectors make overrides brittle; use CSS layers (@layer), BEM, or scoped modules.</p></details><details><summary>Overusing Global Styles</summary><p>Avoid applying styles globally without scoping, as it can lead to unexpected overrides and conflicts.</p></details><details><summary>Flexbox children overflowing containers without <code>min-width: 0</code></summary><p>Flex items default to <code>min-width: auto</code>, preventing long code/URL strings from shrinking or truncating cleanly inside narrow columns.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A layout looks correct on desktop but overflows on a narrow screen. How would you debug it?</summary><p>Inspect intrinsic sizes, fixed widths, flex or grid minimums, long content, and overflow constraints. Test real content, text zoom, and keyboard focus rather than hiding overflow blindly. Use responsive layout rules that express the intended constraints. Follow-up: why can min-width: 0 matter for a flex child?</p></details><details><summary>Explain the CSS cascade, specificity, and how Container Queries differ from Media Queries.</summary><p>Cover origin/layer order, (id, class, type) specificity tuples, and component-level sizing.</p></details><details><summary>How do CSS Grid and Flexbox complement each other in responsive design?</summary><p>Discuss use cases for each layout model and how they can be combined for complex layouts.</p></details><details><summary>Where have you used CSS, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why CSS fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Responsive Design”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>@container</dt><dd>Queries a parent container’s dimensions rather than the global viewport</dd></div><div class="cheat-item"><dt>isolation: isolate</dt><dd>Creates a new stacking context without needing z-index positioning</dd></div><div class="cheat-item"><dt>@layer</dt><dd>Explicitly orders cascade specificity between reset, base tokens, and components.</dd></div><div class="cheat-item"><dt>min-width: 0</dt><dd>Allows flex/grid items to shrink below intrinsic content width cleanly.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="html.html">HTML</a> <span class="muted">related</span></li><li><a href="tailwind.html">Tailwind</a> <span class="muted">related</span></li><li><a href="web-performance.html">Web Performance &amp; Core Web Vitals</a> <span class="muted">related</span></li><li><a href="figma.html">Figma</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS">Official documentation for CSS ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="html.html">HTML</a></span>
+        <span><a data-next-entry href="redux.html">Redux</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

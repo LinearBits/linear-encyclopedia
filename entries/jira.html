@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Jira · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Jira","termCode":"jira","description":"Issue tracking and agile project management platform for sprint planning, incident tracking, and delivery workflows.","alternateName":["atlassian jira","jql","Jira REST v3"],"url":"https://linearbits.com/learn/tech/jira","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/concept.html">Concepts</a> <span aria-hidden="true">/</span> <span>Jira</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0052CC"><path d="M20.2 4.2H11.5a4 4 0 004 4h1.6v1.6a4 4 0 004 4V4.9a.7.7 0 00-.9-.7zM16 8.4H7.3a4 4 0 004 4h1.6V14a4 4 0 004 4V9.1a.7.7 0 00-.9-.7zM11.8 12.6H3.8a4 4 0 004 4h1.5v1.5a4 4 0 004 4v-8.8a.7.7 0 00-1.5-.7z"/></svg><h1>Jira</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">atlassian jira</span><span class="pill">jql</span><span class="pill">Jira REST v3</span></div>
+    <div class="entry-toolbar" data-entry-actions="jira">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#jira">Compare ⇄</a>
+        <a href="../graph.html#jira">Ecosystem Graph</a>
+        <a href="../adr.html#jira">Draft ADR</a>
+        <a href="../audit.html#jira">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/concept.html">Concepts</a> <a href="../categories/devops.html">DevOps &amp; Infra</a></div>
+    <p class="lead">Issue tracking and agile project management platform for sprint planning, incident tracking, and delivery workflows.</p>
+    <p class="description">Jira structures engineering backlogs, epics, sprint boards, and release workflows, integrating with Git branches, PR webhooks, and JQL (Jira Query Language) reporting.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Coordinating multi-team engineering roadmaps, sprint backlogs, bug triage, and audit-compliant release tracking</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Coordinating multi-team engineering roadmaps, sprint backlogs, bug triage, and audit-compliant release tracking</li><li>Managing large-scale software development projects that require detailed tracking of dependencies, milestones, and resource allocation across multiple teams.</li><li>Coordinating engineering sprints, audit-tracked incident postmortems, and cross-team release dependencies tied to PRs and CI commits.</li><li>Automating issue transitions, release notes, and SLA breach alerts cleanly via Jira REST v3 + webhooks.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Using ticket velocity points as an individual developer performance metric (Goodhart’s Law)</li><li>Replacing technical architecture specs or ADRs—link short design docs rather than burying architectural decisions inside ticket comments.</li><li>Synchronously blocking CI deploys or app user requests on Atlassian Cloud API latency.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Store Jira API tokens / OAuth secrets in a secret manager with least-privilege project scopes.</li><li>Project only required <code>fields=</code> in JQL requests and respect <code>Retry-After</code> headers on <code>429</code> responses.</li><li>Verify webhook authenticity and make ticket automation idempotent via external alert keys.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Over-engineered 15-state workflows that block developer flow.</strong><p><strong>Root cause:</strong> Keep board states minimal (To Do, In Progress, In Review, Done) and automate transitions from PR events.</p><p><strong>Immediate mitigation:</strong> Store Jira API tokens / OAuth secrets in a secret manager with least-privilege project scopes.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Ignoring JQL for advanced issue filtering.</strong><p><strong>Root cause:</strong> Utilize JQL to create complex queries for filtering and reporting on issues, enhancing project management efficiency.</p><p><strong>Immediate mitigation:</strong> Project only required <code>fields=</code> in JQL requests and respect <code>Retry-After</code> headers on <code>429</code> responses.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Scoped incremental JQL query over Jira REST v3</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-jira-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-jira-0">curl -sS -u &quot;$JIRA_EMAIL:$JIRA_API_TOKEN&quot; \
+  -G &quot;https://acme.atlassian.net/rest/api/3/search/jql&quot; \
+  --data-urlencode &#39;jql=project = ENG AND statusCategory != Done AND updated &gt;= -24h&#39; \
+  --data-urlencode &#39;fields=summary,status,assignee,priority&#39; \
+  --data-urlencode &#39;maxResults=50&#39;</code></pre>
+      <p>Passing explicit <code>fields=</code> shrinks payload size dramatically by omitting full ADF histories and comments.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Idempotent ticket creation from an alerting pipeline (ADF body)</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-jira-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-jira-1">export async function createIncidentTicket(summary: string, runbookUrl: string) {
+  const res = await fetch(`${process.env.JIRA_BASE_URL}/rest/api/3/issue`, {
+    method: &#39;POST&#39;,
+    headers: {
+      Authorization: `Basic ${Buffer.from(`${process.env.JIRA_EMAIL}:${process.env.JIRA_TOKEN}`).toString(&#39;base64&#39;)}`,
+      &#39;Content-Type&#39;: &#39;application/json&#39;,
+    },
+    body: JSON.stringify({
+      fields: {
+        project: { key: &#39;SRE&#39; },
+        issuetype: { name: &#39;Bug&#39; },
+        summary,
+        description: {
+          type: &#39;doc&#39;,
+          version: 1,
+          content: [{ type: &#39;paragraph&#39;, content: [{ type: &#39;text&#39;, text: `Runbook: ${runbookUrl}` }] }],
+        },
+      },
+    }),
+  });
+  if (!res.ok) throw new Error(`Jira API ${res.status}`);
+  return res.json();
+}</code></pre>
+      <p>Jira REST API v3 rejects plain strings for <code>description</code> unless formatted as Atlassian Document Format (<code>doc</code>).</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Over-engineered 15-state workflows that block developer flow</summary><p>Keep board states minimal (To Do, In Progress, In Review, Done) and automate transitions from PR events.</p></details><details><summary>Ignoring JQL for advanced issue filtering</summary><p>Utilize JQL to create complex queries for filtering and reporting on issues, enhancing project management efficiency.</p></details><details><summary>Workflow complexity hiding blocked work in endless statuses</summary><p>20 custom workflow statuses and mandatory fields force engineers to game ticket states or stop updating Jira. Fix: Keep board columns minimal (Backlog, Ready, In Progress, Review, Done) and automate PR-to-issue transitions via commit/branch keys.</p></details><details><summary>Unbounded JQL polling triggering rate limits (<code>429</code>)</summary><p>Polling <code>/rest/api/3/search/jql</code> every few seconds without <code>updated &gt;= -5m</code> or webhooks hits tenant API caps. Fix: Subscribe to Jira webhooks for live events and use incremental <code>updated</code> windows with <code>Retry-After</code> backoff.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Understand the role of JQL</summary><p>JQL is a powerful query language for filtering issues by various criteria, enabling precise tracking and reporting.</p></details><details><summary>Leverage Jira for sprint planning</summary><p>Jira&#39;s sprint boards and backlog management tools facilitate effective sprint planning and execution.</p></details><details><summary>Utilize Jira integrations with development tools</summary><p>Jira integrates with Git branches and PR webhooks, streamlining the development workflow and issue tracking.</p></details><details><summary>Smart commits and PR checks link back to issue keys cleanly</summary><p>Verify PR titles/branches map cleanly to issue keys for traceability during incident audits without tedious manual updates.</p></details><details><summary>Webhook signature / shared secret verification</summary><p>Ensure custom webhook receivers verify Jira signatures/tokens before mutating CI pipelines or customer state.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>How would you make a Jira workflow reflect delivery rather than simply moving tickets?</summary><p>Define clear state meanings, ownership, acceptance criteria, and completion evidence with the team. Keep transitions simple enough to use consistently and measure flow and blocked work. Ticket counts are not a direct measure of engineering value. Follow-up: how would you distinguish work waiting for review from work actively being implemented?</p></details><details><summary>How do you break an ambiguous product initiative into well-scoped epics, vertical slices, and shippable milestones?</summary><p>Focus on user-visible vertical slices, explicit acceptance criteria, and dependency mapping.</p></details><details><summary>How can Jira be customized to support unique team workflows?</summary><p>Discuss the use of custom fields, workflows, and automation rules to tailor Jira to specific project needs.</p></details><details><summary>Where have you used Jira, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Jira fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand the role of JQL”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>JQL</dt><dd>Structured query language for filtering issues by project, status, assignee, and labels</dd></div><div class="cheat-item"><dt>Vertical Slice</dt><dd>A user-valuable increment cutting cleanly through UI, API, and storage</dd></div><div class="cheat-item"><dt>Incremental JQL</dt><dd><code>project = CORE AND updated &gt;= -15m ORDER BY updated DESC</code></dd></div><div class="cheat-item"><dt>ADF Payload</dt><dd>Jira Cloud REST v3 descriptions expect Atlassian Document Format JSON</dd></div><div class="cheat-item"><dt>Rate Limit</dt><dd>Honor <code>429 Retry-After</code> headers and cache project/field ID mappings</dd></div><div class="cheat-item"><dt>Traceability</dt><dd>Include <code>KEY-123</code> in branch/PR title for automatic CI/release linking</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="git.html">Git</a> <span class="muted">pairs with</span></li><li><a href="ci-cd.html">CI/CD</a> <span class="muted">pairs with</span></li><li><a href="github-actions.html">GitHub Actions</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="git.html">Git</a> <span class="muted">(pairs with → Jira)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="jira" placeholder="Record architecture notes, production gotchas, or links for Jira (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://support.atlassian.com/jira-software-cloud/">Official documentation for Jira ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="salesforce.html">Salesforce</a></span>
+        <span><a data-next-entry href="figma.html">Figma</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/jira">Open Jira in Learn</a></p></main>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TensorFlow · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"TensorFlow","termCode":"tensorflow","description":"Google's end-to-end deep-learning framework.","alternateName":["tf","keras","tflite"],"url":"https://linearbits.com/learn/tech/tensorflow","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/ai-ml.html">AI &amp; ML</a> <span aria-hidden="true">/</span> <span>TensorFlow</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#FF6F00"><path d="M12 2.3 3.5 7.2v2.3L11 5.6v14.1h2V5.6l7.5 3.9V7.2zm-3.5 9.2v2.3l2 1.1v-2.3zm7 0-2 1.1v2.3l2-1.1z"/></svg><h1>TensorFlow</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">tf</span><span class="pill">keras</span><span class="pill">tflite</span></div>
+    <div class="entry-toolbar" data-entry-actions="tensorflow">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#tensorflow">Compare ⇄</a>
+        <a href="../graph.html#tensorflow">Ecosystem Graph</a>
+        <a href="../adr.html#tensorflow">Draft ADR</a>
+        <a href="../audit.html#tensorflow">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/ai-ml.html">AI &amp; ML</a></div>
+    <p class="lead">Google&#39;s end-to-end deep-learning framework.</p>
+    <p class="description">TensorFlow covers training to deployment with Keras as the high-level API, plus TF Serving, TF Lite, and TF.js for production targets. It remains common in industry pipelines and edge/mobile inference. Modern TF is eager-first with optional graph compilation via tf.function.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>tens-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Production ML stacks already invested in TF Serving, TFX, or TF Lite.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Production ML stacks already invested in TF Serving, TFX, or TF Lite.</li><li>Multi-platform deployment (mobile/web/server) under one Google-centric toolchain.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Greenfield research where PyTorch ecosystem velocity is the deciding factor.</li><li>Custom research architectures or open-weights LLM fine-tuning where PyTorch dominates community support.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Bundle preprocessing layers inside the SavedModel so train and serving features cannot skew.</li><li>Pipeline input loading with <code>.prefetch(tf.data.AUTOTUNE)</code> to keep accelerators fed.</li><li>Verify quantized TFLite models on representative edge test sets before shipping.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Graph/eager confusion.</strong><p><strong>Root cause:</strong> <code>tf.function</code> tracing surprises (Python side effects run only at trace time).</p><p><strong>Immediate mitigation:</strong> Bundle preprocessing layers inside the SavedModel so train and serving features cannot skew.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Version/API churn.</strong><p><strong>Root cause:</strong> TF1 vs TF2 mental models still appear in older codebases — check which you are in.</p><p><strong>Immediate mitigation:</strong> Pipeline input loading with <code>.prefetch(tf.data.AUTOTUNE)</code> to keep accelerators fed.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Keras sequential sketch</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-tensorflow-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-tensorflow-0">import tensorflow as tf
+
+model = tf.keras.Sequential([
+    tf.keras.layers.Dense(128, activation=&quot;relu&quot;),
+    tf.keras.layers.Dense(10),
+])
+model.compile(optimizer=&quot;adam&quot;, loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True))</code></pre>
+      <p>Define explicit <code>Input(shape=...)</code> layers and <code>from_logits=True</code> losses for numerical stability during mixed-precision training.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Prefetched tf.data input pipeline</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-tensorflow-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-tensorflow-1">ds = (
+    tf.data.Dataset.from_tensor_slices((x_train, y_train))
+    .shuffle(10_000)
+    .batch(64)
+    .prefetch(tf.data.AUTOTUNE)
+)</code></pre>
+      <p>Eliminates GPU idle stalls waiting on CPU batch preparation.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Graph/eager confusion</summary><p><code>tf.function</code> tracing surprises (Python side effects run only at trace time).</p></details><details><summary>Version/API churn</summary><p>TF1 vs TF2 mental models still appear in older codebases — check which you are in.</p></details><details><summary>Python state side effects inside @tf.function</summary><p>Python <code>print</code> or mutable globals run once at trace time, not per tensor execution; use <code>tf.print</code> and pure tensor ops.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Keras API</summary><p>Sequential/Functional/Subclassing models cover most architectures.</p></details><details><summary>Deployment targets</summary><p>Serving, Lite, and JS extend beyond Python training boxes.</p></details><details><summary>tf.data</summary><p>Input pipelines that prefetch and parallelize data loading.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A model trains well but gives different results when served. What contract would you audit?</summary><p>Compare feature order, preprocessing, dtypes, shapes, vocabulary, and training-versus-inference behavior. Export the preprocessing contract with the model where practical and test a fixed input end to end. Separate numerical variation from a broken input contract. Follow-up: how would you monitor distribution drift without assuming labels arrive immediately?</p></details><details><summary>Keras vs raw TensorFlow — how do teams usually structure models?</summary><p>Keras layers/models for most work; lower-level TF for custom training loops.</p></details><details><summary>How would you deploy a TF model to mobile?</summary><p>Convert to TF Lite, quantize, and validate accuracy vs latency on device.</p></details><details><summary>Where have you used TensorFlow, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why TensorFlow fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Keras API”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Keras</dt><dd>High-level neural network API bundled with TensorFlow.</dd></div><div class="cheat-item"><dt>tf.function</dt><dd>Traces Python into a graph for speed/export.</dd></div><div class="cheat-item"><dt>TF Lite</dt><dd>Runtime for on-device inference with smaller models.</dd></div><div class="cheat-item"><dt>SavedModel</dt><dd>Self-contained graph + weights + signatures for TF Serving/TFLite.</dd></div><div class="cheat-item"><dt>tf.data.AUTOTUNE</dt><dd>Overlaps CPU data prefetching with GPU training steps.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="python.html">Python</a> <span class="muted">depends on</span></li><li><a href="pytorch.html">PyTorch</a> <span class="muted">alternative</span></li><li><a href="machine-learning.html">Machine Learning</a> <span class="muted">related</span></li><li><a href="computer-vision.html">Computer Vision</a> <span class="muted">pairs with</span></li><li><a href="huggingface.html">Hugging Face</a> <span class="muted">related</span></li></ul><h3>Referenced by</h3><ul><li><a href="pytorch.html">PyTorch</a> <span class="muted">(alternative → TensorFlow)</span></li><li><a href="machine-learning.html">Machine Learning</a> <span class="muted">(related → TensorFlow)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="tensorflow" placeholder="Record architecture notes, production gotchas, or links for TensorFlow (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://www.tensorflow.org/learn">Official documentation for TensorFlow ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="pytorch.html">PyTorch</a></span>
+        <span><a data-next-entry href="postgresql.html">PostgreSQL</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/tensorflow">Open TensorFlow in Learn</a></p></main>
+</body>
+</html>

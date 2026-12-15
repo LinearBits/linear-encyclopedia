@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vitest · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Vitest","termCode":"vitest","description":"Blazing-fast Vite-native unit test framework with ESM, TypeScript, and Jest-compatible APIs out of the box.","alternateName":["vitest runner","vi mock","Vitest browser mode"],"url":"https://linearbits.com/learn/tech/vitest","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/testing.html">Testing &amp; Quality</a> <span aria-hidden="true">/</span> <span>Vitest</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#6E9F18"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.8 6.2 12 20.4 20.2 6.2h-4.6L12 12.6 8.4 6.2z"/><path d="m13.2 4.2-3 5.2h2.2l-1 4.2 3.8-5.4h-2.4z"/></svg><h1>Vitest</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">vitest runner</span><span class="pill">vi mock</span><span class="pill">Vitest browser mode</span></div>
+    <div class="entry-toolbar" data-entry-actions="vitest">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#vitest">Compare ⇄</a>
+        <a href="../graph.html#vitest">Ecosystem Graph</a>
+        <a href="../adr.html#vitest">Draft ADR</a>
+        <a href="../audit.html#vitest">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/testing.html">Testing &amp; Quality</a> <a href="../categories/frontend.html">Frontend</a></div>
+    <p class="lead">Blazing-fast Vite-native unit test framework with ESM, TypeScript, and Jest-compatible APIs out of the box.</p>
+    <p class="description">Vitest shares Vite’s transformation pipeline and module graph to deliver instant HMR watch mode, native ESM/TypeScript support, worker-thread isolation, and drop-in vi.fn()/expect() compatibility.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>compile-time</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Unit, integration, and component testing in modern TypeScript and Vite projects</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Unit, integration, and component testing in modern TypeScript and Vite projects</li><li>Testing Vite plugins and custom build configurations with integrated HMR.</li><li>Testing modern TypeScript, ESM, and Vite frontend/library packages with shared transform config and near-instant watch feedback.</li><li>Using built-in coverage (<code>v8</code>), typecheck (<code>expectTypeOf</code>), and isolated worker pools without Babel boilerplate.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Full multi-tab cross-browser end-to-end user journeys better served by Playwright</li><li>Legacy React Native Metro projects tied deeply to Jest haste-map presets unless migrated explicitly.</li><li>End-to-end multi-page authentication, file uploads, and viewport rendering checks belonging in Playwright.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Run Vitest in CI with deterministic single-pass settings (<code>vitest run</code>) and coverage thresholds enforced cleanly.</li><li>Use <code>vi.hoisted</code> for mocked module factories and <code>vi.unstubAllEnvs()</code> / <code>vi.useRealTimers()</code> in <code>afterEach</code>.</li><li>Co-locate fast unit/component specs with code and route real multi-page browser flows to Playwright.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Leaking global singleton state between tests when isolate is disabled.</strong><p><strong>Root cause:</strong> Reset module caches or state stores in afterEach hooks.</p><p><strong>Immediate mitigation:</strong> Run Vitest in CI with deterministic single-pass settings (<code>vitest run</code>) and coverage thresholds enforced cleanly.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Misconfigured test environment.</strong><p><strong>Root cause:</strong> Ensure the test environment is correctly set up to match the production environment, especially when testing browser-specific features.</p><p><strong>Immediate mitigation:</strong> Use <code>vi.hoisted</code> for mocked module factories and <code>vi.unstubAllEnvs()</code> / <code>vi.useRealTimers()</code> in <code>afterEach</code>.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Basic Vitest Test</strong>
+        <div><span class="pill">javascript</span> <button type="button" class="copy-btn" data-copy-target="ex-vitest-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-vitest-0">import { describe, it, expect } from &#39;vitest&#39;; describe(&#39;sum&#39;, () =&gt; { it(&#39;adds 1 + 2 to equal 3&#39;, () =&gt; { expect(1 + 2).toBe(3); }); });</code></pre>
+      <p>This example shows a simple test using Vitest&#39;s describe and it functions.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Safe hoisted module mocking with `vi.hoisted`</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-vitest-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-vitest-1">import { afterEach, expect, it, vi } from &#39;vitest&#39;;
+
+const mocks = vi.hoisted(() =&gt; ({
+  fetchConfig: vi.fn&lt;() =&gt; Promise&lt;{ featureOn: boolean }&gt;&gt;(),
+}));
+
+vi.mock(&#39;./configClient&#39;, () =&gt; ({ fetchConfig: mocks.fetchConfig }));
+
+import { isEnabled } from &#39;./featureGate&#39;;
+
+afterEach(() =&gt; vi.restoreAllMocks());
+
+it(&#39;returns true when remote config enables feature&#39;, async () =&gt; {
+  mocks.fetchConfig.mockResolvedValueOnce({ featureOn: true });
+  await expect(isEnabled()).resolves.toBe(true);
+});</code></pre>
+      <p><code>vi.hoisted</code> runs prior to <code>vi.mock</code> hoisting and retains full TypeScript signature checking.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Deterministic polling assertion without arbitrary sleeps</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-vitest-2">Copy</button></div>
+      </div>
+      <pre><code id="ex-vitest-2">import { expect, test } from &#39;vitest&#39;;
+
+test(&#39;flushes background queue within SLA&#39;, async () =&gt; {
+  const queue = startQueueWorker();
+  queue.enqueue({ id: &#39;job-1&#39; });
+  await expect.poll(() =&gt; queue.completedCount(), { timeout: 1000, interval: 10 }).toBe(1);
+});</code></pre>
+      <p><code>expect.poll</code> retries only the assertion predicate until it passes or hits timeout, avoiding flaky fixed delays.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Leaking global singleton state between tests when isolate is disabled</summary><p>Reset module caches or state stores in afterEach hooks.</p></details><details><summary>Misconfigured test environment</summary><p>Ensure the test environment is correctly set up to match the production environment, especially when testing browser-specific features.</p></details><details><summary>Hoisted <code>vi.mock</code> referencing uninitialized local variables</summary><p><code>vi.mock(...)</code> is hoisted to the top of the file before <code>const</code> bindings initialize, triggering ReferenceErrors. Fix: Create shared mock references inside <code>vi.hoisted(() =&gt; ({ ... }))</code> before calling <code>vi.mock</code>.</p></details><details><summary>Assuming <code>vite.config.ts</code> base/alias skips <code>.env</code> leakage</summary><p>Environment variables or <code>window.localStorage</code> state from one test file can bleed across shared pools if <code>isolate: false</code> is abused. Fix: Clean up global stubs in <code>afterEach</code> (<code>vi.unstubAllEnvs()</code>, <code>vi.restoreAllMocks()</code>) even when tuning pool speed.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Understand Vitest&#39;s ESM support</summary><p>Vitest natively supports ECMAScript Modules (ESM), allowing for modern JavaScript syntax and module loading.</p></details><details><summary>Utilize Vitest&#39;s worker-thread isolation</summary><p>Vitest isolates tests in worker threads, preventing shared state issues and improving test reliability.</p></details><details><summary>Leverage Vitest&#39;s compatibility with Jest APIs</summary><p>Vitest provides drop-in compatibility with Jest&#39;s APIs, making it easy to migrate existing Jest tests.</p></details><details><summary>Type-level tests paired with runtime assertions</summary><p>Check generic APIs with <code>expectTypeOf</code> under <code>--typecheck</code> rather than casting <code>as any</code> inside unit tests.</p></details><details><summary>Clean timer and environment stub restoration</summary><p>Verify <code>vi.useFakeTimers()</code> and <code>vi.stubGlobal()</code> calls always have matching cleanup hooks.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why can over-mocking make a fast test suite miss real regressions?</summary><p>Mocks can replace the very contracts that fail in production. Keep pure logic tests focused, mock external boundaries deliberately, and add a small integration test for critical wiring. Await updates and restore shared test state. Follow-up: what browser behavior cannot be proven by a DOM emulator alone?</p></details><details><summary>Why is Vitest significantly faster than legacy Jest setups on TypeScript + ESM projects?</summary><p>Reuses Vite’s esbuild/Rollup transform pipeline without duplicate Babel/ts-jest compilation.</p></details><details><summary>How does Vitest handle hot module replacement (HMR) during testing?</summary><p>Vitest leverages Vite&#39;s HMR capabilities to provide instant feedback during test development, reducing the time between code changes and test results.</p></details><details><summary>Where have you used Vitest, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Vitest fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand Vitest&#39;s ESM support”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>vi.mock()</dt><dd>Hoisted module mock intercepting imports across the test file</dd></div><div class="cheat-item"><dt>vi.waitFor()</dt><dd>Polls an assertion until async state settles or timeout expires</dd></div><div class="cheat-item"><dt>Hoisted State</dt><dd>Declare mock factories with <code>const mocks = vi.hoisted(() =&gt; ...)</code></dd></div><div class="cheat-item"><dt>Type Tests</dt><dd><code>expectTypeOf(val).toEqualTypeOf&lt;Target&gt;()</code> with <code>--typecheck</code></dd></div><div class="cheat-item"><dt>Poll Async UI</dt><dd><code>await expect.poll(() =&gt; status).toBe(&quot;ready&quot;)</code></dd></div><div class="cheat-item"><dt>Stub Cleanup</dt><dd>Run <code>vi.restoreAllMocks()</code> &amp; <code>vi.unstubAllEnvs()</code> in <code>afterEach</code></dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="vite.html">Vite</a> <span class="muted">depends on</span></li><li><a href="jest.html">Jest</a> <span class="muted">alternative</span></li><li><a href="playwright.html">Playwright</a> <span class="muted">pairs with</span></li><li><a href="tanstack-query.html">TanStack Query</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="vite.html">Vite</a> <span class="muted">(pairs with → Vitest)</span></li><li><a href="jest.html">Jest</a> <span class="muted">(alternative → Vitest)</span></li><li><a href="cypress.html">Cypress</a> <span class="muted">(pairs with → Vitest)</span></li><li><a href="playwright.html">Playwright</a> <span class="muted">(pairs with → Vitest)</span></li><li><a href="bun.html">Bun</a> <span class="muted">(alternative → Vitest)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        <a class="pill" href="../compare.html#jest-vs-vitest-vs-playwright">Matchup: Jest vs Vitest vs Playwright</a>
+        
+        <a class="pill" href="../roadmaps.html#frontend-web-platform">Roadmap: Frontend &amp; Web Platform Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="vitest" placeholder="Record architecture notes, production gotchas, or links for Vitest (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://vitest.dev/">Official documentation for Vitest ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="jest.html">Jest</a></span>
+        <span><a data-next-entry href="cypress.html">Cypress</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/vitest">Open Vitest in Learn</a></p></main>
+</body>
+</html>

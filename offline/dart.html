@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dart · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Dart</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0175C2"><path d="M4.2 12.8 11.2 5.8l3.5.1 5.1 5.1-7 7.1-1.7-.1zm7.5-8.5L9.5 2.1H4.8L2.1 4.8v4.7l2.2 2.2zm8.4 8.4-2.2 2.2v4.7l2.7 2.7h4.7l2.2-2.2v-4.7z"/></svg><h1>Dart</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill">dartlang</span><span class="pill">dart3</span><span class="pill">flutter dart</span></div>
+    
+    <div class="categories"><span>Languages</span></div>
+    <p class="lead">Client-optimized language behind Flutter for multi-platform UI apps.</p>
+    <p class="description">Dart is an object-oriented, garbage-collected language optimized for UI. With Flutter it compiles to native ARM/x64 and web, sharing one codebase across mobile, desktop, and browser. Sound null safety, async/await, and a fast JIT/AOT toolchain are core to the developer experience.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Flutter apps targeting iOS, Android, web, and desktop from one codebase.</li><li>Highly custom UI where a reactive framework and single language beat dual native stacks.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Projects that must be fully native Swift/Kotlin for platform-specific depth or team skills.</li><li>Server-side systems infrastructure where Go, Rust, or JVM runtimes dominate tooling and libraries.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Offload heavy JSON decoding, crypto, or image parsing to <code>Isolate.run</code> so UI frames stay smooth.</li><li>Check <code>mounted</code> before using <code>BuildContext</code> after <code>await</code> gaps.</li><li>Keep <code>late</code> declarations minimal and validate external JSON explicitly at boundaries.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Async function</strong>
+        <div><span class="pill">dart</span> <button type="button" class="copy-btn" data-copy-target="ex-dart-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-dart-0">Future&lt;String&gt; loadName(int id) async {
+  final res = await fetchUser(id);
+  return res.name;
+}</code></pre>
+      <p>Handle rejected <code>Future</code>s near UI boundaries with error states or <code>AsyncValue</code> wrappers so widget trees never stall silent loading spinners.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Offloading JSON decode with Isolate.run</strong>
+        <div><span class="pill">dart</span> <button type="button" class="copy-btn" data-copy-target="ex-dart-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-dart-1">import &#39;dart:convert&#39;;
+import &#39;dart:isolate&#39;;
+
+Future&lt;List&lt;dynamic&gt;&gt; parseLargeJson(String raw) {
+  return Isolate.run(() =&gt; jsonDecode(raw) as List&lt;dynamic&gt;);
+}</code></pre>
+      <p>Keeps the 60/120fps UI frame budget clear during multi-megabyte JSON parsing.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Blocking the UI isolate</summary><p>Heavy work on the main isolate janks frames — use compute/isolates for CPU work.</p></details><details><summary>Ignoring null safety</summary><p>Late/<code>!</code> abuse recreates null crashes — model optionality explicitly.</p></details><details><summary>Passing giant non-sendable graphs across Isolate.run</summary><p>Cloning huge complex objects across isolate boundaries adds serialization pauses unless using TransferableTypedData.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why does awaiting a Future not prevent an expensive computation from freezing a Flutter screen?</summary><p>Await suspends until a result is available; it does not move synchronous computation off the current isolate. Use another isolate for sufficiently expensive CPU work and account for communication and transfer costs. Keep UI updates on the appropriate isolate and handle errors and cancellation at the task boundary. Follow-up: when would the isolate overhead outweigh the benefit?</p></details><details><summary>How do Dart isolates differ from shared-memory threads?</summary><p>Isolates do not share memory; they communicate via messages — safer parallelism.</p></details><details><summary>JIT vs AOT in the Flutter/Dart toolchain — why both?</summary><p>JIT for hot reload in dev; AOT for fast startup and steady-state in release.</p></details><details><summary>Where have you used Dart, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Dart fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Null safety”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>isolate</dt><dd>Independent heap/worker; no shared mutable memory.</dd></div><div class="cheat-item"><dt>Future/Stream</dt><dd>Single async value vs sequence of async events.</dd></div><div class="cheat-item"><dt>null safety</dt><dd>Non-nullable by default; <code>T?</code> for absence.</dd></div><div class="cheat-item"><dt>Isolate.run</dt><dd>Executes heavy CPU parsing off the UI isolate cleanly with Dart 3.</dd></div><div class="cheat-item"><dt>sealed class</dt><dd>Enables exhaustive switch expressions over state variants.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="flutter.html">Flutter</a> <span class="muted">related</span></li><li><a href="react-native.html">React Native</a> <span class="muted">related</span></li><li><a href="swift.html">Swift</a> <span class="muted">related</span></li><li><a href="kotlin.html">Kotlin</a> <span class="muted">related</span></li><li><a href="android.html">Android</a> <span class="muted">related</span></li><li><a href="ios.html">iOS</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://dart.dev/guides">Official documentation for Dart ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="sql.html">SQL</a></span>
+        <span><a data-next-entry href="react.html">React</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

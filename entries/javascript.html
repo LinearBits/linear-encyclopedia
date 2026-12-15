@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>JavaScript · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"JavaScript","termCode":"javascript","description":"The language of the web — runs in every browser and, via Node.js, on servers.","alternateName":["js","es6","ecmascript","mjs","cjs"],"url":"https://linearbits.com/learn/tech/javascript","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/language.html">Languages</a> <span aria-hidden="true">/</span> <span>JavaScript</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#F7DF1E"><path d="M1.5 1.5h21v21h-21z"/><path fill="#323330" d="M14.2 17.6c.4.7.9 1.2 1.9 1.2 1 0 1.6-.5 1.6-1.2 0-.8-.6-1.1-1.7-1.6l-.6-.2c-1.7-.7-2.8-1.6-2.8-3.5 0-1.7 1.3-3 3.4-3 1.5 0 2.5.5 3.3 1.8l-1.8 1.2c-.4-.7-.8-1-1.5-1-.7 0-1.1.4-1.1 1 0 .7.4 1 1.4 1.4l.6.3c2 .9 3.1 1.8 3.1 3.8 0 2.2-1.7 3.4-4 3.4-2.2 0-3.7-1.1-4.4-2.5zm-5.5.3c.3.5.6.9 1.2.9.6 0 1-.2 1-.9V10.4h2.2v7.6c0 2.3-1.3 3.3-3.2 3.3-1.7 0-2.7-.9-3.2-2z"/></svg><h1>JavaScript</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">js</span><span class="pill">es6</span><span class="pill">ecmascript</span><span class="pill">mjs</span><span class="pill">cjs</span></div>
+    <div class="entry-toolbar" data-entry-actions="javascript">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#javascript">Compare ⇄</a>
+        <a href="../graph.html#javascript">Ecosystem Graph</a>
+        <a href="../adr.html#javascript">Draft ADR</a>
+        <a href="../audit.html#javascript">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/language.html">Languages</a> <a href="../categories/frontend.html">Frontend</a></div>
+    <p class="lead">The language of the web — runs in every browser and, via Node.js, on servers.</p>
+    <p class="description">JavaScript is a dynamic, prototype-based language standardized as ECMAScript. It drives browser UIs, and with Node.js it also powers servers, CLIs, and build tooling. Modern JS centers on modules, async/await, and a rich standard library of collections and iterators.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>foundational</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Browser UI logic, DOM work, and any client code that must run without a compile step.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Browser UI logic, DOM work, and any client code that must run without a compile step.</li><li>Cross-platform scripting and Node services when the team already lives in the JS ecosystem.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>CPU-heavy numeric or systems work where a compiled language (Go, Rust, C++) is a better fit.</li><li>Multi-team enterprise codebases where lacking static types slows safe refactoring across modules.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Pass AbortSignal into every fetch/timer so unmounted views or canceled workflows clean up cleanly.</li><li>Guard external JSON parsing and use strict equality (===) across boundary checks.</li><li>Offload CPU-intensive parsing or image transforms to Web Workers or Worker Threads.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Truthy/falsy surprises.</strong><p><strong>Root cause:</strong> <code>0</code>, <code>&quot;&quot;</code>, and <code>null</code>/<code>undefined</code> coerce differently — prefer explicit checks.</p><p><strong>Immediate mitigation:</strong> Pass AbortSignal into every fetch/timer so unmounted views or canceled workflows clean up cleanly.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Async race conditions.</strong><p><strong>Root cause:</strong> Forgetting to await, or sharing mutable state across promises, causes subtle bugs.</p><p><strong>Immediate mitigation:</strong> Guard external JSON parsing and use strict equality (===) across boundary checks.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Async/await fetch</strong>
+        <div><span class="pill">javascript</span> <button type="button" class="copy-btn" data-copy-target="ex-javascript-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-javascript-0">async function loadUser(id) {
+  const res = await fetch(`/api/users/${id}`);
+  if (!res.ok) throw new Error(res.statusText);
+  return res.json();
+}</code></pre>
+      <p>Always check <code>res.ok</code> before <code>.json()</code>, because <code>fetch</code> only rejects on network failures rather than HTTP 4xx/5xx statuses.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Cancelable fetch with AbortSignal timeout</strong>
+        <div><span class="pill">javascript</span> <button type="button" class="copy-btn" data-copy-target="ex-javascript-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-javascript-1">async function fetchWithTimeout(url, ms = 3000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() =&gt; ctrl.abort(), ms);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}</code></pre>
+      <p>Prevents hung network calls from leaking open requests and stale UI callbacks.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Truthy/falsy surprises</summary><p><code>0</code>, <code>&quot;&quot;</code>, and <code>null</code>/<code>undefined</code> coerce differently — prefer explicit checks.</p></details><details><summary>Async race conditions</summary><p>Forgetting to await, or sharing mutable state across promises, causes subtle bugs.</p></details><details><summary>Blocking the event loop with synchronous CPU work or unbounded microtasks</summary><p>Long JSON parses, regex backtracking, or recursive Promise.resolve chains starve UI frames and I/O timers.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Event loop</summary><p>Single-threaded with an async task/microtask queue.</p></details><details><summary>Closures</summary><p>Functions capture variables from their defining scope.</p></details><details><summary>Prototypes</summary><p>Objects inherit via the prototype chain, not classes.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why can a CPU-heavy callback freeze the UI even when it is declared async?</summary><p>Async functions run synchronously until they suspend; declaring one async does not move computation to another thread. Long tasks block rendering and input on the main thread. Measure the task, split work into bounded chunks or use a worker, and account for message-copying costs. Promises alone do not create parallelism. Follow-up: how can an unbounded microtask chain delay rendering?</p></details><details><summary>How does the event loop schedule macrotasks vs microtasks?</summary><p>Microtasks (promises) drain before the next macrotask (timers, I/O callbacks).</p></details><details><summary>Explain closures and a practical use case.</summary><p>Functions capture lexical scope — used for factories, private state, and callbacks.</p></details><details><summary>Where have you used JavaScript, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why JavaScript fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Event loop”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>event loop</dt><dd>Single-threaded runtime that drains task/microtask queues.</dd></div><div class="cheat-item"><dt>closure</dt><dd>A function that retains access to its defining scope.</dd></div><div class="cheat-item"><dt>prototype chain</dt><dd>How objects inherit properties when a lookup misses.</dd></div><div class="cheat-item"><dt>structuredClone</dt><dd>Built-in deep copy handling nested arrays, maps, sets, and dates.</dd></div><div class="cheat-item"><dt>AbortController</dt><dd>Standard signal mechanism for canceling in-flight fetches and timers.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="typescript.html">TypeScript</a> <span class="muted">related</span></li><li><a href="nodejs.html">Node.js</a> <span class="muted">pairs with</span></li><li><a href="react.html">React</a> <span class="muted">pairs with</span></li><li><a href="html.html">HTML</a> <span class="muted">pairs with</span></li><li><a href="http-networking.html">HTTP, DNS &amp; TCP/IP</a> <span class="muted">related</span></li></ul><h3>Referenced by</h3><ul><li><a href="typescript.html">TypeScript</a> <span class="muted">(depends on → JavaScript)</span></li><li><a href="nodejs.html">Node.js</a> <span class="muted">(depends on → JavaScript)</span></li><li><a href="express.html">Express</a> <span class="muted">(depends on → JavaScript)</span></li><li><a href="react-native.html">React Native</a> <span class="muted">(depends on → JavaScript)</span></li><li><a href="html.html">HTML</a> <span class="muted">(pairs with → JavaScript)</span></li><li><a href="webpack.html">Webpack</a> <span class="muted">(depends on → JavaScript)</span></li><li><a href="cypress.html">Cypress</a> <span class="muted">(depends on → JavaScript)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        
+        <a class="pill" href="../roadmaps.html#frontend-web-platform">Roadmap: Frontend &amp; Web Platform Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="javascript" placeholder="Record architecture notes, production gotchas, or links for JavaScript (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">Official documentation for JavaScript ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="typescript.html">TypeScript</a></span>
+        <span><a data-next-entry href="python.html">Python</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/javascript">Open JavaScript in Learn</a></p></main>
+</body>
+</html>

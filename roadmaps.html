@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Engineering Career Roadmaps · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog-data.js" defer></script>
+  <script src="search.js" defer></script>
+  <script src="tools.js" defer></script>
+</head>
+<body data-home="" data-tool-page="roadmaps">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="compare.html">Compare</a><a href="graph.html">Graph</a><a href="stacks.html">Stacks</a><a href="roadmaps.html" aria-current="page">Roadmaps</a><a href="adr.html">ADR</a><a href="audit.html">Audit</a><a href="interview.html">Interview</a><a href="flashcards.html">Flashcards</a><a href="glossary.html">Glossary</a><a href="snippets.html">Snippets</a>
+      <a href="offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Career Roadmaps</span></nav>
+<h1>Role-Based Engineering Career Roadmaps</h1>
+<p class="lead">6 progressive mastery tracks ordering encyclopedia skills from foundational mechanics to Staff/Principal systems architecture. Check off skills to track mastery across roles.</p>
+<div class="categories"><a href="#backend-distributed-systems">Backend &amp; Distributed Systems Engineer</a><a href="#frontend-web-platform">Frontend &amp; Web Platform Engineer</a><a href="#cloud-infrastructure-sre">Cloud Infrastructure, DevOps &amp; SRE</a><a href="#data-streaming-engineering">Data &amp; Streaming Platform Engineer</a><a href="#applied-ai-ml-systems">Applied AI &amp; ML Systems Engineer</a><a href="#security-platform-identity">Security &amp; Platform Identity Engineer</a></div>
+<section id="backend-distributed-systems" class="panel">
+  <h2>Backend &amp; Distributed Systems Engineer</h2>
+  <p class="muted">Design, build, and operate high-throughput APIs, transactional databases, resilient asynchronous workflows, and multi-node distributed systems. · <strong>6–9 months structured mastery</strong></p>
+  <div data-mastery-group data-mastery-skills="go,linux,http-networking,sql,git,big-o,postgresql,valkey,caching,openapi,grpc,rate-limiting,concurrency,kafka,nats,cdc,temporal,opentelemetry,system-design,distributed-systems,consensus-raft,cockroachdb,load-balancing,microservices" style="margin-block:.85rem 1.1rem">
+    <div style="display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:.25rem">
+      <strong>Overall Roadmap Mastery</strong><span class="js-mastery-label muted">0 of 24 skills mastered</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+  </div>
+  <div class="decision-grid">
+    <div class="decision-card">
+      <h3>Stage 1 · Language, OS &amp; Network Foundations</h3>
+      <p class="muted" style="font-size:.87rem">Write memory-aware concurrent server code and debug raw TCP/HTTP/SQL interactions cleanly.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/go.html">Go</a>
+            <button type="button" class="filter-btn" data-quick-master="go" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/linux.html">Linux</a>
+            <button type="button" class="filter-btn" data-quick-master="linux" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/http-networking.html">HTTP, DNS &amp; TCP/IP</a>
+            <button type="button" class="filter-btn" data-quick-master="http-networking" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/sql.html">SQL</a>
+            <button type="button" class="filter-btn" data-quick-master="sql" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/git.html">Git</a>
+            <button type="button" class="filter-btn" data-quick-master="git" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/big-o.html">Big-O</a>
+            <button type="button" class="filter-btn" data-quick-master="big-o" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Build an HTTP/JSON service from scratch with graceful shutdown, structured timeouts, and parameterized SQL.</p>
+    </div><div class="decision-card">
+      <h3>Stage 2 · Production APIs, Storage &amp; Caching</h3>
+      <p class="muted" style="font-size:.87rem">Model normalized schemas, tune indexes/MVCC, enforce API contracts, and eliminate cache stampedes.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/postgresql.html">PostgreSQL</a>
+            <button type="button" class="filter-btn" data-quick-master="postgresql" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/valkey.html">Valkey</a>
+            <button type="button" class="filter-btn" data-quick-master="valkey" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/caching.html">Caching</a>
+            <button type="button" class="filter-btn" data-quick-master="caching" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/openapi.html">OpenAPI &amp; API Contracts</a>
+            <button type="button" class="filter-btn" data-quick-master="openapi" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/grpc.html">gRPC</a>
+            <button type="button" class="filter-btn" data-quick-master="grpc" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/rate-limiting.html">Rate Limiting &amp; Backpressure</a>
+            <button type="button" class="filter-btn" data-quick-master="rate-limiting" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Achieve &lt;50ms p95 under k6 load with PostgreSQL + PgBouncer, Valkey singleflight caching, and OpenAPI validation.</p>
+    </div><div class="decision-card">
+      <h3>Stage 3 · Event-Driven &amp; Durable Workflows</h3>
+      <p class="muted" style="font-size:.87rem">Decouple services safely using transactional outboxes, idempotent consumers, and durable saga orchestration.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/concurrency.html">Concurrency</a>
+            <button type="button" class="filter-btn" data-quick-master="concurrency" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/kafka.html">Kafka</a>
+            <button type="button" class="filter-btn" data-quick-master="kafka" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/nats.html">NATS &amp; JetStream</a>
+            <button type="button" class="filter-btn" data-quick-master="nats" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/cdc.html">Change Data Capture (CDC)</a>
+            <button type="button" class="filter-btn" data-quick-master="cdc" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/temporal.html">Temporal &amp; Durable Execution</a>
+            <button type="button" class="filter-btn" data-quick-master="temporal" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/opentelemetry.html">OpenTelemetry</a>
+            <button type="button" class="filter-btn" data-quick-master="opentelemetry" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Implement an order-to-settlement pipeline surviving worker crashes with zero lost or double-charged events.</p>
+    </div><div class="decision-card">
+      <h3>Stage 4 · Staff Distributed Architecture</h3>
+      <p class="muted" style="font-size:.87rem">Reason rigorously about consensus quorums, fencing tokens, multi-region partitioning, and tail-latency amplification.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/system-design.html">System Design</a>
+            <button type="button" class="filter-btn" data-quick-master="system-design" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/distributed-systems.html">Distributed Systems</a>
+            <button type="button" class="filter-btn" data-quick-master="distributed-systems" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/consensus-raft.html">Consensus &amp; Raft</a>
+            <button type="button" class="filter-btn" data-quick-master="consensus-raft" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/cockroachdb.html">CockroachDB</a>
+            <button type="button" class="filter-btn" data-quick-master="cockroachdb" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/load-balancing.html">Load Balancing &amp; Traffic Routing</a>
+            <button type="button" class="filter-btn" data-quick-master="load-balancing" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/microservices.html">Microservices</a>
+            <button type="button" class="filter-btn" data-quick-master="microservices" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Defend a multi-AZ/multi-region architecture ADR under node partitions, clock skew, and cascading retry storms.</p>
+    </div>
+  </div>
+  <p style="margin-top:.9rem;margin-bottom:0"><strong>Staff Capstone Scenario:</strong> Architect a multi-region payment ledger processing 25,000 TPS with strict idempotency, zero-RPO Raft persistence, per-tenant token-bucket rate limits, and automated reconciliation.</p>
+</section><section id="frontend-web-platform" class="panel">
+  <h2>Frontend &amp; Web Platform Engineer</h2>
+  <p class="muted">Master browser rendering mechanics, type-safe reactive architectures, Core Web Vitals performance, accessibility, and cross-platform mobile/edge delivery. · <strong>5–8 months structured mastery</strong></p>
+  <div data-mastery-group data-mastery-skills="html,css,javascript,typescript,http-networking,react,nextjs,tailwind,tanstack-query,zod,trpc,vite,web-performance,web-security,passkeys-webauthn,vitest,playwright,cloudflare,wasm,expo,react-native,crdts" style="margin-block:.85rem 1.1rem">
+    <div style="display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:.25rem">
+      <strong>Overall Roadmap Mastery</strong><span class="js-mastery-label muted">0 of 22 skills mastered</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+  </div>
+  <div class="decision-grid">
+    <div class="decision-card">
+      <h3>Stage 1 · Semantic Web, CSS Layout &amp; TypeScript</h3>
+      <p class="muted" style="font-size:.87rem">Author accessible semantic markup, intrinsic Grid/Flexbox layouts, and strict discriminated-union TypeScript.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/html.html">HTML</a>
+            <button type="button" class="filter-btn" data-quick-master="html" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/css.html">CSS</a>
+            <button type="button" class="filter-btn" data-quick-master="css" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/javascript.html">JavaScript</a>
+            <button type="button" class="filter-btn" data-quick-master="javascript" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/typescript.html">TypeScript</a>
+            <button type="button" class="filter-btn" data-quick-master="typescript" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/http-networking.html">HTTP, DNS &amp; TCP/IP</a>
+            <button type="button" class="filter-btn" data-quick-master="http-networking" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Ship a zero-library keyboard-accessible interactive UI passing strict tsc and WCAG contrast/ARIA checks.</p>
+    </div><div class="decision-card">
+      <h3>Stage 2 · Component Architecture &amp; Server State</h3>
+      <p class="muted" style="font-size:.87rem">Separate ephemeral UI state from async server cache with cancellation, optimistic updates, and schema validation.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/react.html">React</a>
+            <button type="button" class="filter-btn" data-quick-master="react" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/nextjs.html">Next.js</a>
+            <button type="button" class="filter-btn" data-quick-master="nextjs" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/tailwind.html">Tailwind</a>
+            <button type="button" class="filter-btn" data-quick-master="tailwind" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/tanstack-query.html">TanStack Query</a>
+            <button type="button" class="filter-btn" data-quick-master="tanstack-query" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/zod.html">Zod</a>
+            <button type="button" class="filter-btn" data-quick-master="zod" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/trpc.html">tRPC</a>
+            <button type="button" class="filter-btn" data-quick-master="trpc" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Eliminate race conditions and stale flashes across complex filtered tables and multi-step forms.</p>
+    </div><div class="decision-card">
+      <h3>Stage 3 · Core Web Vitals, Security &amp; Build Tooling</h3>
+      <p class="muted" style="font-size:.87rem">Diagnose real-user LCP/INP/CLS bottlenecks, harden CSP/XSS/Passkey flows, and automate cross-browser E2E gates.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/vite.html">Vite</a>
+            <button type="button" class="filter-btn" data-quick-master="vite" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/web-performance.html">Web Performance &amp; Core Web Vitals</a>
+            <button type="button" class="filter-btn" data-quick-master="web-performance" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/web-security.html">Web &amp; API Security (OWASP)</a>
+            <button type="button" class="filter-btn" data-quick-master="web-security" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/passkeys-webauthn.html">Passkeys &amp; WebAuthn</a>
+            <button type="button" class="filter-btn" data-quick-master="passkeys-webauthn" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/vitest.html">Vitest</a>
+            <button type="button" class="filter-btn" data-quick-master="vitest" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/playwright.html">Playwright</a>
+            <button type="button" class="filter-btn" data-quick-master="playwright" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Hit green p75 mobile CWV (&lt;2.5s LCP, &lt;200ms INP, &lt;0.1 CLS) verified by Vitest + Playwright CI pipelines.</p>
+    </div><div class="decision-card">
+      <h3>Stage 4 · Edge Compute, WASM &amp; Local-First Sync</h3>
+      <p class="muted" style="font-size:.87rem">Push heavy client workloads into Web Workers/WASM, deploy edge gateways, and share code across native mobile.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/cloudflare.html">Cloudflare Workers &amp; Edge</a>
+            <button type="button" class="filter-btn" data-quick-master="cloudflare" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/wasm.html">WebAssembly (WASM)</a>
+            <button type="button" class="filter-btn" data-quick-master="wasm" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/expo.html">Expo</a>
+            <button type="button" class="filter-btn" data-quick-master="expo" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/react-native.html">React Native</a>
+            <button type="button" class="filter-btn" data-quick-master="react-native" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/crdts.html">CRDTs &amp; Local-First Sync</a>
+            <button type="button" class="filter-btn" data-quick-master="crdts" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Deliver an offline-capable local-first workspace syncing seamlessly across web and Expo mobile clients.</p>
+    </div>
+  </div>
+  <p style="margin-top:.9rem;margin-bottom:0"><strong>Staff Capstone Scenario:</strong> Build a real-time collaborative canvas &amp; document studio running offline over IndexedDB/SQLite + CRDTs, accelerating heavy layout kernels in WASM inside a Web Worker.</p>
+</section><section id="cloud-infrastructure-sre" class="panel">
+  <h2>Cloud Infrastructure, DevOps &amp; SRE</h2>
+  <p class="muted">Build immutable cloud foundations, GitOps Kubernetes platforms, eBPF/Envoy networking, and SLO-driven incident resilience. · <strong>6–9 months structured mastery</strong></p>
+  <div data-mastery-group data-mastery-skills="linux,bash,git,docker,http-networking,tls-pki,aws,terraform,ci-cd,github-actions,secrets-management,kubernetes,helm,argocd,envoy,open-policy-agent,load-balancing,observability,opentelemetry,prometheus,grafana,ebpf,sre,k6" style="margin-block:.85rem 1.1rem">
+    <div style="display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:.25rem">
+      <strong>Overall Roadmap Mastery</strong><span class="js-mastery-label muted">0 of 24 skills mastered</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+  </div>
+  <div class="decision-grid">
+    <div class="decision-card">
+      <h3>Stage 1 · Linux, Containers &amp; Networking Internals</h3>
+      <p class="muted" style="font-size:.87rem">Inspect namespaces, cgroups, sockets, DNS, and TLS certificate chains directly from Linux primitives.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/linux.html">Linux</a>
+            <button type="button" class="filter-btn" data-quick-master="linux" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/bash.html">Bash &amp; Shell Scripting</a>
+            <button type="button" class="filter-btn" data-quick-master="bash" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/git.html">Git</a>
+            <button type="button" class="filter-btn" data-quick-master="git" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/docker.html">Docker</a>
+            <button type="button" class="filter-btn" data-quick-master="docker" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/http-networking.html">HTTP, DNS &amp; TCP/IP</a>
+            <button type="button" class="filter-btn" data-quick-master="http-networking" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/tls-pki.html">TLS &amp; PKI</a>
+            <button type="button" class="filter-btn" data-quick-master="tls-pki" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Build minimal non-root distroless OCI containers and debug broken mTLS/DNS/keep-alive hops with CLI tools.</p>
+    </div><div class="decision-card">
+      <h3>Stage 2 · Cloud Foundations, IaC &amp; CI/CD Pipelines</h3>
+      <p class="muted" style="font-size:.87rem">Provision repeatable cloud VPCs/IAM via remote-state Terraform and ship signed artifacts through fast CI.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/aws.html">AWS</a>
+            <button type="button" class="filter-btn" data-quick-master="aws" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/terraform.html">Terraform</a>
+            <button type="button" class="filter-btn" data-quick-master="terraform" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/ci-cd.html">CI/CD</a>
+            <button type="button" class="filter-btn" data-quick-master="ci-cd" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/github-actions.html">GitHub Actions</a>
+            <button type="button" class="filter-btn" data-quick-master="github-actions" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/secrets-management.html">Secrets Management &amp; KMS</a>
+            <button type="button" class="filter-btn" data-quick-master="secrets-management" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Bootstrap a multi-AZ cloud environment from scratch using OIDC workload identity with zero static cloud keys.</p>
+    </div><div class="decision-card">
+      <h3>Stage 3 · Kubernetes Orchestration, GitOps &amp; L7 Mesh</h3>
+      <p class="muted" style="font-size:.87rem">Operate self-healing clusters with probes, PDBs, Argo CD reconciliation, Envoy gateways, and OPA admission policies.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/kubernetes.html">Kubernetes</a>
+            <button type="button" class="filter-btn" data-quick-master="kubernetes" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/helm.html">Helm</a>
+            <button type="button" class="filter-btn" data-quick-master="helm" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/argocd.html">Argo CD</a>
+            <button type="button" class="filter-btn" data-quick-master="argocd" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/envoy.html">Envoy Proxy</a>
+            <button type="button" class="filter-btn" data-quick-master="envoy" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/open-policy-agent.html">Open Policy Agent (OPA)</a>
+            <button type="button" class="filter-btn" data-quick-master="open-policy-agent" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/load-balancing.html">Load Balancing &amp; Traffic Routing</a>
+            <button type="button" class="filter-btn" data-quick-master="load-balancing" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Execute zero-downtime canary deployments under live k6 arrival-rate traffic while surviving node drains.</p>
+    </div><div class="decision-card">
+      <h3>Stage 4 · Observability, eBPF &amp; Reliability Engineering</h3>
+      <p class="muted" style="font-size:.87rem">Govern releases with error-budget burn-rate alerts, vendor-neutral OpenTelemetry pipelines, and kernel eBPF visibility.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/observability.html">Observability</a>
+            <button type="button" class="filter-btn" data-quick-master="observability" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/opentelemetry.html">OpenTelemetry</a>
+            <button type="button" class="filter-btn" data-quick-master="opentelemetry" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/prometheus.html">Prometheus</a>
+            <button type="button" class="filter-btn" data-quick-master="prometheus" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/grafana.html">Grafana</a>
+            <button type="button" class="filter-btn" data-quick-master="grafana" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/ebpf.html">eBPF</a>
+            <button type="button" class="filter-btn" data-quick-master="ebpf" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/sre.html">Site Reliability Engineering (SRE)</a>
+            <button type="button" class="filter-btn" data-quick-master="sre" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/k6.html">Grafana k6</a>
+            <button type="button" class="filter-btn" data-quick-master="k6" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Isolate a noisy-neighbor kernel/tail-latency regression in under 10 minutes using RED metrics, traces, and eBPF.</p>
+    </div>
+  </div>
+  <p style="margin-top:.9rem;margin-bottom:0"><strong>Staff Capstone Scenario:</strong> Design and chaos-test a multi-AZ GitOps Kubernetes platform with Envoy Gateway ingress, Cilium eBPF policies, OPA admission guardrails, and multi-window SLO burn-rate paging.</p>
+</section><section id="data-streaming-engineering" class="panel">
+  <h2>Data &amp; Streaming Platform Engineer</h2>
+  <p class="muted">Architect end-to-end CDC pipelines, stateful event-time streaming, open Apache Iceberg lakehouses, and sub-second OLAP engines. · <strong>6–9 months structured mastery</strong></p>
+  <div data-mastery-group data-mastery-skills="sql,python,postgresql,parquet,duckdb,dbt,airflow,snowflake,bigquery,cdc,kafka,flink,event-driven,iceberg,spark,clickhouse,opentelemetry" style="margin-block:.85rem 1.1rem">
+    <div style="display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:.25rem">
+      <strong>Overall Roadmap Mastery</strong><span class="js-mastery-label muted">0 of 17 skills mastered</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+  </div>
+  <div class="decision-grid">
+    <div class="decision-card">
+      <h3>Stage 1 · Analytical SQL, Python &amp; Columnar Storage</h3>
+      <p class="muted" style="font-size:.87rem">Write window-heavy analytical SQL, vectorized data pipelines, and optimally sorted/compressed Parquet datasets.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/sql.html">SQL</a>
+            <button type="button" class="filter-btn" data-quick-master="sql" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/python.html">Python</a>
+            <button type="button" class="filter-btn" data-quick-master="python" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/postgresql.html">PostgreSQL</a>
+            <button type="button" class="filter-btn" data-quick-master="postgresql" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/parquet.html">Apache Parquet</a>
+            <button type="button" class="filter-btn" data-quick-master="parquet" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/duckdb.html">DuckDB</a>
+            <button type="button" class="filter-btn" data-quick-master="duckdb" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Crunch a 50M-row Parquet dataset locally in seconds using DuckDB + Python with predicate pushdown verified.</p>
+    </div><div class="decision-card">
+      <h3>Stage 2 · Governed ELT, Orchestration &amp; Cloud Warehousing</h3>
+      <p class="muted" style="font-size:.87rem">Structure idempotent incremental transformations, schema contracts, and asset-driven orchestration DAGs.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/dbt.html">dbt</a>
+            <button type="button" class="filter-btn" data-quick-master="dbt" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/airflow.html">Airflow</a>
+            <button type="button" class="filter-btn" data-quick-master="airflow" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/snowflake.html">Snowflake</a>
+            <button type="button" class="filter-btn" data-quick-master="snowflake" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/bigquery.html">BigQuery</a>
+            <button type="button" class="filter-btn" data-quick-master="bigquery" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Ship a production dbt + Airflow pipeline with automated schema tests, lineage docs, and safe backfill partitions.</p>
+    </div><div class="decision-card">
+      <h3>Stage 3 · Change Data Capture &amp; Stateful Stream Compute</h3>
+      <p class="muted" style="font-size:.87rem">Stream low-latency transactional changes through Kafka and stateful Flink event-time windows without data loss.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/cdc.html">Change Data Capture (CDC)</a>
+            <button type="button" class="filter-btn" data-quick-master="cdc" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/kafka.html">Kafka</a>
+            <button type="button" class="filter-btn" data-quick-master="kafka" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/flink.html">Apache Flink</a>
+            <button type="button" class="filter-btn" data-quick-master="flink" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/event-driven.html">Event-Driven Architecture</a>
+            <button type="button" class="filter-btn" data-quick-master="event-driven" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Maintain WAL-safe Debezium CDC into Kafka + Flink tumbling/session windows with RocksDB state TTL.</p>
+    </div><div class="decision-card">
+      <h3>Stage 4 · Open Lakehouse &amp; Real-Time OLAP Serving</h3>
+      <p class="muted" style="font-size:.87rem">Unify batch and streaming over Apache Iceberg while serving sub-second customer-facing queries in ClickHouse.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/iceberg.html">Apache Iceberg</a>
+            <button type="button" class="filter-btn" data-quick-master="iceberg" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/spark.html">Spark</a>
+            <button type="button" class="filter-btn" data-quick-master="spark" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/clickhouse.html">ClickHouse</a>
+            <button type="button" class="filter-btn" data-quick-master="clickhouse" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/opentelemetry.html">OpenTelemetry</a>
+            <button type="button" class="filter-btn" data-quick-master="opentelemetry" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Operate an automated Iceberg compaction + snapshot lifecycle alongside a high-QPS ClickHouse serving cluster.</p>
+    </div>
+  </div>
+  <p style="margin-top:.9rem;margin-bottom:0"><strong>Staff Capstone Scenario:</strong> Replace a brittle nightly CSV batch pipeline with an end-to-end Debezium -&gt; Kafka -&gt; Flink -&gt; Iceberg + ClickHouse lakehouse delivering &lt;10s data freshness.</p>
+</section><section id="applied-ai-ml-systems" class="panel">
+  <h2>Applied AI &amp; ML Systems Engineer</h2>
+  <p class="muted">Bridge ML modeling and production systems engineering: evaluation harnesses, hybrid RAG, GPU inference serving, and distributed compute. · <strong>6–9 months structured mastery</strong></p>
+  <div data-mastery-group data-mastery-skills="python,numpy,pandas,scikit-learn,machine-learning,pydantic,fastapi,pytorch,huggingface,llms,nlp,openai,rag,vector-databases,postgresql,elasticsearch,valkey,vllm,ray,kubernetes,opentelemetry" style="margin-block:.85rem 1.1rem">
+    <div style="display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:.25rem">
+      <strong>Overall Roadmap Mastery</strong><span class="js-mastery-label muted">0 of 21 skills mastered</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+  </div>
+  <div class="decision-grid">
+    <div class="decision-card">
+      <h3>Stage 1 · Scientific Python, Classical ML &amp; Typed Contracts</h3>
+      <p class="muted" style="font-size:.87rem">Build leak-free ML baselines, vectorized tensor pipelines, and strict Rust-backed Pydantic API schemas.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/python.html">Python</a>
+            <button type="button" class="filter-btn" data-quick-master="python" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/numpy.html">NumPy</a>
+            <button type="button" class="filter-btn" data-quick-master="numpy" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/pandas.html">Pandas</a>
+            <button type="button" class="filter-btn" data-quick-master="pandas" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/scikit-learn.html">scikit-learn</a>
+            <button type="button" class="filter-btn" data-quick-master="scikit-learn" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/machine-learning.html">Machine Learning</a>
+            <button type="button" class="filter-btn" data-quick-master="machine-learning" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/pydantic.html">Pydantic</a>
+            <button type="button" class="filter-btn" data-quick-master="pydantic" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/fastapi.html">FastAPI</a>
+            <button type="button" class="filter-btn" data-quick-master="fastapi" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Deploy a reproducible baseline classifier + FastAPI endpoint with time-based validation splits and calibration metrics.</p>
+    </div><div class="decision-card">
+      <h3>Stage 2 · Deep Learning, Transformers &amp; Foundation Models</h3>
+      <p class="muted" style="font-size:.87rem">Understand autograd, mixed-precision GPU execution, tokenization, KV-caches, and structured LLM decoding.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/pytorch.html">PyTorch</a>
+            <button type="button" class="filter-btn" data-quick-master="pytorch" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/huggingface.html">Hugging Face</a>
+            <button type="button" class="filter-btn" data-quick-master="huggingface" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/llms.html">LLMs</a>
+            <button type="button" class="filter-btn" data-quick-master="llms" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/nlp.html">NLP</a>
+            <button type="button" class="filter-btn" data-quick-master="nlp" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/openai.html">OpenAI API</a>
+            <button type="button" class="filter-btn" data-quick-master="openai" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Fine-tune or adapt an open-weight transformer in PyTorch and build an automated golden-dataset eval suite.</p>
+    </div><div class="decision-card">
+      <h3>Stage 3 · Hybrid RAG, Vector Indexing &amp; Guardrails</h3>
+      <p class="muted" style="font-size:.87rem">Combine ACL-aware lexical + vector search, reranking, and deterministic tool validation to eliminate ungrounded answers.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/rag.html">Retrieval-Augmented Generation (RAG)</a>
+            <button type="button" class="filter-btn" data-quick-master="rag" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/vector-databases.html">Vector Databases</a>
+            <button type="button" class="filter-btn" data-quick-master="vector-databases" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/postgresql.html">PostgreSQL</a>
+            <button type="button" class="filter-btn" data-quick-master="postgresql" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/elasticsearch.html">Elasticsearch</a>
+            <button type="button" class="filter-btn" data-quick-master="elasticsearch" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/valkey.html">Valkey</a>
+            <button type="button" class="filter-btn" data-quick-master="valkey" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Ship a citation-verified Hybrid RAG service measuring Recall@K, faithfulness, and prompt-injection resistance.</p>
+    </div><div class="decision-card">
+      <h3>Stage 4 · High-Throughput GPU Serving &amp; Distributed Compute</h3>
+      <p class="muted" style="font-size:.87rem">Scale multi-GPU inference with vLLM PagedAttention and orchestrate distributed data/training actors on Ray.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/vllm.html">vLLM</a>
+            <button type="button" class="filter-btn" data-quick-master="vllm" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/ray.html">Ray</a>
+            <button type="button" class="filter-btn" data-quick-master="ray" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/kubernetes.html">Kubernetes</a>
+            <button type="button" class="filter-btn" data-quick-master="kubernetes" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/opentelemetry.html">OpenTelemetry</a>
+            <button type="button" class="filter-btn" data-quick-master="opentelemetry" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Tune a vLLM + Ray cluster to meet strict TTFT and ITL latency SLOs under concurrent streaming load.</p>
+    </div>
+  </div>
+  <p style="margin-top:.9rem;margin-bottom:0"><strong>Staff Capstone Scenario:</strong> Architect a multi-tenant enterprise AI search &amp; agent platform serving 500 concurrent streams via vLLM prefix caching, ACL-filtered Hybrid RAG, and online regression evals.</p>
+</section><section id="security-platform-identity" class="panel">
+  <h2>Security &amp; Platform Identity Engineer</h2>
+  <p class="muted">Harden modern cloud applications end-to-end: cryptographic PKI/mTLS, passkey authentication, zero-trust meshes, secrets rotation, and policy-as-code. · <strong>5–8 months structured mastery</strong></p>
+  <div data-mastery-group data-mastery-skills="http-networking,tls-pki,web-security,linux,auth-oauth,jwt,passkeys-webauthn,rate-limiting,secrets-management,open-policy-agent,terraform,ci-cd,zero-trust,kubernetes,envoy,ebpf,opentelemetry" style="margin-block:.85rem 1.1rem">
+    <div style="display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:.25rem">
+      <strong>Overall Roadmap Mastery</strong><span class="js-mastery-label muted">0 of 17 skills mastered</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+  </div>
+  <div class="decision-grid">
+    <div class="decision-card">
+      <h3>Stage 1 · Network Transport, TLS/PKI &amp; Browser Defense</h3>
+      <p class="muted" style="font-size:.87rem">Master X.509 trust chains, TLS 1.3 handshakes, SameSite cookies, CSP, CORS, and SSRF/XSS/CSRF elimination.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/http-networking.html">HTTP, DNS &amp; TCP/IP</a>
+            <button type="button" class="filter-btn" data-quick-master="http-networking" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/tls-pki.html">TLS &amp; PKI</a>
+            <button type="button" class="filter-btn" data-quick-master="tls-pki" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/web-security.html">Web &amp; API Security (OWASP)</a>
+            <button type="button" class="filter-btn" data-quick-master="web-security" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/linux.html">Linux</a>
+            <button type="button" class="filter-btn" data-quick-master="linux" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Audit and remediate an intentionally vulnerable web service against OWASP Top 10 and TLS misconfigurations.</p>
+    </div><div class="decision-card">
+      <h3>Stage 2 · Modern Identity: OAuth 2.1, JWT &amp; Passkeys</h3>
+      <p class="muted" style="font-size:.87rem">Implement Authorization Code + PKCE, JWKS key rotation, and phishing-resistant WebAuthn/FIDO2 passkey flows.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/auth-oauth.html">Auth &amp; OAuth</a>
+            <button type="button" class="filter-btn" data-quick-master="auth-oauth" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/jwt.html">JSON Web Tokens (JWT)</a>
+            <button type="button" class="filter-btn" data-quick-master="jwt" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/passkeys-webauthn.html">Passkeys &amp; WebAuthn</a>
+            <button type="button" class="filter-btn" data-quick-master="passkeys-webauthn" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/rate-limiting.html">Rate Limiting &amp; Backpressure</a>
+            <button type="button" class="filter-btn" data-quick-master="rate-limiting" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Ship end-to-end Conditional UI Passkey authentication + OIDC token rotation with atomic replay protection.</p>
+    </div><div class="decision-card">
+      <h3>Stage 3 · Envelope Secrets, IaC Guardrails &amp; Policy-as-Code</h3>
+      <p class="muted" style="font-size:.87rem">Eliminate static secrets via KMS envelope encryption + OIDC federation, and gate deployments with Rego policies.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/secrets-management.html">Secrets Management &amp; KMS</a>
+            <button type="button" class="filter-btn" data-quick-master="secrets-management" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/open-policy-agent.html">Open Policy Agent (OPA)</a>
+            <button type="button" class="filter-btn" data-quick-master="open-policy-agent" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/terraform.html">Terraform</a>
+            <button type="button" class="filter-btn" data-quick-master="terraform" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/ci-cd.html">CI/CD</a>
+            <button type="button" class="filter-btn" data-quick-master="ci-cd" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Rotate envelope-encrypted DB keys with zero downtime and enforce 90%-tested OPA policies in CI and Kubernetes.</p>
+    </div><div class="decision-card">
+      <h3>Stage 4 · Zero-Trust Mesh &amp; Kernel Runtime Security</h3>
+      <p class="muted" style="font-size:.87rem">Enforce workload-identity mTLS across services and detect container/syscall anomalies at the Linux kernel layer.</p>
+      <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/zero-trust.html">Zero-Trust Security</a>
+            <button type="button" class="filter-btn" data-quick-master="zero-trust" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/kubernetes.html">Kubernetes</a>
+            <button type="button" class="filter-btn" data-quick-master="kubernetes" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/envoy.html">Envoy Proxy</a>
+            <button type="button" class="filter-btn" data-quick-master="envoy" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/ebpf.html">eBPF</a>
+            <button type="button" class="filter-btn" data-quick-master="ebpf" aria-pressed="false">Mark mastered</button>
+          </li><li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+            <a href="entries/opentelemetry.html">OpenTelemetry</a>
+            <button type="button" class="filter-btn" data-quick-master="opentelemetry" aria-pressed="false">Mark mastered</button>
+          </li>
+      </ul>
+      <p style="font-size:.84rem;margin-bottom:0"><strong>Milestone check:</strong> Operate a default-deny zero-trust cluster combining Envoy mTLS, OPA authz, and eBPF runtime enforcement.</p>
+    </div>
+  </div>
+  <p style="margin-top:.9rem;margin-bottom:0"><strong>Staff Capstone Scenario:</strong> Lead the security architecture overhaul of a B2B fintech platform: migrate admin logins to mandatory Passkeys, enforce SPIFFE mTLS + OPA ABAC across services, and automate KMS key rotation.</p>
+</section></main>
+</body>
+</html>

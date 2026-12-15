@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Redis · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Redis","termCode":"redis","description":"In-memory data store used for caching, queues, sessions, and real-time features.","alternateName":["valkey","redis streams"],"url":"https://linearbits.com/learn/tech/redis","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/database.html">Databases</a> <span aria-hidden="true">/</span> <span>Redis</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#DC382D"><path d="M3.2 14.2 12 18.5l8.8-4.3-8.8-4.2zm0-3.6L12 15l8.8-4.4L12 6.4zm0-3.6L12 11.3l8.8-4.3L12 2.8z"/></svg><h1>Redis</h1></div>
+    <div class="meta-row"><span class="pill">database</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">valkey</span><span class="pill">redis streams</span></div>
+    <div class="entry-toolbar" data-entry-actions="redis">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#redis">Compare ⇄</a>
+        <a href="../graph.html#redis">Ecosystem Graph</a>
+        <a href="../adr.html#redis">Draft ADR</a>
+        <a href="../audit.html#redis">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/database.html">Databases</a> <a href="../categories/backend.html">Backend</a></div>
+    <p class="lead">In-memory data store used for caching, queues, sessions, and real-time features.</p>
+    <p class="description">Redis keeps data primarily in memory and exposes rich structures (strings, hashes, lists, sets, sorted sets, streams) with very low latency. It is rarely the system of record for durable business data; it shines as a cache, coordination layer, rate limiter, or lightweight queue.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>sub-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>foundational</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Hot-path caching, session stores, rate limiting, leaderboards, and pub/sub or streams.</p></section>
+    <section id="course-lessons" class="entry-section"><h2>Learn it in a course</h2><div class="course-grid"><a class="course-card" href="https://linearbits.com/learn/studio?item=design-cache-invalidation"><strong>Caching reads and invalidating on writes ↗</strong><span>Design</span></a><a class="course-card" href="https://linearbits.com/learn/studio?item=design-token-buckets"><strong>Token buckets and distributed rate limits ↗</strong><span>Design</span></a></div></section>
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Hot-path caching, session stores, rate limiting, leaderboards, and pub/sub or streams.</li><li>Short-lived coordination primitives (locks, counters) with careful TTL design.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Primary durable store for critical business records without a persistence/HA strategy you trust.</li><li>Unbounded historical analytics or primary transactional records where losing volatile RAM breaks integrity.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Never call <code>KEYS *</code> or unbounded <code>SMEMBERS</code>/<code>HGETALL</code> in production; use <code>SCAN</code> and bounded payloads.</li><li>Set explicit <code>maxmemory</code> and <code>maxmemory-policy</code> (<code>allkeys-lru</code> for caches vs <code>noeviction</code> for queues).</li><li>Add TTL jitter and singleflight coalescing on hot cache keys.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Sudden p99 command latency jump across all tenants despite &lt;30% host CPU average.</strong><p><strong>Root cause:</strong> Single command thread blocked by KEYS *, massive collection DEL, slow Lua script, or RDB fork copy-on-write page faults.</p><p><strong>Immediate mitigation:</strong> Check SLOWLOG GET 20 and INFO commandstats, replace DEL with UNLINK, disableKEYS via ACL, add random TTL jitter, and verify maxmemory stays &lt;=65% of host RAM.</p></div><div class="playbook-card"><strong>Symptom: Backing database CPU spikes to 100% immediately after cache TTL expiry.</strong><p><strong>Root cause:</strong> Synchronized hot-key expiry triggered a thundering-herd cache stampede across hundreds of app pods.</p><p><strong>Immediate mitigation:</strong> Deploy singleflight / mutex coalescing on cache misses, serve stale-while-revalidate values briefly, and jitter all TTLs by +/-15%.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Cache with expiry</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-redis-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-redis-0">SET user:42:profile &#39;{&quot;name&quot;:&quot;Ada&quot;}&#39; EX 300
+GET user:42:profile</code></pre>
+      <p>Always attach <code>EX</code>/<code>PX</code> TTLs on cached keys so volatile sessions and profiles evict predictably without starving eviction memory.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Distributed lock release safely checked via Lua</strong>
+        <div><span class="pill">lua</span> <button type="button" class="copy-btn" data-copy-target="ex-redis-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-redis-1">-- Release lock only if caller still owns the random token
+if redis.call(&quot;GET&quot;, KEYS[1]) == ARGV[1] then
+  return redis.call(&quot;DEL&quot;, KEYS[1])
+end
+return 0</code></pre>
+      <p>Prevents a paused worker whose TTL expired from deleting the next owner’s lock.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Treating Redis as always durable</summary><p>AOF/RDB and replication modes have different durability guarantees — know them.</p></details><details><summary>Cache stampede and stale data</summary><p>Missing TTLs, thundering herds, and write-through mistakes cause outages or wrong reads.</p></details><details><summary>Running <code>KEYS *</code> or huge O(N) Lua scripts on the single-threaded event loop</summary><p>Any slow command blocks all concurrent clients; iterate incrementally with <code>SCAN</code> and bound sorted-set sizes.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Data structures</summary><p>Strings, hashes, lists, sets, sorted sets, streams — pick per use case.</p></details><details><summary>Eviction and TTL</summary><p>Cache correctness depends on expiry and eviction policy.</p></details><details><summary>Single-threaded command execution</summary><p>Slow commands block the instance; keep payloads and scripts small.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A cache failure suddenly overloads the primary database. How would you prevent the cascade?</summary><p>Bound fallback concurrency, coalesce identical misses, spread expiration times, and define whether serving stale values is acceptable. Monitor hit rate, evictions, memory, and backend load. Treat cached data as disposable only when there is an authoritative source. Follow-up: how do you prevent a stale writer from repopulating an invalidated key?</p></details><details><summary>How do you invalidate or expire cache entries correctly?</summary><p>TTL + explicit invalidation on writes; consider stampede protection.</p></details><details><summary>Sorted sets vs lists — when would you pick each?</summary><p>ZSET for ranked scores; LIST for FIFO queues and recent buffers.</p></details><details><summary>Where have you used Redis, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Redis fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Data structures”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>TTL</dt><dd>Time-to-live — key expires after N seconds (or at a unix time).</dd></div><div class="cheat-item"><dt>Eviction</dt><dd>Policy when memory is full (e.g. allkeys-lru, volatile-lru).</dd></div><div class="cheat-item"><dt>Streams</dt><dd>Append-only log structure with consumer groups.</dd></div><div class="cheat-item"><dt>SCAN / HSCAN</dt><dd>Cursor-based O(1)-per-step iteration safe for production.</dd></div><div class="cheat-item"><dt>SET NX EX</dt><dd>Atomic compare-and-set with expiration for locks and idempotency.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="caching.html">Caching</a> <span class="muted">related</span></li><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">pairs with</span></li><li><a href="kafka.html">Kafka</a> <span class="muted">alternative</span></li><li><a href="rate-limiting.html">Rate Limiting &amp; Backpressure</a> <span class="muted">pairs with</span></li><li><a href="elasticsearch.html">Elasticsearch</a> <span class="muted">related</span></li><li><a href="valkey.html">Valkey</a> <span class="muted">alternative</span></li><li><a href="memcached.html">Memcached</a> <span class="muted">alternative</span></li></ul><h3>Referenced by</h3><ul><li><a href="ruby.html">Ruby</a> <span class="muted">(pairs with → Redis)</span></li><li><a href="rails.html">Rails</a> <span class="muted">(pairs with → Redis)</span></li><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">(pairs with → Redis)</span></li><li><a href="mongodb.html">MongoDB</a> <span class="muted">(related → Redis)</span></li><li><a href="kafka.html">Kafka</a> <span class="muted">(alternative → Redis)</span></li><li><a href="websocket.html">WebSocket</a> <span class="muted">(pairs with → Redis)</span></li><li><a href="caching.html">Caching</a> <span class="muted">(pairs with → Redis)</span></li><li><a href="laravel.html">Laravel</a> <span class="muted">(pairs with → Redis)</span></li><li><a href="rate-limiting.html">Rate Limiting &amp; Backpressure</a> <span class="muted">(pairs with → Redis)</span></li><li><a href="valkey.html">Valkey</a> <span class="muted">(alternative → Redis)</span></li><li><a href="memcached.html">Memcached</a> <span class="muted">(alternative → Redis)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        <a class="pill" href="../compare.html#redis-vs-valkey-vs-memcached">Matchup: Redis vs Valkey vs Memcached</a>
+        
+        
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="redis" placeholder="Record architecture notes, production gotchas, or links for Redis (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://redis.io/docs/">Official documentation for Redis ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="mongodb.html">MongoDB</a></span>
+        <span><a data-next-entry href="kafka.html">Kafka</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#course-lessons">Learn it in a course</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/redis">Open Redis in Learn</a></p></main>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TanStack Query · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"TanStack Query","termCode":"tanstack-query","description":"Asynchronous server-state management library automating caching, request deduplication, background revalidation, and optimistic UI updates.","alternateName":["react query","@tanstack/react-query","swr"],"url":"https://linearbits.com/learn/tech/tanstack-query","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/frontend.html">Frontend</a> <span aria-hidden="true">/</span> <span>TanStack Query</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#EF4444"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5A7.8 7.8 0 005.8 7.6L4.2 9.5M4.2 5.2v4.3h4.3M4.5 13.5a7.8 7.8 0 0013.7 2.9l1.6-1.9M19.8 18.8v-4.3h-4.3"/><circle cx="12" cy="12" r="2.2"/></svg><h1>TanStack Query</h1></div>
+    <div class="meta-row"><span class="pill">library</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">react query</span><span class="pill">@tanstack/react-query</span><span class="pill">swr</span></div>
+    <div class="entry-toolbar" data-entry-actions="tanstack-query">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#tanstack-query">Compare ⇄</a>
+        <a href="../graph.html#tanstack-query">Ecosystem Graph</a>
+        <a href="../adr.html#tanstack-query">Draft ADR</a>
+        <a href="../audit.html#tanstack-query">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/frontend.html">Frontend</a></div>
+    <p class="lead">Asynchronous server-state management library automating caching, request deduplication, background revalidation, and optimistic UI updates.</p>
+    <p class="description">TanStack Query separates asynchronous server cache from local/global UI state. Keyed by hierarchical queryKeys, it deduplicates concurrent component requests, serves stale-while-revalidate caches, cancels stale AbortSignals, manages pagination/infinite scroll, and rolls back optimistic mutations cleanly.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> React/Vue/Svelte apps fetching, caching, polling, and mutating remote API data.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>React/Vue/Svelte apps fetching, caching, polling, and mutating remote API data.</li><li>Replacing handwritten useEffect + useState loading/error/race-condition boilerplate.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Purely synchronous local UI state (modals, form drafts, drag state) that belongs in React state or Zustand.</li><li>Mirroring server query responses redundantly into Redux slices manually.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Forward the AbortSignal from queryFn to fetch/Axios to prevent out-of-order response races.</li><li>Centralize hierarchical queryKey factories so mutations invalidate exact subtrees reliably.</li><li>Configure deliberate retry policies (skip retrying 401/403/404) and global error boundaries.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Unstable or incomplete query keys causing missed cache invalidation.</strong><p><strong>Root cause:</strong> Every filter/parameter used inside queryFn must appear in queryKey so entries do not overwrite each other.</p><p><strong>Immediate mitigation:</strong> Forward the AbortSignal from queryFn to fetch/Axios to prevent out-of-order response races.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Setting staleTime: 0 unknowingly triggering storms on mount.</strong><p><strong>Root cause:</strong> Default staleTime is 0ms, meaning every mount refetches in background; tune staleTime deliberately for stable data.</p><p><strong>Immediate mitigation:</strong> Centralize hierarchical queryKey factories so mutations invalidate exact subtrees reliably.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Cancelable query with explicit staleTime</strong>
+        <div><span class="pill">tsx</span> <button type="button" class="copy-btn" data-copy-target="ex-tanstack-query-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-tanstack-query-0">const { data, isPending } = useQuery({
+  queryKey: [&quot;skills&quot;, filter],
+  staleTime: 60_000,
+  queryFn: ({ signal }) =&gt; fetchSkills(filter, { signal }),
+});</code></pre>
+      <p>Deduplicates concurrent callers with the same filter and aborts obsolete fetches automatically.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Optimistic mutation with rollback</strong>
+        <div><span class="pill">tsx</span> <button type="button" class="copy-btn" data-copy-target="ex-tanstack-query-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-tanstack-query-1">useMutation({
+  mutationFn: toggleBookmark,
+  onMutate: async (id) =&gt; {
+    await qc.cancelQueries({ queryKey: [&quot;bookmarks&quot;] });
+    const prev = qc.getQueryData&lt;string[]&gt;([&quot;bookmarks&quot;]);
+    qc.setQueryData&lt;string[]&gt;([&quot;bookmarks&quot;], (old = []) =&gt; [...old, id]);
+    return { prev };
+  },
+  onError: (_err, _id, ctx) =&gt; qc.setQueryData([&quot;bookmarks&quot;], ctx?.prev),
+  onSettled: () =&gt; qc.invalidateQueries({ queryKey: [&quot;bookmarks&quot;] }),
+});</code></pre>
+      <p>Prevents race overwrites and guarantees cache convergence even when the server returns an error.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Unstable or incomplete query keys causing missed cache invalidation</summary><p>Every filter/parameter used inside queryFn must appear in queryKey so entries do not overwrite each other.</p></details><details><summary>Setting staleTime: 0 unknowingly triggering storms on mount</summary><p>Default staleTime is 0ms, meaning every mount refetches in background; tune staleTime deliberately for stable data.</p></details><details><summary>Optimistic updates without rollback snapshots</summary><p>Cancel outgoing queries in onMutate, snapshot prior cache, restore in onError, and always invalidate in onSettled.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Key-driven caching</summary><p>Treat queryKey like a useEffect dependency array for your fetcher parameters.</p></details><details><summary>staleTime vs gcTime</summary><p>Tune freshness separately from garbage-collection eviction of unmounted queries.</p></details><details><summary>Deduplication &amp; cancellation</summary><p>Forward signal to fetch so rapid typing never leaks stale completions.</p></details><details><summary>Clean mutation sync</summary><p>Invalidate or update normalized query caches in onSuccess/onSettled.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A user toggles a filter quickly from A to B and back, and the list briefly flashes stale data from A over B. What TanStack Query setup prevents this?</summary><p>Pass the exact filter in queryKey and forward the AbortSignal provided to queryFn down to fetch so superseded requests cancel cleanly rather than landing out of order. Set an intentional staleTime and keep mutation invalidations scoped by key prefix. Follow-up: how do you structure optimistic updates so failures never corrupt the cache?</p></details><details><summary>Why is server state fundamentally different from client state, and how does stale-while-revalidate work?</summary><p>Server state is asynchronously owned remotely, shared, and potentially out-of-date; SWR paints cached data immediately for instant UX while revalidating silently in background based on staleTime.</p></details><details><summary>Walk through implementing an optimistic update with safe rollback on failure.</summary><p>onMutate calls cancelQueries, snapshots previous data via getQueryData, optimistically writes setQueryData, returns context for onError rollback, and calls invalidateQueries in onSettled.</p></details><details><summary>Where have you used TanStack Query, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why TanStack Query fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Key-driven caching”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>queryKey</dt><dd>Serializable dependency array uniquely identifying cached server data.</dd></div><div class="cheat-item"><dt>staleTime vs gcTime</dt><dd>How long cached data stays fresh vs how long inactive data stays in memory.</dd></div><div class="cheat-item"><dt>invalidateQueries</dt><dd>Marks matching query keys stale and triggers background refetch.</dd></div><div class="cheat-item"><dt>AbortSignal</dt><dd>Passed to queryFn automatically to cancel outdated requests on key change/unmount.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="react.html">React</a> <span class="muted">pairs with</span></li><li><a href="typescript.html">TypeScript</a> <span class="muted">pairs with</span></li><li><a href="trpc.html">tRPC</a> <span class="muted">pairs with</span></li><li><a href="redux.html">Redux</a> <span class="muted">alternative</span></li></ul><h3>Referenced by</h3><ul><li><a href="typescript.html">TypeScript</a> <span class="muted">(pairs with → TanStack Query)</span></li><li><a href="react.html">React</a> <span class="muted">(pairs with → TanStack Query)</span></li><li><a href="vue.html">Vue</a> <span class="muted">(pairs with → TanStack Query)</span></li><li><a href="caching.html">Caching</a> <span class="muted">(related → TanStack Query)</span></li><li><a href="redux.html">Redux</a> <span class="muted">(alternative → TanStack Query)</span></li><li><a href="vitest.html">Vitest</a> <span class="muted">(pairs with → TanStack Query)</span></li><li><a href="trpc.html">tRPC</a> <span class="muted">(pairs with → TanStack Query)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        <a class="pill" href="../stacks.html#multi-tenant-b2b-saas">Stack: Multi-Tenant B2B SaaS Platform</a><a class="pill" href="../stacks.html#edge-first-global-web">Stack: Edge-First Global Web Application</a>
+        <a class="pill" href="../roadmaps.html#frontend-web-platform">Roadmap: Frontend &amp; Web Platform Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="tanstack-query" placeholder="Record architecture notes, production gotchas, or links for TanStack Query (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://tanstack.com/query/latest/docs/framework/react/overview">Official documentation for TanStack Query ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="neo4j.html">Neo4j &amp; Graph Databases</a></span>
+        <span><a data-next-entry href="web-performance.html">Web Performance &amp; Core Web Vitals</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/tanstack-query">Open TanStack Query in Learn</a></p></main>
+</body>
+</html>

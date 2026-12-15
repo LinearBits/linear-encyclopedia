@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>eBPF · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"eBPF","termCode":"ebpf","description":"Linux kernel verifier-backed bytecode runtime enabling zero-instrumentation observability, XDP packet processing, and runtime security.","alternateName":["extended berkeley packet filter","cilium","bpftrace","xdp"],"url":"https://linearbits.com/learn/tech/ebpf","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/devops.html">DevOps &amp; Infra</a> <span aria-hidden="true">/</span> <span>eBPF</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#F59E0B"><rect x="5" y="5" width="14" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7.5 12h2.2l1.4-3.2 2 6.4 1.4-3.2h2"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M9 2.6V5m6-2.4V5M9 19v2.4m6-2.4v2.4M2.6 9H5m-2.4 6H5m14-6h2.4M19 15h2.4"/></svg><h1>eBPF</h1></div>
+    <div class="meta-row"><span class="pill">platform</span><span class="pill pill-ops-high">Ops: high</span><span class="pill">extended berkeley packet filter</span><span class="pill">cilium</span><span class="pill">bpftrace</span><span class="pill">xdp</span></div>
+    <div class="entry-toolbar" data-entry-actions="ebpf">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#ebpf">Compare ⇄</a>
+        <a href="../graph.html#ebpf">Ecosystem Graph</a>
+        <a href="../adr.html#ebpf">Draft ADR</a>
+        <a href="../audit.html#ebpf">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/devops.html">DevOps &amp; Infra</a> <a href="../categories/observability.html">Observability &amp; SRE</a> <a href="../categories/security.html">Security &amp; Identity</a></div>
+    <p class="lead">Linux kernel verifier-backed bytecode runtime enabling zero-instrumentation observability, XDP packet processing, and runtime security.</p>
+    <p class="description">Extended Berkeley Packet Filter (eBPF) lets privileged engineers load sandboxed, JIT-compiled programs directly into the Linux kernel without modifying kernel source or risking kernel panics via loadable modules. Validated statically for termination and memory safety by the kernel verifier, eBPF powers Cilium sidecarless networking, continuous profiling, Tetragon/Falco security enforcement, and XDP line-rate DDoS mitigation.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>sub-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>high</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>steep</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Cluster-wide L3/L4/L7 Kubernetes networking and kube-proxy replacement via Cilium without per-pod Envoy sidecar overhead.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Cluster-wide L3/L4/L7 Kubernetes networking and kube-proxy replacement via Cilium without per-pod Envoy sidecar overhead.</li><li>Zero-code-change continuous CPU profiling, syscall latency histograms, and TLS uprobes across polyglot production fleets.</li><li>Line-rate XDP packet dropping at the NIC driver before Linux sk_buff allocation during volumetric DDoS attacks.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Application-level business metrics or semantic distributed traces that belong in explicit OpenTelemetry SDK spans.</li><li>Restricted serverless/FaaS sandboxes where containers lack CAP_BPF / CAP_PERFMON or host kernel access.</li><li>Complex stateful L7 transformations or unbounded loops that cannot pass the Linux kernel eBPF verifier.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Verify target Linux nodes expose BTF (/sys/kernel/btf/vmlinux) and test CO-RE relocations across staging kernel upgrades.</li><li>Measure CPU overhead on high-frequency tracepoints/uprobes under peak synthetic traffic before fleet-wide rollout.</li><li>Scope DaemonSet securityContexts to minimal BPF capabilities and monitor BPF map fullness and ring-buffer lost events.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Kernel version skew breaking struct offsets without CO-RE / BTF.</strong><p><strong>Root cause:</strong> Hardcoding kernel struct layouts breaks across distro upgrades; compile with BPF CO-RE (Compile Once – Run Everywhere) against kernel BTF metadata.</p><p><strong>Immediate mitigation:</strong> Verify target Linux nodes expose BTF (/sys/kernel/btf/vmlinux) and test CO-RE relocations across staging kernel upgrades.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: High-frequency kprobes adding hidden syscall CPU tax.</strong><p><strong>Root cause:</strong> Attaching unthrottled kprobes to read()/write() or scheduler hot paths on busy hosts can burn 10-20% CPU; aggregate in per-CPU BPF maps before ring-buffer export.</p><p><strong>Immediate mitigation:</strong> Measure CPU overhead on high-frequency tracepoints/uprobes under peak synthetic traffic before fleet-wide rollout.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>bpftrace one-liner measuring block I/O latency histogram by process</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-ebpf-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-ebpf-0">sudo bpftrace -e &#39;
+  tracepoint:block:block_rq_issue { @start[args-&gt;dev, args-&gt;sector] = nsecs; }
+  tracepoint:block:block_rq_complete /@start[args-&gt;dev, args-&gt;sector]/ {
+    @usecs[comm] = hist((nsecs - @start[args-&gt;dev, args-&gt;sector]) / 1000);
+    delete(@start[args-&gt;dev, args-&gt;sector]);
+  }&#39;</code></pre>
+      <p>Aggregates microsecond disk latency histograms inside kernel BPF maps without streaming every event to userspace.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Minimal XDP C program dropping packets from a blocked IPv4 subnet</strong>
+        <div><span class="pill">c</span> <button type="button" class="copy-btn" data-copy-target="ex-ebpf-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-ebpf-1">SEC(&quot;xdp&quot;)
+int xdp_drop_blocklist(struct xdp_md *ctx) {
+  void *data = (void *)(long)ctx-&gt;data;
+  void *data_end = (void *)(long)ctx-&gt;data_end;
+  struct ethhdr *eth = data;
+  if ((void *)(eth + 1) &gt; data_end) return XDP_PASS;
+  if (eth-&gt;h_proto != __constant_htons(ETH_P_IP)) return XDP_PASS;
+  struct iphdr *ip = (void *)(eth + 1);
+  if ((void *)(ip + 1) &gt; data_end) return XDP_PASS;
+  return bpf_map_lookup_elem(&amp;blocked_ips, &amp;ip-&gt;saddr) ? XDP_DROP : XDP_PASS;
+}</code></pre>
+      <p>Explicit data_end pointer bounds checks satisfy the eBPF verifier while dropping blocked IPs at driver speed.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Kernel version skew breaking struct offsets without CO-RE / BTF</summary><p>Hardcoding kernel struct layouts breaks across distro upgrades; compile with BPF CO-RE (Compile Once – Run Everywhere) against kernel BTF metadata.</p></details><details><summary>High-frequency kprobes adding hidden syscall CPU tax</summary><p>Attaching unthrottled kprobes to read()/write() or scheduler hot paths on busy hosts can burn 10-20% CPU; aggregate in per-CPU BPF maps before ring-buffer export.</p></details><details><summary>Over-granting privileged container capabilities instead of least-privilege CAP_BPF</summary><p>Running observability daemonsets with --privileged exposes full host root escape vectors; scope capabilities strictly to CAP_BPF, CAP_PERFMON, and CAP_NET_ADMIN.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Verifier bounds checks &amp; CO-RE portability</summary><p>Confirm kernel BTF (CONFIG_DEBUG_INFO_BTF=y) and CO-RE headers are used rather than fragile runtime clang builds.</p></details><details><summary>In-kernel aggregation vs ringbuf flood</summary><p>Aggregate counters/histograms in BPF_MAP_TYPE_PERCPU_HASH and watch ringbuf drop counters under load.</p></details><details><summary>Minimal Linux capabilities</summary><p>Use CAP_BPF + CAP_PERFMON rather than full privileged: true pod specs wherever kernel &gt;= 5.8.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>You roll out a new eBPF syscall tracer across production Kubernetes nodes and application CPU usage jumps 18% with dropped telemetry events. What went wrong?</summary><p>Attaching unthrottled kprobes to ultra-frequent syscalls (like read/write/futex) and pushing every raw event over perf/ring buffers floods userspace consumers. Filter PIDs/cgroups and aggregate histograms/counters directly inside kernel <code>BPF_MAP_TYPE_PERCPU_HASH</code> maps, exporting only periodic summaries. Follow-up: how does BPF CO-RE let one compiled binary run safely across differing Linux kernel versions?</p></details><details><summary>How does the Linux kernel guarantee an eBPF program cannot crash the host or hang in an infinite loop?</summary><p>Before JIT compilation, the in-kernel verifier performs static control-flow DAG analysis, bounds-checks all pointer/map accesses, forbids arbitrary kernel memory writes, and enforces bounded instruction counts.</p></details><details><summary>Why is XDP dramatically faster than iptables for dropping malicious UDP flood packets?</summary><p>XDP executes inside the NIC driver receive hook on raw DMA ring buffers before the kernel allocates sk_buff structs or traverses netfilter chains.</p></details><details><summary>Where have you used eBPF, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why eBPF fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Verifier bounds checks &amp; CO-RE portability”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>eBPF Verifier</dt><dd>In-kernel static analyzer proving memory safety, valid helper calls, and bounded execution before JIT.</dd></div><div class="cheat-item"><dt>BPF Maps &amp; RingBuf</dt><dd>Shared key-value/per-CPU data structures and lockless ring buffers exchanging state between kernel and user space.</dd></div><div class="cheat-item"><dt>XDP (eXpress Data Path)</dt><dd>Earliest NIC driver packet hook capable of XDP_DROP / XDP_REDIRECT at tens of millions of pps.</dd></div><div class="cheat-item"><dt>CO-RE &amp; BTF</dt><dd>BPF Type Format relocations letting one compiled eBPF object run portably across Linux kernel versions.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="linux.html">Linux</a> <span class="muted">depends on</span></li><li><a href="kubernetes.html">Kubernetes</a> <span class="muted">pairs with</span></li><li><a href="opentelemetry.html">OpenTelemetry</a> <span class="muted">pairs with</span></li><li><a href="envoy.html">Envoy Proxy</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="linux.html">Linux</a> <span class="muted">(pairs with → eBPF)</span></li><li><a href="opentelemetry.html">OpenTelemetry</a> <span class="muted">(pairs with → eBPF)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        <a class="pill" href="../stacks.html#zero-trust-cloud-mesh">Stack: Zero-Trust Cloud-Native Service Mesh &amp; GitOps Platform</a>
+        <a class="pill" href="../roadmaps.html#cloud-infrastructure-sre">Roadmap: Cloud Infrastructure, DevOps &amp; SRE</a><a class="pill" href="../roadmaps.html#security-platform-identity">Roadmap: Security &amp; Platform Identity Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="ebpf" placeholder="Record architecture notes, production gotchas, or links for eBPF (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://ebpf.io/what-is-ebpf/">Official documentation for eBPF ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="cockroachdb.html">CockroachDB</a></span>
+        <span><a data-next-entry href="wasm.html">WebAssembly (WASM)</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/ebpf">Open eBPF in Learn</a></p></main>
+</body>
+</html>

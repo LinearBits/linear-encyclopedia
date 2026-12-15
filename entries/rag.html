@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Retrieval-Augmented Generation (RAG) · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Retrieval-Augmented Generation (RAG)","termCode":"rag","description":"Architecture grounding LLM responses in retrieved domain chunks via vector + lexical search to cut hallucinations and token cost.","alternateName":["retrieval augmented generation","vector rag","hybrid rag","Retrieval-Augmented Generation","Hybrid Search RAG","GraphRAG"],"url":"https://linearbits.com/learn/tech/rag","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/ai-ml.html">AI &amp; ML</a> <span aria-hidden="true">/</span> <span>Retrieval-Augmented Generation (RAG)</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#7C3AED"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4.5 4h9.5l3.5 3.5V19H4.5z"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M7.5 9h6M7.5 12.2h4"/><circle cx="16.2" cy="16.2" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="m18.5 18.5 2.4 2.4"/></svg><h1>Retrieval-Augmented Generation (RAG)</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">Lexicon: RAG (Retrieval-Augmented Generation)</span><span class="pill">retrieval augmented generation</span><span class="pill">vector rag</span><span class="pill">hybrid rag</span><span class="pill">Retrieval-Augmented Generation</span><span class="pill">Hybrid Search RAG</span><span class="pill">GraphRAG</span></div>
+    <div class="entry-toolbar" data-entry-actions="rag">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#rag">Compare ⇄</a>
+        <a href="../graph.html#rag">Ecosystem Graph</a>
+        <a href="../adr.html#rag">Draft ADR</a>
+        <a href="../audit.html#rag">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/ai-ml.html">AI &amp; ML</a> <a href="../categories/architecture.html">Architecture &amp; Systems</a> <a href="../categories/concept.html">Concepts</a></div>
+    <p class="lead">Architecture grounding LLM responses in retrieved domain chunks via vector + lexical search to cut hallucinations and token cost.</p>
+    <p class="description">RAG indexes documents into semantic chunks with embeddings, retrieves only the top-K relevant chunks at query time (often blending cosine similarity with BM25 lexical matching and reranking), and passes that compact context to the LLM.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>tens-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>emerging</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Grounding LLMs in private/fresh user data (e.g., CVs, codebases, docs) while minimizing prompt token consumption</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Grounding LLMs in private/fresh user data (e.g., CVs, codebases, docs) while minimizing prompt token consumption</li><li>Enhancing chatbots with domain-specific knowledge by grounding responses in up-to-date information.</li><li>Grounding LLM answers in proprietary, rapidly changing, or verifiable documents where citations and source freshness are required.</li><li>Enforcing row-level ACLs on knowledge at retrieval time rather than baking sensitive tenant facts into shared model weights.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Tasks requiring global aggregation across an entire corpus without structured metadata queries</li><li>Corpus fits comfortably inside the model prompt window and changes rarely—in-context stuffing or prompt caching is simpler and loses zero recall.</li><li>Tasks demanding global multi-hop aggregation over every row in a dataset; translate to SQL/analytics queries instead of top-k chunk retrieval.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Pre-filter tenant and document ACLs before top-k vector or BM25 retrieval executes.</li><li>Version embedding model name and dimension in chunk metadata to enable zero-downtime re-indexing.</li><li>Track Recall@k, citation faithfulness, and abstain-when-unsure rate on an automated golden QA harness.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Naive fixed-character chunking that splits semantic units.</strong><p><strong>Root cause:</strong> Chunk by logical structure (e.g., résumé sections/experience entries or markdown headings) and deduplicate via content hashes.</p><p><strong>Immediate mitigation:</strong> Pre-filter tenant and document ACLs before top-k vector or BM25 retrieval executes.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Overlooking the importance of reranking.</strong><p><strong>Root cause:</strong> Reranking retrieved chunks can significantly improve the relevance and accuracy of the generated responses.</p><p><strong>Immediate mitigation:</strong> Version embedding model name and dimension in chunk metadata to enable zero-downtime re-indexing.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Reciprocal Rank Fusion (RRF) combining lexical and dense retrieval</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-rag-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-rag-0">def rrf_fuse(
+    bm25_ids: list[str],
+    dense_ids: list[str],
+    k: int = 60,
+    top_n: int = 8,
+) -&gt; list[tuple[str, float]]:
+    scores: dict[str, float] = {}
+    for rank, doc_id in enumerate(bm25_ids, start=1):
+        scores[doc_id] = scores.get(doc_id, 0.0) + 1.0 / (k + rank)
+    for rank, doc_id in enumerate(dense_ids, start=1):
+        scores[doc_id] = scores.get(doc_id, 0.0) + 1.0 / (k + rank)
+    return sorted(scores.items(), key=lambda item: item[1], reverse=True)[:top_n]</code></pre>
+      <p>RRF requires no score calibration between unnormalized BM25 TF-IDF scores and normalized cosine similarities.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Tenant-scoped PostgreSQL hybrid query template</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-rag-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-rag-1">WITH lexical AS (
+  SELECT id, ts_rank_cd(tsv, plainto_tsquery(&#39;english&#39;, $1)) AS rank_score
+  FROM doc_chunks
+  WHERE tenant_id = $2 AND tsv @@ plainto_tsquery(&#39;english&#39;, $1)
+  ORDER BY rank_score DESC LIMIT 30
+),
+semantic AS (
+  SELECT id, 1 - (embedding &lt;=&gt; $3::vector) AS cos_sim
+  FROM doc_chunks
+  WHERE tenant_id = $2
+  ORDER BY embedding &lt;=&gt; $3::vector LIMIT 30
+)
+SELECT c.id, c.source_uri, c.content
+FROM doc_chunks c
+LEFT JOIN lexical l ON l.id = c.id
+LEFT JOIN semantic s ON s.id = c.id
+WHERE l.id IS NOT NULL OR s.id IS NOT NULL
+ORDER BY COALESCE(l.rank_score, 0) + COALESCE(s.cos_sim, 0) DESC
+LIMIT 8;</code></pre>
+      <p>Always push <code>tenant_id</code> predicates inside every CTE so cross-tenant chunks never enter top-k candidates.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Naive fixed-character chunking that splits semantic units</summary><p>Chunk by logical structure (e.g., résumé sections/experience entries or markdown headings) and deduplicate via content hashes.</p></details><details><summary>Overlooking the importance of reranking</summary><p>Reranking retrieved chunks can significantly improve the relevance and accuracy of the generated responses.</p></details><details><summary>Pure dense vector search missing exact identifiers</summary><p>Embedding similarity frequently misses error codes, SKU numbers, UUIDs, and exact flag names. Fix: Combine BM25 lexical search and dense embeddings via Reciprocal Rank Fusion (RRF), followed by a cross-encoder reranker.</p></details><details><summary>Permission leakage across shared vector indexes</summary><p>Fetching top-k chunks first and filtering ACLs afterward leaks existence hints or leaves zero authorized chunks in context. Fix: Store tenant and ACL principals in vector metadata and apply pre-filtering inside the index query before scoring.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Understand the chunking process</summary><p>Explain how logical chunking improves retrieval accuracy and reduces token usage.</p></details><details><summary>Explain vector and lexical retrieval fusion</summary><p>Discuss how combining vector embeddings with lexical matching enhances retrieval precision.</p></details><details><summary>Differentiate between RAG and traditional LLM approaches</summary><p>Be able to articulate the advantages of grounding LLM responses in retrieved data.</p></details><details><summary>Independent retrieval vs generation evaluation</summary><p>Measure Recall@k and MRR on retrieval separately from faithfulness/groundedness on generation so failures are localized.</p></details><details><summary>Document chunking preserves headers and structure</summary><p>Ensure markdown headings, tables, and section breadcrumbs travel with every chunk instead of slicing blindly at fixed byte offsets.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A retrieval-augmented answer cites documents but is still wrong. Where do you investigate?</summary><p>Separate retrieval quality from answer grounding. Check chunk boundaries, query matching, ranking, freshness, permissions, and whether the cited passage supports the claim. Evaluate retrieval recall and answer faithfulness separately, and allow abstention. Follow-up: how would you stop one tenant’s documents from entering another tenant’s context?</p></details><details><summary>Walk through designing a production Hybrid RAG pipeline: chunking, embedding, retrieval, reranking, and evaluation.</summary><p>Cover structure-aware chunking, hash deduplication, vector + BM25 RRF fusion, and citation grounding.</p></details><details><summary>How does RAG improve the reliability of LLM outputs compared to traditional generation methods?</summary><p>Discuss the reduction of hallucinations and token costs by grounding responses in retrieved data.</p></details><details><summary>Where have you used Retrieval-Augmented Generation (RAG), and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Retrieval-Augmented Generation (RAG) fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand the chunking process”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Hybrid Retrieval</dt><dd>Combines dense vector cosine similarity with sparse BM25 keyword matching</dd></div><div class="cheat-item"><dt>Content-Hash Dedupe</dt><dd>Preserves existing embeddings when chunk text is unchanged across edits</dd></div><div class="cheat-item"><dt>Hybrid + RRF</dt><dd>Fuse BM25 exact keyword rank with dense cosine score using <code>1 / (k + rank)</code></dd></div><div class="cheat-item"><dt>Chunking Rule</dt><dd>Split semantically by heading/paragraph (~300–500 tokens) with parent context</dd></div><div class="cheat-item"><dt>Pre-Filter ACL</dt><dd>Enforce tenant/role predicates inside vector query before top-k truncation</dd></div><div class="cheat-item"><dt>Citations</dt><dd>Return immutable chunk IDs + URLs and abstain when top rerank score falls short</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="llms.html">LLMs</a> <span class="muted">depends on</span></li><li><a href="vector-databases.html">Vector Databases</a> <span class="muted">pairs with</span></li><li><a href="openai.html">OpenAI API</a> <span class="muted">pairs with</span></li><li><a href="huggingface.html">Hugging Face</a> <span class="muted">pairs with</span></li><li><a href="neo4j.html">Neo4j &amp; Graph Databases</a> <span class="muted">pairs with</span></li><li><a href="vllm.html">vLLM</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="elasticsearch.html">Elasticsearch</a> <span class="muted">(related → Retrieval-Augmented Generation (RAG))</span></li><li><a href="llms.html">LLMs</a> <span class="muted">(pairs with → Retrieval-Augmented Generation (RAG))</span></li><li><a href="nlp.html">NLP</a> <span class="muted">(related → Retrieval-Augmented Generation (RAG))</span></li><li><a href="langchain.html">LangChain</a> <span class="muted">(pairs with → Retrieval-Augmented Generation (RAG))</span></li><li><a href="openai.html">OpenAI API</a> <span class="muted">(pairs with → Retrieval-Augmented Generation (RAG))</span></li><li><a href="vector-databases.html">Vector Databases</a> <span class="muted">(pairs with → Retrieval-Augmented Generation (RAG))</span></li><li><a href="huggingface.html">Hugging Face</a> <span class="muted">(pairs with → Retrieval-Augmented Generation (RAG))</span></li><li><a href="neo4j.html">Neo4j &amp; Graph Databases</a> <span class="muted">(pairs with → Retrieval-Augmented Generation (RAG))</span></li><li><a href="vllm.html">vLLM</a> <span class="muted">(pairs with → Retrieval-Augmented Generation (RAG))</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        <a class="pill" href="../stacks.html#production-rag-llm-inference">Stack: Production Hybrid RAG &amp; High-Throughput LLM Inference</a>
+        <a class="pill" href="../roadmaps.html#applied-ai-ml-systems">Roadmap: Applied AI &amp; ML Systems Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="rag" placeholder="Record architecture notes, production gotchas, or links for Retrieval-Augmented Generation (RAG) (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://arxiv.org/abs/2005.11401">Official documentation for Retrieval-Augmented Generation (RAG) ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="openai.html">OpenAI API</a></span>
+        <span><a data-next-entry href="vector-databases.html">Vector Databases</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/rag">Open Retrieval-Augmented Generation (RAG) in Learn</a></p></main>
+</body>
+</html>

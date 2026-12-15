@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rate Limiting &amp; Backpressure · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Rate Limiting & Backpressure","termCode":"rate-limiting","description":"Protecting services and downstream stores from bursts, abuse, and cascading overload using token buckets, load shedding, and bounded queues.","alternateName":["throttling","token bucket","sliding window","backpressure","circuit breaker"],"url":"https://linearbits.com/learn/tech/rate-limiting","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/architecture.html">Architecture &amp; Systems</a> <span aria-hidden="true">/</span> <span>Rate Limiting &amp; Backpressure</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#D97706"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M6.5 6.5h11l-1.5 13.2a1.4 1.4 0 01-1.4 1.2H9.4A1.4 1.4 0 018 19.7z"/><path d="M7.8 13.5h8.4l-.6 5.2H8.4z"/><circle cx="12" cy="3.8" r="1.3"/></svg><h1>Rate Limiting &amp; Backpressure</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">Lexicon: Rate Limiting</span><span class="pill">throttling</span><span class="pill">token bucket</span><span class="pill">sliding window</span><span class="pill">backpressure</span><span class="pill">circuit breaker</span></div>
+    <div class="entry-toolbar" data-entry-actions="rate-limiting">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#rate-limiting">Compare ⇄</a>
+        <a href="../graph.html#rate-limiting">Ecosystem Graph</a>
+        <a href="../adr.html#rate-limiting">Draft ADR</a>
+        <a href="../audit.html#rate-limiting">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/architecture.html">Architecture &amp; Systems</a> <a href="../categories/backend.html">Backend</a> <a href="../categories/security.html">Security &amp; Identity</a></div>
+    <p class="lead">Protecting services and downstream stores from bursts, abuse, and cascading overload using token buckets, load shedding, and bounded queues.</p>
+    <p class="description">Rate limiting caps request rates per tenant, IP, or API key (via Token Bucket, Leaky Bucket, or Sliding Window algorithms), while backpressure and load shedding signal callers early (HTTP 429 / 503 + Retry-After) instead of letting unbounded queues exhaust memory and cause tail-latency collapse.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Shielding public APIs, auth endpoints, AI/LLM quotas, and expensive database endpoints from abuse or noisy neighbors.</p></section>
+    <section id="course-lessons" class="entry-section"><h2>Learn it in a course</h2><div class="course-grid"><a class="course-card" href="https://linearbits.com/learn/studio?item=design-rate-limiters"><strong>Rate limiting with per-key timestamps ↗</strong><span>Design</span></a><a class="course-card" href="https://linearbits.com/learn/studio?item=design-token-buckets"><strong>Token buckets and distributed rate limits ↗</strong><span>Design</span></a></div></section>
+    <section id="course-bridges" class="entry-section"><h2>Interactive LinearBits courses</h2><div class="course-grid"><a class="course-card" href="https://linearbits.com/learn/map/design"><strong>Design ↗</strong><span>Rate limiters with per-key state: cooldowns, fixed windows, sliding logs, and token buckets.</span></a></div></section>
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Shielding public APIs, auth endpoints, AI/LLM quotas, and expensive database endpoints from abuse or noisy neighbors.</li><li>Applying bounded worker pools and circuit breakers across microservice dependency graphs.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Using local in-memory counters for strict multi-instance billing/quota enforcement without shared Redis/store.</li><li>Failing open/closed blindly without differentiating critical idempotent reads from brute-force login endpoints.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Make distributed rate-limit increments atomic (Redis Lua or DB atomic UPSERT) so concurrent pods cannot race.</li><li>Return HTTP 429 with Retry-After and enforce strict request body size limits before parsing.</li><li>Define explicit fail-open vs fail-closed policy when the rate-limit store is unreachable.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Fixed-window boundary spike (2x burst).</strong><p><strong>Root cause:</strong> 100 requests at :59s and 100 at :01s double the intended limit; use token bucket or sliding-window counters.</p><p><strong>Immediate mitigation:</strong> Make distributed rate-limit increments atomic (Redis Lua or DB atomic UPSERT) so concurrent pods cannot race.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Non-atomic Redis GET-then-INCR race conditions.</strong><p><strong>Root cause:</strong> Concurrent requests bypass limits without an atomic Lua script or single Redis pipeline/INCR+EXPIRE.</p><p><strong>Immediate mitigation:</strong> Return HTTP 429 with Retry-After and enforce strict request body size limits before parsing.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Atomic Redis Lua token-bucket / fixed-window check</strong>
+        <div><span class="pill">lua</span> <button type="button" class="copy-btn" data-copy-target="ex-rate-limiting-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-rate-limiting-0">-- KEYS[1] = limiter key, ARGV[1] = limit, ARGV[2] = window_sec
+local count = redis.call(&quot;INCR&quot;, KEYS[1])
+if count == 1 then
+  redis.call(&quot;EXPIRE&quot;, KEYS[1], tonumber(ARGV[2]))
+end
+if count &gt; tonumber(ARGV[1]) then
+  return {0, redis.call(&quot;TTL&quot;, KEYS[1])}
+end
+return {1, tonumber(ARGV[1]) - count}</code></pre>
+      <p>Executes atomically inside Redis so concurrent requests across replicas never race TTL setup.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Standard 429 response headers</strong>
+        <div><span class="pill">http</span> <button type="button" class="copy-btn" data-copy-target="ex-rate-limiting-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-rate-limiting-1">HTTP/1.1 429 Too Many Requests
+Retry-After: 12
+RateLimit-Limit: 60
+RateLimit-Remaining: 0
+RateLimit-Reset: 12
+Content-Type: application/problem+json</code></pre>
+      <p>Gives well-behaved SDKs exact wait durations so they back off cleanly.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Fixed-window boundary spike (2x burst)</summary><p>100 requests at :59s and 100 at :01s double the intended limit; use token bucket or sliding-window counters.</p></details><details><summary>Non-atomic Redis GET-then-INCR race conditions</summary><p>Concurrent requests bypass limits without an atomic Lua script or single Redis pipeline/INCR+EXPIRE.</p></details><details><summary>Unbounded retry queues amplifying outages</summary><p>Clients retrying 429/503 immediately without respecting Retry-After + jitter create thundering herds.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Algorithm vs state cost</summary><p>Token bucket and sliding-window counters balance burst smoothness with O(1) per-key storage.</p></details><details><summary>Key granularity</summary><p>Key by authenticated tenant/user + route tier; avoid NAT IP-only limits for logged-in traffic.</p></details><details><summary>Fail-open vs fail-closed</summary><p>Choose intentionally per route (fail-closed on auth/billing, fail-open on read APIs if Redis dips).</p></details><details><summary>Bounded concurrency</summary><p>Semaphores and queue caps shed excess load before OOM or thread starvation hits.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A customer runs 50 concurrent workers and blows past a 10-req/sec Redis rate limiter implemented with GET followed by INCR. Why did it leak?</summary><p>GET-check-then-INCR has a classic read-check-write race across concurrent requests and app instances. Move the increment, conditional TTL initialization, and limit check into an atomic Redis Lua script (or atomic token-bucket script), and emit Retry-After headers on 429 responses. Follow-up: when should a rate limiter fail open vs fail closed if Redis becomes unreachable?</p></details><details><summary>Compare Token Bucket vs Fixed Window vs Sliding Window Log for distributed rate limiting.</summary><p>Token bucket allows controlled bursts and smooth steady rates with O(1) memory; Fixed window is simple but suffers 2x boundary bursts; Sliding window log is exact but O(N) memory per user.</p></details><details><summary>How do backpressure and load shedding prevent Little’s Law queue collapse?</summary><p>Bounding concurrency and rejecting excess work fast with 429/503 keeps active request latency low instead of letting every request time out.</p></details><details><summary>Where have you used Rate Limiting &amp; Backpressure, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Rate Limiting &amp; Backpressure fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Algorithm vs state cost”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Token Bucket</dt><dd>Refills tokens at rate r up to capacity b; absorbs controlled bursts.</dd></div><div class="cheat-item"><dt>429 Too Many Requests</dt><dd>HTTP rate-limit status paired with Retry-After and RateLimit-* headers.</dd></div><div class="cheat-item"><dt>Little’s Law (L = λW)</dt><dd>Queue depth grows linearly with arrival rate × latency; bound concurrency.</dd></div><div class="cheat-item"><dt>Circuit Breaker</dt><dd>Fails fast when downstream error rate exceeds threshold to allow recovery.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="redis.html">Redis</a> <span class="muted">pairs with</span></li><li><a href="distributed-systems.html">Distributed Systems</a> <span class="muted">related</span></li><li><a href="load-balancing.html">Load Balancing &amp; Traffic Routing</a> <span class="muted">pairs with</span></li><li><a href="web-security.html">Web &amp; API Security (OWASP)</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="redis.html">Redis</a> <span class="muted">(pairs with → Rate Limiting &amp; Backpressure)</span></li><li><a href="rest.html">REST</a> <span class="muted">(pairs with → Rate Limiting &amp; Backpressure)</span></li><li><a href="system-design.html">System Design</a> <span class="muted">(pairs with → Rate Limiting &amp; Backpressure)</span></li><li><a href="concurrency.html">Concurrency</a> <span class="muted">(related → Rate Limiting &amp; Backpressure)</span></li><li><a href="lambda.html">AWS Lambda</a> <span class="muted">(related → Rate Limiting &amp; Backpressure)</span></li><li><a href="cloudflare.html">Cloudflare Workers &amp; Edge</a> <span class="muted">(pairs with → Rate Limiting &amp; Backpressure)</span></li><li><a href="distributed-systems.html">Distributed Systems</a> <span class="muted">(pairs with → Rate Limiting &amp; Backpressure)</span></li><li><a href="valkey.html">Valkey</a> <span class="muted">(pairs with → Rate Limiting &amp; Backpressure)</span></li><li><a href="k6.html">Grafana k6</a> <span class="muted">(related → Rate Limiting &amp; Backpressure)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        <a class="pill" href="../stacks.html#multi-tenant-b2b-saas">Stack: Multi-Tenant B2B SaaS Platform</a><a class="pill" href="../stacks.html#production-rag-llm-inference">Stack: Production Hybrid RAG &amp; High-Throughput LLM Inference</a><a class="pill" href="../stacks.html#edge-first-global-web">Stack: Edge-First Global Web Application</a>
+        <a class="pill" href="../roadmaps.html#backend-distributed-systems">Roadmap: Backend &amp; Distributed Systems Engineer</a><a class="pill" href="../roadmaps.html#security-platform-identity">Roadmap: Security &amp; Platform Identity Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="rate-limiting" placeholder="Record architecture notes, production gotchas, or links for Rate Limiting &amp; Backpressure (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://redis.io/glossary/rate-limiting/">Official documentation for Rate Limiting &amp; Backpressure ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="load-balancing.html">Load Balancing &amp; Traffic Routing</a></span>
+        <span><a data-next-entry href="consensus-raft.html">Consensus &amp; Raft</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#course-lessons">Learn it in a course</a></li><li><a href="#course-bridges">LinearBits courses</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/rate-limiting">Open Rate Limiting &amp; Backpressure in Learn</a></p></main>
+</body>
+</html>

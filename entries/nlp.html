@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NLP · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"NLP","termCode":"nlp","description":"Natural language processing — teaching software to understand and generate text.","alternateName":["natural language processing"],"url":"https://linearbits.com/learn/tech/nlp","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/ai-ml.html">AI &amp; ML</a> <span aria-hidden="true">/</span> <span>NLP</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#8B5CF6"><path d="M4.5 5.5h15v2.2h-15zm0 5.4h11v2.2h-11zm0 5.4h13v2.2h-13zM17 14.5l3.5 2-3.5 2z"/></svg><h1>NLP</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">natural language processing</span></div>
+    <div class="entry-toolbar" data-entry-actions="nlp">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#nlp">Compare ⇄</a>
+        <a href="../graph.html#nlp">Ecosystem Graph</a>
+        <a href="../adr.html#nlp">Draft ADR</a>
+        <a href="../audit.html#nlp">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/ai-ml.html">AI &amp; ML</a></div>
+    <p class="lead">Natural language processing — teaching software to understand and generate text.</p>
+    <p class="description">NLP covers tokenization, classification, entity recognition, translation, search, and generation over human language. Modern NLP is dominated by transformer models and LLMs, but classical features and evaluation still matter for smaller, cheaper systems.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>tens-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Text classification, search relevance, entity extraction, summarization, and chat interfaces.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Text classification, search relevance, entity extraction, summarization, and chat interfaces.</li><li>Pipelines that need language understanding beyond keyword matching.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Structured numeric problems with no language component — use standard ML/tabular methods.</li><li>Purely numeric tabular data or exact structured enum classification with fixed business rules.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Deduplicate near-identical documents before splitting train/validation/test sets.</li><li>Track per-slice precision/recall across languages, domains, and rare classes—not only macro accuracy.</li><li>Version tokenizer vocabularies and normalization rules alongside model weights.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Ignoring domain language.</strong><p><strong>Root cause:</strong> Generic models miss jargon; evaluate on your domain text and consider fine-tuning.</p><p><strong>Immediate mitigation:</strong> Deduplicate near-identical documents before splitting train/validation/test sets.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Leaky preprocessing.</strong><p><strong>Root cause:</strong> Inconsistent tokenization/normalization between train and serve breaks quality.</p><p><strong>Immediate mitigation:</strong> Track per-slice precision/recall across languages, domains, and rare classes—not only macro accuracy.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Stratified text classification with TF-IDF + Logistic Regression baseline</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-nlp-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-nlp-0">from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+
+clf = make_pipeline(TfidfVectorizer(ngram_range=(1, 2), max_features=50_000), LogisticRegression())
+clf.fit(train_texts, train_labels)</code></pre>
+      <p>Sub-millisecond baseline that often rivals heavy neural encoders on narrow domain routing tasks.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Cosine similarity over normalized dense embeddings</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-nlp-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-nlp-1">import numpy as np
+
+def cosine_sim(a: np.ndarray, b: np.ndarray) -&gt; float:
+    return float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b)))</code></pre>
+      <p>Core semantic similarity primitive behind vector search and clustering.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Ignoring domain language</summary><p>Generic models miss jargon; evaluate on your domain text and consider fine-tuning.</p></details><details><summary>Leaky preprocessing</summary><p>Inconsistent tokenization/normalization between train and serve breaks quality.</p></details><details><summary>Train/test leakage from near-duplicate documents or mismatched tokenization</summary><p>Deduplicate documents and group by thread/author before splitting, and package the exact tokenizer with the model.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Task framing</summary><p>Classification, sequence labeling, generation, and retrieval are different problems.</p></details><details><summary>Evaluation</summary><p>Choose metrics that match user harm (precision vs recall tradeoffs).</p></details><details><summary>LLMs vs classical NLP</summary><p>LLMs are flexible; smaller models can be cheaper and more controllable.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why can a random split over text examples overstate model quality?</summary><p>Near duplicates, documents from the same source, or future information can leak across splits. Split at the right entity or time boundary, fit preprocessing only on training data, and inspect performance across language and domain slices. Follow-up: how would you evaluate rare but costly misclassifications?</p></details><details><summary>Bag of words vs embeddings — tradeoffs?</summary><p>BoW is simple/interpretable; embeddings capture semantics and transfer better.</p></details><details><summary>How do you evaluate a classifier on imbalanced labels?</summary><p>Precision/recall/F1, PR curves, not accuracy alone.</p></details><details><summary>Where have you used NLP, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why NLP fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Task framing”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Tokenization</dt><dd>Split text into model/input units (words, subwords).</dd></div><div class="cheat-item"><dt>NER</dt><dd>Named entity recognition — find people, orgs, dates, etc.</dd></div><div class="cheat-item"><dt>Embedding</dt><dd>Dense vector representation of text for similarity/ML.</dd></div><div class="cheat-item"><dt>BM25</dt><dd>Classic sparse TF-IDF lexical scoring baseline still vital in Hybrid RAG.</dd></div><div class="cheat-item"><dt>Subword / BPE</dt><dd>Byte-Pair Encoding balancing vocabulary size with zero out-of-vocabulary words.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="llms.html">LLMs</a> <span class="muted">related</span></li><li><a href="machine-learning.html">Machine Learning</a> <span class="muted">prerequisite</span></li><li><a href="python.html">Python</a> <span class="muted">pairs with</span></li><li><a href="huggingface.html">Hugging Face</a> <span class="muted">pairs with</span></li><li><a href="rag.html">Retrieval-Augmented Generation (RAG)</a> <span class="muted">related</span></li></ul><h3>Referenced by</h3><ul><li><a href="pytorch.html">PyTorch</a> <span class="muted">(pairs with → NLP)</span></li><li><a href="llms.html">LLMs</a> <span class="muted">(related → NLP)</span></li><li><a href="huggingface.html">Hugging Face</a> <span class="muted">(related → NLP)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        
+        <a class="pill" href="../roadmaps.html#applied-ai-ml-systems">Roadmap: Applied AI &amp; ML Systems Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="nlp" placeholder="Record architecture notes, production gotchas, or links for NLP (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://huggingface.co/docs/transformers/index">Official documentation for NLP ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="llms.html">LLMs</a></span>
+        <span><a data-next-entry href="computer-vision.html">Computer Vision</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/nlp">Open NLP in Learn</a></p></main>
+</body>
+</html>

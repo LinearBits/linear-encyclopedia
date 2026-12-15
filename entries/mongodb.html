@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MongoDB · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"MongoDB","termCode":"mongodb","description":"Document database storing flexible JSON-like records (BSON).","alternateName":["mongo"],"url":"https://linearbits.com/learn/tech/mongodb","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/database.html">Databases</a> <span aria-hidden="true">/</span> <span>MongoDB</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#47A248"><path d="M12.3 2.3c.1 1.8.5 3.4 1.1 4.9.8 1.9 1.8 3.6 2.3 5.6.4 1.5.5 3 .2 4.5-.3 1.7-1.2 2.9-2.7 3.8-.2.1-.3.3-.3.5v.1c0 .2.1.5.4.5h.1c1.4-.3 2.5-1.1 3.3-2.3.9-1.4 1.3-3 1.3-4.7 0-1.5-.3-2.9-.9-4.2C15.8 8.2 14.3 5.7 12.3 2.3zm-.6 0C9.7 5.7 8.2 8.2 6.9 11c-.6 1.3-.9 2.7-.9 4.2 0 1.7.4 3.3 1.3 4.7.8 1.2 1.9 2 3.3 2.3h.1c.3 0 .4-.3.4-.5v-.1c0-.2-.1-.4-.3-.5-1.5-.9-2.4-2.1-2.7-3.8-.3-1.5-.2-3 .2-4.5.5-2 1.5-3.7 2.3-5.6.6-1.5 1-3.1 1.1-4.9z"/><path d="M12 19.8v2.4c0 .2.1.3.3.3.1 0 .2-.1.2-.2V19.7c0-.2-.2-.3-.3-.3s-.2.1-.2.4z"/></svg><h1>MongoDB</h1></div>
+    <div class="meta-row"><span class="pill">database</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">mongo</span></div>
+    <div class="entry-toolbar" data-entry-actions="mongodb">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#mongodb">Compare ⇄</a>
+        <a href="../graph.html#mongodb">Ecosystem Graph</a>
+        <a href="../adr.html#mongodb">Draft ADR</a>
+        <a href="../audit.html#mongodb">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/database.html">Databases</a></div>
+    <p class="lead">Document database storing flexible JSON-like records (BSON).</p>
+    <p class="description">MongoDB stores documents in collections with a dynamic schema, which suits evolving product data and nested structures. Querying, aggregation pipelines, and secondary indexes support many app patterns — but modeling still requires deliberate access-path design.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Document-shaped data with frequent schema evolution and nested objects/arrays.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Document-shaped data with frequent schema evolution and nested objects/arrays.</li><li>Horizontal scale-out via sharding when a clear shard key matches access patterns.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Heavy multi-document relational integrity where SQL joins and constraints are the natural model.</li><li>Financial ledgers or deeply normalized many-to-many joins where relational constraints are central.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Keep embedded arrays strictly bounded; move unbounded child items into a referenced collection.</li><li>Configure <code>writeConcern: { w: &quot;majority&quot; }</code> and <code>readConcern: &quot;majority&quot;</code> for durable critical writes.</li><li>Audit all hot queries with <code>.explain(&quot;executionStats&quot;)</code> for <code>COLLSCAN</code> warnings.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Unbounded document growth.</strong><p><strong>Root cause:</strong> Embedding without size/growth limits creates hot documents and painful updates.</p><p><strong>Immediate mitigation:</strong> Keep embedded arrays strictly bounded; move unbounded child items into a referenced collection.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Ignoring access patterns.</strong><p><strong>Root cause:</strong> Schema flexibility is not free — wrong embed vs reference choices destroy performance.</p><p><strong>Immediate mitigation:</strong> Configure <code>writeConcern: { w: &quot;majority&quot; }</code> and <code>readConcern: &quot;majority&quot;</code> for durable critical writes.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Find with projection</strong>
+        <div><span class="pill">javascript</span> <button type="button" class="copy-btn" data-copy-target="ex-mongodb-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-mongodb-0">db.orders.find(
+  { status: &#39;open&#39;, userId: 42 },
+  { _id: 0, total: 1, items: 1 }
+)</code></pre>
+      <p>Project only needed fields and confirm matching compound index coverage (<code>explain(&quot;executionStats&quot;)</code>) rather than returning whole documents.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Aggregation pipeline with ESR-indexed match and sort</strong>
+        <div><span class="pill">javascript</span> <button type="button" class="copy-btn" data-copy-target="ex-mongodb-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-mongodb-1">db.orders.createIndex({ tenantId: 1, status: 1, createdAt: -1 });
+db.orders.aggregate([
+  { $match: { tenantId: &quot;t1&quot;, status: &quot;open&quot; } },
+  { $sort: { createdAt: -1 } },
+  { $limit: 20 }
+]);</code></pre>
+      <p>Follows Equality-Sort index ordering so MongoDB returns top-20 without an in-memory sort.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Unbounded document growth</summary><p>Embedding without size/growth limits creates hot documents and painful updates.</p></details><details><summary>Ignoring access patterns</summary><p>Schema flexibility is not free — wrong embed vs reference choices destroy performance.</p></details><details><summary>Missing compound index equality-sort-range (ESR) ordering</summary><p>Placing range fields before equality or sort fields forces expensive in-memory document sorts capped at 100 MB.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Schema design</summary><p>Model around access patterns; embed vs reference is the key tradeoff.</p></details><details><summary>Indexes</summary><p>Compound and multikey indexes must match filter/sort shapes.</p></details><details><summary>Transactions</summary><p>Multi-document ACID exists but has cost — prefer single-document atomicity when possible.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>When would you embed related data, and when would you reference it?</summary><p>Start from access patterns, ownership, bounded size, and update frequency. Embedding can make a related read or single-document atomic update simple; references suit independent or unbounded relationships but require additional reads or joins. Transactions do not remove modeling costs. Follow-up: what happens when an embedded array grows indefinitely?</p></details><details><summary>When do you embed a subdocument versus reference another collection?</summary><p>Embed for co-read locality and bounded size; reference for sharing and growth.</p></details><details><summary>What is a shard key, and what makes a bad one?</summary><p>Low cardinality or monotonically increasing keys create hot shards.</p></details><details><summary>Where have you used MongoDB, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why MongoDB fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Schema design”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Document</dt><dd>A BSON record — the unit of storage and atomic update (mostly).</dd></div><div class="cheat-item"><dt>Aggregation pipeline</dt><dd>Staged transform operators ($match, $group, $lookup, …).</dd></div><div class="cheat-item"><dt>Replica set</dt><dd>Primary + secondaries for HA and read scaling.</dd></div><div class="cheat-item"><dt>ESR Rule</dt><dd>Order compound index keys: Equality, then Sort, then Range.</dd></div><div class="cheat-item"><dt>WriteConcern majority</dt><dd>Acknowledges writes only after replication to a majority quorum.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">alternative</span></li><li><a href="redis.html">Redis</a> <span class="muted">related</span></li><li><a href="nodejs.html">Node.js</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="cdc.html">Change Data Capture (CDC)</a> <span class="muted">(pairs with → MongoDB)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="mongodb" placeholder="Record architecture notes, production gotchas, or links for MongoDB (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://www.mongodb.com/docs/">Official documentation for MongoDB ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="mysql.html">MySQL</a></span>
+        <span><a data-next-entry href="redis.html">Redis</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/mongodb">Open MongoDB in Learn</a></p></main>
+</body>
+</html>

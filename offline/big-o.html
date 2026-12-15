@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Big-O · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Big-O</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0F172A"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4.5 19.5V4.5M4.5 19.5H19.5M6.5 16.8c4.2-.4 7.8-4 11.5-11M6.5 17.8H19"/></svg><h1>Big-O</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill">big o</span><span class="pill">time complexity</span><span class="pill">asymptotic complexity</span></div>
+    
+    <div class="categories"><span>System Design</span></div>
+    <p class="lead">Asymptotic notation for describing how algorithms scale with input size.</p>
+    <p class="description">Big-O describes upper bounds on growth of time or space as input size grows. It is the shared language of algorithm interviews and performance reasoning — useful for comparing approaches before micro-optimizing constants.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Comparing algorithms and data structures for scalability before implementing.</li><li>Interview problems and performance design reviews.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Micro-optimizing hot loops without measuring — constants and hardware effects dominate small n.</li><li>Guessing bottlenecks without profiling—hardware cache lines and allocations often flip constant factors on N &lt; 1,000.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Check input constraint N against target complexity: N ≤ 20 → O(2^N), N ≤ 2000 → O(N²), N ≤ 10^5 → O(N log N) or O(N).</li><li>Account for auxiliary recursion stack depth and output allocation when stating space complexity.</li><li>Distinguish amortized O(1) (dynamic array append, hash table lookup) from worst-case per-operation bounds.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Turning O(n²) nested array scan into O(n) hash-set lookup</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-big-o-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-big-o-0"># Slow O(n * m): [x for x in items if x in allowed_list]
+# Fast O(n + m): convert lookup collection to a set once
+allowed_set = set(allowed_list)
+filtered = [x for x in items if x in allowed_set]</code></pre>
+      <p>Trades O(m) hash-set memory for O(1) expected lookups across N elements.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Choosing optimal algorithm by N constraint</strong>
+        <div><span class="pill">text</span> <button type="button" class="copy-btn" data-copy-target="ex-big-o-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-big-o-1">N &lt;= 15       -&gt; O(n!) permutations / O(2^n) bitmask DP
+N &lt;= 2,000    -&gt; O(n^2) DP / pair comparisons
+N &lt;= 200,000  -&gt; O(n log n) sorting, heap, binary search, Fenwick/SegTree
+N &gt;= 1,000,000 -&gt; O(n) two pointers, sliding window, monotonic stack, hash map</code></pre>
+      <p>Reading input bounds upfront instantly narrows valid time complexities in interviews.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Ignoring constants and real hardware</summary><p>O(n) with huge constants can lose to O(n log n) for practical n.</p></details><details><summary>Average vs worst case confusion</summary><p>Hash maps are average O(1); adversarial inputs and load factor matter.</p></details><details><summary>Hidden O(n²) loops from string concatenation, <code>array.includes()</code>, or <code>pop(0)</code> inside a loop</summary><p>Converting membership checks to a <code>Set</code>/<code>Map</code> and replacing <code>shift()</code>/<code>pop(0)</code> with pointers or <code>deque</code> drops O(n²) to O(n).</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Two algorithms are O(n). Why can their real performance differ substantially?</summary><p>Big O describes asymptotic growth, not constant factors, memory locality, allocations, I/O, or input distribution. State whether the bound is worst-case, average, or amortized, and include space complexity. Benchmark representative sizes only after verifying correctness. Follow-up: when can an O(n log n) implementation beat an O(n) one for practical inputs?</p></details><details><summary>What is the time and space complexity of your solution?</summary><p>State worst-case Big-O for time and extra memory clearly.</p></details><details><summary>Why is binary search O(log n)?</summary><p>Each step halves the search space.</p></details><details><summary>Where have you used Big-O, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Big-O fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Upper bound”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>O(1)</dt><dd>Constant — does not grow with n.</dd></div><div class="cheat-item"><dt>O(log n)</dt><dd>Logarithmic — e.g. binary search, balanced tree height.</dd></div><div class="cheat-item"><dt>O(n)</dt><dd>Linear — touch each element a constant number of times.</dd></div><div class="cheat-item"><dt>O(n log n)</dt><dd>Common for efficient comparison sorts.</dd></div><div class="cheat-item"><dt>O(2^n) / O(n!)</dt><dd>Exponential/factorial backtracking; viable only for N &lt;= 20.</dd></div><div class="cheat-item"><dt>Master Theorem / Log-Linear</dt><dd>Balanced divide-and-conquer recurrences like Merge Sort give O(n log n).</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="system-design.html">System Design</a> <span class="muted">related</span></li><li><a href="python.html">Python</a> <span class="muted">related</span></li><li><a href="java.html">Java</a> <span class="muted">related</span></li><li><a href="go.html">Go</a> <span class="muted">related</span></li><li><a href="cpp.html">C++</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://en.wikipedia.org/wiki/Big_O_notation">Official documentation for Big-O ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="microservices.html">Microservices</a></span>
+        <span><a data-next-entry href="html.html">HTML</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

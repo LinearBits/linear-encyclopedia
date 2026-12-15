@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kotlin · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Kotlin","termCode":"kotlin","description":"Modern JVM language — the preferred language for Android development.","alternateName":["kt","kotlinx"],"url":"https://linearbits.com/learn/tech/kotlin","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/language.html">Languages</a> <span aria-hidden="true">/</span> <span>Kotlin</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#7F52FF"><path d="M2.5 2.5h8.7L2.5 11.2zm0 10.1L12.6 2.5H21.5L2.5 21.5zm10.4 8.9L21.5 12.8v8.7z"/></svg><h1>Kotlin</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">kt</span><span class="pill">kotlinx</span></div>
+    <div class="entry-toolbar" data-entry-actions="kotlin">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#kotlin">Compare ⇄</a>
+        <a href="../graph.html#kotlin">Ecosystem Graph</a>
+        <a href="../adr.html#kotlin">Draft ADR</a>
+        <a href="../audit.html#kotlin">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/language.html">Languages</a> <a href="../categories/mobile.html">Mobile</a> <a href="../categories/backend.html">Backend</a></div>
+    <p class="lead">Modern JVM language — the preferred language for Android development.</p>
+    <p class="description">Kotlin is a concise, null-safe language that interops seamlessly with Java. It is the default for Android and a strong option for JVM backends (Ktor, Spring). Coroutines make async code structured and readable without callback hell.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Android apps and multiplatform mobile/shared logic.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Android apps and multiplatform mobile/shared logic.</li><li>JVM backends where you want Java interop with less boilerplate and safer null handling.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Environments that forbid non-Java JVM languages or lack Kotlin tooling/support.</li><li>Native iOS-only UI codebases where Swift and SwiftUI avoid cross-runtime bridging.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Never catch and swallow CancellationException inside coroutine try/catch blocks.</li><li>Avoid GlobalScope; tie every coroutine launch to a lifecycle-aware or request-scoped CoroutineScope.</li><li>Validate nullable Java interop return types immediately at module boundaries.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Platform types from Java.</strong><p><strong>Root cause:</strong> Java APIs can return platform types — annotate or wrap boundaries carefully.</p><p><strong>Immediate mitigation:</strong> Never catch and swallow CancellationException inside coroutine try/catch blocks.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Coroutine scope leaks.</strong><p><strong>Root cause:</strong> Launch in a structured scope (viewModelScope/supervisor) so work cancels cleanly.</p><p><strong>Immediate mitigation:</strong> Avoid GlobalScope; tie every coroutine launch to a lifecycle-aware or request-scoped CoroutineScope.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Null-safe call</strong>
+        <div><span class="pill">kotlin</span> <button type="button" class="copy-btn" data-copy-target="ex-kotlin-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-kotlin-0">fun greeting(name: String?): String =
+    name?.trim()?.takeIf { it.isNotEmpty() } ?: &quot;guest&quot;</code></pre>
+      <p>Chaining <code>?.</code> with <code>.takeIf</code> and Elvis <code>?:</code> eliminates deeply nested <code>if (x != null)</code> checks cleanly.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Structured concurrent fetch with coroutineScope</strong>
+        <div><span class="pill">kotlin</span> <button type="button" class="copy-btn" data-copy-target="ex-kotlin-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-kotlin-1">suspend fun loadDashboard(userId: String): Dashboard = coroutineScope {
+  val profile = async { fetchProfile(userId) }
+  val orders = async { fetchOrders(userId) }
+  Dashboard(profile.await(), orders.await())
+}</code></pre>
+      <p>Both calls run in parallel and cancel automatically if either fails or the caller leaves.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Platform types from Java</summary><p>Java APIs can return platform types — annotate or wrap boundaries carefully.</p></details><details><summary>Coroutine scope leaks</summary><p>Launch in a structured scope (viewModelScope/supervisor) so work cancels cleanly.</p></details><details><summary>Swallowing CancellationException inside broad catch(Exception)</summary><p>Catching generic Exception breaks structured coroutine cancellation; rethrow CancellationException explicitly.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Null safety</summary><p>Nullable (<code>String?</code>) vs non-null types are enforced by the compiler.</p></details><details><summary>Java interop</summary><p>Fully interoperable with existing Java libraries.</p></details><details><summary>Coroutines</summary><p>Structured async with suspend functions, scopes, and cancellation.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>How would you ensure child coroutines stop when a screen or request goes away?</summary><p>Use structured concurrency with a scope owned by that lifecycle, propagate cancellation, and release resources in finally blocks. Cancellation is cooperative: blocking calls or CPU loops need appropriate handling. Do not swallow CancellationException as an ordinary recoverable failure. Choose supervision deliberately when sibling failures should be isolated. Follow-up: which work should survive the caller, and who owns it?</p></details><details><summary>How does Kotlin null safety work at the type level?</summary><p><code>T</code> vs <code>T?</code>; safe calls, Elvis, and smart casts after checks.</p></details><details><summary>Coroutines vs threads — what problem do they solve?</summary><p>Lightweight concurrency with structured cancellation and fewer blocking threads.</p></details><details><summary>Where have you used Kotlin, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Kotlin fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Null safety”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>null safety</dt><dd>Nullable (<code>T?</code>) vs non-null (<code>T</code>) enforced by the compiler.</dd></div><div class="cheat-item"><dt>data class</dt><dd>Auto equals/hashCode/copy for immutable value types.</dd></div><div class="cheat-item"><dt>coroutine</dt><dd>Suspendable computation with structured concurrency.</dd></div><div class="cheat-item"><dt>sealed interface</dt><dd>Closed type hierarchy enabling exhaustive <code>when</code> matching.</dd></div><div class="cheat-item"><dt>coroutineScope</dt><dd>Structured concurrency block waiting for all child jobs or canceling on failure.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="java.html">Java</a> <span class="muted">alternative</span></li><li><a href="spring.html">Spring</a> <span class="muted">pairs with</span></li><li><a href="flutter.html">Flutter</a> <span class="muted">alternative</span></li><li><a href="android.html">Android</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="java.html">Java</a> <span class="muted">(alternative → Kotlin)</span></li><li><a href="swift.html">Swift</a> <span class="muted">(alternative → Kotlin)</span></li><li><a href="dart.html">Dart</a> <span class="muted">(alternative → Kotlin)</span></li><li><a href="spring.html">Spring</a> <span class="muted">(pairs with → Kotlin)</span></li><li><a href="flutter.html">Flutter</a> <span class="muted">(alternative → Kotlin)</span></li><li><a href="android.html">Android</a> <span class="muted">(depends on → Kotlin)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="kotlin" placeholder="Record architecture notes, production gotchas, or links for Kotlin (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://kotlinlang.org/docs/home.html">Official documentation for Kotlin ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="java.html">Java</a></span>
+        <span><a data-next-entry href="swift.html">Swift</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/kotlin">Open Kotlin in Learn</a></p></main>
+</body>
+</html>

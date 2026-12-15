@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hugging Face · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Hugging Face","termCode":"huggingface","description":"Open-source ML ecosystem hosting model weights, tokenizers, datasets, and the Transformers/PEFT libraries.","alternateName":["transformers","huggingface transformers","hf hub","HF Transformers","safetensors","Datasets","TEI"],"url":"https://linearbits.com/learn/tech/huggingface","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/ai-ml.html">AI &amp; ML</a> <span aria-hidden="true">/</span> <span>Hugging Face</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#F59E0B"><circle cx="12" cy="11.5" r="7.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9.2" cy="10" r="1.2"/><circle cx="14.8" cy="10" r="1.2"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M8.5 13.8c1.1 1.7 5.9 1.7 7 0M4.5 17.8l2.2-2.2M19.5 17.8l-2.2-2.2"/></svg><h1>Hugging Face</h1></div>
+    <div class="meta-row"><span class="pill">platform</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">Lexicon: Hugging Face Ecosystem</span><span class="pill">transformers</span><span class="pill">huggingface transformers</span><span class="pill">hf hub</span><span class="pill">HF Transformers</span><span class="pill">safetensors</span><span class="pill">Datasets</span></div>
+    <div class="entry-toolbar" data-entry-actions="huggingface">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#huggingface">Compare ⇄</a>
+        <a href="../graph.html#huggingface">Ecosystem Graph</a>
+        <a href="../adr.html#huggingface">Draft ADR</a>
+        <a href="../audit.html#huggingface">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/ai-ml.html">AI &amp; ML</a></div>
+    <p class="lead">Open-source ML ecosystem hosting model weights, tokenizers, datasets, and the Transformers/PEFT libraries.</p>
+    <p class="description">Hugging Face provides the standard Python libraries (transformers, tokenizers, datasets, accelerate, peft) and model hub for downloading, fine-tuning (LoRA/QLoRA), quantizing, and serving open-weights models.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>tens-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>emerging</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Fine-tuning open-weights LLMs/encoders (BERT, Llama, Qwen, Mistral) or running local embeddings and classifiers</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Fine-tuning open-weights LLMs/encoders (BERT, Llama, Qwen, Mistral) or running local embeddings and classifiers</li><li>Deploying custom-trained models in production environments with optimized inference pipelines.</li><li>Running reproducible open-weight LLMs, embedding models, cross-encoder rerankers, or LoRA fine-tunes under full infrastructure control.</li><li>Standardizing model artifacts with <code>safetensors</code>, tokenizers, and deterministic model cards across training and serving.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Zero-infra teams that only need a managed frontier API endpoint</li><li>Low-volume product features where managed frontier APIs avoid GPU ops, autoscaling cold starts, and KV-cache tuning.</li><li>Loading untrusted pickled <code>.bin</code> weights—always verify <code>safetensors</code> and pin commit SHAs.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Mirror approved model snapshots to internal object storage and run production pods with <code>HF_HUB_OFFLINE=1</code>.</li><li>Require <code>use_safetensors=True</code> and pinned commit SHAs in all weight-loading code paths.</li><li>Load-test P99 latency and GPU memory ceiling at target concurrency with continuous batching enabled.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Tokenizer/model mismatch or unpinned Hub revisions.</strong><p><strong>Root cause:</strong> Always pin model commit revisions in production and pair the exact AutoTokenizer with its checkpoint.</p><p><strong>Immediate mitigation:</strong> Mirror approved model snapshots to internal object storage and run production pods with <code>HF_HUB_OFFLINE=1</code>.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Ignoring model compatibility with hardware.</strong><p><strong>Root cause:</strong> Ensure models are compatible with the target hardware for efficient inference, especially when using quantized models.</p><p><strong>Immediate mitigation:</strong> Require <code>use_safetensors=True</code> and pinned commit SHAs in all weight-loading code paths.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Pinned safetensors cross-encoder reranker scoring</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-huggingface-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-huggingface-0">import torch
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+MODEL_ID = &quot;BAAI/bge-reranker-v2-m3&quot;
+COMMIT_SHA = &quot;953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e&quot;
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, revision=COMMIT_SHA)
+model = AutoModelForSequenceClassification.from_pretrained(
+    MODEL_ID, revision=COMMIT_SHA, use_safetensors=True, torch_dtype=torch.float16
+).eval()
+
+@torch.inference_mode()
+def rerank(query: str, passages: list[str]) -&gt; list[float]:
+    inputs = tokenizer([[query, p] for p in passages], padding=True, truncation=True, max_length=512, return_tensors=&quot;pt&quot;)
+    return model(**inputs).logits.view(-1).float().tolist()</code></pre>
+      <p>Pinning <code>revision</code> + <code>use_safetensors=True</code> prevents surprise upstream model mutations and pickle execution.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Calling Text Embeddings Inference (TEI) batch HTTP endpoint</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-huggingface-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-huggingface-1">import httpx
+
+def embed_texts(texts: list[str], base_url: str = &quot;http://tei.internal:8080&quot;) -&gt; list[list[float]]:
+    resp = httpx.post(f&quot;{base_url}/embed&quot;, json={&quot;inputs&quot;: texts, &quot;truncate&quot;: True}, timeout=10.0)
+    resp.raise_for_status()
+    return resp.json()</code></pre>
+      <p>Decoupling inference behind TEI keeps FastAPI/worker services thin and CPU-only.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Tokenizer/model mismatch or unpinned Hub revisions</summary><p>Always pin model commit revisions in production and pair the exact AutoTokenizer with its checkpoint.</p></details><details><summary>Ignoring model compatibility with hardware</summary><p>Ensure models are compatible with the target hardware for efficient inference, especially when using quantized models.</p></details><details><summary>Unpinned <code>revision=&quot;main&quot;</code> and arbitrary remote code execution</summary><p>Pulling unpinned branches silently shifts tokenizer/weight behavior, and <code>trust_remote_code=True</code> executes unreviewed Python. Fix: Pin explicit immutable commit hashes (<code>revision=&quot;a1b2c3...&quot;</code>), forbid <code>trust_remote_code=True</code> unless audited in-tree, and store artifacts locally.</p></details><details><summary>Using default Hugging Face <code>generate()</code> for high-concurrency HTTP serving</summary><p>Naive sequential PyTorch serving stalls on batches and fragments GPU VRAM without continuous batching or PagedAttention. Fix: Serve LLMs behind vLLM / TGI and embeddings/rerankers behind Text Embeddings Inference (TEI).</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Understand the role of tokenizers</summary><p>Explain how tokenizers preprocess text data and ensure compatibility with model architectures.</p></details><details><summary>Explain the benefits of model fine-tuning</summary><p>Discuss how fine-tuning pre-trained models on specific tasks improves performance and reduces training time.</p></details><details><summary>Differentiate between different model architectures</summary><p>Be able to articulate the strengths and use cases of various architectures like BERT, GPT, and T5.</p></details><details><summary>Safetensors vs legacy PyTorch pickle checkpoints</summary><p>Ensure production pipelines read <code>.safetensors</code> files (<code>use_safetensors=True</code>) to eliminate arbitrary pickle deserialization risks.</p></details><details><summary>Tokenizer special tokens and max context truncation checks</summary><p>Inspect truncation direction, padding side, and chat template formatting so system tags are never clipped.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>What should be versioned together when deploying a pretrained model?</summary><p>Keep model weights, configuration, tokenizer or processor, preprocessing, and inference code compatible and reproducible. Review the model’s intended use, license, and evaluation limits. Treat downloaded executable model code as code requiring review. Follow-up: how would you prove that local and deployed tokenization produce the same inputs?</p></details><details><summary>How does LoRA (Low-Rank Adaptation) reduce GPU memory during fine-tuning?</summary><p>Freezes base weights and trains low-rank decomposition matrices A and B on attention projections.</p></details><details><summary>How does Hugging Face&#39;s Transformers library facilitate model interoperability across different frameworks?</summary><p>Discuss the use of standardized model interfaces and conversion tools to enable seamless integration.</p></details><details><summary>Where have you used Hugging Face, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Hugging Face fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand the role of tokenizers”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>AutoModel / AutoTokenizer</dt><dd>Loads architecture-appropriate weights and BPE/WordPiece tokenizers</dd></div><div class="cheat-item"><dt>safetensors</dt><dd>Zero-copy, pickle-free tensor serialization format preventing arbitrary code execution</dd></div><div class="cheat-item"><dt>Pinning</dt><dd>Always specify <code>revision=&quot;&lt;commit_sha&gt;&quot;</code> and <code>use_safetensors=True</code></dd></div><div class="cheat-item"><dt>Embeddings Serving</dt><dd>Use TEI (<code>text-embeddings-inference</code>) for dynamic batching &amp; FlashAttention</dd></div><div class="cheat-item"><dt>LLM Serving</dt><dd>Hand weights to vLLM / TGI for PagedAttention and continuous batching</dd></div><div class="cheat-item"><dt>Offline Cache</dt><dd>Mirror snapshots into artifact storage and set <code>HF_HUB_OFFLINE=1</code> in prod</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="pytorch.html">PyTorch</a> <span class="muted">depends on</span></li><li><a href="nlp.html">NLP</a> <span class="muted">related</span></li><li><a href="llms.html">LLMs</a> <span class="muted">related</span></li><li><a href="rag.html">Retrieval-Augmented Generation (RAG)</a> <span class="muted">pairs with</span></li><li><a href="vector-databases.html">Vector Databases</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="pytorch.html">PyTorch</a> <span class="muted">(pairs with → Hugging Face)</span></li><li><a href="tensorflow.html">TensorFlow</a> <span class="muted">(related → Hugging Face)</span></li><li><a href="llms.html">LLMs</a> <span class="muted">(related → Hugging Face)</span></li><li><a href="nlp.html">NLP</a> <span class="muted">(pairs with → Hugging Face)</span></li><li><a href="computer-vision.html">Computer Vision</a> <span class="muted">(related → Hugging Face)</span></li><li><a href="openai.html">OpenAI API</a> <span class="muted">(alternative → Hugging Face)</span></li><li><a href="rag.html">Retrieval-Augmented Generation (RAG)</a> <span class="muted">(pairs with → Hugging Face)</span></li><li><a href="vector-databases.html">Vector Databases</a> <span class="muted">(pairs with → Hugging Face)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        
+        <a class="pill" href="../roadmaps.html#applied-ai-ml-systems">Roadmap: Applied AI &amp; ML Systems Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="huggingface" placeholder="Record architecture notes, production gotchas, or links for Hugging Face (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://huggingface.co/docs">Official documentation for Hugging Face ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="vector-databases.html">Vector Databases</a></span>
+        <span><a data-next-entry href="jest.html">Jest</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/huggingface">Open Hugging Face in Learn</a></p></main>
+</body>
+</html>

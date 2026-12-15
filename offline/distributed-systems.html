@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Distributed Systems · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Distributed Systems</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#4F46E5"><circle cx="6.2" cy="6.2" r="2.3"/><circle cx="17.8" cy="6.2" r="2.3"/><circle cx="6.2" cy="17.8" r="2.3"/><circle cx="17.8" cy="17.8" r="2.3"/><path stroke="currentColor" stroke-width="1.5" d="M8.5 6.2h7M6.2 8.5v7M17.8 8.5v7M8.5 17.8h7M8 8l8 8M16 8l-8 8"/></svg><h1>Distributed Systems</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill">cap theorem</span><span class="pill">raft</span><span class="pill">consensus</span><span class="pill">consistent hashing</span><span class="pill">CAP / PACELC</span><span class="pill">Consensus &amp; Quorums</span></div>
+    
+    <div class="categories"><span>System Design</span></div>
+    <p class="lead">Core principles for building fault-tolerant, scalable multi-node systems under partial network and hardware failures.</p>
+    <p class="description">Distributed systems engineering addresses replication (leader-follower, quorum, Raft/Paxos), partitioning (consistent hashing), consistency models (linearizability vs eventual), distributed locks, and backpressure.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Designing horizontally scalable storage, queues, schedulers, and multi-region services that survive node/AZ failures</li><li>Building resilient microservices architectures that require coordination across multiple services and regions.</li><li>Designing multi-node data stores, replication topologies, leases, and cross-service workflows resilient to network partitions, clock skew, and gray failures.</li><li>Reasoning rigorously about consistency trade-offs (linearizability vs bounded staleness), quorum math, and tail-latency amplification.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Single-node vertical scaling (up to 64+ vCPU / 512 GB RAM) can handle the workload with zero network partition complexity</li><li>Sharding prematurely when vertical scaling + read replicas + clean PostgreSQL indexing handle 10x current traffic without distributed complexity.</li><li>Using local monotonic assumptions (<code>time.Now()</code>) across hosts for ordering—wall clocks jump backward and drift under NTP/VM pauses.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Propagate explicit timeouts/deadlines down every RPC hop and cap retry budgets to stop cascading brownouts.</li><li>Validate monotonic fencing tokens on distributed lock targets instead of trusting lease timeouts alone.</li><li>Test network partition, packet drop, and leader failover scenarios regularly via chaos drills or deterministic simulation.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Full-jitter exponential backoff preventing synchronized retry waves</strong>
+        <div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-distributed-systems-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-distributed-systems-0">func BackoffWithFullJitter(attempt int, base, capDelay time.Duration) time.Duration {
+    exp := float64(base) * math.Pow(2, float64(attempt))
+    maxDelay := math.Min(exp, float64(capDelay))
+    return time.Duration(rand.Float64() * maxDelay)
+}</code></pre>
+      <p>Spreading retries uniformly across <code>[0, min(cap, base * 2^attempt)]</code> breaks thundering-herd spikes.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Server-side fencing token check defeating zombie lock holders</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-distributed-systems-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-distributed-systems-1">-- Storage update succeeds ONLY if incoming monotonic fencing token exceeds last seen token
+UPDATE shared_resources
+SET state = $2, last_fence_token = $3
+WHERE resource_id = $1 AND last_fence_token &lt; $3;</code></pre>
+      <p>If a paused lock holder wakes up late with a stale token, the storage engine rejects its write safely.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Retry storms without exponential backoff, jitter, and circuit breakers</summary><p>Synchronized retries against a degraded downstream service amplify load into a cascading outage.</p></details><details><summary>Inadequate partition tolerance</summary><p>Failing to design for network partitions can lead to system unavailability. Ensure systems can handle partitions gracefully.</p></details><details><summary>Using client wall clocks for last-write-wins conflict resolution</summary><p>Clock skew of even milliseconds across nodes silently drops newer writes when servers trust client timestamps. Fix: Use monotonic server-assigned sequence numbers, Lamport/HLC timestamps, fencing tokens, or single-leader/Raft consensus.</p></details><details><summary>Retry storms amplifying partial brownouts into total outages</summary><p>Unbounded synchronized retries multiply request volume 5–10x exactly when a dependency is slow. Fix: Use full-jitter exponential backoff, per-client retry budgets (<code>&lt;= 10%</code> overhead), hedged request limits, and circuit breakers.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A request times out between two services. Can the caller conclude that nothing happened?</summary><p>No: the operation may have completed while the response was lost. Use operation identifiers, status lookup, idempotent retries, and explicit consistency guarantees. Distinguish network uncertainty from a definitive application rejection. Follow-up: how would a partition affect a design that requires a quorum for writes?</p></details><details><summary>How do Consistent Hashing, Quorum replication, and Exponential Backoff with Jitter work in practice?</summary><p>Virtual nodes minimize key movement on scale-out; jitter desynchronizes client retry waves.</p></details><details><summary>What strategies can be used to handle network partitions in distributed systems?</summary><p>Discuss techniques like quorum-based replication, eventual consistency models, and partition-aware algorithms.</p></details><details><summary>Where have you used Distributed Systems, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Distributed Systems fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand consistency models”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>PACELC</dt><dd>If Partition: Availability vs Consistency; Else: Latency vs Consistency</dd></div><div class="cheat-item"><dt>Backoff + Full Jitter</dt><dd>sleep = random(0, min(cap, base * 2^attempt)) to prevent thundering herds</dd></div><div class="cheat-item"><dt>Quorum Math</dt><dd><code>W + R &gt; N</code> ensures read quorum overlaps latest write quorum</dd></div><div class="cheat-item"><dt>Lease Safety</dt><dd>Pair leases with monotonic fencing tokens verified by storage</dd></div><div class="cheat-item"><dt>Outage Guard</dt><dd>Propagate deadlines + cap retries via exponential full jitter + budget</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="system-design.html">System Design</a> <span class="muted">related</span></li><li><a href="microservices.html">Microservices</a> <span class="muted">related</span></li><li><a href="caching.html">Caching</a> <span class="muted">related</span></li><li><a href="consensus-raft.html">Consensus &amp; Raft</a> <span class="muted">related</span></li><li><a href="load-balancing.html">Load Balancing &amp; Traffic Routing</a> <span class="muted">related</span></li><li><a href="rate-limiting.html">Rate Limiting &amp; Backpressure</a> <span class="muted">related</span></li><li><a href="crdts.html">CRDTs &amp; Local-First Sync</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://dataintensive.net/">Official documentation for Distributed Systems ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="event-driven.html">Event-Driven Architecture</a></span>
+        <span><a data-next-entry href="zero-trust.html">Zero-Trust Security</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

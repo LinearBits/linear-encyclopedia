@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Passkeys &amp; WebAuthn · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Passkeys &amp; WebAuthn</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0EA5E9"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 2.6 19.6 5.8v5.8c0 4.6-3.2 8.1-7.6 9.6-4.4-1.5-7.6-5-7.6-9.6V5.8z"/><circle cx="10.5" cy="11.2" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12.7 11.2h3.6v2.2m-1.8-2.2v1.8"/></svg><h1>Passkeys &amp; WebAuthn</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill">fido2</span><span class="pill">webauthn</span><span class="pill">ctap2</span><span class="pill">passwordless auth</span></div>
+    
+    <div class="categories"><span>Security &amp; Auth</span></div>
+    <p class="lead">Phishing-resistant W3C/FIDO2 public-key authentication binding asymmetric credentials cryptographically to the relying party origin.</p>
+    <p class="description">Passkeys combine the W3C WebAuthn browser/OS API and FIDO2 CTAP2 authenticator protocol to replace shared secrets (passwords and phishable 6-digit TOTP codes) with asymmetric ECDSA/Ed25519 keypairs stored in Secure Enclaves, TPMs, hardware YubiKeys, or end-to-end encrypted credential managers. Because the browser/OS injects the exact Relying Party ID (RP ID) into the signed clientDataJSON, lookalike phishing domains cannot harvest or replay credentials.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Primary passwordless sign-in or high-assurance MFA step-up for consumer apps, fintech, admin consoles, and developer platforms.</li><li>Eliminating credential stuffing, database password-hash breaches, and SMS/TOTP real-time adversary-in-the-middle phishing.</li><li>Frictionless biometric re-authentication via Conditional UI autofill on web, iOS Associated Domains, and Android Credential Manager.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Headless machine-to-machine CI/CD or microservice authentication where mTLS, OIDC workload identity, or scoped API keys belong.</li><li>Shipping passkey-only enrollment without multi-device recovery or verified fallback paths for lost authenticators.</li><li>Cross-domain white-label deployments spanning unrelated eTLD+1 domains that cannot share a single RP ID or Related Origins config.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Generate &gt;=16-byte CSPRNG challenges with &lt;=5m TTL, consume them atomically once, and verify expectedOrigin, expectedRPID, and requireUserVerification: true.</li><li>Host apple-app-site-association and assetlinks.json so web and native mobile apps share passkeys seamlessly under one RP ID.</li><li>Support multiple registered passkeys per user, display device/backup-state metadata in security settings, and harden recovery flows.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Browser Conditional UI passkey authentication request</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-passkeys-webauthn-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-passkeys-webauthn-0">if (await PublicKeyCredential.isConditionalMediationAvailable?.()) {
+  const assertion = await navigator.credentials.get({
+    mediation: &#39;conditional&#39;,
+    publicKey: {
+      challenge: Uint8Array.from(atob(serverChallengeB64), (c) =&gt; c.charCodeAt(0)),
+      rpId: &#39;linearbits.com&#39;,
+      userVerification: &#39;required&#39;,
+    },
+  });
+  await verifyAssertionOnServer(assertion);
+}</code></pre>
+      <p>Presents saved passkeys natively inside the browser autofill prompt alongside traditional login fields.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Server-side WebAuthn assertion verification with @simplewebauthn/server</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-passkeys-webauthn-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-passkeys-webauthn-1">const challenge = await challengeStore.consumeOnce(sessionId);
+if (!challenge) throw new UnauthorizedError(&#39;Expired or replayed WebAuthn challenge&#39;);
+
+const verification = await verifyAuthenticationResponse({
+  response: body,
+  expectedChallenge: challenge,
+  expectedOrigin: &#39;https://linearbits.com&#39;,
+  expectedRPID: &#39;linearbits.com&#39;,
+  credential: storedCredential,
+  requireUserVerification: true,
+});</code></pre>
+      <p>Atomically consumes the single-use challenge before verifying rpIdHash, origin, UV bit, and signature.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Reusing or failing to expire server challenges enabling assertion replay</summary><p>Every navigator.credentials.create/get call requires a fresh &gt;=16-byte CSPRNG server challenge stored single-use with a tight TTL (2-5 minutes) and deleted atomically on verification.</p></details><details><summary>Skipping RP ID hash or User Verification (UV) flag checks on the backend</summary><p>Always verify sha256(rpId) in authenticatorData, confirm origin matches your exact HTTPS origin, and require UV=1 when passkeys act as single-factor passwordless login.</p></details><details><summary>Hard-failing synced iCloud/Google passkeys that always report signCount = 0</summary><p>Multi-device synced passkeys intentionally return signCount = 0 to avoid cross-device sync races; treat regression checks only when stored and incoming counters are &gt; 0.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Your backend verifies WebAuthn signatures properly, yet a security pentest replays a captured login payload twice within 30 seconds and gets two valid sessions. What did you miss?</summary><p>Asymmetric signature verification alone only proves the authenticator signed that challenge—if the server stores the challenge in a stateless cookie or forgets to delete it atomically on first use, the signed assertion is replayable until expiry. Consume the server-generated challenge atomically once (<code>GETDEL</code> / <code>DELETE ... RETURNING</code>) and verify <code>rpIdHash</code>, <code>origin</code>, and <code>UV=1</code>. Follow-up: why do synced iCloud/Google passkeys report <code>signCount = 0</code>?</p></details><details><summary>Why can a real-time reverse-proxy phishing kit steal password + TOTP sessions, yet completely fail against WebAuthn passkeys?</summary><p>With TOTP, the user types the 6-digit code into evil-login.com, which forwards it to login.com. With WebAuthn, the browser itself binds window.location.origin and RP ID into the cryptographic signature—which the legitimate server rejects as an origin/rpIdHash mismatch.</p></details><details><summary>Distinguish synced multi-device passkeys from device-bound hardware security keys and when to enforce each.</summary><p>Synced passkeys (BE/BS flags set) maximize consumer recovery across phones/laptops; workforce/root-admin zero-trust policies may enforce attestation + hardware security keys (FIPS YubiKeys) to prevent cloud-account compromise inheritance.</p></details><details><summary>Where have you used Passkeys &amp; WebAuthn, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Passkeys &amp; WebAuthn fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Atomic single-use challenge consumption”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>RP ID (Relying Party ID)</dt><dd>Effective domain scope (e.g., example.com) cryptographically bound to every credential keypair.</dd></div><div class="cheat-item"><dt>Challenge-Response</dt><dd>One-time server nonce signed by the authenticator private key; only the public key lives in your DB.</dd></div><div class="cheat-item"><dt>UV vs UP Flags</dt><dd>User Verified (biometric/PIN unlocked) vs User Present (physical touch); passwordless requires UV=required.</dd></div><div class="cheat-item"><dt>Conditional UI</dt><dd>mediation: &quot;conditional&quot; + autocomplete=&quot;username webauthn&quot; surfacing passkeys directly in input autofill.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="auth-oauth.html">Auth &amp; OAuth</a> <span class="muted">related</span></li><li><a href="jwt.html">JSON Web Tokens (JWT)</a> <span class="muted">related</span></li><li><a href="web-security.html">Web &amp; API Security (OWASP)</a> <span class="muted">related</span></li><li><a href="tls-pki.html">TLS &amp; PKI</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://www.w3.org/TR/webauthn-3/">Official documentation for Passkeys &amp; WebAuthn ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="ray.html">Ray</a></span>
+        <span><a data-next-entry href="flink.html">Apache Flink</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

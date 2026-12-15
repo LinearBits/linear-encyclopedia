@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Grafana · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Grafana","termCode":"grafana","description":"Observability dashboards and visualization across metrics, logs, and traces.","alternateName":["loki","tempo","mimir"],"url":"https://linearbits.com/learn/tech/grafana","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/devops.html">DevOps &amp; Infra</a> <span aria-hidden="true">/</span> <span>Grafana</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#F46800"><circle cx="12" cy="12" r="10.2"/><path fill="#fff" d="M12.8 5.2c-.3-.2-.7-.2-1 0L7.2 8.1c-.3.2-.5.5-.5.9v5.8c0 .4.2.7.5.9l4.6 2.9c.3.2.7.2 1 0l4.6-2.9c.3-.2.5-.5.5-.9V9c0-.4-.2-.7-.5-.9zm1.5 8.4-2.8 1.5c-.3.2-.7 0-.8-.3l-1.4-3.5c-.1-.3.1-.7.5-.7h.1l3.6 1.2c.3.1.5.5.3.8l-.5 1z"/></svg><h1>Grafana</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">loki</span><span class="pill">tempo</span><span class="pill">mimir</span></div>
+    <div class="entry-toolbar" data-entry-actions="grafana">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#grafana">Compare ⇄</a>
+        <a href="../graph.html#grafana">Ecosystem Graph</a>
+        <a href="../adr.html#grafana">Draft ADR</a>
+        <a href="../audit.html#grafana">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/devops.html">DevOps &amp; Infra</a> <a href="../categories/observability.html">Observability &amp; SRE</a></div>
+    <p class="lead">Observability dashboards and visualization across metrics, logs, and traces.</p>
+    <p class="description">Grafana visualizes data from Prometheus, Loki, Tempo, cloud metrics, and many other sources. Teams use it for operational dashboards, SLO views, and on-call investigation workflows.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Building operational dashboards and correlating metrics (and often logs/traces) in one UI.</p></section>
+    <section id="course-lessons" class="entry-section"><h2>Learn it in a course</h2><div class="course-grid"><a class="course-card" href="https://linearbits.com/learn/studio?item=design-slos-and-percentiles"><strong>Metrics, percentiles, and error budgets ↗</strong><span>Design</span></a></div></section>
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Building operational dashboards and correlating metrics (and often logs/traces) in one UI.</li><li>Sharing SLO/error-budget views with engineering and on-call rotations.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Ad-hoc one-off charts better done in a notebook when there is no ongoing ops need.</li><li>Complex ad-hoc relational BI joins over billing tables better handled in SQL notebooks or warehouse BI tools.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Provision datasources and core SLO dashboards via IaC/Git provisioning rather than manual UI edits.</li><li>Include runbook links and trace exemplars directly on high-severity dashboard panels.</li><li>Ensure consistent units (ms vs s) and explicit <code>by (le)</code> clauses on histogram queries.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Pretty but useless dashboards.</strong><p><strong>Root cause:</strong> Dashboards without actionable thresholds and links to runbooks waste on-call time.</p><p><strong>Immediate mitigation:</strong> Provision datasources and core SLO dashboards via IaC/Git provisioning rather than manual UI edits.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Datasource sprawl.</strong><p><strong>Root cause:</strong> Too many sources without ownership make graphs untrustworthy.</p><p><strong>Immediate mitigation:</strong> Include runbook links and trace exemplars directly on high-severity dashboard panels.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Panel query (PromQL via Grafana)</strong>
+        <div><span class="pill">promql</span> <button type="button" class="copy-btn" data-copy-target="ex-grafana-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-grafana-0">histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))</code></pre>
+      <p>Typical p95 latency panel backed by a Prometheus datasource.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Fleet 5xx percentage alert rule expression</strong>
+        <div><span class="pill">promql</span> <button type="button" class="copy-btn" data-copy-target="ex-grafana-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-grafana-1">100 * (
+  sum by (service) (rate(http_requests_total{status=~&quot;5..&quot;}[$__rate_interval]))
+  /
+  sum by (service) (rate(http_requests_total[$__rate_interval]))
+) &gt; 1</code></pre>
+      <p>Uses <code>$__rate_interval</code> so zoom changes never produce noisy empty rate windows.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Pretty but useless dashboards</summary><p>Dashboards without actionable thresholds and links to runbooks waste on-call time.</p></details><details><summary>Datasource sprawl</summary><p>Too many sources without ownership make graphs untrustworthy.</p></details><details><summary>Building click-ops dashboards only in the UI with no Git backup</summary><p>Hand-edited dashboards drift and disappear on cluster rebuilds; version dashboards as JSON/Terraform/Grafonnet.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Signal correlation</summary><p>Jump from metrics to logs/traces during incidents.</p></details><details><summary>Variables</summary><p>Templated dashboards by service/env reduce duplication.</p></details><details><summary>Alerting</summary><p>Grafana alerting can complement or replace some Alertmanager flows.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A dashboard’s average latency looks healthy while users complain. What would you change?</summary><p>Inspect latency distributions, tail percentiles, error rate, traffic, and segmentation by meaningful bounded dimensions. Confirm time ranges, units, aggregation, and missing data. A dashboard is a view over data sources, not evidence that instrumentation is correct. Follow-up: why can averaging percentiles across instances misrepresent overall latency?</p></details><details><summary>How do you design a dashboard for a latency SLO?</summary><p>Show burn rate, p95/p99, error rate, and saturation — not vanity CPU only.</p></details><details><summary>How does Grafana relate to Prometheus?</summary><p>Prometheus stores/scrapes; Grafana queries and visualizes (and can alert too).</p></details><details><summary>Where have you used Grafana, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Grafana fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Signal correlation”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Datasource</dt><dd>Connection to Prometheus, Loki, CloudWatch, etc.</dd></div><div class="cheat-item"><dt>Panel</dt><dd>A single visualization on a dashboard.</dd></div><div class="cheat-item"><dt>Dashboard as code</dt><dd>Version JSON/YAML dashboards instead of click-ops only.</dd></div><div class="cheat-item"><dt>Exemplars</dt><dd>Clickable trace ID dots overlaid on latency graphs linking straight to slow traces.</dd></div><div class="cheat-item"><dt>$__rate_interval</dt><dd>Grafana macro matching Prometheus scrape interval safely across zoom levels.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="prometheus.html">Prometheus</a> <span class="muted">pairs with</span></li><li><a href="observability.html">Observability</a> <span class="muted">related</span></li><li><a href="kubernetes.html">Kubernetes</a> <span class="muted">related</span></li><li><a href="sre.html">Site Reliability Engineering (SRE)</a> <span class="muted">pairs with</span></li><li><a href="opentelemetry.html">OpenTelemetry</a> <span class="muted">pairs with</span></li><li><a href="datadog.html">Datadog</a> <span class="muted">alternative</span></li><li><a href="k6.html">Grafana k6</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="prometheus.html">Prometheus</a> <span class="muted">(pairs with → Grafana)</span></li><li><a href="observability.html">Observability</a> <span class="muted">(pairs with → Grafana)</span></li><li><a href="k6.html">Grafana k6</a> <span class="muted">(pairs with → Grafana)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        <a class="pill" href="../stacks.html#low-latency-trading-ledger">Stack: Deterministic Low-Latency Financial Ledger &amp; Core Engine</a>
+        <a class="pill" href="../roadmaps.html#cloud-infrastructure-sre">Roadmap: Cloud Infrastructure, DevOps &amp; SRE</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="grafana" placeholder="Record architecture notes, production gotchas, or links for Grafana (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://grafana.com/docs/">Official documentation for Grafana ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="prometheus.html">Prometheus</a></span>
+        <span><a data-next-entry href="machine-learning.html">Machine Learning</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#course-lessons">Learn it in a course</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/grafana">Open Grafana in Learn</a></p></main>
+</body>
+</html>

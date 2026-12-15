@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CockroachDB · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>CockroachDB</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#6933FF"><circle cx="12" cy="12.8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12.8" rx="3" ry="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M9.2 6.8 7 3.8m5.8 3 2.2-3M5.8 11.2 3.2 9.8m15 1.4 2.6-1.4M6 15.2l-2.8 1.4m14.8-1.4 2.8 1.4"/></svg><h1>CockroachDB</h1></div>
+    <div class="meta-row"><span class="pill">database</span><span class="pill">distributed sql</span><span class="pill">newsql</span><span class="pill">crdb</span></div>
+    
+    <div class="categories"><span>Databases</span></div>
+    <p class="lead">Geo-distributed PostgreSQL-wire-compatible SQL database providing Raft-replicated survivability and serializable ACID transactions.</p>
+    <p class="description">CockroachDB shards relational tables automatically into 512 MB contiguous key-value ranges stored in Pebble LSM trees and replicated across zones or regions via Raft consensus. Using Hybrid Logical Clocks (HLC) rather than specialized atomic hardware, it guarantees default SERIALIZABLE isolation while surviving disk, node, AZ, or regional outages without manual failover.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Financial ledgers, billing, inventory, and identity systems requiring multi-AZ or multi-region zero-RPO survivability.</li><li>OLTP workloads outgrowing single-primary PostgreSQL write scale while still needing strict multi-row ACID transactions.</li><li>Data-residency compliance (GDPR) pinning tenant rows to regional Raft leaseholders via REGIONAL BY ROW.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Single-region apps under ~10k TPS where managed PostgreSQL delivers sub-millisecond intra-node commits at much lower cost.</li><li>OLAP star-schema aggregations scanning billions of rows (offload via changefeeds to ClickHouse, Snowflake, or Iceberg).</li><li>Lift-and-shift apps relying heavily on PostgreSQL stored procedures, triggers, or monotonic SERIAL primary keys without testing.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Enforce NTP clock-sync monitoring across nodes and alert if clock offset approaches max-offset (~500ms default).</li><li>Wrap all multi-statement transactions in SQLSTATE 40001 retry helpers and verify UUID/compound key distribution.</li><li>Configure enterprise/core changefeeds or scheduled object-storage backups and test zone-failure failover drills.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Geo-partitioned multi-region ledger table with UUID keys</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-cockroachdb-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-cockroachdb-0">CREATE TABLE ledger_entries (
+  id UUID NOT NULL DEFAULT gen_random_uuid(),
+  tenant_id UUID NOT NULL,
+  amount_cents INT8 NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (tenant_id, id)
+) LOCALITY REGIONAL BY ROW;</code></pre>
+      <p>Compound (tenant_id, UUID) primary key distributes Raft writes evenly while co-locating tenant scans.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Idempotent transaction retry loop handling SQLSTATE 40001</strong>
+        <div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-cockroachdb-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-cockroachdb-1">err := crdbpgx.ExecuteTx(ctx, pool, pgx.TxOptions{}, func(tx pgx.Tx) error {
+  _, err := tx.Exec(ctx,
+    `UPDATE accounts SET balance = balance - $1 WHERE id = $2 AND balance &gt;= $1`,
+    debitCents, acctID,
+  )
+  return err
+})</code></pre>
+      <p>crdbpgx automatically wraps SAVEPOINT cockroach_restart and retries transient 40001 contention.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Range write hotspots from sequential SERIAL or timestamp primary keys</summary><p>Monotonically increasing primary keys funnel every INSERT onto a single Raft range leaseholder; use gen_random_uuid() or hash-sharded indexes.</p></details><details><summary>Cross-region Raft quorum RTT inflating every write transaction</summary><p>Spanning 3 continents means every commit waits for cross-ocean quorum; align table localities (REGIONAL BY TABLE / ROW) with client geography.</p></details><details><summary>Missing client-side retry loops on SQLSTATE 40001 serialization errors</summary><p>Under SERIALIZABLE contention, CockroachDB aborts conflicting transactions with 40001; wrappers must replay the transaction block idempotently.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>After migrating a PostgreSQL orders table with a <code>BIGSERIAL PRIMARY KEY</code> to a 9-node CockroachDB cluster, throughput is slower than single-node Postgres. Why?</summary><p>CockroachDB partitions data by sorted key ranges; monotonic BIGSERIAL IDs append 100% of inserts to the end of the keyspace, bottlenecking on a single 512 MB range and its single Raft leaseholder node. Switch to <code>gen_random_uuid()</code>, compound <code>(tenant_id, uuid)</code> keys, or hash-sharded indexes so writes spread evenly across all nodes. Follow-up: how should application code handle SQLSTATE 40001 errors under SERIALIZABLE isolation?</p></details><details><summary>How does CockroachDB achieve distributed transactions without Google Spanner’s TrueTime atomic clocks?</summary><p>It combines NTP-bounded Hybrid Logical Clocks (HLC) with an uncertainty interval; if a reader encounters a timestamp within its clock uncertainty window, it restarts at a higher timestamp to preserve external consistency.</p></details><details><summary>Why do sequential auto-increment IDs cripple distributed range-partitioned SQL engines?</summary><p>Keys are sorted lexicographically across 512 MB ranges, so monotonic IDs concentrate 100% of writes onto the final range’s single leaseholder node.</p></details><details><summary>Where have you used CockroachDB, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why CockroachDB fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “UUID or hash-sharded primary keys”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Range &amp; Leaseholder</dt><dd>512 MB sorted key-space shard replicated via Raft; the leaseholder coordinates reads and writes.</dd></div><div class="cheat-item"><dt>Hybrid Logical Clock</dt><dd>Combines physical wall time + logical counter to order causal events across nodes.</dd></div><div class="cheat-item"><dt>SQLSTATE 40001</dt><dd>Retryable serialization failure code requiring idempotent client transaction retry.</dd></div><div class="cheat-item"><dt>REGIONAL BY ROW</dt><dd>Table locality clause homing individual rows to specific cloud regions by a crdb_region column.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">related</span></li><li><a href="dynamodb.html">Amazon DynamoDB</a> <span class="muted">related</span></li><li><a href="consensus-raft.html">Consensus &amp; Raft</a> <span class="muted">related</span></li><li><a href="distributed-systems.html">Distributed Systems</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://www.cockroachlabs.com/docs/">Official documentation for CockroachDB ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="memcached.html">Memcached</a></span>
+        <span><a data-next-entry href="ebpf.html">eBPF</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

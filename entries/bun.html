@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bun · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Bun","termCode":"bun","description":"All-in-one JavaScriptCore and Zig runtime uniting native TypeScript execution, ultra-fast package installation, bundling, and Jest-compatible testing.","alternateName":["bun.sh","bun runtime","bun test","javascriptcore runtime"],"url":"https://linearbits.com/learn/tech/bun","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/backend.html">Backend</a> <span aria-hidden="true">/</span> <span>Bun</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#FBF0DF"><circle cx="12" cy="12.6" r="8.6" fill="#FBF0DF" stroke="#D4A373" stroke-width="1.6"/><path fill="none" stroke="#432818" stroke-width="1.6" stroke-linecap="round" d="M9.8 6.8c.4-1.4 1.6-2.2 2.4-2.4m.6 2.4c.6-1.1 1.7-1.6 2.6-1.6"/><circle cx="9.2" cy="12.4" r="1.1" fill="#432818"/><circle cx="14.8" cy="12.4" r="1.1" fill="#432818"/><path fill="#E07A5F" d="M10.4 14.8h3.2a1.6 1.6 0 01-3.2 0z"/></svg><h1>Bun</h1></div>
+    <div class="meta-row"><span class="pill">platform</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">bun.sh</span><span class="pill">bun runtime</span><span class="pill">bun test</span><span class="pill">javascriptcore runtime</span></div>
+    <div class="entry-toolbar" data-entry-actions="bun">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#bun">Compare ⇄</a>
+        <a href="../graph.html#bun">Ecosystem Graph</a>
+        <a href="../adr.html#bun">Draft ADR</a>
+        <a href="../audit.html#bun">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/backend.html">Backend</a> <a href="../categories/frontend.html">Frontend</a> <a href="../categories/language.html">Languages</a></div>
+    <p class="lead">All-in-one JavaScriptCore and Zig runtime uniting native TypeScript execution, ultra-fast package installation, bundling, and Jest-compatible testing.</p>
+    <p class="description">Bun replaces a fragmented Node.js + npm/pnpm + tsx + esbuild + Vitest/Jest toolchain with a single cohesive binary written in Zig atop WebKit’s JavaScriptCore engine. Designed for sub-10ms cold starts, zero-config <code>.ts</code>/<code>.tsx</code> execution, built-in <code>Bun.serve</code> HTTP/WebSocket servers, native <code>bun:sqlite</code> and PostgreSQL/S3 clients, and hardlink/clonefile global package caching, Bun accelerates developer inner loops and serverless/CLI workloads.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>sub-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>emerging</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> High-speed monorepo package installs (<code>bun install</code>), zero-config TypeScript scripts, CLIs, and fast unit test suites (`bun tes…</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>High-speed monorepo package installs (<code>bun install</code>), zero-config TypeScript scripts, CLIs, and fast unit test suites (<code>bun test</code>).</li><li>Low-cold-start HTTP/WebSocket APIs and SSR servers built on Web-standard <code>Request</code>/<code>Response</code> and <code>Bun.serve</code>.</li><li>Single-file standalone executables (<code>bun build --compile</code>) shipping TypeScript tools without target-machine Node installation.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Legacy enterprise apps depending on obscure Node C++ native N-API/V8 internals (<code>v8</code> / <code>vm</code> / undocumented libuv hooks) without verification.</li><li>Regulated long-term-support environments mandating multi-year Node.js LTS FIPS cryptographic certification.</li><li>CPU-bound number crunching or low-level systems services better written in Go, Rust, or Zig.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Commit text-based bun.lock, enforce bun install --frozen-lockfile in CI, and pin identical Bun versions in .tool-versions and Dockerfiles.</li><li>Keep trustedDependencies minimal and run integration tests against real native addons (sharp, bcrypt, database drivers) under Bun.</li><li>Wire SIGTERM handlers calling server.stop() and export OpenTelemetry traces/metrics from production services.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Assuming 100% behavioral parity on edge-case Node.js internals and native addons.</strong><p><strong>Root cause:</strong> While Bun implements vast Node API coverage, V8-specific native addons or subtle stream/vm edge cases can diverge; run full integration suites under Bun in CI before switching production.</p><p><strong>Immediate mitigation:</strong> Commit text-based bun.lock, enforce bun install --frozen-lockfile in CI, and pin identical Bun versions in .tool-versions and Dockerfiles.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Skipping --frozen-lockfile in CI/Docker builds.</strong><p><strong>Root cause:</strong> Running bare bun install in CI can silently mutate dependency resolutions; enforce bun install --frozen-lockfile against committed bun.lock.</p><p><strong>Immediate mitigation:</strong> Keep trustedDependencies minimal and run integration tests against real native addons (sharp, bcrypt, database drivers) under Bun.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Zero-dependency HTTP + pub/sub WebSocket server with Bun.serve</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-bun-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-bun-0">const server = Bun.serve&lt;{ orgId: string }&gt;({
+  port: 3000,
+  fetch(req, srv) {
+    const url = new URL(req.url);
+    if (url.pathname === &#39;/ws&#39; &amp;&amp; srv.upgrade(req, { data: { orgId: &#39;acme&#39; } })) return;
+    if (url.pathname === &#39;/healthz&#39;) return Response.json({ ok: true });
+    return new Response(&#39;Not Found&#39;, { status: 404 });
+  },
+  websocket: {
+    open(ws) { ws.subscribe(`org:${ws.data.orgId}`); },
+    message(ws, msg) { server.publish(`org:${ws.data.orgId}`, msg); },
+  },
+});</code></pre>
+      <p>Handles HTTP routing and topic-based WebSocket fan-out natively without external ws/express packages.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Deterministic multi-stage Docker build with pinned Bun version</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-bun-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-bun-1">bun install --frozen-lockfile --production &amp;&amp; bun run src/server.ts</code></pre>
+      <p>Enforces lockfile integrity and strips devDependencies in production containers.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Assuming 100% behavioral parity on edge-case Node.js internals and native addons</summary><p>While Bun implements vast Node API coverage, V8-specific native addons or subtle stream/vm edge cases can diverge; run full integration suites under Bun in CI before switching production.</p></details><details><summary>Skipping --frozen-lockfile in CI/Docker builds</summary><p>Running bare bun install in CI can silently mutate dependency resolutions; enforce bun install --frozen-lockfile against committed bun.lock.</p></details><details><summary>Trusting postinstall lifecycle scripts from transitive npm packages</summary><p>Bun wisely blocks untrusted dependency lifecycle scripts by default unless listed in trustedDependencies; review scripts carefully before allowlisting.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Pinned Bun runtime version across dev, CI, and Dockerfile</summary><p>Pin exact oven/bun:&lt;version&gt; tags so JSC/API updates occur via explicit tested PRs.</p></details><details><summary>Minimal trustedDependencies allowlist</summary><p>Audit every package added to trustedDependencies to preserve supply-chain postinstall protection.</p></details><details><summary>Graceful SIGTERM drain on Bun.serve()</summary><p>Handle SIGTERM -&gt; server.stop(false) so in-flight HTTP requests finish cleanly during pod rollouts.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>You switch a Node.js image-processing API container to Bun; unit tests fly, but production pods crash under load inside a legacy C++ V8 addon. How do you handle this?</summary><p>Bun embeds WebKit JavaScriptCore rather than V8; pure N-API (<code>napi_*</code>) addons work portably, whereas legacy addons calling internal <code>v8::Isolate</code> C++ symbols break or hit shims. Replace V8-coupled native packages with WebAssembly, pure N-API equivalents, or Bun built-in APIs, and run realistic load tests against production container builds before cutover. Follow-up: why should CI always run <code>bun install --frozen-lockfile</code>?</p></details><details><summary>Why does Bun start scripts and install packages noticeably faster than traditional Node.js + npm setups?</summary><p>JavaScriptCore prioritizes fast startup + tiered JIT, Zig system calls use macOS clonefile / Linux copy_file_range + io_uring for lockfile installs, and native TypeScript/JSX transpilation runs in-process without spawning external transpilers.</p></details><details><summary>How do you adopt Bun incrementally in an existing Node.js TypeScript monorepo while minimizing production risk?</summary><p>Adopt bun install (--frozen-lockfile) and bun test in CI/dev first for immediate DX wins, validate Node native-addon compatibility in staging, and migrate stateless edge/API services behind canary traffic.</p></details><details><summary>Where have you used Bun, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Bun fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Pinned Bun runtime version across dev, CI, and Dockerfile”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Bun.serve()</dt><dd>High-throughput Web-standard Fetch + pub/sub WebSocket server written in Zig + uSockets.</dd></div><div class="cheat-item"><dt>bun install --frozen-lockfile</dt><dd>Deterministic CI package installation failing if bun.lock drifts from package.json.</dd></div><div class="cheat-item"><dt>bun:sqlite</dt><dd>Synchronous C-speed embedded SQLite driver compiled directly into the Bun binary.</dd></div><div class="cheat-item"><dt>bun build --compile</dt><dd>Packages TypeScript source + runtime into a single self-contained native binary.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="nodejs.html">Node.js</a> <span class="muted">alternative</span></li><li><a href="typescript.html">TypeScript</a> <span class="muted">pairs with</span></li><li><a href="vite.html">Vite</a> <span class="muted">related</span></li><li><a href="vitest.html">Vitest</a> <span class="muted">alternative</span></li><li><a href="sqlite.html">SQLite</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="nodejs.html">Node.js</a> <span class="muted">(alternative → Bun)</span></li><li><a href="zig.html">Zig</a> <span class="muted">(related → Bun)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        <a class="pill" href="../compare.html#nodejs-vs-bun">Matchup: Node.js vs Bun</a>
+        
+        
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="bun" placeholder="Record architecture notes, production gotchas, or links for Bun (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://bun.sh/docs">Official documentation for Bun ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="flink.html">Apache Flink</a></span>
+        <span><a data-next-entry href="zig.html">Zig</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/bun">Open Bun in Learn</a></p></main>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>React · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"React","termCode":"react","description":"The most widely used JavaScript library for building component-based UIs.","alternateName":["reactjs","react.js"],"url":"https://linearbits.com/learn/tech/react","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/frontend.html">Frontend</a> <span aria-hidden="true">/</span> <span>React</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#61DAFB"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="10" ry="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="12" cy="12" rx="10" ry="3.8" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="3.8" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(120 12 12)"/></svg><h1>React</h1></div>
+    <div class="meta-row"><span class="pill">library</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">reactjs</span><span class="pill">react.js</span></div>
+    <div class="entry-toolbar" data-entry-actions="react">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#react">Compare ⇄</a>
+        <a href="../graph.html#react">Ecosystem Graph</a>
+        <a href="../adr.html#react">Draft ADR</a>
+        <a href="../audit.html#react">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/frontend.html">Frontend</a></div>
+    <p class="lead">The most widely used JavaScript library for building component-based UIs.</p>
+    <p class="description">React builds UIs from composable components and a virtual DOM that diffs and re-renders efficiently. State and effects drive rendering; hooks (useState/useEffect) manage local state and side effects. It is unopinionated about routing and data fetching — ecosystems like Next.js fill those gaps.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Interactive web UIs with reusable components and a large hiring/ecosystem pool.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Interactive web UIs with reusable components and a large hiring/ecosystem pool.</li><li>Apps that need a flexible view layer and will choose their own router/data stack.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Content sites that mostly need SSR/SSG with minimal client interactivity — a lighter stack may suffice.</li><li>Purely static multi-page marketing content where zero-JS HTML templates load faster with simpler maintenance.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Wrap route subtrees in Error Boundaries and Suspense fallbacks so partial crashes do not blank the app.</li><li>Use stable domain IDs (never array indices) as <code>key</code> props on dynamic lists.</li><li>Guard async effects with cleanup flags or AbortController to prevent stale state updates.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Stale closures in effects.</strong><p><strong>Root cause:</strong> Missing deps or over-memoizing causes bugs; follow the rules of hooks.</p><p><strong>Immediate mitigation:</strong> Wrap route subtrees in Error Boundaries and Suspense fallbacks so partial crashes do not blank the app.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Prop drilling / state sprawl.</strong><p><strong>Root cause:</strong> Lift state thoughtfully or use context/store — do not thread props endlessly.</p><p><strong>Immediate mitigation:</strong> Use stable domain IDs (never array indices) as <code>key</code> props on dynamic lists.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Component with state</strong>
+        <div><span class="pill">tsx</span> <button type="button" class="copy-btn" data-copy-target="ex-react-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-react-0">function Counter() {
+  const [n, setN] = useState(0);
+  return &lt;button onClick={() =&gt; setN(n + 1)}&gt;{n}&lt;/button&gt;;
+}</code></pre>
+      <p>Use functional updater form (<code>setN((prev) =&gt; prev + 1)</code>) whenever queued updates depend on the prior state value.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Race-safe search effect with AbortController cleanup</strong>
+        <div><span class="pill">tsx</span> <button type="button" class="copy-btn" data-copy-target="ex-react-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-react-1">useEffect(() =&gt; {
+  const ctrl = new AbortController();
+  fetch(`/api/search?q=${encodeURIComponent(q)}`, { signal: ctrl.signal })
+    .then((r) =&gt; r.json())
+    .then(setResults)
+    .catch((err) =&gt; { if (err.name !== &quot;AbortError&quot;) setError(err); });
+  return () =&gt; ctrl.abort();
+}, [q]);</code></pre>
+      <p>Cancels superseded network requests on fast typing so older results never overwrite newer ones.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Stale closures in effects</summary><p>Missing deps or over-memoizing causes bugs; follow the rules of hooks.</p></details><details><summary>Prop drilling / state sprawl</summary><p>Lift state thoughtfully or use context/store — do not thread props endlessly.</p></details><details><summary>Using array indices as keys on reorderable or filterable lists</summary><p>Index keys corrupt component state and focus when items are inserted, deleted, or sorted; always use stable entity IDs.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Reconciliation</summary><p>The virtual DOM diff decides the minimal real-DOM updates; keys stabilize lists.</p></details><details><summary>Hooks rules</summary><p>Call hooks at the top level, in the same order, every render.</p></details><details><summary>useEffect deps</summary><p>The dependency array controls when effects re-run; stale closures are a common bug.</p></details><details><summary>Lifting state</summary><p>Share state by moving it to the closest common parent.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A search box shows results for an older query after the user types quickly. How would you fix it?</summary><p>Responses may arrive out of order. Associate each request with its query and ignore stale completions or cancel obsolete requests; also handle loading and failure for the current query. Keep effect dependencies honest and clean up subscriptions. Debouncing reduces requests but does not by itself prevent races. Follow-up: what changes when the component unmounts?</p></details><details><summary>How does reconciliation use keys in lists?</summary><p>Keys identify identity across renders so React can reorder instead of remount.</p></details><details><summary>Explain the rules of hooks and why order matters.</summary><p>Hooks rely on call order; conditional hooks break the fiber state slots.</p></details><details><summary>Where have you used React, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why React fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Reconciliation”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>virtual DOM</dt><dd>In-memory tree React diffs to compute minimal DOM updates.</dd></div><div class="cheat-item"><dt>hook</dt><dd>Function API for state/effects in function components.</dd></div><div class="cheat-item"><dt>reconciliation</dt><dd>Diff algorithm that decides what to update in the host tree.</dd></div><div class="cheat-item"><dt>useRef</dt><dd>Mutable container persisting across renders without triggering re-renders.</dd></div><div class="cheat-item"><dt>useId</dt><dd>Generates stable SSR-safe IDs for accessible label/input pairs.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="typescript.html">TypeScript</a> <span class="muted">pairs with</span></li><li><a href="nextjs.html">Next.js</a> <span class="muted">pairs with</span></li><li><a href="vue.html">Vue</a> <span class="muted">alternative</span></li><li><a href="angular.html">Angular</a> <span class="muted">alternative</span></li><li><a href="react-native.html">React Native</a> <span class="muted">related</span></li><li><a href="redux.html">Redux</a> <span class="muted">pairs with</span></li><li><a href="tanstack-query.html">TanStack Query</a> <span class="muted">pairs with</span></li><li><a href="web-performance.html">Web Performance &amp; Core Web Vitals</a> <span class="muted">related</span></li></ul><h3>Referenced by</h3><ul><li><a href="typescript.html">TypeScript</a> <span class="muted">(pairs with → React)</span></li><li><a href="javascript.html">JavaScript</a> <span class="muted">(pairs with → React)</span></li><li><a href="nextjs.html">Next.js</a> <span class="muted">(depends on → React)</span></li><li><a href="vue.html">Vue</a> <span class="muted">(alternative → React)</span></li><li><a href="angular.html">Angular</a> <span class="muted">(alternative → React)</span></li><li><a href="svelte.html">Svelte</a> <span class="muted">(alternative → React)</span></li><li><a href="tailwind.html">Tailwind</a> <span class="muted">(pairs with → React)</span></li><li><a href="vite.html">Vite</a> <span class="muted">(pairs with → React)</span></li><li><a href="react-native.html">React Native</a> <span class="muted">(depends on → React)</span></li><li><a href="html.html">HTML</a> <span class="muted">(related → React)</span></li><li><a href="redux.html">Redux</a> <span class="muted">(pairs with → React)</span></li><li><a href="jest.html">Jest</a> <span class="muted">(pairs with → React)</span></li><li><a href="figma.html">Figma</a> <span class="muted">(pairs with → React)</span></li><li><a href="tanstack-query.html">TanStack Query</a> <span class="muted">(pairs with → React)</span></li><li><a href="web-performance.html">Web Performance &amp; Core Web Vitals</a> <span class="muted">(pairs with → React)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        <a class="pill" href="../compare.html#react-vs-vue-vs-svelte">Matchup: React vs Vue vs Svelte</a>
+        <a class="pill" href="../stacks.html#multi-tenant-b2b-saas">Stack: Multi-Tenant B2B SaaS Platform</a><a class="pill" href="../stacks.html#edge-first-global-web">Stack: Edge-First Global Web Application</a>
+        <a class="pill" href="../roadmaps.html#frontend-web-platform">Roadmap: Frontend &amp; Web Platform Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="react" placeholder="Record architecture notes, production gotchas, or links for React (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://react.dev/">Official documentation for React ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="dart.html">Dart</a></span>
+        <span><a data-next-entry href="nextjs.html">Next.js</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/react">Open React in Learn</a></p></main>
+</body>
+</html>

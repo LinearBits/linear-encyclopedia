@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Supabase · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Supabase</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#3ECF8E"><path d="M13.3 20.6c-.5.6-1.5.3-1.5-.5V13h6.6c1 0 1.6 1.2 1 2zm-2.6-17.2c.5-.6 1.5-.3 1.5.5V11H5.6c-1 0-1.6-1.2-1-2z"/></svg><h1>Supabase</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">supabase auth</span><span class="pill">postgrest</span><span class="pill">Supabase Postgres</span><span class="pill">Row Level Security (RLS)</span></div>
+    
+    <div class="categories"><span>Databases</span></div>
+    <p class="lead">Open-source Postgres development platform bundling Row-Level Security, Auth, Realtime subscriptions, and pgvector.</p>
+    <p class="description">Supabase wraps dedicated PostgreSQL databases with GoTrue authentication, PostgREST auto-generated APIs, logical-replication Realtime websockets, object storage, and first-class pgvector semantic search.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Full-stack web and AI applications wanting real relational Postgres + pgvector with built-in Auth and Row-Level Security</li><li>Building real-time applications with automatic API generation and subscription capabilities for rapid development.</li><li>Shipping full PostgreSQL databases paired with managed Auth, Storage, Realtime subscriptions, and <code>pgvector</code> rapidly with open SQL ownership.</li><li>Leveraging PostgreSQL Row Level Security (RLS) when client SDKs query PostgREST endpoints directly.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Complex domain logic pushed entirely into client-side table mutations instead of server endpoints</li><li>Assuming Row Level Security is optional on tables exposed in the <code>public</code> schema—PostgREST exposes every non-RLS table automatically.</li><li>Exposing <code>SUPABASE_SERVICE_ROLE_KEY</code> in client apps, Edge browser bundles, or mobile binaries.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Verify via Postgres catalog check that zero tables in exposed schemas (<code>public</code>) lack <code>relrowsecurity = true</code>.</li><li>Audit frontend bundles and mobile APKs to confirm <code>service_role</code> secrets are absent.</li><li>Route serverless workloads through Supavisor pooling and index every column referenced in RLS policies.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>High-performance Row Level Security policy with B-tree index</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-supabase-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-supabase-0">ALTER TABLE public.notes ENABLE ROW LEVEL SECURITY;
+
+CREATE INDEX idx_notes_owner_id ON public.notes (owner_id);
+
+CREATE POLICY &quot;notes_owner_all&quot;
+  ON public.notes
+  FOR ALL
+  TO authenticated
+  USING ((SELECT auth.uid()) = owner_id)
+  WITH CHECK ((SELECT auth.uid()) = owner_id);</code></pre>
+      <p>Wrapping <code>auth.uid()</code> in <code>(SELECT auth.uid())</code> turns per-row function evaluation into a single cached initPlan lookup.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Calling Supabase server RPC cleanly with anon + user JWT</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-supabase-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-supabase-1">import { createClient } from &#39;@supabase/supabase-js&#39;;
+
+export function createUserScopedClient(userJwt: string) {
+  return createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_ANON_KEY!, {
+    global: { headers: { Authorization: `Bearer ${userJwt}` } },
+    auth: { persistSession: false },
+  });
+}</code></pre>
+      <p>Passing the user JWT on the <code>anon</code> client preserves full Postgres RLS enforcement even inside SSR routes.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Enabling public table access without PostgreSQL Row-Level Security (RLS) policies</summary><p>Any table exposed to the anon/authenticated API role MUST have explicit RLS policies tested for tenant isolation.</p></details><details><summary>Ignoring database performance tuning</summary><p>Regularly monitor and optimize database queries and indexes to maintain performance as application usage grows.</p></details><details><summary>Leaving RLS disabled on <code>public</code> schema tables</summary><p>With the public <code>anon</code> key shipped in frontend code, any <code>public.*</code> table lacking <code>ENABLE ROW LEVEL SECURITY</code> is readable/writable by anyone. Fix: Enable <code>ALTER TABLE ... ENABLE ROW LEVEL SECURITY;</code> on every exposed table and write explicit least-privilege policies + indexes on policy columns.</p></details><details><summary>Unindexed RLS predicates causing full sequential table scans</summary><p>Policies checking <code>auth.uid() = owner_id</code> or <code>tenant_id IN (...)</code> run per row unless indexed and wrapped cleanly (<code>(SELECT auth.uid())</code>). Fix: Create B-tree indexes on all columns referenced inside RLS policies and wrap <code>auth.uid()</code> inside <code>(SELECT auth.uid())</code> for initPlan caching.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A browser client can query the database directly. Where must user isolation be enforced?</summary><p>Enforce authorization in database policies and server boundaries, not merely in frontend filters. Test row-level security with different users and unauthenticated requests, and keep privileged service credentials off the client. Authentication establishes identity; policies determine allowed rows and actions. Follow-up: what happens if a privileged backend bypasses row-level security?</p></details><details><summary>How does PostgreSQL Row-Level Security (RLS) enforce multi-tenant authorization directly inside the database?</summary><p>Policies append a mandatory WHERE predicate (e.g., auth.uid() = owner_id) to every SELECT/INSERT/UPDATE/DELETE.</p></details><details><summary>How does Supabase&#39;s Realtime feature enhance application interactivity?</summary><p>Supabase&#39;s Realtime feature uses PostgreSQL&#39;s logical replication to provide live updates to clients, enabling dynamic user experiences.</p></details><details><summary>Where have you used Supabase, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Supabase fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Row-Level Security (RLS)”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>RLS Policy</dt><dd>Database-enforced row predicate restricting which rows a role can read or mutate</dd></div><div class="cheat-item"><dt>pgvector</dt><dd>PostgreSQL extension storing embeddings and running HNSW cosine/L2 vector search</dd></div><div class="cheat-item"><dt>RLS Rule</dt><dd><code>ENABLE ROW LEVEL SECURITY</code> on EVERY table in <code>public</code> before launch</dd></div><div class="cheat-item"><dt>InitPlan Speed</dt><dd>Use <code>(SELECT auth.uid()) = user_id</code> in policies so Postgres evaluates once/query</dd></div><div class="cheat-item"><dt>Key Split</dt><dd><code>anon</code> key = public browser key; <code>service_role</code> bypasses RLS (server only!)</dd></div><div class="cheat-item"><dt>Connection Pool</dt><dd>Serverless workers connect via Supavisor transaction pooler (:6543)</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">related</span></li><li><a href="vector-databases.html">Vector Databases</a> <span class="muted">related</span></li><li><a href="prisma.html">Prisma</a> <span class="muted">related</span></li><li><a href="cdc.html">Change Data Capture (CDC)</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://supabase.com/docs">Official documentation for Supabase ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="cloudflare.html">Cloudflare Workers &amp; Edge</a></span>
+        <span><a data-next-entry href="jwt.html">JSON Web Tokens (JWT)</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

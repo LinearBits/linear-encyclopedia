@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BigQuery · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"BigQuery","termCode":"bigquery","description":"Google Cloud’s serverless, columnar enterprise data warehouse built on the Dremel execution engine.","alternateName":["google bigquery","bq"],"url":"https://linearbits.com/learn/tech/bigquery","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/data.html">Data &amp; Streaming</a> <span aria-hidden="true">/</span> <span>BigQuery</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#4285F4"><circle cx="10.5" cy="10.5" r="6.8" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="m15.6 15.6 4.6 4.6"/><path d="M7.6 10.6h1.6v3H7.6zm2.4-2.5h1.6v5.5H10zm2.4 1.3H14v4.2h-1.6z"/></svg><h1>BigQuery</h1></div>
+    <div class="meta-row"><span class="pill">database</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">google bigquery</span><span class="pill">bq</span></div>
+    <div class="entry-toolbar" data-entry-actions="bigquery">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#bigquery">Compare ⇄</a>
+        <a href="../graph.html#bigquery">Ecosystem Graph</a>
+        <a href="../adr.html#bigquery">Draft ADR</a>
+        <a href="../audit.html#bigquery">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/data.html">Data &amp; Streaming</a> <a href="../categories/cloud.html">Cloud</a> <a href="../categories/database.html">Databases</a></div>
+    <p class="lead">Google Cloud’s serverless, columnar enterprise data warehouse built on the Dremel execution engine.</p>
+    <p class="description">BigQuery separates compute slots (Dremel) from Colossus columnar storage over Jupiter petabit networking, enabling SQL analytics, federated queries, and BigQuery ML over petabytes without cluster sizing.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>batch-seconds</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Serverless OLAP analytics, BI warehousing, and ELT pipelines with dbt on Google Cloud</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Serverless OLAP analytics, BI warehousing, and ELT pipelines with dbt on Google Cloud</li><li>Data lakes requiring integration with Google Cloud&#39;s AI and machine learning services.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>High-frequency transactional OLTP row updates or sub-50ms user-facing lookups</li><li>Sub-100ms user-facing API point lookups or high-frequency single-row mutations.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Set <code>require_partition_filter = true</code> on large multi-terabyte fact tables and cluster by top filter columns.</li><li>Project explicit columns (never <code>SELECT *</code>) and run dry-run byte estimates on automated reports.</li><li>Configure project/user custom byte-billed quotas and slot reservations to guard against runaway BI queries.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: SELECT * without partition or cluster pruning.</strong><p><strong>Root cause:</strong> In columnar storage, scanning all columns on unpartitioned tables multiplies bytes billed.</p><p><strong>Immediate mitigation:</strong> Set <code>require_partition_filter = true</code> on large multi-terabyte fact tables and cluster by top filter columns.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Excessive data transfer costs.</strong><p><strong>Root cause:</strong> Unoptimized queries can lead to high data transfer costs. Use partitioning and clustering to minimize scanned data.</p><p><strong>Immediate mitigation:</strong> Project explicit columns (never <code>SELECT *</code>) and run dry-run byte estimates on automated reports.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Partitioned + clustered DDL preventing full-table scans</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-bigquery-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-bigquery-0">CREATE TABLE analytics.events (
+  event_id   STRING NOT NULL,
+  tenant_id  STRING NOT NULL,
+  event_ts   TIMESTAMP NOT NULL,
+  event_name STRING
+)
+PARTITION BY DATE(event_ts)
+CLUSTER BY tenant_id, event_name
+OPTIONS (require_partition_filter = true);</code></pre>
+      <p>Forces every query to supply a partition bound while clustering fast per-tenant filters inside partitions.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Cost-checked partitioned + clustered query</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-bigquery-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-bigquery-1">SELECT event_name, COUNT(*) AS hits
+FROM analytics.events
+WHERE event_ts &gt;= TIMESTAMP(&quot;2026-11-22&quot;) AND tenant_id = &quot;acme&quot;
+GROUP BY event_name;</code></pre>
+      <p>Projects only needed columns and prunes both date partitions and tenant cluster blocks.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>SELECT * without partition or cluster pruning</summary><p>In columnar storage, scanning all columns on unpartitioned tables multiplies bytes billed.</p></details><details><summary>Excessive data transfer costs</summary><p>Unoptimized queries can lead to high data transfer costs. Use partitioning and clustering to minimize scanned data.</p></details><details><summary>Putting non-partition functions around partition filters (<code>DATE(created_at) = ...</code>)</summary><p>Wrapping a <code>TIMESTAMP</code> partition column in a transform or ignoring <code>require_partition_filter</code> can defeat partition pruning and scan full multi-TB tables.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>SQL query optimization</summary><p>Write efficient SQL queries by leveraging BigQuery&#39;s partitioning and clustering features to reduce data scanned.</p></details><details><summary>Federated queries</summary><p>Use federated queries to analyze data across multiple sources without data movement, optimizing for cost and speed.</p></details><details><summary>BigQuery ML</summary><p>Implement machine learning models directly within BigQuery to leverage existing data and infrastructure.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>How would you lower the cost of a frequently run analytical query?</summary><p>Inspect bytes scanned, partition pruning, selected columns, join shape, and repeated transformations. Use partition filters and appropriate clustering, and consider materializing reused results with a clear freshness contract. LIMIT alone does not guarantee a cheap scan. Follow-up: how would you validate both cost and result equivalence?</p></details><details><summary>How do partitioning and clustering work together in BigQuery to minimize bytes scanned?</summary><p>Explain date/ingestion-time partitions vs multi-column sort order within blocks.</p></details><details><summary>How do you optimize BigQuery performance for large datasets?</summary><p>Discuss partitioning, clustering, and the use of materialized views to improve query efficiency.</p></details><details><summary>Where have you used BigQuery, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why BigQuery fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “SQL query optimization”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Partitioning</dt><dd>Splits table segments by date/timestamp so queries prune entire date ranges</dd></div><div class="cheat-item"><dt>Clustering</dt><dd>Co-locates rows by up to 4 high-cardinality columns inside each partition</dd></div><div class="cheat-item"><dt>require_partition_filter</dt><dd>Rejects accidental full-table analytical queries lacking a partition predicate.</dd></div><div class="cheat-item"><dt>BI Engine / Materialized Views</dt><dd>Sub-second cached/pre-aggregated acceleration for repeated dashboard queries.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="gcp.html">GCP</a> <span class="muted">depends on</span></li><li><a href="snowflake.html">Snowflake</a> <span class="muted">alternative</span></li><li><a href="dbt.html">dbt</a> <span class="muted">pairs with</span></li><li><a href="sql.html">SQL</a> <span class="muted">depends on</span></li><li><a href="iceberg.html">Apache Iceberg</a> <span class="muted">related</span></li></ul><h3>Referenced by</h3><ul><li><a href="scala.html">Scala</a> <span class="muted">(related → BigQuery)</span></li><li><a href="sql.html">SQL</a> <span class="muted">(pairs with → BigQuery)</span></li><li><a href="spark.html">Spark</a> <span class="muted">(alternative → BigQuery)</span></li><li><a href="airflow.html">Airflow</a> <span class="muted">(pairs with → BigQuery)</span></li><li><a href="dbt.html">dbt</a> <span class="muted">(pairs with → BigQuery)</span></li><li><a href="snowflake.html">Snowflake</a> <span class="muted">(alternative → BigQuery)</span></li><li><a href="gcp.html">GCP</a> <span class="muted">(pairs with → BigQuery)</span></li><li><a href="iceberg.html">Apache Iceberg</a> <span class="muted">(related → BigQuery)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        
+        <a class="pill" href="../roadmaps.html#data-streaming-engineering">Roadmap: Data &amp; Streaming Platform Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="bigquery" placeholder="Record architecture notes, production gotchas, or links for BigQuery (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://cloud.google.com/bigquery/docs">Official documentation for BigQuery ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="rabbitmq.html">RabbitMQ</a></span>
+        <span><a data-next-entry href="sqlite.html">SQLite</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/bigquery">Open BigQuery in Learn</a></p></main>
+</body>
+</html>

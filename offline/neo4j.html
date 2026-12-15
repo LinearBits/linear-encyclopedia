@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Neo4j &amp; Graph Databases · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Neo4j &amp; Graph Databases</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#018BFF"><circle cx="12" cy="7.2" r="2.7"/><circle cx="6.2" cy="16.5" r="2.3"/><circle cx="17.8" cy="16.5" r="2.3"/><circle cx="12" cy="18.2" r="1.4"/><path stroke="currentColor" stroke-width="1.5" d="m10.2 9.4-2.8 4.8m6.4-4.8 2.8 4.8M8.5 17.2l2 .6m3.5-.6 2-.6"/></svg><h1>Neo4j &amp; Graph Databases</h1></div>
+    <div class="meta-row"><span class="pill">database</span><span class="pill">Lexicon: Neo4j</span><span class="pill">graph db</span><span class="pill">cypher</span><span class="pill">property graph</span></div>
+    
+    <div class="categories"><span>Databases</span></div>
+    <p class="lead">Native labeled-property graph database built on index-free adjacency for sub-second multi-hop relationship queries.</p>
+    <p class="description">Neo4j stores nodes, directed typed relationships, and properties directly as connected pointer structures (index-free adjacency). Unlike relational join tables whose latency degrades exponentially with hop depth, Neo4j traverses 3–6+ relationship hops (fraud rings, permissions graphs, supply chains, GraphRAG) in time proportional only to the traversed subgraph.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Fraud detection rings, identity/RBAC authorization graphs, dependency lineage, and GraphRAG knowledge graphs.</li><li>Workloads dominated by variable-depth multi-hop pathfinding (shortest path, reachability, cycles).</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Bulk analytical aggregations over millions of flat rows (use ClickHouse, BigQuery, or DuckDB).</li><li>Standard 1–2 hop transactional CRUD where PostgreSQL joins + indexes are simpler and more cost-effective.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Create unique constraints/indexes on all starting lookup properties (e.g., User.id) before running MERGE queries.</li><li>Cap variable-length path queries (*1..N) and inspect PROFILE/EXPLAIN plans for Expand(All) bottlenecks.</li><li>Size pagecache + heap memory deliberately and guard against supernode traversals in query timeouts.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Bounded fraud-ring detection in Cypher</strong>
+        <div><span class="pill">cypher</span> <button type="button" class="copy-btn" data-copy-target="ex-neo4j-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-neo4j-0">MATCH (a:Account {id: $acctId})-[:USES_DEVICE|SHARES_CARD*1..4]-(other:Account)
+WHERE other &lt;&gt; a AND other.flagged = true
+RETURN DISTINCT other.id, other.riskScore
+LIMIT 25;</code></pre>
+      <p>Bounded hop depth (*1..4) and indexed starting node find linked flagged accounts without full-graph scans.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Idempotent upsert with MERGE</strong>
+        <div><span class="pill">cypher</span> <button type="button" class="copy-btn" data-copy-target="ex-neo4j-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-neo4j-1">MERGE (u:User {id: $userId})
+ON CREATE SET u.createdAt = datetime()
+MERGE (r:Role {name: $role})
+MERGE (u)-[:HAS_ROLE]-&gt;(r);</code></pre>
+      <p>Safely creates nodes and edges without duplicating relationships on retries.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Supernode traversals exploding fan-out</summary><p>Traversing a celebrity/hub node with millions of edges pulls huge neighborhoods into heap unless filtered by relationship type and direction.</p></details><details><summary>Unbounded variable-length path queries (*)</summary><p>Writing MATCH (a)-[*]-&gt;(b) without an explicit upper hop bound (*1..4) triggers exponential graph scans.</p></details><details><summary>Missing starting-node indexes</summary><p>Index-free adjacency accelerates hops once you have a node, but finding the starting node still requires a B-tree/range index.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A Cypher query finding 3-hop connections runs in 12ms for most users but times out for one power user. What graph pattern caused the spike?</summary><p>A supernode (a hub entity connected to hundreds of thousands of edges) caused exponential fan-out during traversal. Inspect PROFILE output, narrow traversal by specific typed/directed edges or time-bucketed relationships, index starting nodes, and bound variable path depth explicitly. Follow-up: when does a relational database with indexed joins beat a native graph database?</p></details><details><summary>Explain index-free adjacency and why graph databases outperform SQL recursive CTEs on deep traversals.</summary><p>Each node stores direct physical pointers to its adjacent relationships, making each hop O(degree) independent of total table size—whereas SQL index joins perform global B-tree probes at every recursive hop.</p></details><details><summary>How do you handle supernodes (skewed high-degree vertices) in graph modeling?</summary><p>Split generic relationships into specific typed/time-bucketed edges (e.g., :PURCHASED_2026_11), enforce direction, and limit hop depth + degree.</p></details><details><summary>Where have you used Neo4j &amp; Graph Databases, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Neo4j &amp; Graph Databases fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Property graph model”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Cypher</dt><dd>Declarative ASCII-art graph query language: (u:User)-[:FOLLOWS]-&gt;(v:User).</dd></div><div class="cheat-item"><dt>Index-Free Adjacency</dt><dd>Nodes directly point to neighbor records; traversal avoids global index lookups.</dd></div><div class="cheat-item"><dt>MERGE vs CREATE</dt><dd>MERGE matches-or-creates idempotently; CREATE always inserts new nodes/edges.</dd></div><div class="cheat-item"><dt>GraphRAG</dt><dd>Combines vector similarity entry points with multi-hop graph context retrieval.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">related</span></li><li><a href="vector-databases.html">Vector Databases</a> <span class="muted">related</span></li><li><a href="rag.html">Retrieval-Augmented Generation (RAG)</a> <span class="muted">related</span></li><li><a href="sql.html">SQL</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://neo4j.com/docs/">Official documentation for Neo4j &amp; Graph Databases ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="iceberg.html">Apache Iceberg</a></span>
+        <span><a data-next-entry href="tanstack-query.html">TanStack Query</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

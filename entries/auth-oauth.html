@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Auth &amp; OAuth · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Auth & OAuth","termCode":"auth-oauth","description":"Authentication, authorization, and delegated access with OAuth 2 / OIDC.","alternateName":["oauth","oauth2","authentication","authorization","oidc"],"url":"https://linearbits.com/learn/tech/auth-oauth","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/concept.html">Concepts</a> <span aria-hidden="true">/</span> <span>Auth &amp; OAuth</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#6366F1"><path d="M12 2.8a4.2 4.2 0 00-4.2 4.2c0 1.5.8 2.9 2 3.6v1.2h4.4V10.6a4.2 4.2 0 002-3.6A4.2 4.2 0 0012 2.8zm0 2a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4zM8.5 13.2v7.5h7V13.2zm2.2 2.2h2.6v3.1h-2.6z"/></svg><h1>Auth &amp; OAuth</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">Lexicon: OAuth</span><span class="pill">oauth</span><span class="pill">oauth2</span><span class="pill">authentication</span><span class="pill">authorization</span><span class="pill">oidc</span></div>
+    <div class="entry-toolbar" data-entry-actions="auth-oauth">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#auth-oauth">Compare ⇄</a>
+        <a href="../graph.html#auth-oauth">Ecosystem Graph</a>
+        <a href="../adr.html#auth-oauth">Draft ADR</a>
+        <a href="../audit.html#auth-oauth">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/concept.html">Concepts</a> <a href="../categories/backend.html">Backend</a> <a href="../categories/security.html">Security &amp; Identity</a></div>
+    <p class="lead">Authentication, authorization, and delegated access with OAuth 2 / OIDC.</p>
+    <p class="description">Auth covers proving identity (authentication) and deciding permissions (authorization). OAuth 2.0 delegates access with tokens; OpenID Connect adds identity. Modern apps prefer short-lived access tokens, refresh rotation, and least-privilege scopes.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> User login, SSO, and third-party API access with delegated permissions.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>User login, SSO, and third-party API access with delegated permissions.</li><li>Protecting APIs with bearer tokens, sessions, or mTLS between services.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Internal scripts talking to a private network with no identity boundary — still prefer least privilege, but full OAuth may be overkill.</li><li>Treating a decoded OAuth access token as proof of identity without validating OIDC ID token issuer, audience, and signature.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Enforce Authorization Code + PKCE (S256), strict <code>state</code> validation, and exact redirect URI matching.</li><li>Validate <code>iss</code>, <code>aud</code>, <code>exp</code>, <code>nonce</code>, and signing <code>alg</code> via JWKS before trusting any OIDC token.</li><li>Store user sessions in HttpOnly, Secure, SameSite cookies rather than browser <code>localStorage</code>.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Treating access tokens as identity forever.</strong><p><strong>Root cause:</strong> Skip expiry/rotation and stolen tokens become long-lived keys.</p><p><strong>Immediate mitigation:</strong> Enforce Authorization Code + PKCE (S256), strict <code>state</code> validation, and exact redirect URI matching.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Confusing authn and authz.</strong><p><strong>Root cause:</strong> Logged-in does not mean allowed — enforce scopes/roles/policies on every action.</p><p><strong>Immediate mitigation:</strong> Validate <code>iss</code>, <code>aud</code>, <code>exp</code>, <code>nonce</code>, and signing <code>alg</code> via JWKS before trusting any OIDC token.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>PKCE SHA-256 code challenge generation (Web Crypto)</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-auth-oauth-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-auth-oauth-0">const verifier = base64Url(crypto.getRandomValues(new Uint8Array(32)));
+const digest = await crypto.subtle.digest(&quot;SHA-256&quot;, new TextEncoder().encode(verifier));
+const challenge = base64Url(new Uint8Array(digest));
+// Send code_challenge=challenge&amp;code_challenge_method=S256, verify with verifier at /token</code></pre>
+      <p>Required on all modern OAuth 2.0 / 2.1 public and confidential browser flows.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Verify OIDC ID token claims strictly</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-auth-oauth-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-auth-oauth-1">const { payload } = await jwtVerify(idToken, jwks, {
+  issuer: &quot;https://accounts.google.com&quot;,
+  audience: process.env.GOOGLE_CLIENT_ID,
+  algorithms: [&quot;RS256&quot;],
+});
+if (payload.nonce !== expectedSessionNonce) throw new Error(&quot;nonce mismatch&quot;);</code></pre>
+      <p>Verifies cryptographic signature, exact issuer/audience, algorithm allowlist, and replay nonce.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Treating access tokens as identity forever</summary><p>Skip expiry/rotation and stolen tokens become long-lived keys.</p></details><details><summary>Confusing authn and authz</summary><p>Logged-in does not mean allowed — enforce scopes/roles/policies on every action.</p></details><details><summary>Open redirect or missing <code>state</code> CSRF validation on OAuth callback</summary><p>Verify exact redirect_uri allowlists and cryptographic <code>state</code> + <code>nonce</code> + PKCE <code>code_verifier</code> on callback.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Flows</summary><p>Know auth code + PKCE for apps; client credentials for machine-to-machine.</p></details><details><summary>Least privilege</summary><p>Scopes/roles should be tight; validate on the resource server.</p></details><details><summary>Session threats</summary><p>CSRF, XSS token theft, and redirect URI validation are classic bugs.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why is OAuth authorization not the same as proving who a user is?</summary><p>OAuth delegates access to a resource; identity login typically adds an authentication protocol such as OpenID Connect. Validate the intended issuer, audience, redirect flow, and anti-forgery protections, and use appropriate PKCE support. Do not treat an arbitrary access token as an identity assertion. Follow-up: how do scopes differ from your application’s object-level authorization?</p></details><details><summary>Authorization Code + PKCE vs implicit flow — why PKCE?</summary><p>Public clients need PKCE; implicit is legacy and leak-prone.</p></details><details><summary>Where should you store tokens in a SPA?</summary><p>Prefer httpOnly secure cookies via BFF; avoid long-lived tokens in localStorage.</p></details><details><summary>Where have you used Auth &amp; OAuth, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Auth &amp; OAuth fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Flows”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Authn vs authz</dt><dd>Who you are vs what you may do.</dd></div><div class="cheat-item"><dt>Access token</dt><dd>Short-lived credential for API calls.</dd></div><div class="cheat-item"><dt>Refresh token</dt><dd>Longer-lived credential used to mint new access tokens.</dd></div><div class="cheat-item"><dt>OIDC</dt><dd>Identity layer on OAuth — ID tokens and userinfo.</dd></div><div class="cheat-item"><dt>PKCE (S256)</dt><dd>Binds auth code exchange to a cryptographic verifier so intercepted codes are useless.</dd></div><div class="cheat-item"><dt>BFF Pattern</dt><dd>Backend-for-Frontend holds OAuth tokens server-side behind HttpOnly SameSite cookies.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="rest.html">REST</a> <span class="muted">pairs with</span></li><li><a href="microservices.html">Microservices</a> <span class="muted">related</span></li><li><a href="system-design.html">System Design</a> <span class="muted">related</span></li><li><a href="jwt.html">JSON Web Tokens (JWT)</a> <span class="muted">pairs with</span></li><li><a href="zero-trust.html">Zero-Trust Security</a> <span class="muted">pairs with</span></li><li><a href="web-security.html">Web &amp; API Security (OWASP)</a> <span class="muted">pairs with</span></li><li><a href="passkeys-webauthn.html">Passkeys &amp; WebAuthn</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="graphql.html">GraphQL</a> <span class="muted">(related → Auth &amp; OAuth)</span></li><li><a href="rest.html">REST</a> <span class="muted">(pairs with → Auth &amp; OAuth)</span></li><li><a href="salesforce.html">Salesforce</a> <span class="muted">(pairs with → Auth &amp; OAuth)</span></li><li><a href="jwt.html">JSON Web Tokens (JWT)</a> <span class="muted">(pairs with → Auth &amp; OAuth)</span></li><li><a href="zero-trust.html">Zero-Trust Security</a> <span class="muted">(pairs with → Auth &amp; OAuth)</span></li><li><a href="web-security.html">Web &amp; API Security (OWASP)</a> <span class="muted">(pairs with → Auth &amp; OAuth)</span></li><li><a href="passkeys-webauthn.html">Passkeys &amp; WebAuthn</a> <span class="muted">(pairs with → Auth &amp; OAuth)</span></li><li><a href="open-policy-agent.html">Open Policy Agent (OPA)</a> <span class="muted">(related → Auth &amp; OAuth)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        <a class="pill" href="../compare.html#oauth-jwt-vs-passkeys-webauthn">Matchup: OAuth 2.0 + JWT vs Passkeys &amp; WebAuthn</a>
+        <a class="pill" href="../stacks.html#multi-tenant-b2b-saas">Stack: Multi-Tenant B2B SaaS Platform</a>
+        <a class="pill" href="../roadmaps.html#security-platform-identity">Roadmap: Security &amp; Platform Identity Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="auth-oauth" placeholder="Record architecture notes, production gotchas, or links for Auth &amp; OAuth (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://oauth.net/2/">Official documentation for Auth &amp; OAuth ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="caching.html">Caching</a></span>
+        <span><a data-next-entry href="observability.html">Observability</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/auth-oauth">Open Auth &amp; OAuth in Learn</a></p></main>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CRDTs &amp; Local-First Sync · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>CRDTs &amp; Local-First Sync</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#EC4899"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M7.5 8.8 11 15.6m5.5-6.8L13 15.6M8.2 7h7.6"/></svg><h1>CRDTs &amp; Local-First Sync</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill">Lexicon: CRDTs</span><span class="pill">conflict-free replicated data types</span><span class="pill">yjs</span><span class="pill">automerge</span><span class="pill">local-first</span></div>
+    
+    <div class="categories"><span>System Design</span></div>
+    <p class="lead">Mathematically convergent replicated data structures enabling instant offline-first writes and lock-free real-time collaboration.</p>
+    <p class="description">Conflict-Free Replicated Data Types (CRDTs) allow mobile devices, browsers, and geo-distributed replicas to mutate local state immediately with zero network round-trips—even offline inside airplanes or subways—and merge concurrent edits deterministically without central consensus locks. Using join-semilattice state merges (CvRDTs) or commutative operations (CmRDTs) implemented in libraries like Yjs and Automerge or LWW/OR-Set sync engines over SQLite, replicas that have observed the same updates always converge to identical state.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Multiplayer rich-text editors, whiteboards, design canvases, and collaborative notes (Yjs / Automerge sequence CRDTs).</li><li>Mobile and field-service offline-first apps reading/writing local SQLite instantaneously and syncing deltas opportunistically.</li><li>Geo-distributed active-active counters, shopping carts (OR-Set), and presence state tolerating network partitions (AP in CAP).</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Strict invariants forbidding concurrent over-allocation—bank balances, seat inventory, unique username claims, or coupon redemptions (require serializable consensus / Raft).</li><li>Simple online-only CRUD forms where TanStack Query + optimistic server mutations avoid persistent client sync-engine complexity.</li><li>Naively syncing multi-gigabyte tombstoned document histories to every mobile client without snapshot compaction.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Property-test merge convergence (A⊔B == B⊔A, (A⊔B)⊔C == A⊔(B⊔C), A⊔A == A) across randomized concurrent edit traces.</li><li>Use Hybrid Logical Clocks with server max-drift guards rather than raw client Date.now(), and enforce payload size/ACL checks at sync relays.</li><li>Track document byte growth, tombstone ratios, and reconnect delta-sync latency across long-lived collaborative rooms.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Deterministic LWW-Register merge using Hybrid Logical Clock tuple</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-crdts-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-crdts-0">export interface LwwCell&lt;T&gt; { value: T; hlcWallMs: number; hlcLogical: number; actorId: string; }
+
+export function mergeLww&lt;T&gt;(a: LwwCell&lt;T&gt;, b: LwwCell&lt;T&gt;): LwwCell&lt;T&gt; {
+  if (a.hlcWallMs !== b.hlcWallMs) return a.hlcWallMs &gt; b.hlcWallMs ? a : b;
+  if (a.hlcLogical !== b.hlcLogical) return a.hlcLogical &gt; b.hlcLogical ? a : b;
+  return a.actorId &gt;= b.actorId ? a : b;
+}</code></pre>
+      <p>Commutative, associative, and idempotent merge guaranteeing identical state regardless of message arrival order.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Incremental delta sync between two offline-edited Yjs documents</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-crdts-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-crdts-1">import * as Y from &#39;yjs&#39;;
+
+const missingFromPeer = Y.encodeStateAsUpdate(localDoc, Y.encodeStateVector(remoteDoc));
+Y.applyUpdate(remoteDoc, missingFromPeer);</code></pre>
+      <p>Computes and transmits only operations unseen by the remote state vector—safe to apply multiple times.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Tombstone metadata bloat degrading memory and load time on long-lived documents</summary><p>Sequence and set CRDTs retain deleted item tombstones to resolve concurrent inserts/deletes; choose columnar/run-length compacted engines (Yjs / Automerge 2) and snapshot archival revisions.</p></details><details><summary>Wall-clock skew causing Last-Write-Wins (LWW) registers to silently drop newer edits</summary><p>A client device with its clock accidentally set 1 hour ahead wins every LWW conflict; use Hybrid Logical Clocks (HLC) + server-bounded drift rejection.</p></details><details><summary>Applying CRDT convergence to business invariants that are not monotonic</summary><p>Two offline users each spending $80 from a $100 wallet converge cleanly in a PN-Counter to -$60—violating non-negative balance invariants unless reservations/escrow quotas are used.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Your mobile app uses a CRDT PN-Counter so users can redeem store-credit balances offline, and customers discover they can spend $100 simultaneously on both their phone and tablet from a $100 balance. Why did CRDTs allow this?</summary><p>CRDTs guarantee eventual convergence without coordination—so two concurrent <code>-$100</code> operations on <code>$100</code> dutifully converge to <code>-$100</code>, violating the non-monotonic <code>balance &gt;= 0</code> invariant. Non-negative scarce inventory/money invariants require online serializable consensus or pre-allocated bounded per-device offline quota leases (escrow). Follow-up: why use Hybrid Logical Clocks instead of raw device <code>Date.now()</code> in LWW registers?</p></details><details><summary>Why does a naive Set with union/remove break when two offline clients concurrently add and remove the same item—and how does an Observed-Remove Set (OR-Set) fix it?</summary><p>Plain add/remove operations do not commute across delays. An OR-Set tags each added element instance with a unique <code>(actorId, counter)</code> dot; <code>remove(x)</code> tombstones only the specific tags observed at that replica, so a concurrent <code>add(x)</code> with an unseen tag survives deterministically (add-wins).</p></details><details><summary>Compare CRDTs against Operational Transformation (OT) for collaborative document editing.</summary><p>Classic OT requires a central serialization server to transform concurrent index shifts, whereas CRDTs assign immutable fractional/tree item IDs so peer-to-peer, edge Durable Object, and multi-day offline merges converge without central ordering.</p></details><details><summary>Where have you used CRDTs &amp; Local-First Sync, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why CRDTs &amp; Local-First Sync fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Commutativity, associativity, and idempotence property tests”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Join-Semilattice (⊔)</dt><dd>Merge function that is associative, commutative, and idempotent: A ⊔ B = B ⊔ A and A ⊔ A = A.</dd></div><div class="cheat-item"><dt>LWW-Element-Map / HLC</dt><dd>Field-level Last-Write-Wins map ordered by Hybrid Logical Clock + deterministic actor tie-breaker.</dd></div><div class="cheat-item"><dt>OR-Set (Add-Wins)</dt><dd>Tags every insertion uniquely so removals only delete causally observed tags.</dd></div><div class="cheat-item"><dt>State Vector / Delta Sync</dt><dd>Compact per-actor version summary letting peers exchange only missing operations on reconnect.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="distributed-systems.html">Distributed Systems</a> <span class="muted">related</span></li><li><a href="sqlite.html">SQLite</a> <span class="muted">related</span></li><li><a href="websocket.html">WebSocket</a> <span class="muted">related</span></li><li><a href="expo.html">Expo</a> <span class="muted">related</span></li><li><a href="consensus-raft.html">Consensus &amp; Raft</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://crdt.tech/">Official documentation for CRDTs &amp; Local-First Sync ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="parquet.html">Apache Parquet</a></span>
+        <span></span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

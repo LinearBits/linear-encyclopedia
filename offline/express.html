@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Express · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Express</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#000000"><path d="M2.2 12h2.4l1.5 3.8L8 12h2.3l-2.7 6.2H5zM11 12h2.2v6.2H11zm3.2 0h3.8c1.8 0 2.9 1 2.9 2.5 0 1.2-.7 2.1-1.8 2.4l2.1 3.3h-2.5l-1.7-2.9h-.6v2.9h-2.2zm2.2 1.7v1.7h1.3c.6 0 1-.3 1-.9s-.4-.8-1-.8z"/></svg><h1>Express</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill">expressjs</span><span class="pill">express.js</span><span class="pill">express 5</span><span class="pill">connect middleware</span></div>
+    
+    <div class="categories"><span>Backend &amp; APIs</span></div>
+    <p class="lead">Minimal Node.js web framework — the long-time default for HTTP APIs.</p>
+    <p class="description">Express is a thin routing and middleware layer over Node’s HTTP stack. Middleware chains handle auth, parsing, and errors. It remains the lingua franca of Node tutorials and many production APIs, even as Nest/Fastify grow.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Simple Node HTTP APIs and gateways where middleware flexibility matters.</li><li>Teams that want a minimal core and will assemble their own structure.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Large typed codebases that benefit from Nest’s module/DI structure out of the box.</li><li>Large multi-team TypeScript APIs wanting built-in validation, DI, and schema generation without assembling dozens of middleware packages.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Set explicit <code>limit</code> on <code>express.json()</code> / <code>express.urlencoded()</code> and configure <code>trust proxy</code> accurately.</li><li>Apply Helmet security headers, strict CORS origins, and rate limiting before route handlers.</li><li>Forward all rejected async promises to <code>next(err)</code> and sanitize 500 error responses.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>JSON route</strong>
+        <div><span class="pill">javascript</span> <button type="button" class="copy-btn" data-copy-target="ex-express-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-express-0">import express from &quot;express&quot;;
+
+const app = express();
+app.get(&quot;/health&quot;, (_req, res) =&gt; res.json({ ok: true }));
+app.listen(3000);</code></pre>
+      <p>Mount explicit <code>express.json({ limit: &quot;256kb&quot; })</code> caps and central 4-arg error middleware before exposing routes.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Bounded JSON parser, Zod validation, and centralized error middleware</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-express-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-express-1">app.use(express.json({ limit: &quot;64kb&quot; }));
+app.post(&quot;/items&quot;, async (req, res, next) =&gt; {
+  try {
+    const data = ItemSchema.parse(req.body);
+    res.status(201).json(await createItem(data));
+  } catch (err) { next(err); }
+});
+app.use((err, _req, res, _next) =&gt; res.status(400).json({ error: &quot;invalid request&quot; }));</code></pre>
+      <p>Guards memory against oversized payloads and keeps errors uniform without leaking stack traces.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Middleware order bugs</summary><p>Order defines behavior — auth, parsers, and error handlers must be sequenced correctly.</p></details><details><summary>Forgotten <code>next(err)</code></summary><p>Async errors need careful handling or requests hang / crash.</p></details><details><summary>Missing express.json({ limit }) allowing memory DoS payloads</summary><p>Unbounded body parsing or unhandled async rejections in Express 4 crash processes; cap body limits and wrap async handlers.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>What makes middleware order part of an Express security boundary?</summary><p>Middleware runs in registration order. Apply parsing limits, authentication, authorization, and route handling at deliberate boundaries; put error handling where it can receive failures. Check async error behavior for the installed Express version. Never treat client-provided identity as trusted. Follow-up: what happens if a handler sends a response and then continues?</p></details><details><summary>How does Express middleware work?</summary><p>Functions <code>(req,res,next)</code> form a pipeline; error middleware has four args.</p></details><details><summary>Express vs NestJS — when upgrade?</summary><p>Nest when you need structure/DI/testing conventions at scale.</p></details><details><summary>Where have you used Express, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Express fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Middleware pipeline”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>middleware</dt><dd>Request pipeline function that can end the response or call next.</dd></div><div class="cheat-item"><dt>router</dt><dd>Mountable group of routes under a path prefix.</dd></div><div class="cheat-item"><dt>error handler</dt><dd>Four-arg middleware that centralizes failure responses.</dd></div><div class="cheat-item"><dt>express.json({ limit })</dt><dd>Caps incoming JSON payload size before buffering into memory.</dd></div><div class="cheat-item"><dt>(err, req, res, next)</dt><dd>4-parameter error middleware registered after all routes.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="nodejs.html">Node.js</a> <span class="muted">related</span></li><li><a href="javascript.html">JavaScript</a> <span class="muted">related</span></li><li><a href="nestjs.html">NestJS</a> <span class="muted">related</span></li><li><a href="rest.html">REST</a> <span class="muted">related</span></li><li><a href="typescript.html">TypeScript</a> <span class="muted">related</span></li><li><a href="zod.html">Zod</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://expressjs.com/">Official documentation for Express ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="flask.html">Flask</a></span>
+        <span><a data-next-entry href="nestjs.html">NestJS</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

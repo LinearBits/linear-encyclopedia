@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Launch Readiness Auditor · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog-data.js" defer></script>
+  <script src="search.js" defer></script>
+  <script src="tools.js" defer></script>
+</head>
+<body data-home="" data-tool-page="audit">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="compare.html">Compare</a><a href="graph.html">Graph</a><a href="stacks.html">Stacks</a><a href="roadmaps.html">Roadmaps</a><a href="adr.html">ADR</a><a href="audit.html" aria-current="page">Audit</a><a href="interview.html">Interview</a><a href="flashcards.html">Flashcards</a><a href="glossary.html">Glossary</a><a href="snippets.html">Snippets</a>
+      <a href="offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Launch Auditor</span></nav>
+<h1>Interactive Stack &amp; Launch Readiness Auditor</h1>
+<p class="lead">Select the technologies in your production architecture—or preload a Reference Stack—to generate a unified interactive pre-launch readiness checklist and Day-2 incident runbook pack.</p>
+<div class="panel">
+  <div class="form-row">
+    <label class="field-label">Preload Reference Architecture Stack
+      <select id="audit-stack-preset" class="input-field">
+        <option value="">— Custom technology selection —</option>
+        <option value="high-throughput-event-streaming">High-Throughput Event Streaming &amp; Real-Time Analytics</option><option value="multi-tenant-b2b-saas">Multi-Tenant B2B SaaS Platform</option><option value="production-rag-llm-inference">Production Hybrid RAG &amp; High-Throughput LLM Inference</option><option value="edge-first-global-web">Edge-First Global Web Application</option><option value="low-latency-trading-ledger">Deterministic Low-Latency Financial Ledger &amp; Core Engine</option><option value="lakehouse-analytics-platform">Modern Open Lakehouse &amp; governed ELT Platform</option><option value="zero-trust-cloud-mesh">Zero-Trust Cloud-Native Service Mesh &amp; GitOps Platform</option><option value="mobile-first-offline-sync">Mobile-First Local-First Offline Sync Architecture</option>
+      </select>
+    </label>
+    <label class="field-label">Filter Technologies<input type="search" id="audit-skill-filter" class="input-field" placeholder="Filter 160 skills…"></label>
+    <div><button type="button" id="audit-download-md" class="btn btn-primary">Download Audit Report (.md)</button></div>
+  </div>
+  <div id="audit-skill-picker" class="filter-pills" style="margin-top:.85rem;max-height:9.5rem;overflow-y:auto"></div>
+  <div style="margin-top:1rem">
+    <div style="display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:.35rem">
+      <strong>Launch Readiness Progress</strong>
+      <span id="audit-progress-label" class="muted">0 / 0 checks verified</span>
+    </div>
+    <div class="progress-track"><div id="audit-progress-fill" class="progress-fill"></div></div>
+  </div>
+</div>
+<div id="audit-checklist-output"></div></main>
+</body>
+</html>

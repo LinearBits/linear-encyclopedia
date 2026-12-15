@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Event-Driven Architecture · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Event-Driven Architecture","termCode":"event-driven","description":"Architectural pattern decoupling producers and consumers via immutable domain events, brokers, and eventual consistency.","alternateName":["eda","outbox pattern","cqrs","event sourcing","Transactional Outbox","Idempotent Consumer"],"url":"https://linearbits.com/learn/tech/event-driven","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/architecture.html">Architecture &amp; Systems</a> <span aria-hidden="true">/</span> <span>Event-Driven Architecture</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#EA580C"><circle cx="5.2" cy="12" r="2.2"/><circle cx="18.2" cy="6" r="2"/><circle cx="18.2" cy="12" r="2"/><circle cx="18.2" cy="18" r="2"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7.4 11.2 16 6.6M7.4 12H16M7.4 12.8 16 17.4"/></svg><h1>Event-Driven Architecture</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">eda</span><span class="pill">outbox pattern</span><span class="pill">cqrs</span><span class="pill">event sourcing</span><span class="pill">Transactional Outbox</span><span class="pill">Idempotent Consumer</span></div>
+    <div class="entry-toolbar" data-entry-actions="event-driven">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#event-driven">Compare ⇄</a>
+        <a href="../graph.html#event-driven">Ecosystem Graph</a>
+        <a href="../adr.html#event-driven">Draft ADR</a>
+        <a href="../audit.html#event-driven">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/architecture.html">Architecture &amp; Systems</a> <a href="../categories/data.html">Data &amp; Streaming</a> <a href="../categories/concept.html">Concepts</a></div>
+    <p class="lead">Architectural pattern decoupling producers and consumers via immutable domain events, brokers, and eventual consistency.</p>
+    <p class="description">Event-Driven Architecture replaces synchronous request chains with durable asynchronous events. Key reliability patterns include the Transactional Outbox, idempotent consumers, Saga orchestration/choreography, and CQRS read projections.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Decoupling cross-domain side effects (billing, notifications, search indexing, analytics) and absorbing traffic spikes</p></section>
+    <section id="course-lessons" class="entry-section"><h2>Learn it in a course</h2><div class="course-grid"><a class="course-card" href="https://linearbits.com/learn/studio?item=design-idempotent-retries"><strong>Retries, queues, and idempotency keys ↗</strong><span>Design</span></a></div></section>
+    <section id="course-bridges" class="entry-section"><h2>Interactive LinearBits courses</h2><div class="course-grid"><a class="course-card" href="https://linearbits.com/learn/map/design"><strong>Design ↗</strong><span>At-least-once delivery handled with idempotency keys, acknowledgment only after the effect commits, jittered backoff, and dead-letter queues.</span></a></div></section>
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Decoupling cross-domain side effects (billing, notifications, search indexing, analytics) and absorbing traffic spikes</li><li>Implementing real-time data processing pipelines where events trigger immediate downstream processing.</li><li>Decoupling cross-domain side effects (emails, search indexing, analytics projections, billing triggers) from user-facing request latency.</li><li>Rebuilding derived projections, fan-out notifications, and audit logs asynchronously with resilient replay.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Simple synchronous CRUD workflows where immediate read-your-writes consistency is required</li><li>Workflows requiring instant read-your-own-writes consistency across services where synchronous RPC is simpler and faster.</li><li>Publishing domain events from application code directly after DB commit without an outbox—dual-writes lose events on crash.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Eliminate DB-plus-broker dual-writes using the Transactional Outbox or WAL CDC.</li><li>Enforce consumer idempotency keyed by unique <code>eventId</code> and protect downstream callers with bounded retries + DLQ.</li><li>Propagate <code>traceparent</code> inside event headers so distributed traces bridge async broker hops.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Dual-write bug (committing to DB and publishing to Kafka/RabbitMQ without a Transactional Outbox).</strong><p><strong>Root cause:</strong> If the process crashes between DB commit and broker publish, state diverges permanently; write events to an outbox table in the same ACID transaction.</p><p><strong>Immediate mitigation:</strong> Eliminate DB-plus-broker dual-writes using the Transactional Outbox or WAL CDC.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Event schema evolution issues.</strong><p><strong>Root cause:</strong> Changes to event schemas can break consumers if not managed properly. Use versioning and backward compatibility strategies.</p><p><strong>Immediate mitigation:</strong> Enforce consumer idempotency keyed by unique <code>eventId</code> and protect downstream callers with bounded retries + DLQ.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Transactional Outbox insert + idempotent inbox consumer in SQL</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-event-driven-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-event-driven-0">-- Producer: state mutation and outbox commit atomically
+BEGIN;
+INSERT INTO orders (id, status, total_cents) VALUES ($1, &#39;confirmed&#39;, $2);
+INSERT INTO outbox_events (event_id, aggregate_id, event_type, payload)
+VALUES (gen_random_uuid(), $1, &#39;order.confirmed.v1&#39;, $3::jsonb);
+COMMIT;
+
+-- Consumer: deduplicate via processed_events primary key before applying side effects
+BEGIN;
+INSERT INTO processed_events (event_id) VALUES ($1) ON CONFLICT DO NOTHING;
+-- Application checks rowCount === 1 before charging/sending notification
+COMMIT;</code></pre>
+      <p>Combining Transactional Outbox on writes with an Inbox table on reads eliminates dual-write losses and duplicate side effects.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Envelope schema enforcing event metadata for tracing and replay</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-event-driven-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-event-driven-1">export interface EventEnvelope&lt;T&gt; {
+  readonly eventId: string;
+  readonly eventType: string;
+  readonly schemaVersion: 1;
+  readonly aggregateId: string;
+  readonly occurredAt: string;
+  readonly traceparent?: string;
+  readonly payload: T;
+}</code></pre>
+      <p>Including <code>eventId</code>, <code>aggregateId</code>, <code>schemaVersion</code>, and <code>traceparent</code> makes debugging and replay straightforward.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Dual-write bug (committing to DB and publishing to Kafka/RabbitMQ without a Transactional Outbox)</summary><p>If the process crashes between DB commit and broker publish, state diverges permanently; write events to an outbox table in the same ACID transaction.</p></details><details><summary>Event schema evolution issues</summary><p>Changes to event schemas can break consumers if not managed properly. Use versioning and backward compatibility strategies.</p></details><details><summary>Dual-write bug between DB commit and broker publish</summary><p>Committing Postgres and then calling Kafka/SQS crashes occasionally mid-flight, silently losing events forever. Fix: Write the domain state and an <code>outbox_events</code> row in the SAME local DB transaction, then relay via CDC or poller.</p></details><details><summary>Non-idempotent consumers duplicating side effects on retry</summary><p>All real brokers deliver at-least-once; naive handlers charge cards or send notifications twice during rebalances. Fix: Include immutable <code>event_id</code> + monotonically increasing <code>version</code>, deduplicate via unique DB ledger/inbox keys, and route poison pills to a DLQ.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Understand decoupling benefits</summary><p>Event-driven architecture allows producers and consumers to evolve independently, reducing system coupling.</p></details><details><summary>Implement idempotent consumers</summary><p>Ensure consumers can handle duplicate events without causing unintended side effects.</p></details><details><summary>Use reliable event brokers</summary><p>Select brokers like Kafka or RabbitMQ that support durability and at-least-once delivery guarantees.</p></details><details><summary>Backward-compatible versioned event contracts</summary><p>Verify consumers tolerate additive optional fields and schema changes obey forward/backward compatibility rules.</p></details><details><summary>Dead-letter queue (DLQ) alerting and replay runbook</summary><p>Ensure poisoned messages move out of blocking retry loops after bounded attempts and can be inspected &amp; replayed.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>An event consumer receives the same event twice and another event out of order. What assumptions must change?</summary><p>Specify delivery, ordering, identity, and schema contracts explicitly. Make effects idempotent, detect duplicates where necessary, and use versions or sequence numbers when order matters. Persist events and state consistently, often with an outbox. Follow-up: what distinguishes a business event from a command that can be rejected?</p></details><details><summary>Explain the Dual-Write problem and how the Transactional Outbox pattern + idempotent consumers solve it.</summary><p>At-least-once delivery is guaranteed by the outbox relay; consumers deduplicate by event_id.</p></details><details><summary>How do you ensure reliable message delivery in an event-driven system?</summary><p>Discuss the use of message brokers, idempotent consumers, and patterns like the Transactional Outbox to guarantee delivery.</p></details><details><summary>Where have you used Event-Driven Architecture, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Event-Driven Architecture fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand decoupling benefits”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Transactional Outbox</dt><dd>Writes domain state and outgoing event in one DB transaction for guaranteed publish</dd></div><div class="cheat-item"><dt>Idempotent Consumer</dt><dd>Tracks processed event IDs so duplicate deliveries produce no duplicate side effects</dd></div><div class="cheat-item"><dt>Dual-Write Fix</dt><dd>Transactional Outbox (<code>state</code> + <code>outbox</code> in same DB tx) + CDC/Relay</dd></div><div class="cheat-item"><dt>Delivery Mode</dt><dd>At-least-once delivery + idempotent consumer (<code>processed_events</code> PK)</dd></div><div class="cheat-item"><dt>Ordering Scope</dt><dd>Partition key = aggregate ID (<code>order_id</code>) when order matters</dd></div><div class="cheat-item"><dt>Poison Pill</dt><dd>Bounded retries with jitter -&gt; DLQ -&gt; alert &amp; replay tool</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="kafka.html">Kafka</a> <span class="muted">pairs with</span></li><li><a href="rabbitmq.html">RabbitMQ</a> <span class="muted">pairs with</span></li><li><a href="microservices.html">Microservices</a> <span class="muted">related</span></li><li><a href="cdc.html">Change Data Capture (CDC)</a> <span class="muted">pairs with</span></li><li><a href="temporal.html">Temporal &amp; Durable Execution</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="kafka.html">Kafka</a> <span class="muted">(pairs with → Event-Driven Architecture)</span></li><li><a href="microservices.html">Microservices</a> <span class="muted">(pairs with → Event-Driven Architecture)</span></li><li><a href="rabbitmq.html">RabbitMQ</a> <span class="muted">(pairs with → Event-Driven Architecture)</span></li><li><a href="serverless.html">Serverless Architecture</a> <span class="muted">(pairs with → Event-Driven Architecture)</span></li><li><a href="cdc.html">Change Data Capture (CDC)</a> <span class="muted">(pairs with → Event-Driven Architecture)</span></li><li><a href="temporal.html">Temporal &amp; Durable Execution</a> <span class="muted">(alternative → Event-Driven Architecture)</span></li><li><a href="nats.html">NATS &amp; JetStream</a> <span class="muted">(related → Event-Driven Architecture)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        
+        <a class="pill" href="../roadmaps.html#data-streaming-engineering">Roadmap: Data &amp; Streaming Platform Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="event-driven" placeholder="Record architecture notes, production gotchas, or links for Event-Driven Architecture (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://microservices.io/patterns/data/transactional-outbox.html">Official documentation for Event-Driven Architecture ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="jwt.html">JSON Web Tokens (JWT)</a></span>
+        <span><a data-next-entry href="distributed-systems.html">Distributed Systems</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#course-lessons">Learn it in a course</a></li><li><a href="#course-bridges">LinearBits courses</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/event-driven">Open Event-Driven Architecture in Learn</a></p></main>
+</body>
+</html>

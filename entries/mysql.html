@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MySQL · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"MySQL","termCode":"mysql","description":"Widely deployed open-source relational database, especially in LAMP and SaaS stacks.","alternateName":["mariadb"],"url":"https://linearbits.com/learn/tech/mysql","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/database.html">Databases</a> <span aria-hidden="true">/</span> <span>MySQL</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#4479A1"><path d="M3.2 15.8c.3-.2.7-.3 1.1-.4.3-.1.8-.2 1.1-.4.1 0 .1-.1.1-.2-.2-.2-.3-.3-.5-.5-.6-.6-1.1-1.3-1.5-2.1-.3-.5-.5-1.1-.8-1.6C2.4 9.5 2.1 8.4 2.5 7.3c.3-.8 1-.1.3 1.1.6 1.7 1.7 3.1 3 4.2.3.2.7.5 1 .6.2 0 .3-.1.4-.2.5-.7.9-1.4 1.2-2.2.6-1.3.9-2.6 1.4-3.9.2-.5.3-1 .6-1.5.1-.2.3-.5.6-.6.1 0 .1.1.1.2-.1.3-.2.5-.3.8l-.5 1.7c-.3 1.1-.7 2.2-.9 3.3-.2.7-.4 1.4-.8 2.5 0 .1 0 .2-.1.4.3.1.6.1.9.1 1 .1 2.1-.1 3-.5.2-.1.3-.1.4.1-.1.1-.1.2-.2.3-.5.6-1.1 1-1.8 1.3-1 .4-2.1.6-3.2.4-.3 0-.6 0-.9-.1-.1.1-.2.2-.4.3-.8.5-1.7.8-2.6 1.1-.5.1-1 .3-1.5.3-.1-.1-.1-.2 0-.3zm12.3-2.4c.3 1.3-.8 2.2-1.9 2.1-.2 0-.4 0-.6-.1.6-.7 1.1-1.5 1.4-2.4.2-.6.4-1.2.5-1.8 0-.1.1-.2.2-.1.5.4.6 1.3.4 2.3zm2.6-2.1c.1 0 .1.1.1.2-.3.8-.6 1.5-1 2.2-.2.4-.5.8-.7 1.2 0 .1-.1.2-.2.3-.5.3-1.1.4-1.7.5-.2 0-.3 0-.3-.2.1 0 .1-.1.2-.1.5-.1 1-.3 1.4-.6.1-.1.2-.2.1-.3-.1-.1-.1-.2-.2-.3l-.5-.5c-.7-.7-1.5-1.2-2.4-1.6-.3-.1-.7-.3-1-.3-.3 0-.6.1-.7.4-.2.4 0 .9.3 1.2.4.4 1 .6 1.5.7.7.2 1.4.2 2.1.1.1 0 .2 0 .2.1-.1.3-.3.5-.5.7-.6.6-1.4.9-2.2 1-.9.2-1.9.1-2.7-.4-.4-.3-.8-.7-.9-1.2-.1-.7.1-1.3.7-1.7.4-.3.9-.3 1.4-.3.4 0 .9.1 1.3.3 1 .4 1.8 1 2.5 1.7.2.2.4.3.6.5.1-.4.3-.7.4-1.1.3-.8.5-1.6.9-2.4.1-.1.1-.1.2-.1z"/></svg><h1>MySQL</h1></div>
+    <div class="meta-row"><span class="pill">database</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">mariadb</span></div>
+    <div class="entry-toolbar" data-entry-actions="mysql">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#mysql">Compare ⇄</a>
+        <a href="../graph.html#mysql">Ecosystem Graph</a>
+        <a href="../adr.html#mysql">Draft ADR</a>
+        <a href="../audit.html#mysql">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/database.html">Databases</a> <a href="../categories/data.html">Data &amp; Streaming</a></div>
+    <p class="lead">Widely deployed open-source relational database, especially in LAMP and SaaS stacks.</p>
+    <p class="description">MySQL (and compatible forks like MariaDB) is a mature relational engine known for operational simplicity and broad hosting support. InnoDB is the default storage engine for transactional workloads; replication and managed cloud offerings make it a common production choice.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>foundational</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Existing MySQL/MariaDB estates, WordPress/LAMP stacks, or teams standardized on it.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Existing MySQL/MariaDB estates, WordPress/LAMP stacks, or teams standardized on it.</li><li>Read-heavy web apps that need a battle-tested relational store with simple ops.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Greenfield apps that need advanced types, CTEs-heavy analytics, or Postgres-specific extensions.</li><li>Applications needing rich custom types, expression/GIN indexes, or full DDL transactional rollbacks (Postgres excels there).</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Use InnoDB with <code>utf8mb4</code> and sequential or UUIDv7 primary keys to avoid clustered B+Tree page splits.</li><li>Monitor replication lag before routing read-after-write queries to async replicas.</li><li>Run zero-downtime schema changes via gh-ost/pt-online-schema-change on large hot tables.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Engine and SQL dialect differences.</strong><p><strong>Root cause:</strong> Assuming Postgres semantics (types, null handling, window quirks) causes subtle bugs.</p><p><strong>Immediate mitigation:</strong> Use InnoDB with <code>utf8mb4</code> and sequential or UUIDv7 primary keys to avoid clustered B+Tree page splits.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Schema changes on large tables.</strong><p><strong>Root cause:</strong> Online DDL and locking behavior vary; plan migrations carefully in production.</p><p><strong>Immediate mitigation:</strong> Monitor replication lag before routing read-after-write queries to async replicas.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Insert ignore / upsert pattern</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-mysql-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-mysql-0">insert into users (email, name) values (?, ?)
+on duplicate key update name = values(name);</code></pre>
+      <p>Avoid <code>INSERT IGNORE</code> (which swallows unrelated constraint errors); prefer <code>ON DUPLICATE KEY UPDATE</code> on narrow unique keys.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Safe conditional inventory decrement inside transaction</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-mysql-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-mysql-1">UPDATE inventory
+SET stock = stock - 1
+WHERE sku = ? AND stock &gt;= 1;
+-- Check ROW_COUNT() == 1 before committing order</code></pre>
+      <p>Prevents check-then-act overselling races under concurrent InnoDB writers.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Engine and SQL dialect differences</summary><p>Assuming Postgres semantics (types, null handling, window quirks) causes subtle bugs.</p></details><details><summary>Schema changes on large tables</summary><p>Online DDL and locking behavior vary; plan migrations carefully in production.</p></details><details><summary>Deadlocks from inconsistent lock acquisition order across transactions</summary><p>Lock rows in consistent primary-key order and keep transactions short with bounded retry loops.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>InnoDB vs MyISAM</summary><p>Prefer InnoDB for ACID, crash safety, and concurrent writes.</p></details><details><summary>Replication</summary><p>Async replicas scale reads; know lag and failover implications.</p></details><details><summary>Indexing</summary><p>Composite index left-prefix rules and covering indexes matter for query plans.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Two otherwise correct transactions deadlock. Is that necessarily a database bug?</summary><p>Deadlocks can occur when transactions acquire conflicting locks in different orders. Keep transactions short, use consistent access order and suitable indexes, and retry the entire failed transaction safely. Inspect the deadlock report instead of merely increasing timeouts. Isolation and storage-engine details matter. Follow-up: how do you keep the retry from duplicating an external side effect?</p></details><details><summary>What does InnoDB give you that MyISAM did not?</summary><p>Row-level locking, transactions, crash recovery, foreign keys.</p></details><details><summary>How would you scale MySQL reads?</summary><p>Replicas, connection pooling, careful primary-key design, caching.</p></details><details><summary>Where have you used MySQL, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why MySQL fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “InnoDB vs MyISAM”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>InnoDB</dt><dd>Default transactional storage engine with MVCC-style row versions.</dd></div><div class="cheat-item"><dt>binlog</dt><dd>Binary log used for replication and point-in-time recovery.</dd></div><div class="cheat-item"><dt>GTID</dt><dd>Global transaction IDs that simplify replication topology changes.</dd></div><div class="cheat-item"><dt>Clustered PK</dt><dd>InnoDB physically stores table rows inside the primary key B+Tree.</dd></div><div class="cheat-item"><dt>utf8mb4</dt><dd>Required 4-byte UTF-8 charset supporting full Unicode including emojis.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="sql.html">SQL</a> <span class="muted">depends on</span></li><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">alternative</span></li><li><a href="laravel.html">Laravel</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="php.html">PHP</a> <span class="muted">(pairs with → MySQL)</span></li><li><a href="sql.html">SQL</a> <span class="muted">(pairs with → MySQL)</span></li><li><a href="rails.html">Rails</a> <span class="muted">(pairs with → MySQL)</span></li><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">(alternative → MySQL)</span></li><li><a href="laravel.html">Laravel</a> <span class="muted">(pairs with → MySQL)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        <a class="pill" href="../compare.html#postgresql-vs-mysql-vs-sqlite">Matchup: PostgreSQL vs MySQL vs SQLite</a>
+        
+        
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="mysql" placeholder="Record architecture notes, production gotchas, or links for MySQL (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://dev.mysql.com/doc/">Official documentation for MySQL ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="postgresql.html">PostgreSQL</a></span>
+        <span><a data-next-entry href="mongodb.html">MongoDB</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/mysql">Open MySQL in Learn</a></p></main>
+</body>
+</html>

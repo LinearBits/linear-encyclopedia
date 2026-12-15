@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Airflow · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Airflow","termCode":"airflow","description":"Workflow orchestrator for scheduling and monitoring data pipelines.","alternateName":["apache airflow"],"url":"https://linearbits.com/learn/tech/airflow","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/data.html">Data &amp; Streaming</a> <span aria-hidden="true">/</span> <span>Airflow</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#017CEE"><path d="M12 2.5c-2.4 3.6-5.5 6.2-5.5 10.2 0 3 2.5 5.5 5.5 5.5s5.5-2.5 5.5-5.5c0-4-3.1-6.6-5.5-10.2zm0 13.5c-1.7 0-3-1.3-3-3 0-2.2 1.5-4 3-6.2 1.5 2.2 3 4 3 6.2 0 1.7-1.3 3-3 3z"/><path d="M6 19.5h12v1.8H6z"/></svg><h1>Airflow</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-high">Ops: high</span><span class="pill">apache airflow</span></div>
+    <div class="entry-toolbar" data-entry-actions="airflow">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#airflow">Compare ⇄</a>
+        <a href="../graph.html#airflow">Ecosystem Graph</a>
+        <a href="../adr.html#airflow">Draft ADR</a>
+        <a href="../audit.html#airflow">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/data.html">Data &amp; Streaming</a></div>
+    <p class="lead">Workflow orchestrator for scheduling and monitoring data pipelines.</p>
+    <p class="description">Apache Airflow defines pipelines as DAGs of tasks with schedules, retries, and dependencies. It is an orchestrator — it schedules and monitors work rather than being the compute engine that transforms data.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>batch-seconds</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>high</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Scheduled batch pipelines with clear dependencies, retries, and observability.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Scheduled batch pipelines with clear dependencies, retries, and observability.</li><li>Coordinating heterogeneous systems (Spark jobs, dbt, SQL, APIs) in one DAG.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Sub-second streaming or embedding heavy compute inside Airflow workers as the data engine.</li><li>Event-driven real-time streaming under 1-minute SLA or durable microservice sagas (use Kafka or Temporal).</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Keep DAG module top-level parsing lightweight—zero DB queries or network calls outside tasks.</li><li>Use <code>data_interval_start</code> / <code>ds</code> for idempotent partition writes so retries and backfills never duplicate rows.</li><li>Set explicit task <code>retries</code>, <code>execution_timeout</code>, and SLA failure callbacks.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Doing heavy work in the scheduler/worker process.</strong><p><strong>Root cause:</strong> Operators should trigger external compute; keep tasks thin.</p><p><strong>Immediate mitigation:</strong> Keep DAG module top-level parsing lightweight—zero DB queries or network calls outside tasks.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Dynamic task mapping gone wild.</strong><p><strong>Root cause:</strong> Unbounded fan-out creates scheduler pressure and hard-to-debug graphs.</p><p><strong>Immediate mitigation:</strong> Use <code>data_interval_start</code> / <code>ds</code> for idempotent partition writes so retries and backfills never duplicate rows.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Minimal DAG</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-airflow-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-airflow-0">with DAG(&#39;daily_etl&#39;, schedule=&#39;@daily&#39;, catchup=False) as dag:
+    extract &gt;&gt; transform &gt;&gt; load</code></pre>
+      <p>Disable <code>catchup</code> unless historical backfill runs are truly safe and idempotent across partitioned date windows.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>TaskFlow API with explicit data interval backfill safety</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-airflow-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-airflow-1">from airflow.decorators import dag, task
+from datetime import datetime
+
+@dag(schedule=&quot;@daily&quot;, start_date=datetime(2026, 1, 1), catchup=False)
+def metrics_rollup():
+    @task
+    def aggregate(ds: str):
+        run_idempotent_partition_overwrite(target_date=ds)
+    aggregate()
+
+metrics_rollup()</code></pre>
+      <p>Passes Airflow’s logical <code>ds</code> partition date rather than <code>date.today()</code> so historical backfills are exact.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Doing heavy work in the scheduler/worker process</summary><p>Operators should trigger external compute; keep tasks thin.</p></details><details><summary>Dynamic task mapping gone wild</summary><p>Unbounded fan-out creates scheduler pressure and hard-to-debug graphs.</p></details><details><summary>Top-level DB/API calls at DAG file import time</summary><p>Airflow’s DAG parser runs Python module top-level code every few seconds; move dynamic config queries inside task execution.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Orchestration vs compute</summary><p>Airflow schedules; Spark/dbt/warehouses do the heavy lifting.</p></details><details><summary>Idempotent tasks</summary><p>Retries are normal — design tasks to be safe on re-execution.</p></details><details><summary>SLAs and alerting</summary><p>Monitor failed/stuck DAGs; backfills need careful catch-up strategy.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A daily pipeline must be rerun for last month. What makes its tasks safe to backfill?</summary><p>Use the logical data interval explicitly, make writes idempotent or partition-replacing, and avoid reading wall-clock time as the target date. Keep task dependencies and retry behavior explicit. Airflow orchestrates work; it is not the bulk data transport. Follow-up: how do you prevent a backfill from exhausting the production database?</p></details><details><summary>What is a DAG in Airflow, and how do dependencies work?</summary><p>Tasks are nodes; edges define order; scheduler respects them.</p></details><details><summary>Idempotency and retries — how should a task behave?</summary><p>Safe to re-run; prefer upserts and explicit state over side-effect piles.</p></details><details><summary>Where have you used Airflow, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Airflow fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Orchestration vs compute”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>DAG</dt><dd>Directed acyclic graph of tasks that defines a pipeline.</dd></div><div class="cheat-item"><dt>Operator</dt><dd>Template for a task (Bash, Python, SparkSubmit, …).</dd></div><div class="cheat-item"><dt>Sensor</dt><dd>Task that waits for an external condition before succeeding.</dd></div><div class="cheat-item"><dt>data_interval_start</dt><dd>Logical window boundary enabling deterministic, safe backfills.</dd></div><div class="cheat-item"><dt>Deferrable Operator</dt><dd>Suspends long waits inside the async triggerer instead of occupying a worker slot.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="dbt.html">dbt</a> <span class="muted">pairs with</span></li><li><a href="spark.html">Spark</a> <span class="muted">pairs with</span></li><li><a href="snowflake.html">Snowflake</a> <span class="muted">pairs with</span></li><li><a href="temporal.html">Temporal &amp; Durable Execution</a> <span class="muted">alternative</span></li><li><a href="bigquery.html">BigQuery</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="spark.html">Spark</a> <span class="muted">(pairs with → Airflow)</span></li><li><a href="dbt.html">dbt</a> <span class="muted">(pairs with → Airflow)</span></li><li><a href="snowflake.html">Snowflake</a> <span class="muted">(pairs with → Airflow)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        <a class="pill" href="../stacks.html#lakehouse-analytics-platform">Stack: Modern Open Lakehouse &amp; governed ELT Platform</a>
+        <a class="pill" href="../roadmaps.html#data-streaming-engineering">Roadmap: Data &amp; Streaming Platform Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="airflow" placeholder="Record architecture notes, production gotchas, or links for Airflow (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://airflow.apache.org/docs/">Official documentation for Airflow ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="spark.html">Spark</a></span>
+        <span><a data-next-entry href="dbt.html">dbt</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/airflow">Open Airflow in Learn</a></p></main>
+</body>
+</html>

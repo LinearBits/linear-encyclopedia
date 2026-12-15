@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Machine Learning · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Machine Learning","termCode":"machine-learning","description":"Building models that learn patterns from data to make predictions.","alternateName":["ml"],"url":"https://linearbits.com/learn/tech/machine-learning","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/ai-ml.html">AI &amp; ML</a> <span aria-hidden="true">/</span> <span>Machine Learning</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#7C3AED"><circle cx="6" cy="8" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="6" cy="16" r="2.2"/><circle cx="18" cy="16" r="2.2"/><circle cx="12" cy="12" r="2.6"/><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 8.8 10.2 11M16 8.8 13.8 11M8 15.2 10.2 13M16 15.2 13.8 13"/></svg><h1>Machine Learning</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">ml</span></div>
+    <div class="entry-toolbar" data-entry-actions="machine-learning">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#machine-learning">Compare ⇄</a>
+        <a href="../graph.html#machine-learning">Ecosystem Graph</a>
+        <a href="../adr.html#machine-learning">Draft ADR</a>
+        <a href="../audit.html#machine-learning">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/ai-ml.html">AI &amp; ML</a> <a href="../categories/data.html">Data &amp; Streaming</a></div>
+    <p class="lead">Building models that learn patterns from data to make predictions.</p>
+    <p class="description">Machine learning fits models to data so systems can classify, regress, rank, or cluster without hand-coded rules for every case. Production ML also includes data quality, evaluation, monitoring, and feedback loops — not just training a model once.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>tens-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Problems with labeled (or structured) data where patterns beat brittle rule engines.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Problems with labeled (or structured) data where patterns beat brittle rule engines.</li><li>Personalization, forecasting, anomaly detection, and ranking at scale.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Simple deterministic business rules — a spreadsheet or if/else is clearer and cheaper.</li><li>Auditable compliance/pricing formulas requiring exact deterministic guarantees across every edge case.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Start with a simple baseline and verify train/test splits match real temporal/group deployment boundaries.</li><li>Share identical preprocessing logic between training and online serving to avoid feature skew.</li><li>Monitor input feature drift, prediction calibration, and business outcome metrics post-launch.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Data leakage.</strong><p><strong>Root cause:</strong> Training features that encode the label (or future info) produce fake metrics.</p><p><strong>Immediate mitigation:</strong> Start with a simple baseline and verify train/test splits match real temporal/group deployment boundaries.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Optimizing the wrong metric.</strong><p><strong>Root cause:</strong> Accuracy on imbalanced data can hide failure; pick metrics that match the product cost.</p><p><strong>Immediate mitigation:</strong> Share identical preprocessing logic between training and online serving to avoid feature skew.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Leak-free Pipeline with time-ordered evaluation</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-machine-learning-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-machine-learning-0">from sklearn.model_selection import TimeSeriesSplit, cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+pipe = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+scores = cross_val_score(pipe, X, y, cv=TimeSeriesSplit(n_splits=5), scoring=&quot;average_precision&quot;)</code></pre>
+      <p>Fits scaling strictly inside each historical fold and scores imbalanced classes via PR-AUC.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Baseline comparison before shipping complex models</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-machine-learning-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-machine-learning-1">from sklearn.dummy import DummyClassifier
+from sklearn.metrics import f1_score
+
+dummy = DummyClassifier(strategy=&quot;most_frequent&quot;).fit(X_train, y_train)
+print(&quot;Baseline F1:&quot;, f1_score(y_val, dummy.predict(X_val)))</code></pre>
+      <p>Establishes a sanity floor so complex models prove genuine signal gain.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Data leakage</summary><p>Training features that encode the label (or future info) produce fake metrics.</p></details><details><summary>Optimizing the wrong metric</summary><p>Accuracy on imbalanced data can hide failure; pick metrics that match the product cost.</p></details><details><summary>Evaluating temporal predictions with random k-fold cross-validation</summary><p>Shuffling time-series data leaks future trends into training folds; always use time-based or entity-grouped splits.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Train/test split</summary><p>Evaluate on held-out data; never leak test data into training.</p></details><details><summary>Overfitting</summary><p>A model that memorizes training data generalizes poorly; use regularization/validation.</p></details><details><summary>Bias–variance</summary><p>Underfitting (high bias) vs overfitting (high variance) tradeoff.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A model has excellent offline accuracy but performs poorly after launch. What would you investigate?</summary><p>Check train-serving feature parity, leakage, split strategy, label quality, class balance, and distribution shift. Compare against a meaningful baseline and business-relevant error costs, not accuracy alone. Preserve a held-out evaluation set. Follow-up: how would delayed labels affect monitoring and retraining decisions?</p></details><details><summary>Train/validation/test — why split, and what is leakage?</summary><p>Held-out data estimates generalization; never peek test during tuning.</p></details><details><summary>Bias–variance tradeoff in plain language?</summary><p>Underfit vs overfit; regularization and model capacity manage the tradeoff.</p></details><details><summary>Where have you used Machine Learning, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Machine Learning fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Train/test split”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Supervised learning</dt><dd>Learn a mapping from features to labeled targets.</dd></div><div class="cheat-item"><dt>Overfitting</dt><dd>Memorizes train data; generalizes poorly.</dd></div><div class="cheat-item"><dt>Feature</dt><dd>Input signal used by the model to make a prediction.</dd></div><div class="cheat-item"><dt>PR-AUC vs ROC-AUC</dt><dd>PR-AUC exposes minority-class precision drops masked by ROC-AUC on skewed data.</dd></div><div class="cheat-item"><dt>Feature Skew</dt><dd>Divergence between offline training feature computation and live online serving.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="python.html">Python</a> <span class="muted">pairs with</span></li><li><a href="pytorch.html">PyTorch</a> <span class="muted">related</span></li><li><a href="tensorflow.html">TensorFlow</a> <span class="muted">related</span></li><li><a href="llms.html">LLMs</a> <span class="muted">related</span></li><li><a href="scikit-learn.html">scikit-learn</a> <span class="muted">pairs with</span></li><li><a href="pandas.html">Pandas</a> <span class="muted">pairs with</span></li><li><a href="numpy.html">NumPy</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="python.html">Python</a> <span class="muted">(pairs with → Machine Learning)</span></li><li><a href="fastapi.html">FastAPI</a> <span class="muted">(pairs with → Machine Learning)</span></li><li><a href="pytorch.html">PyTorch</a> <span class="muted">(related → Machine Learning)</span></li><li><a href="tensorflow.html">TensorFlow</a> <span class="muted">(related → Machine Learning)</span></li><li><a href="llms.html">LLMs</a> <span class="muted">(prerequisite → Machine Learning)</span></li><li><a href="nlp.html">NLP</a> <span class="muted">(prerequisite → Machine Learning)</span></li><li><a href="computer-vision.html">Computer Vision</a> <span class="muted">(prerequisite → Machine Learning)</span></li><li><a href="pandas.html">Pandas</a> <span class="muted">(pairs with → Machine Learning)</span></li><li><a href="numpy.html">NumPy</a> <span class="muted">(pairs with → Machine Learning)</span></li><li><a href="scikit-learn.html">scikit-learn</a> <span class="muted">(related → Machine Learning)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        
+        <a class="pill" href="../roadmaps.html#applied-ai-ml-systems">Roadmap: Applied AI &amp; ML Systems Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="machine-learning" placeholder="Record architecture notes, production gotchas, or links for Machine Learning (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://scikit-learn.org/stable/getting_started.html">Official documentation for Machine Learning ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="grafana.html">Grafana</a></span>
+        <span><a data-next-entry href="llms.html">LLMs</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/machine-learning">Open Machine Learning in Learn</a></p></main>
+</body>
+</html>

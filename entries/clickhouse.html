@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ClickHouse · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"ClickHouse","termCode":"clickhouse","description":"High-performance columnar OLAP database engineered for real-time analytical queries over billions of rows.","alternateName":["clickhouse db","mergetree"],"url":"https://linearbits.com/learn/tech/clickhouse","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/database.html">Databases</a> <span aria-hidden="true">/</span> <span>ClickHouse</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#D97706"><path d="M3.2 4.5h2.4v15H3.2zm4.2 0h2.4v15H7.4zm4.2 0H14v15h-2.4zm4.2 0h2.4v15h-2.4zm4.2 4.5h2.4v6h-2.4z"/></svg><h1>ClickHouse</h1></div>
+    <div class="meta-row"><span class="pill">database</span><span class="pill pill-ops-high">Ops: high</span><span class="pill">clickhouse db</span><span class="pill">mergetree</span></div>
+    <div class="entry-toolbar" data-entry-actions="clickhouse">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#clickhouse">Compare ⇄</a>
+        <a href="../graph.html#clickhouse">Ecosystem Graph</a>
+        <a href="../adr.html#clickhouse">Draft ADR</a>
+        <a href="../audit.html#clickhouse">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/database.html">Databases</a> <a href="../categories/data.html">Data &amp; Streaming</a></div>
+    <p class="lead">High-performance columnar OLAP database engineered for real-time analytical queries over billions of rows.</p>
+    <p class="description">ClickHouse uses vectorized query execution, sparse primary indexes, and MergeTree storage engines with aggressive compression to aggregate billions of telemetry, log, or financial events in milliseconds.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>tens-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>high</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Real-time customer-facing analytics dashboards, observability log/trace backends, and high-ingest event stores</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Real-time customer-facing analytics dashboards, observability log/trace backends, and high-ingest event stores</li><li>Implementing a high-performance data warehouse solution for storing and analyzing large volumes of time-series data, such as IoT sensor readings.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Point row updates/deletes (OLTP) or small transactional workloads</li><li>Frequent single-row ACID <code>UPDATE</code>/<code>DELETE</code> mutations or distributed cross-row foreign-key constraints.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Batch inserts (10k+ rows per batch or <code>async_insert=1</code>) so MergeTree part counts never trigger <code>Too many parts</code>.</li><li>Align <code>ORDER BY</code> key prefix with your highest-frequency <code>WHERE</code> filter columns.</li><li>Pair <code>LowCardinality(String)</code> with TTL partition drops instead of expensive row-by-row <code>ALTER TABLE DELETE</code>.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: High-frequency small single-row inserts.</strong><p><strong>Root cause:</strong> Each insert creates a storage part; batch inserts (10k–100k rows) or use async_insert to avoid &quot;Too many parts&quot;.</p><p><strong>Immediate mitigation:</strong> Batch inserts (10k+ rows per batch or <code>async_insert=1</code>) so MergeTree part counts never trigger <code>Too many parts</code>.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Misconfiguring MergeTree Settings.</strong><p><strong>Root cause:</strong> Improper configuration of MergeTree settings can lead to inefficient data merging and increased storage usage.</p><p><strong>Immediate mitigation:</strong> Align <code>ORDER BY</code> key prefix with your highest-frequency <code>WHERE</code> filter columns.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Creating a MergeTree Table</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-clickhouse-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-clickhouse-0">CREATE TABLE events (event_date Date, event_id UInt32) ENGINE = MergeTree() PARTITION BY toYYYYMM(event_date) ORDER BY (event_date, event_id);</code></pre>
+      <p>This example shows how to create a MergeTree table with partitioning and ordering.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Fast telemetry table with LowCardinality + TTL retention</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-clickhouse-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-clickhouse-1">CREATE TABLE logs (
+  service    LowCardinality(String),
+  level      LowCardinality(String),
+  ts         DateTime64(3),
+  trace_id   String,
+  message    String
+) ENGINE = MergeTree
+PARTITION BY toYYYYMM(ts)
+ORDER BY (service, level, ts)
+TTL toDateTime(ts) + INTERVAL 30 DAY;</code></pre>
+      <p>Dictionary-encodes repeated service/level strings and aligns sparse primary index with common filters.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>High-frequency small single-row inserts</summary><p>Each insert creates a storage part; batch inserts (10k–100k rows) or use async_insert to avoid &quot;Too many parts&quot;.</p></details><details><summary>Misconfiguring MergeTree Settings</summary><p>Improper configuration of MergeTree settings can lead to inefficient data merging and increased storage usage.</p></details><details><summary>Selecting a non-monotonic or low-filter first column in <code>ORDER BY</code> primary key</summary><p>ClickHouse’s sparse index scans ranges efficiently ONLY on prefixes of the <code>ORDER BY</code> key; put low-to-medium cardinality tenant/event filters ahead of timestamps.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Understand Sparse Primary Index</summary><p>Learn how ClickHouse&#39;s sparse primary index allows efficient data retrieval by indexing granules.</p></details><details><summary>Optimize Batch Inserts</summary><p>Use batch inserts to minimize the creation of storage parts and improve write performance.</p></details><details><summary>Leverage Materialized Views</summary><p>Utilize materialized views for incremental aggregation to optimize query performance.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why is an analytical column store not automatically a substitute for an OLTP database?</summary><p>Columnar scans and compression favor aggregations over selected columns, while frequent point updates and transactional workflows have different requirements. Explain the chosen table engine, ordering key, ingestion pattern, and mutation semantics. Benchmark realistic query and write patterns. Follow-up: how do late or duplicate events affect your aggregate results?</p></details><details><summary>How does ClickHouse’s sparse primary index (ORDER BY) differ from a PostgreSQL B-Tree index?</summary><p>Indexes granules (every 8,192 rows) so the entire index fits in RAM for massive tables.</p></details><details><summary>What are the advantages of ClickHouse&#39;s columnar storage format for analytical queries?</summary><p>Discuss how columnar storage optimizes read performance and compression for analytical workloads.</p></details><details><summary>Where have you used ClickHouse, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why ClickHouse fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand Sparse Primary Index”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>MergeTree</dt><dd>Core storage engine sorting data by primary key and merging parts in background</dd></div><div class="cheat-item"><dt>Materialized View</dt><dd>Insert-triggered incremental aggregation pipeline updating target tables</dd></div><div class="cheat-item"><dt>ReplacingMergeTree</dt><dd>Deduplicates rows sharing the same sorting key asynchronously during background merges.</dd></div><div class="cheat-item"><dt>LowCardinality(String)</dt><dd>Dictionary-encodes repeated string columns for huge RAM and scan savings.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">pairs with</span></li><li><a href="kafka.html">Kafka</a> <span class="muted">pairs with</span></li><li><a href="observability.html">Observability</a> <span class="muted">pairs with</span></li><li><a href="sql.html">SQL</a> <span class="muted">depends on</span></li></ul><h3>Referenced by</h3><ul><li><a href="sql.html">SQL</a> <span class="muted">(pairs with → ClickHouse)</span></li><li><a href="kafka.html">Kafka</a> <span class="muted">(pairs with → ClickHouse)</span></li><li><a href="parquet.html">Apache Parquet</a> <span class="muted">(pairs with → ClickHouse)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        <a class="pill" href="../compare.html#clickhouse-vs-duckdb-vs-snowflake">Matchup: ClickHouse vs DuckDB vs Snowflake</a>
+        <a class="pill" href="../stacks.html#high-throughput-event-streaming">Stack: High-Throughput Event Streaming &amp; Real-Time Analytics</a>
+        <a class="pill" href="../roadmaps.html#data-streaming-engineering">Roadmap: Data &amp; Streaming Platform Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="clickhouse" placeholder="Record architecture notes, production gotchas, or links for ClickHouse (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://clickhouse.com/docs">Official documentation for ClickHouse ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="sqlite.html">SQLite</a></span>
+        <span><a data-next-entry href="duckdb.html">DuckDB</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/clickhouse">Open ClickHouse in Learn</a></p></main>
+</body>
+</html>

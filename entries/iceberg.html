@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Apache Iceberg · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Apache Iceberg","termCode":"iceberg","description":"Open-source lakehouse table format bringing ACID transactions, time travel, schema evolution, and hidden partitioning to Parquet on object storage.","alternateName":["iceberg","lakehouse","open table format"],"url":"https://linearbits.com/learn/tech/iceberg","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/data.html">Data &amp; Streaming</a> <span aria-hidden="true">/</span> <span>Apache Iceberg</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0369A1"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="m12 3.2 6.8 7.6H5.2z"/><path d="m5.5 13 6.5 7.8 6.5-7.8z" opacity=".88"/><path stroke="currentColor" stroke-width="1.6" d="M3 11.8h18"/></svg><h1>Apache Iceberg</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">iceberg</span><span class="pill">lakehouse</span><span class="pill">open table format</span></div>
+    <div class="entry-toolbar" data-entry-actions="iceberg">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#iceberg">Compare ⇄</a>
+        <a href="../graph.html#iceberg">Ecosystem Graph</a>
+        <a href="../adr.html#iceberg">Draft ADR</a>
+        <a href="../audit.html#iceberg">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/data.html">Data &amp; Streaming</a> <a href="../categories/database.html">Databases</a></div>
+    <p class="lead">Open-source lakehouse table format bringing ACID transactions, time travel, schema evolution, and hidden partitioning to Parquet on object storage.</p>
+    <p class="description">Apache Iceberg tracks immutable Parquet/ORC data files in an atomic snapshot tree stored alongside object storage (S3/GCS). Multiple engines (Spark, Trino, DuckDB, Snowflake, BigQuery) safely read and write the same tables concurrently with zero-copy schema evolution, partition evolution, and snapshot rollback.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>batch-seconds</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Building multi-engine open data lakehouses on S3/GCS with ACID commits, time travel, and Parquet compaction.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Building multi-engine open data lakehouses on S3/GCS with ACID commits, time travel, and Parquet compaction.</li><li>Eliminating Hive metastore directory listing bottlenecks and brittle manual partition paths.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Sub-10ms OLTP row mutations and transactional user sessions (use PostgreSQL or DynamoDB).</li><li>Small single-team datasets under a few GB where DuckDB over plain Parquet or Postgres suffices.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Schedule automated Iceberg rewrite_data_files compaction, expire_snapshots, and remove_orphan_files jobs.</li><li>Align write sort order (write.distribution-mode) with frequent query filter columns for tight min/max pruning.</li><li>Use an atomic transactional Iceberg catalog (REST Catalog, Nessie, Glue) rather than raw filesystem locks.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Small-file explosion from streaming micro-batches.</strong><p><strong>Root cause:</strong> Writing tiny Parquet files every few seconds degrades planning and reads; run periodic rewrite_data_files compaction and expire_snapshots.</p><p><strong>Immediate mitigation:</strong> Schedule automated Iceberg rewrite_data_files compaction, expire_snapshots, and remove_orphan_files jobs.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Unexpired orphan snapshots leaking object-storage bills.</strong><p><strong>Root cause:</strong> Snapshot time travel retains deleted data files indefinitely until expire_snapshots and remove_orphan_files run.</p><p><strong>Immediate mitigation:</strong> Align write sort order (write.distribution-mode) with frequent query filter columns for tight min/max pruning.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Create Iceberg table with hidden partitioning (Spark SQL)</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-iceberg-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-iceberg-0">CREATE TABLE lake.events (
+  event_id   STRING,
+  tenant_id  BIGINT,
+  created_at TIMESTAMP,
+  payload    STRING
+)
+USING iceberg
+PARTITIONED BY (days(created_at), bucket(16, tenant_id));</code></pre>
+      <p>Queries filtering WHERE created_at &gt;= ... prune partitions automatically without extra date columns.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Time-travel query and snapshot maintenance</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-iceberg-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-iceberg-1">-- Query table as of a prior timestamp
+SELECT count(*) FROM lake.events TIMESTAMP AS OF &#39;2026-11-28 00:00:00&#39;;
+
+-- Compact small files and expire snapshots older than 7 days
+CALL lake.system.rewrite_data_files(table =&gt; &#39;events&#39;);
+CALL lake.system.expire_snapshots(table =&gt; &#39;events&#39;, older_than =&gt; TIMESTAMP &#39;2026-11-22 00:00:00&#39;);</code></pre>
+      <p>Maintains fast query planning and bounds S3/GCS storage growth.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Small-file explosion from streaming micro-batches</summary><p>Writing tiny Parquet files every few seconds degrades planning and reads; run periodic rewrite_data_files compaction and expire_snapshots.</p></details><details><summary>Unexpired orphan snapshots leaking object-storage bills</summary><p>Snapshot time travel retains deleted data files indefinitely until expire_snapshots and remove_orphan_files run.</p></details><details><summary>Merge-on-Read delete files degrading read scans</summary><p>Accumulated positional/equality delete files slow readers unless rewritten during background compaction.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Atomic catalog swap</summary><p>Optimistic concurrency compares metadata pointers in the Iceberg catalog before commit.</p></details><details><summary>File-level pruning</summary><p>Manifest min/max bounds skip irrelevant Parquet files before touching data blocks.</p></details><details><summary>Schema &amp; partition evolution</summary><p>Add/rename columns via field IDs and change partition granularity without rewriting old files.</p></details><details><summary>Lifecycle compaction</summary><p>Schedule data-file compaction and snapshot expiration as core production hygiene.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Streaming writes into an Apache Iceberg table every 30 seconds cause dashboard queries to slow down 10x after a week. What is happening inside the table?</summary><p>Frequent micro-batches generate thousands of tiny Parquet files and delete files, inflating metadata planning and S3 GET overhead. Run periodic rewrite_data_files compaction, compact delete files, and run expire_snapshots / remove_orphan_files to bound snapshot history and storage cost. Follow-up: how does hidden partitioning prevent queries from accidentally skipping partition pruning?</p></details><details><summary>How does Apache Iceberg achieve ACID commits and hidden partitioning over immutable object storage?</summary><p>An atomic catalog pointer swap advances the current metadata JSON -&gt; manifest list -&gt; manifest files pointing to immutable Parquet files; partition transforms live in metadata so queries prune without needing derived partition columns.</p></details><details><summary>Compare Copy-on-Write (CoW) vs Merge-on-Read (MoR) in Iceberg updates and deletes.</summary><p>CoW rewrites affected Parquet files on write (fast reads, slower writes); MoR writes lightweight delete files for fast upserts/streaming and merges at read time until compacted.</p></details><details><summary>Where have you used Apache Iceberg, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Apache Iceberg fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Atomic catalog swap”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Snapshot</dt><dd>Immutable point-in-time table state enabling time travel and atomic swaps.</dd></div><div class="cheat-item"><dt>Hidden Partitioning</dt><dd>Partition transforms (days(ts), bucket(16, id)) applied transparently on filter pushdown.</dd></div><div class="cheat-item"><dt>Manifest List / File</dt><dd>Metadata tree indexing Parquet files with min/max column statistics for pruning.</dd></div><div class="cheat-item"><dt>Compaction</dt><dd>Rewrites small Parquet and delete files into optimal ~128–512 MB files.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="spark.html">Spark</a> <span class="muted">pairs with</span></li><li><a href="duckdb.html">DuckDB</a> <span class="muted">pairs with</span></li><li><a href="bigquery.html">BigQuery</a> <span class="muted">related</span></li><li><a href="snowflake.html">Snowflake</a> <span class="muted">related</span></li><li><a href="parquet.html">Apache Parquet</a> <span class="muted">depends on</span></li></ul><h3>Referenced by</h3><ul><li><a href="spark.html">Spark</a> <span class="muted">(pairs with → Apache Iceberg)</span></li><li><a href="snowflake.html">Snowflake</a> <span class="muted">(pairs with → Apache Iceberg)</span></li><li><a href="bigquery.html">BigQuery</a> <span class="muted">(related → Apache Iceberg)</span></li><li><a href="duckdb.html">DuckDB</a> <span class="muted">(pairs with → Apache Iceberg)</span></li><li><a href="flink.html">Apache Flink</a> <span class="muted">(pairs with → Apache Iceberg)</span></li><li><a href="parquet.html">Apache Parquet</a> <span class="muted">(pairs with → Apache Iceberg)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        <a class="pill" href="../stacks.html#high-throughput-event-streaming">Stack: High-Throughput Event Streaming &amp; Real-Time Analytics</a><a class="pill" href="../stacks.html#lakehouse-analytics-platform">Stack: Modern Open Lakehouse &amp; governed ELT Platform</a>
+        <a class="pill" href="../roadmaps.html#data-streaming-engineering">Roadmap: Data &amp; Streaming Platform Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="iceberg" placeholder="Record architecture notes, production gotchas, or links for Apache Iceberg (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://iceberg.apache.org/docs/latest/">Official documentation for Apache Iceberg ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="temporal.html">Temporal &amp; Durable Execution</a></span>
+        <span><a data-next-entry href="neo4j.html">Neo4j &amp; Graph Databases</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/iceberg">Open Apache Iceberg in Learn</a></p></main>
+</body>
+</html>

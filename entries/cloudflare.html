@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cloudflare Workers &amp; Edge · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Cloudflare Workers & Edge","termCode":"cloudflare","description":"Global edge platform running V8 isolates, Durable Objects, R2 object storage, and CDN/WAF across 300+ cities.","alternateName":["cloudflare workers","durable objects","r2","d1","WAF & CDN","KV / R2 / Durable Objects"],"url":"https://linearbits.com/learn/tech/cloudflare","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/cloud.html">Cloud</a> <span aria-hidden="true">/</span> <span>Cloudflare Workers &amp; Edge</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#F38020"><path d="M5.5 16.5a3.5 3.5 0 01.6-6.9 5 5 0 019.6.8 3 3 0 012.8 6.1z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 3.5v2.2M5.8 6l1.5 1.5M18.2 6l-1.5 1.5"/></svg><h1>Cloudflare Workers &amp; Edge</h1></div>
+    <div class="meta-row"><span class="pill">cloud</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">Lexicon: Cloudflare Edge Platform</span><span class="pill">cloudflare workers</span><span class="pill">durable objects</span><span class="pill">r2</span><span class="pill">d1</span><span class="pill">WAF &amp; CDN</span><span class="pill">KV / R2 / Durable Objects</span></div>
+    <div class="entry-toolbar" data-entry-actions="cloudflare">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#cloudflare">Compare ⇄</a>
+        <a href="../graph.html#cloudflare">Ecosystem Graph</a>
+        <a href="../adr.html#cloudflare">Draft ADR</a>
+        <a href="../audit.html#cloudflare">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/cloud.html">Cloud</a> <a href="../categories/backend.html">Backend</a></div>
+    <p class="lead">Global edge platform running V8 isolates, Durable Objects, R2 object storage, and CDN/WAF across 300+ cities.</p>
+    <p class="description">Cloudflare Workers execute JavaScript, TypeScript, and WebAssembly inside lightweight V8 isolates rather than containers, starting in under 5ms globally alongside stateful Durable Objects, KV, D1 SQLite, and zero-egress R2 storage.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>sub-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Ultra-low-latency edge APIs, auth/routing middleware, real-time collaborative state (Durable Objects), and global CDN security</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Ultra-low-latency edge APIs, auth/routing middleware, real-time collaborative state (Durable Objects), and global CDN security</li><li>Deploying serverless functions globally for applications requiring rapid scaling and minimal latency.</li><li>Terminating TLS, DDoS protection, rate limiting, and CDN caching globally at the edge before origin servers are touched.</li><li>Running low-latency edge logic (redirects, JWT header verification, A/B routing, S3-compatible R2 egress-free storage) in V8 isolates.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Long-running CPU-intensive jobs or workloads requiring full Node.js native C++ addons</li><li>Long-running heavy CPU ML inference, raw TCP databases, or tight origin PostgreSQL loops (edge-to-DB round trips ruin latency).</li><li>Caching HTML or JSON containing user cookies without explicit <code>Vary</code> / <code>Cache-Control: private</code> discipline.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Ensure direct origin IPs reject non-Cloudflare traffic via Cloudflare Tunnel, IP allowlists, or Authenticated Origin Pulls.</li><li>Audit all Cache Rules and <code>Vary</code> headers to confirm private/authenticated responses never enter shared edge cache.</li><li>Enable WAF managed rules, rate-limiting on login/expensive routes, and Workers error/tail logging.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Placing edge workers in front of a single-region database without smart placement.</strong><p><strong>Root cause:</strong> Multiple sequential DB round-trips from a distant edge PoP are slower than running compute near the DB (Smart Placement).</p><p><strong>Immediate mitigation:</strong> Ensure direct origin IPs reject non-Cloudflare traffic via Cloudflare Tunnel, IP allowlists, or Authenticated Origin Pulls.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Overlooking data residency requirements.</strong><p><strong>Root cause:</strong> Ensure compliance with data residency laws by strategically placing Durable Objects and data storage in appropriate regions.</p><p><strong>Immediate mitigation:</strong> Audit all Cache Rules and <code>Vary</code> headers to confirm private/authenticated responses never enter shared edge cache.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Edge Worker verifying Origin/Cache headers before routing to upstream</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-cloudflare-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-cloudflare-0">export default {
+  async fetch(request: Request, env: Env): Promise&lt;Response&gt; {
+    const url = new URL(request.url);
+    if (url.pathname.startsWith(&#39;/api/&#39;)) {
+      const originRes = await fetch(request);
+      const headers = new Headers(originRes.headers);
+      headers.set(&#39;Cache-Control&#39;, &#39;private, no-store&#39;);
+      headers.set(&#39;X-Edge-Worker&#39;, &#39;api-passthrough&#39;);
+      return new Response(originRes.body, { status: originRes.status, headers });
+    }
+    return env.ASSETS.fetch(request);
+  },
+};</code></pre>
+      <p>Enforcing <code>private, no-store</code> centrally on <code>/api/*</code> at the edge eliminates accidental shared caching of user data.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>R2 pre-signed or Worker-streamed object delivery with ETag</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-cloudflare-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-cloudflare-1">export async function serveAsset(bucket: R2Bucket, key: string, ifNoneMatch: string | null): Promise&lt;Response&gt; {
+  const obj = await bucket.get(key);
+  if (!obj) return new Response(&#39;Not found&#39;, { status: 404 });
+  if (ifNoneMatch === obj.httpEtag) return new Response(null, { status: 304 });
+  const headers = new Headers();
+  obj.writeHttpMetadata(headers);
+  headers.set(&#39;ETag&#39;, obj.httpEtag);
+  headers.set(&#39;Cache-Control&#39;, &#39;public, max-age=3600, stale-while-revalidate=86400&#39;);
+  return new Response(obj.body, { headers });
+}</code></pre>
+      <p>Supporting <code>If-None-Match</code> conditional 304 saves bandwidth for both clients and edge POPs.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Placing edge workers in front of a single-region database without smart placement</summary><p>Multiple sequential DB round-trips from a distant edge PoP are slower than running compute near the DB (Smart Placement).</p></details><details><summary>Overlooking data residency requirements</summary><p>Ensure compliance with data residency laws by strategically placing Durable Objects and data storage in appropriate regions.</p></details><details><summary>Accidental public caching of authenticated responses</summary><p>Overriding Cache Rules to &quot;Cache Everything&quot; on routes returning <code>Set-Cookie</code> or personalized JSON leaks private user data. Fix: Require explicit <code>Cache-Control: private, no-store</code> on all authenticated/session endpoints and scope CDN rules strictly to immutable static/public paths.</p></details><details><summary>Using Workers KV when strong consistency is required</summary><p>KV is globally eventually consistent (~60s propagation), breaking distributed locks, counters, or immediate session revocations. Fix: Use Durable Objects for single-writer strong consistency or origin Postgres/Redis for transactional state.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>V8 Isolates</summary><p>Leverage V8 isolates for fast, efficient execution of serverless functions with minimal cold start latency.</p></details><details><summary>Durable Objects</summary><p>Use Durable Objects for managing stateful interactions and real-time data synchronization across distributed systems.</p></details><details><summary>Zero-Egress R2 Storage</summary><p>Store and serve static assets with R2 storage, minimizing egress costs and improving data access speed.</p></details><details><summary>Origin locked behind Authenticated Origin Pulls / Tunnel / Allowlist</summary><p>Verify attackers cannot bypass Cloudflare WAF/rate-limiting by hitting the raw origin IP directly.</p></details><details><summary>Immutable cache busting vs clean <code>Cache-Control</code> headers</summary><p>Check hashed assets use <code>public, max-age=31536000, immutable</code> while HTML/API metadata stays <code>no-cache</code> or short <code>s-maxage</code>.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>How could an edge cache accidentally expose one user’s response to another?</summary><p>A cache key or cache rule may ignore identity-dependent variation. Keep personalized responses out of shared caching unless the key and authorization contract explicitly support them. Inspect cache headers, cookies, query parameters, and edge rules. Follow-up: how do you invalidate a cached response after a permissions change?</p></details><details><summary>How do V8 Isolates in Cloudflare Workers eliminate cold starts compared to container/microVM FaaS?</summary><p>Hundreds of isolates share a single pre-warmed V8 runtime process with sub-millisecond context switching.</p></details><details><summary>What are the benefits of using Durable Objects in Cloudflare Workers?</summary><p>Durable Objects provide globally consistent state management, allowing for real-time collaboration and data synchronization.</p></details><details><summary>Where have you used Cloudflare Workers &amp; Edge, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Cloudflare Workers &amp; Edge fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “V8 Isolates”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>V8 Isolate</dt><dd>Lightweight sandboxed JS/WASM execution context with ~0ms cold start</dd></div><div class="cheat-item"><dt>Durable Objects</dt><dd>Single-threaded globally coordinated actor with strongly consistent storage</dd></div><div class="cheat-item"><dt>KV vs DO</dt><dd>KV = eventually consistent global reads; Durable Objects = strong single-threaded state</dd></div><div class="cheat-item"><dt>Private Safety</dt><dd>Authenticated/cookie APIs must send <code>Cache-Control: private, no-store</code></dd></div><div class="cheat-item"><dt>Immutable Asset</dt><dd><code>Cache-Control: public, max-age=31536000, immutable</code> for hashed bundles</dd></div><div class="cheat-item"><dt>Origin Lock</dt><dd>Block direct origin IP bypass via Tunnel or Authenticated Origin Pulls (mTLS)</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="serverless.html">Serverless Architecture</a> <span class="muted">related</span></li><li><a href="typescript.html">TypeScript</a> <span class="muted">pairs with</span></li><li><a href="http-networking.html">HTTP, DNS &amp; TCP/IP</a> <span class="muted">pairs with</span></li><li><a href="rate-limiting.html">Rate Limiting &amp; Backpressure</a> <span class="muted">pairs with</span></li><li><a href="tls-pki.html">TLS &amp; PKI</a> <span class="muted">pairs with</span></li><li><a href="wasm.html">WebAssembly (WASM)</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="caching.html">Caching</a> <span class="muted">(pairs with → Cloudflare Workers &amp; Edge)</span></li><li><a href="serverless.html">Serverless Architecture</a> <span class="muted">(related → Cloudflare Workers &amp; Edge)</span></li><li><a href="wasm.html">WebAssembly (WASM)</a> <span class="muted">(pairs with → Cloudflare Workers &amp; Edge)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        <a class="pill" href="../stacks.html#edge-first-global-web">Stack: Edge-First Global Web Application</a>
+        <a class="pill" href="../roadmaps.html#frontend-web-platform">Roadmap: Frontend &amp; Web Platform Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="cloudflare" placeholder="Record architecture notes, production gotchas, or links for Cloudflare Workers &amp; Edge (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://developers.cloudflare.com/workers/">Official documentation for Cloudflare Workers &amp; Edge ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="argocd.html">Argo CD</a></span>
+        <span><a data-next-entry href="supabase.html">Supabase</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/cloudflare">Open Cloudflare Workers &amp; Edge in Learn</a></p></main>
+</body>
+</html>

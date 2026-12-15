@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Argo CD · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Argo CD</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#EF7B4D"><circle cx="12" cy="10" r="4.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M6.2 18.8c1-2.5 3.1-3.8 5.8-3.8s4.8 1.3 5.8 3.8M12 14.6V20M9.8 18.8l-.8-3.4M14.2 18.8l.8-3.4"/><circle cx="10.4" cy="9.8" r="1"/><circle cx="13.6" cy="9.8" r="1"/></svg><h1>Argo CD</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">argo cd</span><span class="pill">gitops</span><span class="pill">Kubernetes GitOps</span><span class="pill">ApplicationSet</span></div>
+    
+    <div class="categories"><span>DevOps &amp; Observability</span></div>
+    <p class="lead">Declarative GitOps continuous delivery controller for Kubernetes that reconciles cluster state with Git repositories.</p>
+    <p class="description">Argo CD runs inside Kubernetes, continuously comparing live cluster resources against desired Helm/Kustomize/YAML manifests in Git, surfacing drift visually and automating self-healing syncs and progressive rollouts.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Pull-based GitOps deployments across single or multi-cluster Kubernetes fleets with auditability and instant rollback</li><li>Managing complex Kubernetes deployments with multiple environments and promoting changes through a GitOps workflow.</li><li>Continuously reconciling declarative Kubernetes manifests, Helm charts, or Kustomize overlays from a Git source of truth.</li><li>Detecting and healing live cluster configuration drift (<code>OutOfSync</code>) with full Git auditability and PR approvals.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Non-Kubernetes workloads</li><li>Embedding plaintext Secrets directly in Git repos instead of External Secrets Operator / Sealed Secrets / Vault.</li><li>Letting CI pipelines and humans simultaneously mutate live Deployments with <code>kubectl edit</code>, fighting Argo’s reconciliation loop.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Separate CI image-build repos from GitOps config repos and promote immutable image digests only.</li><li>Add <code>Prune=false</code> sync annotations to stateful PVCs/namespaces and restrict blast radius via <code>AppProject</code> RBAC.</li><li>Integrate External Secrets Operator or Sealed Secrets so zero plaintext credentials live in Git.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Hardened Argo CD Application with HPA ignoreDifferences</strong>
+        <div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-argocd-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-argocd-0">apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: orders-api-prod
+  namespace: argocd
+spec:
+  project: prod-workloads
+  source:
+    repoURL: https://github.com/org/k8s-gitops.git
+    targetRevision: main
+    path: apps/orders-api/overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: orders
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers: [&#39;/spec/replicas&#39;]
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true
+    syncOptions:
+      - CreateNamespace=false</code></pre>
+      <p>Ignoring <code>/spec/replicas</code> lets HPA autoscale cleanly while still protecting every other Deployment field.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Argo CD CLI diff preview &amp; wave-aware rollout check</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-argocd-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-argocd-1"># Inspect manifest diff before syncing production changes
+argocd app diff orders-api-prod --local ./apps/orders-api/overlays/prod
+argocd app wait orders-api-prod --health --sync --timeout 180</code></pre>
+      <p>Previewing <code>argocd app diff</code> in PR checks catches unintended deletions before merge.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Storing plaintext Kubernetes Secrets in Git</summary><p>Pair Argo CD with External Secrets Operator, Sealed Secrets, or SOPS to hydrate secrets from cloud vaults.</p></details><details><summary>Ignoring drift detection alerts</summary><p>Regularly monitor and address drift detection alerts to ensure cluster state aligns with the desired configuration in Git.</p></details><details><summary>Autoscaled HPA <code>replicas</code> triggering perpetual <code>OutOfSync</code> diffs</summary><p>When Git hardcodes <code>replicas: 3</code> and HPA scales to <code>8</code>, auto-sync fights HPA back down to 3. Fix: Omit <code>spec.replicas</code> from Deployment manifests managed by HPA or configure <code>ignoreDifferences</code> for <code>spec.replicas</code>.</p></details><details><summary>Enabling destructive <code>prune: true</code> globally without sync waves or protection</summary><p>A temporary typo or removed directory in Git causes Argo CD to immediately delete stateful PVCs, namespaces, or CRDs. Fix: Annotate critical stateful/namespace objects with <code>argocd.argoproj.io/sync-options: Prune=false</code> and enforce PR review.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Someone hot-fixes a Kubernetes resource, but the change disappears. Why?</summary><p>A GitOps reconciler compares live state with desired state and may undo drift when configured to self-heal. Make durable changes in the declared source and understand sync, pruning, and ownership rules. Emergency changes need an explicit reconciliation plan. Follow-up: why does reverting Git not necessarily reverse a database migration?</p></details><details><summary>Why is pull-based GitOps (Argo CD) more secure and resilient than push-based kubectl apply in CI?</summary><p>CI runners never need cluster-admin credentials; the cluster reconciles drift continuously.</p></details><details><summary>How does Argo CD handle multi-cluster deployments?</summary><p>Argo CD can manage applications across multiple clusters by using ApplicationSets and cluster credentials stored securely.</p></details><details><summary>Where have you used Argo CD, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Argo CD fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Declarative Configuration”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>ApplicationSet</dt><dd>Generates Argo CD Applications dynamically across clusters and directories</dd></div><div class="cheat-item"><dt>Sync Wave</dt><dd>Annotations ordering resource creation (e.g., CRDs and DB migrations before Deployments)</dd></div><div class="cheat-item"><dt>Protect Resource</dt><dd><code>argocd.argoproj.io/sync-options: Prune=false</code> protects PVCs/DBs</dd></div><div class="cheat-item"><dt>HPA Harmony</dt><dd>Drop <code>replicas</code> from Git Deployment YAML or ignore <code>/spec/replicas</code> diffs</dd></div><div class="cheat-item"><dt>Drift Heal</dt><dd><code>automated: { selfHeal: true, prune: true }</code> enforces Git state</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="kubernetes.html">Kubernetes</a> <span class="muted">related</span></li><li><a href="helm.html">Helm</a> <span class="muted">related</span></li><li><a href="ci-cd.html">CI/CD</a> <span class="muted">related</span></li><li><a href="devops.html">DevOps Engineering</a> <span class="muted">related</span></li><li><a href="secrets-management.html">Secrets Management &amp; KMS</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://argo-cd.readthedocs.io/">Official documentation for Argo CD ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="opentelemetry.html">OpenTelemetry</a></span>
+        <span><a data-next-entry href="cloudflare.html">Cloudflare Workers &amp; Edge</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

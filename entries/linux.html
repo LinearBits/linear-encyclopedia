@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Linux · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Linux","termCode":"linux","description":"The dominant OS for servers, containers, and cloud VMs.","alternateName":["unix","bash"],"url":"https://linearbits.com/learn/tech/linux","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/devops.html">DevOps &amp; Infra</a> <span aria-hidden="true">/</span> <span>Linux</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#FCC624"><path d="M12.1 2.8c-.8 0-1.6.4-2.1 1.1-.7.9-.8 2.1-.6 3.3.1.6.3 1.2.4 1.8-.9.4-1.6 1.1-2 2-.5 1.1-.5 2.3-.2 3.4.3 1.1 1 2.1 1.9 2.8-.2.5-.3 1-.3 1.6 0 1.3.7 2.5 1.8 3.2.5.3 1 .5 1.6.5h.9c.6 0 1.1-.2 1.6-.5 1.1-.7 1.8-1.9 1.8-3.2 0-.5-.1-1.1-.3-1.6.9-.7 1.6-1.7 1.9-2.8.3-1.1.3-2.3-.2-3.4-.4-.9-1.1-1.6-2-2 .1-.6.3-1.2.4-1.8.2-1.2.1-2.4-.6-3.3-.5-.7-1.3-1.1-2.1-1.1zm-1.6 8.2c.5 0 .9.5.9 1.1s-.4 1.1-.9 1.1-.9-.5-.9-1.1.4-1.1.9-1.1zm3.2 0c.5 0 .9.5.9 1.1s-.4 1.1-.9 1.1-.9-.5-.9-1.1.4-1.1.9-1.1z"/></svg><h1>Linux</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">unix</span><span class="pill">bash</span></div>
+    <div class="entry-toolbar" data-entry-actions="linux">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#linux">Compare ⇄</a>
+        <a href="../graph.html#linux">Ecosystem Graph</a>
+        <a href="../adr.html#linux">Draft ADR</a>
+        <a href="../audit.html#linux">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/devops.html">DevOps &amp; Infra</a></div>
+    <p class="lead">The dominant OS for servers, containers, and cloud VMs.</p>
+    <p class="description">Linux is the kernel and ecosystem behind most production servers and containers. Day-to-day engineering work means processes, filesystems, networking, permissions, and shell tooling that keep services healthy.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>foundational</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Operating servers, containers, CI runners, and almost any cloud VM workload.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Operating servers, containers, CI runners, and almost any cloud VM workload.</li><li>Debugging production issues with logs, processes, networking, and disk.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Desktop-only roles with no server/container exposure — depth can wait until needed.</li><li>Writing platform-specific bash assumptions inside cross-platform developer tooling without testing Linux vs macOS GNU/BSD flags.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Raise process <code>LimitNOFILE</code> and verify kernel socket/backlog tuning on high-connection servers.</li><li>Handle <code>SIGTERM</code> gracefully in services and never rely on <code>SIGKILL</code> for normal shutdowns.</li><li>Alert on both disk byte capacity and inode exhaustion, plus host OOM-killer events.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Permissions and ownership mistakes.</strong><p><strong>Root cause:</strong> Wrong user/mode breaks deploys; running everything as root is a security smell.</p><p><strong>Immediate mitigation:</strong> Raise process <code>LimitNOFILE</code> and verify kernel socket/backlog tuning on high-connection servers.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Ignoring resource signals.</strong><p><strong>Root cause:</strong> OOM kills, disk full, and file descriptor limits look like app bugs if you skip OS metrics.</p><p><strong>Immediate mitigation:</strong> Handle <code>SIGTERM</code> gracefully in services and never rely on <code>SIGKILL</code> for normal shutdowns.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Inspect listening ports</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-linux-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-linux-0">ss -ltnp
+# or
+lsof -iTCP -sTCP:LISTEN -n -P</code></pre>
+      <p><code>ss -ltnp</code> shows socket states, backlog queues, and owning processes immediately without slow reverse-DNS lookups (<code>-n</code>).</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Triage CPU, memory, disk, and file-descriptor pressure fast</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-linux-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-linux-1">uptime                # load average vs core count
+free -h               # available RAM &amp; swap pressure
+df -h &amp;&amp; df -i        # disk space AND inode exhaustion
+dmesg -T | grep -i oom # confirm OOM killer events</code></pre>
+      <p>Separates CPU saturation, memory/OOM kills, and full disks/inodes in 10 seconds.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Permissions and ownership mistakes</summary><p>Wrong user/mode breaks deploys; running everything as root is a security smell.</p></details><details><summary>Ignoring resource signals</summary><p>OOM kills, disk full, and file descriptor limits look like app bugs if you skip OS metrics.</p></details><details><summary>Running out of open file descriptors (<code>ulimit -n</code>) or ephemeral ports under high socket load</summary><p>Default <code>nofile</code> limits (1024) break high-concurrency proxies and DBs; raise systemd <code>LimitNOFILE</code> and tune socket reuse cleanly.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Processes and signals</summary><p>Know how to inspect, stop, and gracefully shut down services.</p></details><details><summary>Filesystem and disk</summary><p>df/du, inodes, mounts — disk full is a classic outage.</p></details><details><summary>Networking basics</summary><p>DNS, sockets, firewalls, and routing affect every distributed system.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A Linux service is slow but CPU usage is low. What do you inspect next?</summary><p>Look at I/O wait, memory pressure, page faults, disk latency, network waits, file-descriptor limits, and lock contention. Correlate process-level evidence with request latency rather than guessing from one system metric. Load average is not simply CPU percentage. Follow-up: how would you distinguish a resource limit from an upstream timeout?</p></details><details><summary>How do you find which process is using a port?</summary><p>ss/lsof/netstat; then inspect the process and cgroup/container.</p></details><details><summary>Explain signals like SIGTERM vs SIGKILL for graceful shutdown.</summary><p>TERM is catchable for cleanup; KILL cannot be caught.</p></details><details><summary>Where have you used Linux, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Linux fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Processes and signals”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Process</dt><dd>Running program instance with PID, fds, and memory.</dd></div><div class="cheat-item"><dt>systemd</dt><dd>Common init/service manager on modern distros.</dd></div><div class="cheat-item"><dt>Permissions</dt><dd>User/group/other + bits (rwx) and ownership control access.</dd></div><div class="cheat-item"><dt>ps / top / vmstat / iostat</dt><dd>Isolates CPU vs RAM swap vs disk I/O bottlenecks quickly.</dd></div><div class="cheat-item"><dt>journalctl -u svc -f</dt><dd>Streams systemd unit stdout/stderr logs in real time.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="docker.html">Docker</a> <span class="muted">pairs with</span></li><li><a href="nginx.html">Nginx</a> <span class="muted">pairs with</span></li><li><a href="kubernetes.html">Kubernetes</a> <span class="muted">related</span></li><li><a href="bash.html">Bash &amp; Shell Scripting</a> <span class="muted">pairs with</span></li><li><a href="c.html">C</a> <span class="muted">related</span></li><li><a href="ebpf.html">eBPF</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="cpp.html">C++</a> <span class="muted">(pairs with → Linux)</span></li><li><a href="docker.html">Docker</a> <span class="muted">(depends on → Linux)</span></li><li><a href="git.html">Git</a> <span class="muted">(related → Linux)</span></li><li><a href="nginx.html">Nginx</a> <span class="muted">(depends on → Linux)</span></li><li><a href="ansible.html">Ansible</a> <span class="muted">(depends on → Linux)</span></li><li><a href="bash.html">Bash &amp; Shell Scripting</a> <span class="muted">(pairs with → Linux)</span></li><li><a href="c.html">C</a> <span class="muted">(pairs with → Linux)</span></li><li><a href="ebpf.html">eBPF</a> <span class="muted">(depends on → Linux)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        
+        <a class="pill" href="../roadmaps.html#backend-distributed-systems">Roadmap: Backend &amp; Distributed Systems Engineer</a><a class="pill" href="../roadmaps.html#cloud-infrastructure-sre">Roadmap: Cloud Infrastructure, DevOps &amp; SRE</a><a class="pill" href="../roadmaps.html#security-platform-identity">Roadmap: Security &amp; Platform Identity Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="linux" placeholder="Record architecture notes, production gotchas, or links for Linux (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://docs.kernel.org/">Official documentation for Linux ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="git.html">Git</a></span>
+        <span><a data-next-entry href="nginx.html">Nginx</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/linux">Open Linux in Learn</a></p></main>
+</body>
+</html>

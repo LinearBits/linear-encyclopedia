@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>dbt · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"dbt","termCode":"dbt","description":"SQL-first transformation tool that brings software practices to analytics.","alternateName":["dbt core","analytics engineering"],"url":"https://linearbits.com/learn/tech/dbt","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/data.html">Data &amp; Streaming</a> <span aria-hidden="true">/</span> <span>dbt</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#FF694B"><path d="M12 2.5 4.5 7v10L12 21.5 19.5 17V7zm0 2.4 5.1 3v6.2L12 17.1l-5.1-3V7.9z"/><circle cx="12" cy="12" r="2.2"/></svg><h1>dbt</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">dbt core</span><span class="pill">analytics engineering</span></div>
+    <div class="entry-toolbar" data-entry-actions="dbt">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#dbt">Compare ⇄</a>
+        <a href="../graph.html#dbt">Ecosystem Graph</a>
+        <a href="../adr.html#dbt">Draft ADR</a>
+        <a href="../audit.html#dbt">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/data.html">Data &amp; Streaming</a></div>
+    <p class="lead">SQL-first transformation tool that brings software practices to analytics.</p>
+    <p class="description">dbt (data build tool) turns warehouse SQL into versioned models with tests, docs, and dependency graphs. It focuses on the T in ELT: transform data already loaded into a warehouse or lakehouse.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>batch-seconds</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Analytics engineering in a warehouse (Snowflake, BigQuery, Redshift, Databricks SQL).</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Analytics engineering in a warehouse (Snowflake, BigQuery, Redshift, Databricks SQL).</li><li>When you want tested, documented, modular SQL models with a clear DAG of dependencies.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Ingest/extract from operational systems — use dedicated EL tools; dbt is for transforms.</li><li>Real-time operational microservice mutations or streaming sub-second aggregations.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Enforce <code>not_null</code> and <code>unique</code> tests on primary keys plus source freshness checks on raw inputs.</li><li>Run <code>dbt build --select state:modified+</code> in PR CI against slim staging schemas.</li><li>Use <code>unique_key</code> + lookback windows on incremental models to capture late-arriving corrections.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Giant untested models.</strong><p><strong>Root cause:</strong> Without tests and contracts, silent schema drift breaks downstream dashboards.</p><p><strong>Immediate mitigation:</strong> Enforce <code>not_null</code> and <code>unique</code> tests on primary keys plus source freshness checks on raw inputs.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Pushing orchestration into dbt alone.</strong><p><strong>Root cause:</strong> Complex multi-system schedules still need Airflow/Dagster/etc.</p><p><strong>Immediate mitigation:</strong> Run <code>dbt build --select state:modified+</code> in PR CI against slim staging schemas.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Staging model</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-dbt-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-dbt-0">-- models/staging/stg_orders.sql
+select
+  id as order_id,
+  user_id,
+  cast(amount_cents as numeric) / 100 as amount
+from {{ source(&#39;raw&#39;, &#39;orders&#39;) }}</code></pre>
+      <p>Isolate 1:1 source column renames and casts inside thin <code>stg_*</code> views before writing downstream joins in intermediate/mart tables.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Incremental model with safe 3-day late-arrival lookback</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-dbt-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-dbt-1">{{ config(materialized=&quot;incremental&quot;, unique_key=&quot;event_id&quot;) }}
+
+select event_id, user_id, event_ts
+from {{ ref(&quot;stg_events&quot;) }}
+{% if is_incremental() %}
+  where event_ts &gt;= dateadd(day, -3, (select max(event_ts) from {{ this }}))
+{% endif %}</code></pre>
+      <p>Upserts via <code>unique_key</code> while capturing delayed mobile/offline events within a 3-day window.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Giant untested models</summary><p>Without tests and contracts, silent schema drift breaks downstream dashboards.</p></details><details><summary>Pushing orchestration into dbt alone</summary><p>Complex multi-system schedules still need Airflow/Dagster/etc.</p></details><details><summary>Incremental model merge skipping late-arriving updates or missing unique keys</summary><p>Add a sliding lookback window on event timestamps and enforce <code>unique</code> + <code>not_null</code> schema tests.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>ELT focus</summary><p>Load raw first; transform in the warehouse with dbt models.</p></details><details><summary>Tests and docs</summary><p>Treat analytics SQL like production code with CI.</p></details><details><summary>Incremental models</summary><p>Process only new/changed rows for large fact tables.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>An incremental model misses corrections to older records. What assumption failed?</summary><p>A watermark on new timestamps may not capture late arrivals, updates, or deletes. Define the source change contract, choose an appropriate key and incremental strategy, and use a lookback or full refresh when needed. Test uniqueness, relationships, and reconciliation totals. Follow-up: how would you distinguish a transformation bug from a source correction?</p></details><details><summary>What is the difference between a source, a staging model, and a mart?</summary><p>Sources are raw; staging cleans; marts are business-facing tables.</p></details><details><summary>How do dbt tests improve data quality?</summary><p>Schema and data tests (unique, not_null, relationships) fail the build.</p></details><details><summary>Where have you used dbt, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why dbt fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “ELT focus”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Model</dt><dd>A SQL (or Python) transform that materializes a relation.</dd></div><div class="cheat-item"><dt>ref()</dt><dd>Dependency on another model — builds the DAG.</dd></div><div class="cheat-item"><dt>Materialization</dt><dd>table, view, incremental, ephemeral strategies.</dd></div><div class="cheat-item"><dt>is_incremental()</dt><dd>Conditional Jinja block filtering only new/updated rows on incremental runs.</dd></div><div class="cheat-item"><dt>dbt test / contracts</dt><dd>Validates uniqueness, referential integrity, and column types in CI.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="snowflake.html">Snowflake</a> <span class="muted">pairs with</span></li><li><a href="airflow.html">Airflow</a> <span class="muted">pairs with</span></li><li><a href="sql.html">SQL</a> <span class="muted">depends on</span></li><li><a href="bigquery.html">BigQuery</a> <span class="muted">pairs with</span></li><li><a href="duckdb.html">DuckDB</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="sql.html">SQL</a> <span class="muted">(pairs with → dbt)</span></li><li><a href="airflow.html">Airflow</a> <span class="muted">(pairs with → dbt)</span></li><li><a href="snowflake.html">Snowflake</a> <span class="muted">(pairs with → dbt)</span></li><li><a href="bigquery.html">BigQuery</a> <span class="muted">(pairs with → dbt)</span></li><li><a href="duckdb.html">DuckDB</a> <span class="muted">(pairs with → dbt)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        <a class="pill" href="../stacks.html#lakehouse-analytics-platform">Stack: Modern Open Lakehouse &amp; governed ELT Platform</a>
+        <a class="pill" href="../roadmaps.html#data-streaming-engineering">Roadmap: Data &amp; Streaming Platform Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="dbt" placeholder="Record architecture notes, production gotchas, or links for dbt (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://docs.getdbt.com/">Official documentation for dbt ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="airflow.html">Airflow</a></span>
+        <span><a data-next-entry href="snowflake.html">Snowflake</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/dbt">Open dbt in Learn</a></p></main>
+</body>
+</html>

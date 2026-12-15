@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Snowflake · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Snowflake</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#29B5E8"><path d="M12 2.2v3.2m0 13.2v3.2M2.2 12h3.2m13.2 0h3.2M5.1 5.1l2.3 2.3m9.2 9.2 2.3 2.3M18.9 5.1l-2.3 2.3M7.4 16.6l-2.3 2.3M12 7.2l1.6 2.8h3.2L15.2 12l1.6 2.8h-3.2L12 17.6l-1.6-2.8H7.2L8.8 12 7.2 9.2h3.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Snowflake</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">snowsql</span><span class="pill">snowpark</span></div>
+    
+    <div class="categories"><span>Data Pipelines</span></div>
+    <p class="lead">Cloud data warehouse for analytics at scale.</p>
+    <p class="description">Snowflake separates storage and compute so you can scale warehouses independently and share data securely across accounts. It is a managed SQL analytics platform commonly paired with ELT tools and dbt.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Cloud analytics/BI and ELT workloads that need elastic compute and easy sharing.</li><li>Teams that want a managed warehouse without operating cluster hardware.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Low-latency OLTP for user-facing transactional apps — use an operational database.</li><li>Low-latency transactional API reads (&lt;20ms) or per-row point lookups under high QPS.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Configure <code>AUTO_SUSPEND = 60</code>, <code>AUTO_RESUME = TRUE</code>, and account Resource Monitors with credit alerts.</li><li>Inspect Query Profile for partition pruning efficiency and remote disk spill before scaling warehouse size.</li><li>Isolate BI dashboards, dbt transforms, and ad-hoc science onto separate workload warehouses.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Zero-copy staging clone and Time Travel restore</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-snowflake-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-snowflake-0">-- Zero-copy instant environment clone
+CREATE DATABASE analytics_staging CLONE analytics_prod;
+
+-- Recover accidentally overwritten rows from 15 minutes ago
+INSERT INTO analytics_prod.orders
+SELECT * FROM analytics_prod.orders AT (OFFSET =&gt; -60 * 15)
+WHERE id NOT IN (SELECT id FROM analytics_prod.orders);</code></pre>
+      <p>Creates instant dev clones without copying underlying storage bytes and recovers mistakes quickly.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Cost-bounded warehouse configuration</strong>
+        <div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-snowflake-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-snowflake-1">ALTER WAREHOUSE bi_wh SET
+  WAREHOUSE_SIZE = &#39;SMALL&#39;
+  AUTO_SUSPEND = 60
+  AUTO_RESUME = TRUE
+  STATEMENT_TIMEOUT_IN_SECONDS = 300;</code></pre>
+      <p>Prevents runaway ad-hoc BI joins from burning credits indefinitely.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Warehouse sprawl and cost</summary><p>Idle or oversized warehouses burn credits; suspend and right-size.</p></details><details><summary>Poor clustering/pruning design</summary><p>Large scans without pruning or clustering keys inflate compute bills.</p></details><details><summary>Auto-suspend disabled or undersized/oversized virtual warehouses</summary><p>Set aggressive <code>AUTO_SUSPEND</code> (60s), <code>STATEMENT_TIMEOUT_IN_SECONDS</code>, and resource monitors to prevent runaway BI credit burn.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A dashboard query scans far more data than expected. What do you investigate before scaling compute?</summary><p>Inspect the query profile, pruning, join expansion, and filter placement. Partition-like organization and clustering choices affect how much data must be read; warehouse sizing does not repair an incorrect join. Separate queue time from execution time and account for cost. Follow-up: how would you benchmark without confusing cache hits with compute improvements?</p></details><details><summary>How does Snowflake separate storage and compute?</summary><p>Centralized cloud storage; virtual warehouses are independent compute.</p></details><details><summary>What is Time Travel, and when is it useful?</summary><p>Query historical table versions for recovery and auditing within retention.</p></details><details><summary>Where have you used Snowflake, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Snowflake fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Storage vs compute”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Virtual warehouse</dt><dd>Elastic compute cluster billed while running.</dd></div><div class="cheat-item"><dt>Time Travel</dt><dd>Query or restore table data as of a past point.</dd></div><div class="cheat-item"><dt>Zero-copy clone</dt><dd>Instant logical copy without duplicating storage.</dd></div><div class="cheat-item"><dt>Micro-partitions</dt><dd>50–500 MB immutable columnar chunks tracked with min/max metadata for pruning.</dd></div><div class="cheat-item"><dt>Result Cache</dt><dd>24-hour cached identical query results served at zero compute cost.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="dbt.html">dbt</a> <span class="muted">related</span></li><li><a href="airflow.html">Airflow</a> <span class="muted">related</span></li><li><a href="sql.html">SQL</a> <span class="muted">related</span></li><li><a href="aws.html">AWS</a> <span class="muted">related</span></li><li><a href="bigquery.html">BigQuery</a> <span class="muted">related</span></li><li><a href="iceberg.html">Apache Iceberg</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://docs.snowflake.com/">Official documentation for Snowflake ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="dbt.html">dbt</a></span>
+        <span><a data-next-entry href="aws.html">AWS</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

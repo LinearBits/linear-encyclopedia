@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vite · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Vite","termCode":"vite","description":"Next-generation frontend build tool with instant dev server and Rollup production builds.","alternateName":["vitejs","esbuild","rollup"],"url":"https://linearbits.com/learn/tech/vite","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/frontend.html">Frontend</a> <span aria-hidden="true">/</span> <span>Vite</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#646CFF"><path fill="#FFD62E" d="M12.8 2.3 3.2 4.4l1.6 14.2L12 21.7l7.2-3.1 1.6-14.2z"/><path d="m12 6.2 4.8 9.3h-2.1l-1.2-2.5H10.5L9.3 15.5H7.2L12 6.2zm-.6 5.4h1.2l-.6-1.4z"/></svg><h1>Vite</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">vitejs</span><span class="pill">esbuild</span><span class="pill">rollup</span></div>
+    <div class="entry-toolbar" data-entry-actions="vite">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#vite">Compare ⇄</a>
+        <a href="../graph.html#vite">Ecosystem Graph</a>
+        <a href="../adr.html#vite">Draft ADR</a>
+        <a href="../audit.html#vite">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/frontend.html">Frontend</a> <a href="../categories/devops.html">DevOps &amp; Infra</a></div>
+    <p class="lead">Next-generation frontend build tool with instant dev server and Rollup production builds.</p>
+    <p class="description">Vite serves source via native ES modules in development for near-instant startup and HMR, then bundles with Rollup for production. It is the default tooling for Vue and common for React/Svelte apps. Plugin APIs extend framework support and asset handling.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>compile-time</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Modern SPA/tooling setups that want fast HMR and simple config.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Modern SPA/tooling setups that want fast HMR and simple config.</li><li>Library and app builds in the JS ecosystem replacing slower webpack-era DX.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Legacy webpack-only enterprise plugins that have not been ported — migration cost may dominate.</li><li>Full-stack SSR/RSC apps needing Next.js/SvelteKit server routing out of the box (though SSR frameworks use Vite under the hood).</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Never prefix private API keys or database URLs with <code>VITE_</code>—they inline into public JS.</li><li>Run <code>vite preview</code> and check initial + route chunk gzip budgets in CI.</li><li>Avoid barrel <code>import *</code> patterns that defeat Rollup tree-shaking.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Dev/prod mismatch.</strong><p><strong>Root cause:</strong> ESM in dev vs bundled prod can hide issues — test production builds.</p><p><strong>Immediate mitigation:</strong> Never prefix private API keys or database URLs with <code>VITE_</code>—they inline into public JS.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Deep Node polyfills.</strong><p><strong>Root cause:</strong> Browser builds should not casually polyfill Node builtins — fix the dependency instead.</p><p><strong>Immediate mitigation:</strong> Run <code>vite preview</code> and check initial + route chunk gzip budgets in CI.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>npm scripts</strong>
+        <div><span class="pill">json</span> <button type="button" class="copy-btn" data-copy-target="ex-vite-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-vite-0">{
+  &quot;scripts&quot;: {
+    &quot;dev&quot;: &quot;vite&quot;,
+    &quot;build&quot;: &quot;vite build&quot;,
+    &quot;preview&quot;: &quot;vite preview&quot;
+  }
+}</code></pre>
+      <p>Run <code>vite build</code> output through <code>vite preview</code> in CI smoke checks to verify bundle assets and base-path resolution before deploy.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Route-level lazy chunk splitting with dynamic import()</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-vite-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-vite-1">import { lazy } from &quot;react&quot;;
+
+const TechEncyclopediaPage = lazy(() =&gt;
+  import(&quot;./TechEncyclopediaPage&quot;).then((m) =&gt; ({ default: m.TechEncyclopediaPage }))
+);</code></pre>
+      <p>Keeps initial boot JavaScript tiny while loading secondary routes on demand.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Dev/prod mismatch</summary><p>ESM in dev vs bundled prod can hide issues — test production builds.</p></details><details><summary>Deep Node polyfills</summary><p>Browser builds should not casually polyfill Node builtins — fix the dependency instead.</p></details><details><summary>Namespace barrel imports defeating chunk splitting (<code>import * as Icons</code>)</summary><p>Barrel re-exports or wildcard icon imports force Vite/Rollup to emit hundreds of tiny chunks or blow initial route budgets.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Native ESM dev</summary><p>Dev server avoids bundling your whole app up front.</p></details><details><summary>Rollup production</summary><p>Optimized bundles with tree-shaking for release.</p></details><details><summary>Framework agnostic</summary><p>Official templates/plugins for React, Vue, Svelte, and more.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A browser module works in development but fails in the production bundle. What would you compare?</summary><p>Compare dependency resolution, environment variables, asset paths, dynamic imports, and code that assumes Node globals. Development serving and production bundling are different execution paths. Reproduce with a built preview and inspect the failing chunk and network response. Never place secrets in client-exposed environment variables. Follow-up: how would you test a deployment under a subpath?</p></details><details><summary>Why is Vite’s dev server faster than older bundler-centric setups?</summary><p>Native ESM + prebundled deps (esbuild) avoid bundling the whole app on each start.</p></details><details><summary>What role does Rollup play in Vite?</summary><p>Production builds use Rollup for tree-shaking and optimized output.</p></details><details><summary>Where have you used Vite, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Vite fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Native ESM dev”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>HMR</dt><dd>Hot module replacement updates modules without full reload.</dd></div><div class="cheat-item"><dt>prebundling</dt><dd>esbuild converts deps to ESM for fast cold starts.</dd></div><div class="cheat-item"><dt>plugin</dt><dd>Hook into transform/resolve/build lifecycle.</dd></div><div class="cheat-item"><dt>import.meta.env.VITE_*</dt><dd>Only <code>VITE_</code>-prefixed vars expose to browser code—never put secrets here.</dd></div><div class="cheat-item"><dt>manualChunks</dt><dd>Rollup option grouping stable heavy libraries intentionally.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="react.html">React</a> <span class="muted">pairs with</span></li><li><a href="vue.html">Vue</a> <span class="muted">pairs with</span></li><li><a href="typescript.html">TypeScript</a> <span class="muted">pairs with</span></li><li><a href="nodejs.html">Node.js</a> <span class="muted">depends on</span></li><li><a href="webpack.html">Webpack</a> <span class="muted">alternative</span></li><li><a href="vitest.html">Vitest</a> <span class="muted">pairs with</span></li><li><a href="web-performance.html">Web Performance &amp; Core Web Vitals</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="nextjs.html">Next.js</a> <span class="muted">(alternative → Vite)</span></li><li><a href="vue.html">Vue</a> <span class="muted">(pairs with → Vite)</span></li><li><a href="svelte.html">Svelte</a> <span class="muted">(pairs with → Vite)</span></li><li><a href="webpack.html">Webpack</a> <span class="muted">(alternative → Vite)</span></li><li><a href="vitest.html">Vitest</a> <span class="muted">(depends on → Vite)</span></li><li><a href="web-performance.html">Web Performance &amp; Core Web Vitals</a> <span class="muted">(pairs with → Vite)</span></li><li><a href="bun.html">Bun</a> <span class="muted">(related → Vite)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        
+        <a class="pill" href="../roadmaps.html#frontend-web-platform">Roadmap: Frontend &amp; Web Platform Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="vite" placeholder="Record architecture notes, production gotchas, or links for Vite (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://vite.dev/guide/">Official documentation for Vite ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="nestjs.html">NestJS</a></span>
+        <span><a data-next-entry href="flutter.html">Flutter</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/vite">Open Vite in Learn</a></p></main>
+</body>
+</html>

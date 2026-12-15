@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Datadog · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Datadog</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#632CA6"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 2.8 19.5 6v6c0 4.5-3.2 7.8-7.5 9.2C7.7 19.8 4.5 16.5 4.5 12V6z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7.5 12h2l1.3-3 2.2 6 1.5-3H17"/></svg><h1>Datadog</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">datadog apm</span><span class="pill">dd-trace</span></div>
+    
+    <div class="categories"><span>DevOps &amp; Observability</span></div>
+    <p class="lead">Unified cloud observability platform correlating distributed APM traces, infrastructure metrics, logs, and RUM.</p>
+    <p class="description">Datadog ingests metrics, distributed traces, logs, and Real User Monitoring (RUM) telemetry via the Datadog Agent or OpenTelemetry, providing SLO tracking, anomaly detection, and flame-graph profiling.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Correlating end-to-end latency across microservices, databases, and frontend sessions during incidents</li><li>Monitoring the performance of serverless applications and microservices architectures.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Unbounded high-cardinality custom metric tags without ingestion budgets</li><li>Teams on tight infra budgets where Prometheus + Grafana + OpenTelemetry (Loki/Tempo) avoid high per-host/custom-metric SaaS spend.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Tag every service identically with <code>env</code>, <code>service</code>, and <code>version</code> (git SHA) across APM, logs, and RUM.</li><li>Scrub secrets/PII in Agent pipelines and configure log exclusion filters + custom-metric cardinality caps.</li><li>Alert on SLO burn-rate monitors rather than noisy raw host CPU thresholds.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Inject trace_id + Unified Service Tagging into structured logs</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-datadog-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-datadog-0">import tracer from &quot;dd-trace&quot;;
+tracer.init({ logInjection: true, env: process.env.DD_ENV, service: &quot;checkout&quot;, version: process.env.GIT_SHA });</code></pre>
+      <p>Correlates APM flame graphs, runtime profiles, and JSON logs under exact deploy versions.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Terraform Datadog SLO burn-rate monitor</strong>
+        <div><span class="pill">hcl</span> <button type="button" class="copy-btn" data-copy-target="ex-datadog-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-datadog-1">resource &quot;datadog_monitor&quot; &quot;api_slo_burn&quot; {
+  name    = &quot;[checkout] Error budget burn &gt; 5x&quot;
+  type    = &quot;slo alert&quot;
+  query   = &quot;burn_rate(&quot;slo_abc123&quot;).over(&quot;1h&quot;).long_window(&quot;1h&quot;).short_window(&quot;5m&quot;) &gt; 5&quot;
+}</code></pre>
+      <p>Pages on-call engineers based on real error-budget burn rate across short and long windows.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>High-cardinality custom metric tag explosion</summary><p>Tagging custom metrics with user_id or request_id creates millions of billable time series.</p></details><details><summary>Complex pricing model</summary><p>Datadog&#39;s pricing can be complex, with costs based on the number of hosts, custom metrics, and additional features.</p></details><details><summary>Shipping unmasked sensitive headers or unfiltered debug logs at peak traffic</summary><p>Configure Datadog Agent/pipeline scrubbing rules for tokens/PII and log exclusion filters for noisy 200 healthchecks.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>How would you connect a production error to the deployment that introduced it?</summary><p>Carry service, environment, version, and trace context consistently across telemetry. Correlate error-rate and latency changes with deployment markers, then inspect representative traces and logs. Control sensitive fields, retention, sampling, and high-cardinality cost. Follow-up: what evidence would distinguish correlation from a causal regression?</p></details><details><summary>How do you correlate logs, metrics, and APM traces during a production latency spike?</summary><p>Inject trace_id and span_id into structured JSON logs and pivot from p99 service latency to trace flame graphs.</p></details><details><summary>Explain how Datadog&#39;s anomaly detection works and its use cases.</summary><p>Discuss the algorithms used for anomaly detection and how they can be applied to identify unusual patterns in metrics.</p></details><details><summary>Where have you used Datadog, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Datadog fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand the integration process”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>APM Trace</dt><dd>End-to-end request waterfall spanning multiple services and DB queries</dd></div><div class="cheat-item"><dt>RED Metrics</dt><dd>Rate, Errors, and Duration—the core golden signals for request-driven services</dd></div><div class="cheat-item"><dt>Unified Service Tagging</dt><dd>Consistent <code>env</code>, <code>service</code>, and <code>version</code> tags linking deploys across APM, logs, and RUM.</dd></div><div class="cheat-item"><dt>Log Exclusion Filter</dt><dd>Drops high-volume health-check noise before indexing while keeping metrics.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="observability.html">Observability</a> <span class="muted">related</span></li><li><a href="opentelemetry.html">OpenTelemetry</a> <span class="muted">related</span></li><li><a href="prometheus.html">Prometheus</a> <span class="muted">related</span></li><li><a href="sre.html">Site Reliability Engineering (SRE)</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://docs.datadoghq.com/">Official documentation for Datadog ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="serverless.html">Serverless Architecture</a></span>
+        <span><a data-next-entry href="bash.html">Bash &amp; Shell Scripting</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

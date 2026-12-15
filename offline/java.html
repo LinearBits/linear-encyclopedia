@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Java · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Java</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#ED8B00"><path d="M9.3 16.6c0 .5 1.6.9 3.5.9s3.5-.4 3.5-.9-1.6-.9-3.5-.9-3.5.4-3.5.9zm7.4-1.1c-.4.3-2.2.6-4.2.6s-3.8-.3-4.2-.6c0 0 .1.4.1.5 0 .7 1.8 1.2 4.1 1.2s4.1-.5 4.1-1.2c0-.1.1-.5.1-.5zm-4.2-9.3c-.9 0-1.7.3-1.7.8 0 .4.5.6 1.2.8l.6.2c1.1.3 1.8.7 1.8 1.5 0 1-1.1 1.7-2.8 1.7-1.3 0-2.3-.4-3-.9l.6-1.1c.5.4 1.4.8 2.3.8.7 0 1.2-.2 1.2-.6 0-.4-.5-.6-1.3-.8l-.6-.2c-1-.3-1.7-.8-1.7-1.6 0-1 1-1.7 2.6-1.7 1.1 0 2 .3 2.6.7l-.6 1.1c-.5-.3-1.2-.5-2-.5zm-3.3 12.4c0 .4 1.7.8 3.8.8s3.8-.3 3.8-.8-1.7-.8-3.8-.8-3.8.4-3.8.8z"/><path d="M12.5 2.2s-.4 1.4 1.1 3c1.6 1.6 2.3 2.9 2.3 4.2 0 1.7-1.1 2.9-1.1 2.9s2.1-1.1 2.1-3.7c0-2.4-2.1-4.4-4.4-6.4z"/><path d="M11.5 3.5S9.8 5.6 9.8 7.8c0 1.9 1.1 3.2 1.1 3.2S9.2 9.8 9.2 7.7c0-2.1 2.3-4.2 2.3-4.2z"/></svg><h1>Java</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill">jdk</span><span class="pill">jvm</span><span class="pill">java21</span><span class="pill">spring java</span></div>
+    
+    <div class="categories"><span>Languages</span></div>
+    <p class="lead">Long-standing enterprise language for backend services, Android, and big data.</p>
+    <p class="description">Java is a statically typed, object-oriented language that runs on the JVM (&quot;write once, run anywhere&quot;). It anchors enterprise backends (Spring), big-data engines (Spark, Kafka, Hadoop), and Android. Modern Java adds records, pattern matching, virtual threads, and strong tooling.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Large enterprise services, Spring ecosystems, and teams standardized on the JVM.</li><li>Data platforms that integrate with Spark, Kafka, or other JVM-centric tooling.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Lightweight scripts or tiny services where JVM startup and verbosity are unnecessary cost.</li><li>Short-lived CLI tools or scale-to-zero serverless lambdas sensitive to cold-start latency unless using GraalVM native images.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Compare boxed Integer and String values with .equals() rather than == reference identity.</li><li>Use ArrayDeque instead of legacy java.util.Stack or LinkedList for stack and queue hot paths.</li><li>Size HashMap initial capacity when element count is known to avoid rehash pauses.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Stream pipeline</strong>
+        <div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-java-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-java-0">List&lt;String&gt; names = users.stream()
+    .filter(u -&gt; u.isActive())
+    .map(User::getName)
+    .toList();</code></pre>
+      <p><code>.toList()</code> (Java 16+) returns an unmodifiable list concisely without allocating an extra intermediate <code>Collectors.toList()</code>.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Atomic ConcurrentHashMap compute without read-then-write race</strong>
+        <div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-java-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-java-1">ConcurrentMap&lt;String, Integer&gt; counts = new ConcurrentHashMap&lt;&gt;();
+counts.merge(eventKey, 1, Integer::sum);</code></pre>
+      <p>merge() updates the bucket atomically instead of racy get() followed by put().</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Equals/hashCode drift</summary><p>Override both together or collection lookups break silently.</p></details><details><summary>Unchecked shared mutability</summary><p>Prefer immutability or java.util.concurrent primitives over ad-hoc locks.</p></details><details><summary>Comparing boxed Integer/String with == instead of .equals()</summary><p>Integer cache only covers -128..127; reference identity == passes in tests and breaks on larger IDs.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A shared HashMap occasionally loses updates. Would replacing it with ConcurrentHashMap fix every race?</summary><p>A concurrent map makes its supported operations thread-safe, but a separate read-then-write sequence can still race. Use atomic operations such as compute or merge when their semantics fit, or synchronize the larger invariant. Avoid assuming visibility implies atomicity. Test contended updates and inspect lock contention. Follow-up: what invariant spans more than one key?</p></details><details><summary>How does the JVM garbage collector affect latency-sensitive services?</summary><p>Discuss pause times, generational GC, and tuning vs allocation discipline.</p></details><details><summary>Checked vs unchecked exceptions — when use each?</summary><p>Checked for recoverable API contracts; unchecked for programming errors.</p></details><details><summary>Where have you used Java, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Java fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “JVM &amp; GC”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>JVM</dt><dd>Runtime that executes bytecode and provides GC, JIT, and portability.</dd></div><div class="cheat-item"><dt>checked exception</dt><dd>Must be handled or declared; part of the method signature.</dd></div><div class="cheat-item"><dt>virtual threads</dt><dd>Lightweight threads (Project Loom) for high-concurrency I/O.</dd></div><div class="cheat-item"><dt>record</dt><dd>Compact immutable data carrier auto-generating equals, hashCode, and accessors.</dd></div><div class="cheat-item"><dt>ArrayDeque</dt><dd>Cache-friendly double-ended queue replacing legacy Stack and LinkedList.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="spring.html">Spring</a> <span class="muted">related</span></li><li><a href="kotlin.html">Kotlin</a> <span class="muted">related</span></li><li><a href="scala.html">Scala</a> <span class="muted">related</span></li><li><a href="kafka.html">Kafka</a> <span class="muted">related</span></li><li><a href="elasticsearch.html">Elasticsearch</a> <span class="muted">related</span></li><li><a href="selenium.html">Selenium</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://docs.oracle.com/en/java/">Official documentation for Java ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="rust.html">Rust</a></span>
+        <span><a data-next-entry href="kotlin.html">Kotlin</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

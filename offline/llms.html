@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LLMs · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>LLMs</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#10A37F"><path d="M12 3.2c-4.6 0-8.3 3.4-8.3 7.6 0 2.4 1.2 4.5 3.2 5.9l-.8 3 3.2-1.7c.8.2 1.7.3 2.7.3 4.6 0 8.3-3.4 8.3-7.6S16.6 3.2 12 3.2zm-3 6.8h6v1.5H9zm0 3h4.2v1.5H9z"/></svg><h1>LLMs</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill">large language models</span><span class="pill">llm</span></div>
+    
+    <div class="categories"><span>AI &amp; ML</span></div>
+    <p class="lead">Large language models — building with or fine-tuning models like GPT and Claude.</p>
+    <p class="description">Large language models are neural networks trained on vast text corpora to predict tokens, enabling chat, coding help, extraction, and agents. Shipping LLM products means prompt design, retrieval, evaluation, cost/latency control, and safety — not just calling an API.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Language tasks: summarization, extraction, coding assistants, chat, and tool-using agents.</li><li>When retrieval + generation (RAG) can ground answers in your own documents.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Strictly deterministic calculations or compliance-critical logic that must never hallucinate without verification.</li><li>Simple string classification, arithmetic, or structured lookups where small deterministic models or SQL are 100x faster and cheaper.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Run automated golden-set evals on prompt/model upgrades covering accuracy, hallucination, and safety boundaries.</li><li>Enforce authorization and argument validation server-side on every LLM tool call—never trust model-generated IDs.</li><li>Set per-user rate/spend caps, strict request timeouts, and fallback/abstention paths.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Schema-validated structured extraction with abstention</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-llms-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-llms-0">const AnswerSchema = z.object({
+  supported: z.boolean(),
+  summary: z.string().max(400),
+  citations: z.array(z.string()),
+});
+// Reject or abstain whenever supported === false or citations.length === 0</code></pre>
+      <p>Enforces structural contracts and requires citations before displaying claims to users.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Bounded retry + token budget wrapper</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-llms-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-llms-1">const response = await client.responses.create({
+  model: &quot;gpt-4.1-mini&quot;,
+  max_output_tokens: 600,
+  input: [{ role: &quot;system&quot;, content: SYSTEM_RULES }, { role: &quot;user&quot;, content: userQuery }],
+}, { timeout: 15_000 });</code></pre>
+      <p>Caps latency and runaway token spend with explicit output token and timeout limits.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Hallucinations as facts</summary><p>Fluent answers can be wrong; verify with retrieval, tools, or human review.</p></details><details><summary>Unbounded context and cost</summary><p>Stuffing huge prompts burns tokens; chunk, retrieve, and cache deliberately.</p></details><details><summary>Indirect prompt injection from retrieved emails, PDFs, or web pages</summary><p>Treat retrieved third-party text as untrusted data, validate tool call schemas server-side, and enforce strict permissions on every tool action.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>How would you evaluate an LLM feature before trusting a fluent answer?</summary><p>Use representative tasks with explicit correctness and failure criteria, evaluate unsupported claims and instruction-following, and measure latency and cost. Separate deterministic checks from human judgment. A plausible answer is not evidence of factual correctness. Follow-up: when should the system abstain or request human review?</p></details><details><summary>When do you use prompting/RAG vs fine-tuning?</summary><p>Prompt/RAG for knowledge; fine-tune for style/format/behavior on a domain.</p></details><details><summary>How would you evaluate an LLM feature in production?</summary><p>Offline golden sets, online metrics, human review, latency/cost budgets.</p></details><details><summary>Where have you used LLMs, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why LLMs fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Tokens and context”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Token</dt><dd>Subword unit the model reads/writes; billing often per token.</dd></div><div class="cheat-item"><dt>Context window</dt><dd>Max tokens of prompt + completion the model can use.</dd></div><div class="cheat-item"><dt>RAG</dt><dd>Retrieve relevant docs, then generate conditioned on them.</dd></div><div class="cheat-item"><dt>Prompt Caching</dt><dd>Reuses static system prompt KV-cache prefixes to slash TTFT and input token costs.</dd></div><div class="cheat-item"><dt>Evals (Golden Set)</dt><dd>Automated regression suite scoring faithfulness, tool selection, and refusal behavior.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="nlp.html">NLP</a> <span class="muted">related</span></li><li><a href="machine-learning.html">Machine Learning</a> <span class="muted">related</span></li><li><a href="python.html">Python</a> <span class="muted">related</span></li><li><a href="pytorch.html">PyTorch</a> <span class="muted">related</span></li><li><a href="rag.html">Retrieval-Augmented Generation (RAG)</a> <span class="muted">related</span></li><li><a href="openai.html">OpenAI API</a> <span class="muted">related</span></li><li><a href="langchain.html">LangChain</a> <span class="muted">related</span></li><li><a href="huggingface.html">Hugging Face</a> <span class="muted">related</span></li><li><a href="vllm.html">vLLM</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://platform.openai.com/docs/guides/text">Official documentation for LLMs ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="machine-learning.html">Machine Learning</a></span>
+        <span><a data-next-entry href="nlp.html">NLP</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

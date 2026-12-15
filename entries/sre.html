@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Site Reliability Engineering (SRE) · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Site Reliability Engineering (SRE)","termCode":"sre","description":"Discipline applying software engineering to operations using SLIs, SLOs, error budgets, and blameless postmortems.","alternateName":["site reliability engineering","slo","error budgets","Error Budget"],"url":"https://linearbits.com/learn/tech/sre","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/observability.html">Observability &amp; SRE</a> <span aria-hidden="true">/</span> <span>Site Reliability Engineering (SRE)</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#EF4444"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4.2 15.8a8.2 8.2 0 1115.6 0"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5.5 13h3.2l1.6-3.8 2.4 6.6 1.6-2.8h4.2"/></svg><h1>Site Reliability Engineering (SRE)</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">Lexicon: SRE</span><span class="pill">site reliability engineering</span><span class="pill">slo</span><span class="pill">error budgets</span><span class="pill">Error Budget</span></div>
+    <div class="entry-toolbar" data-entry-actions="sre">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#sre">Compare ⇄</a>
+        <a href="../graph.html#sre">Ecosystem Graph</a>
+        <a href="../adr.html#sre">Draft ADR</a>
+        <a href="../audit.html#sre">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/observability.html">Observability &amp; SRE</a> <a href="../categories/devops.html">DevOps &amp; Infra</a> <a href="../categories/architecture.html">Architecture &amp; Systems</a></div>
+    <p class="lead">Discipline applying software engineering to operations using SLIs, SLOs, error budgets, and blameless postmortems.</p>
+    <p class="description">Pioneered at Google, SRE treats reliability as an engineering problem: quantifying availability and latency via Service Level Indicators (SLIs) and Objectives (SLOs), governing velocity with Error Budgets, and eliminating operational toil.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Operating critical production systems with clear availability targets, incident response protocols, and capacity planning</p></section>
+    <section id="course-lessons" class="entry-section"><h2>Learn it in a course</h2><div class="course-grid"><a class="course-card" href="https://linearbits.com/learn/studio?item=design-slos-and-percentiles"><strong>Metrics, percentiles, and error budgets ↗</strong><span>Design</span></a></div></section>
+    <section id="course-bridges" class="entry-section"><h2>Interactive LinearBits courses</h2><div class="course-grid"><a class="course-card" href="https://linearbits.com/learn/map/design"><strong>Design ↗</strong><span>SLIs, SLO targets, error budgets in requests and downtime, and how serial dependencies multiply availability.</span></a></div></section>
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Operating critical production systems with clear availability targets, incident response protocols, and capacity planning</li><li>Implementing automated incident response and recovery processes to minimize downtime and improve service reliability.</li><li>Balancing feature velocity against reliability objectively using user-centric SLIs, realistic SLO targets, and shared error budgets.</li><li>Replacing reactive 3 AM heroics with automated remediation, capacity testing, and blameless postmortems.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Chasing 100% availability targets where the cost of the extra nine outweighs user value</li><li>Aiming for 99.999% uptime on non-critical internal tools where cost and friction dwarf actual user impact.</li><li>Paging on-call engineers on noisy CPU/memory spikes that do not affect any user SLI.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Define SLIs and written SLOs with explicit error-budget policies signed off by both product and engineering.</li><li>Replace noisy threshold pages with multi-window burn-rate alerts backed by runbooks.</li><li>Hold blameless postmortems tracking concrete preventive action items to completion.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Alert fatigue from paging on CPU/memory symptoms instead of user-facing SLO burn rate.</strong><p><strong>Root cause:</strong> Page humans only on multi-window SLO error-budget burn rates that impact real users.</p><p><strong>Immediate mitigation:</strong> Define SLIs and written SLOs with explicit error-budget policies signed off by both product and engineering.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Over-reliance on manual processes.</strong><p><strong>Root cause:</strong> Manual interventions increase toil and reduce reliability; automate repetitive tasks to focus on engineering improvements.</p><p><strong>Immediate mitigation:</strong> Replace noisy threshold pages with multi-window burn-rate alerts backed by runbooks.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Multi-window error-budget burn-rate alert in PromQL</strong>
+        <div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-sre-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-sre-0">- alert: ApiHighErrorBudgetBurn
+  expr: |
+    (
+      sum(rate(http_requests_total{job=&quot;api&quot;,status=~&quot;5..&quot;}[1h]))
+      / sum(rate(http_requests_total{job=&quot;api&quot;}[1h])) &gt; (14.4 * 0.001)
+    )
+    and
+    (
+      sum(rate(http_requests_total{job=&quot;api&quot;,status=~&quot;5..&quot;}[5m]))
+      / sum(rate(http_requests_total{job=&quot;api&quot;}[5m])) &gt; (14.4 * 0.001)
+    )
+  for: 2m
+  labels:
+    severity: page
+  annotations:
+    summary: &quot;99.9% SLO error budget burning &gt;14.4x&quot;</code></pre>
+      <p>Requiring both 1h and 5m windows to exceed 14.4x for a 99.9% SLO (<code>0.001</code>) catches outages fast and resets immediately after fix.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Programmatic error budget calculation helper</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-sre-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-sre-1">def remaining_budget_seconds(slo: float, window_days: int, bad_requests: int, total_requests: int) -&gt; float:
+    if total_requests &lt;= 0:
+        return window_days * 86400 * (1.0 - slo)
+    allowed_error_rate = 1.0 - slo
+    observed_error_rate = bad_requests / total_requests
+    consumed_fraction = observed_error_rate / allowed_error_rate
+    return window_days * 86400 * allowed_error_rate * max(0.0, 1.0 - consumed_fraction)</code></pre>
+      <p>Quantifying remaining budget seconds turns release freeze discussions from opinion into objective math.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Alert fatigue from paging on CPU/memory symptoms instead of user-facing SLO burn rate</summary><p>Page humans only on multi-window SLO error-budget burn rates that impact real users.</p></details><details><summary>Over-reliance on manual processes</summary><p>Manual interventions increase toil and reduce reliability; automate repetitive tasks to focus on engineering improvements.</p></details><details><summary>Alerting on causes instead of user symptoms</summary><p>Paging at 70% CPU wakes engineers at night even when p99 latency and error rates are green, driving alert fatigue. Fix: Page exclusively on multi-window error-budget burn rate and customer-facing SLI violations; route resource trends to tickets.</p></details><details><summary>Treating 100% reliability as the goal</summary><p>Zero-risk policies freeze releases and push changes into terrifying big-bang batches. Fix: Spend healthy error budgets intentionally on controlled releases, game days, and planned maintenance.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Service Level Indicators (SLIs)</summary><p>Define metrics that accurately reflect user experience, such as latency and error rates, to guide reliability efforts.</p></details><details><summary>Error Budgets</summary><p>Use error budgets to balance new feature development with reliability work, ensuring service stability without stifling innovation.</p></details><details><summary>Blameless Postmortems</summary><p>Conduct post-incident reviews to identify root causes and implement improvements without assigning individual blame.</p></details><details><summary>SLIs measure user success (availability, latency, freshness)</summary><p>Verify SLIs exclude synthetic noise and client mistakes (<code>4xx</code> vs <code>5xx</code>) at the load balancer or client boundary.</p></details><details><summary>Every page links directly to an executable runbook and rollback step</summary><p>Check that high-urgency alerts contain dashboard links, recent deploys, and single-command mitigation steps.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>An error budget is nearly exhausted. How should that influence release decisions?</summary><p>Use a user-relevant SLI and agreed SLO to quantify reliability, then apply the team’s error-budget policy to prioritize risk reduction. Investigate burn rate over useful windows and improve recovery rather than treating every alert equally. Follow-up: why can a service with high uptime still violate a latency SLO?</p></details><details><summary>Distinguish SLI, SLO, and SLA, and explain how an Error Budget balances feature velocity against reliability work.</summary><p>SLI is the measurement, SLO is the target (e.g., 99.9%), Error Budget is 100% - SLO (0.1% allowed downtime).</p></details><details><summary>How do blameless postmortems contribute to continuous improvement in SRE?</summary><p>Blameless postmortems focus on learning from incidents without assigning blame, fostering a culture of transparency and improvement.</p></details><details><summary>Where have you used Site Reliability Engineering (SRE), and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Site Reliability Engineering (SRE) fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Service Level Indicators (SLIs)”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>SLI / SLO / SLA</dt><dd>Indicator (metric), Objective (internal target), Agreement (external contract)</dd></div><div class="cheat-item"><dt>Toil</dt><dd>Manual, repetitive, automatable operational work devoid of enduring engineering value</dd></div><div class="cheat-item"><dt>99.9% Monthly</dt><dd>43m 49s error budget per 30 days</dd></div><div class="cheat-item"><dt>99.95% Monthly</dt><dd>21m 54s error budget per 30 days</dd></div><div class="cheat-item"><dt>99.99% Monthly</dt><dd>4m 22s error budget per 30 days (expensive multi-region HA)</dd></div><div class="cheat-item"><dt>Burn Rate Page</dt><dd>Fast burn (2% budget in 1h) AND short window check prevents flapping</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="observability.html">Observability</a> <span class="muted">pairs with</span></li><li><a href="prometheus.html">Prometheus</a> <span class="muted">pairs with</span></li><li><a href="devops.html">DevOps Engineering</a> <span class="muted">related</span></li><li><a href="opentelemetry.html">OpenTelemetry</a> <span class="muted">pairs with</span></li><li><a href="load-balancing.html">Load Balancing &amp; Traffic Routing</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="prometheus.html">Prometheus</a> <span class="muted">(pairs with → Site Reliability Engineering (SRE))</span></li><li><a href="grafana.html">Grafana</a> <span class="muted">(pairs with → Site Reliability Engineering (SRE))</span></li><li><a href="observability.html">Observability</a> <span class="muted">(pairs with → Site Reliability Engineering (SRE))</span></li><li><a href="datadog.html">Datadog</a> <span class="muted">(pairs with → Site Reliability Engineering (SRE))</span></li><li><a href="devops.html">DevOps Engineering</a> <span class="muted">(related → Site Reliability Engineering (SRE))</span></li><li><a href="opentelemetry.html">OpenTelemetry</a> <span class="muted">(pairs with → Site Reliability Engineering (SRE))</span></li><li><a href="k6.html">Grafana k6</a> <span class="muted">(pairs with → Site Reliability Engineering (SRE))</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        <a class="pill" href="../stacks.html#zero-trust-cloud-mesh">Stack: Zero-Trust Cloud-Native Service Mesh &amp; GitOps Platform</a>
+        <a class="pill" href="../roadmaps.html#cloud-infrastructure-sre">Roadmap: Cloud Infrastructure, DevOps &amp; SRE</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="sre" placeholder="Record architecture notes, production gotchas, or links for Site Reliability Engineering (SRE) (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://sre.google/sre-book/table-of-contents/">Official documentation for Site Reliability Engineering (SRE) ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="devops.html">DevOps Engineering</a></span>
+        <span><a data-next-entry href="opentelemetry.html">OpenTelemetry</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#course-lessons">Learn it in a course</a></li><li><a href="#course-bridges">LinearBits courses</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/sre">Open Site Reliability Engineering (SRE) in Learn</a></p></main>
+</body>
+</html>

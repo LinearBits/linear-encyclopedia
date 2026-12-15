@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Python · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Python</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#3776AB"><path fill="#3776AB" d="M12.1 2c-1.7 0-1.6 0.7-1.6 1.6v1.7h3.3c.9 0 1.6.7 1.6 1.6v3.5c0 .9-.7 1.6-1.6 1.6H7.8c-1.7 0-3.2 1.4-3.2 3.1v2.2c0 1.7 1.5 2.7 3.2 2.7h1.1v-1.9c0-1.1.9-2.1 2.1-2.1h4.7c1.1 0 2-.9 2-2V9.5c0-1.7-1.4-2.6-3.1-2.6h-3.2V5.1c0-1.7 1.5-3.1 3.2-3.1h3.6C18.5 2 20 3.4 20 5.1v1.8h-2.1c-1.1 0-2 .9-2 2v4.9c0 1.1-.9 2.1-2 2.1H9.5c-1.1 0-2-.9-2-2V9.3c0-1.7 1.5-3.2 3.2-3.2h5.3V4.4c0-.9-.7-1.6-1.6-1.6H12.1z"/><path fill="#FFD43B" d="M11.9 22c1.7 0 1.6-.7 1.6-1.6v-1.7H10.2c-.9 0-1.6-.7-1.6-1.6v-3.5c0-.9.7-1.6 1.6-1.6h6c1.7 0 3.2-1.4 3.2-3.1V6.7c0-1.7-1.5-2.7-3.2-2.7h-1.1v1.9c0 1.1-.9 2.1-2.1 2.1H8.3c-1.1 0-2 .9-2 2v4.9c0 1.7 1.4 2.6 3.1 2.6h3.2v1.8c0 1.7-1.5 3.1-3.2 3.1H5.8C4 21.4 2.5 20 2.5 18.3v-1.8h2.1c1.1 0 2-.9 2-2V9.6c0-1.1.9-2.1 2-2.1h4.4c1.1 0 2 .9 2 2v3.8c0 1.7-1.5 3.2-3.2 3.2H8.5v1.7c0 .9.7 1.6 1.6 1.6h1.8z"/><circle fill="#fff" cx="9.7" cy="5.2" r="0.9"/><circle fill="#fff" cx="14.3" cy="18.8" r="0.9"/></svg><h1>Python</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill">py</span><span class="pill">python3</span><span class="pill">cpython</span></div>
+    
+    <div class="categories"><span>Languages</span></div>
+    <p class="lead">General-purpose language dominating data science, ML, scripting, and backend services.</p>
+    <p class="description">Python favors readability and a huge standard library and ecosystem. It is the default language for data science and ML (NumPy, pandas, PyTorch) and a strong choice for backends (Django, FastAPI) and scripting. Dynamic typing and batteries-included modules make it fast to prototype.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Data science, ML training/serving glue, ETL, and analytics notebooks.</li><li>APIs and internal tools where developer speed outweighs raw runtime performance.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Ultra-low-latency or multi-core CPU-bound services where the GIL and interpreter overhead hurt.</li><li>Hard real-time, sub-millisecond tail-latency services or browser-side UI execution.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Use collections.deque for O(1) FIFO pops; list.pop(0) shifts every remaining element in O(n).</li><li>Never use a mutable default argument (def fn(items=[]))—bind None and allocate inside the body.</li><li>Offload CPU-bound parallelism to multiprocessing or native extensions rather than GIL-bound threads.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>List comprehension</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-python-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-python-0">squares = [n * n for n in range(10) if n % 2 == 0]</code></pre>
+      <p>Prefer readable single-clause comprehensions for simple transforms; switch to a helper function or generator expression for complex branches.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Bounded async concurrency with asyncio.Semaphore</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-python-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-python-1">import asyncio
+
+async def fetch_all(urls: list[str], limit: int = 8) -&gt; list[str]:
+    sem = asyncio.Semaphore(limit)
+    async def run(url: str) -&gt; str:
+        async with sem:
+            return await fetch_one(url)
+    return await asyncio.gather(*(run(u) for u in urls))</code></pre>
+      <p>Bounds outbound fan-out so thousands of URLs never exhaust sockets or upstream rate limits.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Mutable default arguments</summary><p><code>def f(x=[])</code> shares one list across calls — use <code>None</code> and create inside.</p></details><details><summary>GIL misconceptions</summary><p>Threads do not parallelize CPU work; use multiprocessing, native extensions, or async I/O.</p></details><details><summary>O(n) list.pop(0) queues and unpinned virtualenv dependencies</summary><p>Use collections.deque for FIFO queues and lockfile workflows (uv/pip-tools) for reproducible deployments.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A Python service needs to fetch many URLs and then run expensive calculations. How would you choose its concurrency model?</summary><p>Separate waiting from computation. Async I/O or a bounded thread pool can overlap network waits; CPU-bound Python work may need processes or native code that releases the GIL on conventional CPython builds. Account for serialization, memory, cancellation, and library support. Do not assume every Python runtime has the same threading constraints. Follow-up: what would you measure before adding workers?</p></details><details><summary>What is the GIL and how do you work around it?</summary><p>Multiprocessing, C extensions that release the GIL, or async for I/O-bound work.</p></details><details><summary>List comprehension vs generator expression — when prefer each?</summary><p>Lists materialize; generators are lazy and memory-friendly for large/streamed data.</p></details><details><summary>Where have you used Python, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Python fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “GIL”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>GIL</dt><dd>Global Interpreter Lock — one bytecode thread at a time in CPython.</dd></div><div class="cheat-item"><dt>duck typing</dt><dd>Behavior matters more than declared type.</dd></div><div class="cheat-item"><dt>generator</dt><dd><code>yield</code> produces lazy iterators with low memory use.</dd></div><div class="cheat-item"><dt>contextlib.contextmanager</dt><dd>Guarantees cleanup of locks, files, and sessions on exit.</dd></div><div class="cheat-item"><dt>collections.deque</dt><dd>Doubly-ended queue supporting O(1) appends and left pops.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="machine-learning.html">Machine Learning</a> <span class="muted">related</span></li><li><a href="django.html">Django</a> <span class="muted">related</span></li><li><a href="fastapi.html">FastAPI</a> <span class="muted">related</span></li><li><a href="pytorch.html">PyTorch</a> <span class="muted">related</span></li><li><a href="spark.html">Spark</a> <span class="muted">related</span></li><li><a href="pytest.html">Pytest</a> <span class="muted">related</span></li><li><a href="pandas.html">Pandas</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://docs.python.org/3/">Official documentation for Python ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="javascript.html">JavaScript</a></span>
+        <span><a data-next-entry href="go.html">Go</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

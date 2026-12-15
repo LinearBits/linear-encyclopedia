@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ADR Generator · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog-data.js" defer></script>
+  <script src="search.js" defer></script>
+  <script src="tools.js" defer></script>
+</head>
+<body data-home="" data-tool-page="adr">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="compare.html">Compare</a><a href="graph.html">Graph</a><a href="stacks.html">Stacks</a><a href="roadmaps.html">Roadmaps</a><a href="adr.html" aria-current="page">ADR</a><a href="audit.html">Audit</a><a href="interview.html">Interview</a><a href="flashcards.html">Flashcards</a><a href="glossary.html">Glossary</a><a href="snippets.html">Snippets</a>
+      <a href="offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>ADR Generator</span></nav>
+<h1>Architecture Decision Record (ADR) Generator</h1>
+<p class="lead">Select your chosen technology and rejected alternatives to synthesize a grounded Markdown ADR complete with scale envelopes, boundary criteria, failure mitigations, and launch checks.</p>
+<div class="split-grid">
+  <div class="panel">
+    <h2>Decision Parameters</h2>
+    <div style="display:grid;gap:.8rem">
+      <label class="field-label">Decision Title<input type="text" id="adr-title" class="input-field" placeholder="e.g. Adopt PostgreSQL for Core Ledger Store"></label>
+      <label class="field-label">Status
+        <select id="adr-status" class="input-field">
+          <option value="Proposed">Proposed</option>
+          <option value="Accepted" selected>Accepted</option>
+          <option value="Superseded">Superseded</option>
+        </select>
+      </label>
+      <label class="field-label">Selected Technology<select id="adr-chosen" class="input-field"></select></label>
+      <label class="field-label">Rejected Alternative 1<select id="adr-alt1" class="input-field"></select></label>
+      <label class="field-label">Rejected Alternative 2<select id="adr-alt2" class="input-field"></select></label>
+      <label class="field-label">Workload Context &amp; Constraints
+        <textarea id="adr-context" class="notes-area" placeholder="Describe QPS, team size, latency budget, compliance, and failure-domain requirements…"></textarea>
+      </label>
+    </div>
+  </div>
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.65rem">
+      <h2 style="margin:0">Generated Markdown ADR</h2>
+      <div>
+        <button type="button" class="btn" data-copy-target="adr-markdown-output">Copy Markdown</button>
+        <button type="button" id="adr-download" class="btn btn-primary">Download .md</button>
+      </div>
+    </div>
+    <pre class="code-block"><code id="adr-markdown-output"></code></pre>
+  </div>
+</div></main>
+</body>
+</html>

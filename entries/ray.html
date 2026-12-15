@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ray · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Ray","termCode":"ray","description":"Unified distributed Python compute runtime orchestrating stateless tasks, stateful GPU actors, streaming ML data, and multi-node training.","alternateName":["ray.io","kube-ray","ray train","ray serve","ray data"],"url":"https://linearbits.com/learn/tech/ray","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/ai-ml.html">AI &amp; ML</a> <span aria-hidden="true">/</span> <span>Ray</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#028CF0"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5.5" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="18" cy="18.5" r="2"/><path stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8.3 10.8 16 6.5M8.5 12H17M8.3 13.2l7.7 4.3"/></svg><h1>Ray</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill pill-ops-high">Ops: high</span><span class="pill">ray.io</span><span class="pill">kube-ray</span><span class="pill">ray train</span><span class="pill">ray serve</span><span class="pill">ray data</span></div>
+    <div class="entry-toolbar" data-entry-actions="ray">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#ray">Compare ⇄</a>
+        <a href="../graph.html#ray">Ecosystem Graph</a>
+        <a href="../adr.html#ray">Draft ADR</a>
+        <a href="../audit.html#ray">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/ai-ml.html">AI &amp; ML</a> <a href="../categories/data.html">Data &amp; Streaming</a></div>
+    <p class="lead">Unified distributed Python compute runtime orchestrating stateless tasks, stateful GPU actors, streaming ML data, and multi-node training.</p>
+    <p class="description">Ray scales Python and AI/ML workloads from a single laptop to thousands of heterogeneous CPU+GPU nodes using two core primitives: stateless <code>@ray.remote</code> tasks and stateful <code>@ray.remote</code> actors backed by a zero-copy shared-memory Plasma object store. Through KubeRay and libraries (Ray Data, Ray Train, Ray Tune, Ray Serve), teams pipeline CPU preprocessing directly into GPU training or multi-model inference without stitching disparate orchestrators.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>tens-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>high</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Distributed PyTorch training, hyperparameter sweeps (Ray Tune), and RLHF/post-training pipelines orchestrating vLLM + FSDP.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Distributed PyTorch training, hyperparameter sweeps (Ray Tune), and RLHF/post-training pipelines orchestrating vLLM + FSDP.</li><li>Heterogeneous AI pipelines streaming petabyte S3/Parquet preprocessing on cheap CPU nodes directly into GPU inference actors.</li><li>Composite multi-model serving (Ray Serve) combining embeddings, rerankers, vision models, and Python business logic with fractional GPUs.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>SQL-centric lakehouse transformations and BI aggregations already served cleanly by dbt, DuckDB, ClickHouse, or Spark SQL.</li><li>Durable multi-day business workflows (approvals, billing sagas) where Temporal event-history replay belongs.</li><li>Single-node workloads under 16 cores where Python multiprocessing or asyncio avoids cluster serialization and ops cost.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Isolate Ray clusters inside private VPCs / NetworkPolicies with zero public exposure of port 8265 or Ray client ports.</li><li>Mount dedicated memory-backed /dev/shm volumes on KubeRay pods, pin identical Python/CUDA container images across head and workers, and cap head-node compute to num-cpus=0.</li><li>Use ray.put() for shared broadcast data and ray.wait() bounded queues to prevent driver and object-store OOMs.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Driver OOMs from calling ray.get() on thousands of large object references at once.</strong><p><strong>Root cause:</strong> ray.get(all_refs) materializes every distributed object onto the head/driver node simultaneously; process results incrementally in batches via ray.wait().</p><p><strong>Immediate mitigation:</strong> Isolate Ray clusters inside private VPCs / NetworkPolicies with zero public exposure of port 8265 or Ray client ports.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Passing multi-megabyte arrays directly as task arguments instead of ray.put() refs.</strong><p><strong>Root cause:</strong> Inline arguments serialize repeatedly into GCS/RPC payloads on every task invocation; store shared read-only weights/tables once via ray.put().</p><p><strong>Immediate mitigation:</strong> Mount dedicated memory-backed /dev/shm volumes on KubeRay pods, pin identical Python/CUDA container images across head and workers, and cap head-node compute to num-cpus=0.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Stateful GPU inference actor pool with bounded backpressure via ray.wait()</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-ray-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-ray-0">@ray.remote(num_gpus=0.5, max_restarts=2)
+class EmbedWorker:
+    def __init__(self, model_id: str):
+        self.model = load_encoder(model_id)
+    def encode(self, texts: list[str]):
+        return self.model.encode(texts)
+
+actors = [EmbedWorker.remote(&#39;BAAI/bge-m3&#39;) for _ in range(4)]
+in_flight = []
+for idx, batch in enumerate(batches):
+    if len(in_flight) &gt;= 8:
+        done, in_flight = ray.wait(in_flight, num_returns=1)
+        persist(ray.get(done[0]))
+    in_flight.append(actors[idx % len(actors)].encode.remote(batch))</code></pre>
+      <p>Loads model weights once per fractional-GPU actor and caps in-flight ObjectRefs so memory stays bounded.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Ephemeral KubeRay RayJob spec with dedicated /dev/shm volume</strong>
+        <div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-ray-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-ray-1">apiVersion: ray.io/v1
+kind: RayJob
+metadata:
+  name: nightly-embeddings
+spec:
+  shutdownAfterJobFinishes: true
+  entrypoint: python jobs/embed_catalog.py</code></pre>
+      <p>Tears down expensive GPU worker pods automatically as soon as the batch job completes.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Driver OOMs from calling ray.get() on thousands of large object references at once</summary><p>ray.get(all_refs) materializes every distributed object onto the head/driver node simultaneously; process results incrementally in batches via ray.wait().</p></details><details><summary>Passing multi-megabyte arrays directly as task arguments instead of ray.put() refs</summary><p>Inline arguments serialize repeatedly into GCS/RPC payloads on every task invocation; store shared read-only weights/tables once via ray.put().</p></details><details><summary>Exposing the Ray Dashboard (8265) or client port without authentication</summary><p>Ray executes arbitrary Python code by design; exposing port 8265 outside a private VPC allows trivial remote code execution.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Sufficient /dev/shm shared memory mount</summary><p>Mount /dev/shm &gt;= 30% of pod RAM in Kubernetes so Plasma object store never spills prematurely to slow disk.</p></details><details><summary>Coarse task granularity (&gt;10ms)</summary><p>Batch tiny millisecond items into chunks of hundreds/thousands so Ray scheduling overhead stays negligible.</p></details><details><summary>Network lockdown on Ray dashboard &amp; GCS ports</summary><p>Enforce strict Kubernetes NetworkPolicies around ports 6379, 8265, and 10001.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A KubeRay batch embedding pipeline runs smoothly for 20 minutes and then the head pod OOM-kills, tearing down all 16 GPU workers. What anti-pattern caused this?</summary><p>Two classic anti-patterns: scheduling heavy tasks onto the head pod instead of setting head <code>num-cpus: 0</code>, and calling <code>ray.get(ten_thousand_object_refs)</code> on the driver all at once rather than draining bounded batches via <code>ray.wait()</code>. Isolate the head node strictly for cluster control and bound in-flight <code>ObjectRef</code> queues. Follow-up: why must KubeRay worker pods mount a generously sized <code>/dev/shm</code> volume?</p></details><details><summary>Why did AI infrastructure converge on Ray over Apache Spark for multimodal preprocessing and LLM post-training?</summary><p>Spark’s synchronous bulk-parallel stage model leaves expensive GPUs idle waiting for CPU stages or stragglers, whereas Ray pipelines streaming CPU batches asynchronously into long-lived stateful GPU actors via zero-copy shared memory.</p></details><details><summary>Explain how Ray’s Plasma shared-memory object store avoids serialization overhead between co-located workers.</summary><p>Immutable Arrow/NumPy buffers placed in node shared memory (/dev/shm) are memory-mapped zero-copy into multiple worker processes on the same node without pickling.</p></details><details><summary>Where have you used Ray, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Ray fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Sufficient /dev/shm shared memory mount”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>@ray.remote (Task vs Actor)</dt><dd>Decorates functions as stateless distributed tasks or classes as stateful worker processes.</dd></div><div class="cheat-item"><dt>ObjectRef &amp; Plasma</dt><dd>Future handle referencing immutable data in Ray’s shared-memory distributed object store.</dd></div><div class="cheat-item"><dt>ray.wait()</dt><dd>Returns ready ObjectRefs incrementally to enable bounded-memory streaming backpressure.</dd></div><div class="cheat-item"><dt>KubeRay Operator</dt><dd>Kubernetes operator managing elastic RayCluster, ephemeral RayJob, and zero-downtime RayService rollouts.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="python.html">Python</a> <span class="muted">depends on</span></li><li><a href="pytorch.html">PyTorch</a> <span class="muted">pairs with</span></li><li><a href="vllm.html">vLLM</a> <span class="muted">pairs with</span></li><li><a href="spark.html">Spark</a> <span class="muted">alternative</span></li><li><a href="kubernetes.html">Kubernetes</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="pytorch.html">PyTorch</a> <span class="muted">(pairs with → Ray)</span></li><li><a href="spark.html">Spark</a> <span class="muted">(alternative → Ray)</span></li><li><a href="vllm.html">vLLM</a> <span class="muted">(pairs with → Ray)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        
+        <a class="pill" href="../stacks.html#production-rag-llm-inference">Stack: Production Hybrid RAG &amp; High-Throughput LLM Inference</a>
+        <a class="pill" href="../roadmaps.html#applied-ai-ml-systems">Roadmap: Applied AI &amp; ML Systems Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="ray" placeholder="Record architecture notes, production gotchas, or links for Ray (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://docs.ray.io/">Official documentation for Ray ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="vllm.html">vLLM</a></span>
+        <span><a data-next-entry href="passkeys-webauthn.html">Passkeys &amp; WebAuthn</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/ray">Open Ray in Learn</a></p></main>
+</body>
+</html>

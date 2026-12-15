@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Selenium · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Selenium</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#43B02A"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 2.6 20.2 7.3v9.4L12 21.4l-8.2-4.7V7.3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.2 12.3 2.5 2.5 5.1-5.4"/></svg><h1>Selenium</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">selenium webdriver</span><span class="pill">webdriver</span><span class="pill">Selenium Grid</span><span class="pill">W3C WebDriver</span></div>
+    
+    <div class="categories"><span>Testing &amp; QA</span></div>
+    <p class="lead">W3C WebDriver standard browser automation suite supporting Java, Python, C#, Ruby, and JavaScript.</p>
+    <p class="description">Selenium WebDriver standardizes cross-browser automation via the W3C WebDriver protocol and Selenium Grid, enabling large polyglot QA suites across desktop and mobile browsers.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Enterprise QA suites written in Java, C#, or Python requiring W3C WebDriver and Selenium Grid compatibility</li><li>Testing legacy web applications that require compatibility with older browser versions.</li><li>Maintaining cross-language enterprise browser suites (Java, C#, Python) or legacy browser matrices requiring W3C WebDriver.</li><li>Running distributed browser grids across enterprise VMs where rewriting in Playwright is deferred.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Greenfield TypeScript web apps where Playwright offers built-in auto-waiting and trace recording</li><li>New JavaScript/TypeScript web applications where Playwright provides native auto-waiting, network interception, and trace replay.</li><li>Mixing implicit waits with explicit waits, which introduces multiplicative timeout delays.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Disable implicit waits globally and use explicit <code>WebDriverWait</code> for every async state transition.</li><li>Invoke <code>driver.quit()</code> in teardown fixtures and configure Grid session timeouts to avoid orphaned browsers.</li><li>Capture screenshot + browser console logs automatically on test failure.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Safe explicit WebDriverWait with pytest context cleanup</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-selenium-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-selenium-0">import pytest
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
+
+@pytest.fixture
+def browser():
+    opts = webdriver.ChromeOptions()
+    opts.add_argument(&quot;--headless=new&quot;)
+    driver = webdriver.Chrome(options=opts)
+    yield driver
+    driver.quit()
+
+def test_login_form(browser):
+    browser.get(&quot;https://app.example.test/login&quot;)
+    wait = WebDriverWait(browser, 10)
+    wait.until(EC.visibility_of_element_located((By.NAME, &quot;email&quot;))).send_keys(&quot;dev@example.test&quot;)
+    wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, &quot;button[type=&#39;submit&#39;]&quot;))).click()
+    assert wait.until(EC.url_contains(&quot;/dashboard&quot;))</code></pre>
+      <p>Using <code>WebDriverWait</code> with <code>By</code> locators avoids stale references and blind sleeps.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Java WebDriver fluent wait handling stale SPA nodes</strong>
+        <div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-selenium-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-selenium-1">var wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+wait.ignoring(StaleElementReferenceException.class)
+    .until(d -&gt; {
+        var badge = d.findElement(By.cssSelector(&quot;[data-testid=&#39;status&#39;]&quot;));
+        return &quot;Synced&quot;.equals(badge.getText()) ? badge : null;
+    });</code></pre>
+      <p>Ignoring <code>StaleElementReferenceException</code> inside the wait predicate handles brief DOM replacements cleanly.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>StaleElementReferenceException from unguarded DOM mutations</summary><p>Use explicit WebDriverWait conditions and Page Object patterns that re-query dynamic elements.</p></details><details><summary>Handling dynamic content</summary><p>Use explicit waits to handle dynamic content that loads asynchronously, ensuring elements are available before interaction.</p></details><details><summary>Combining <code>implicitly_wait</code> with <code>WebDriverWait</code></summary><p>WebDriver documentation warns against mixing implicit and explicit waits because timeouts compound unpredictably. Fix: Keep implicit wait at <code>0</code> globally and synchronize exclusively with explicit <code>WebDriverWait</code> + expected conditions.</p></details><details><summary>StaleElementReferenceException during React/SPA re-renders</summary><p>Holding element references across async state updates causes immediate errors when nodes detach and re-mount. Fix: Re-locate via <code>By</code> locators inside wait predicates and wrap DOM interactions cleanly in Page Objects.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A Selenium test intermittently clicks an element before it is usable. How would you stabilize it?</summary><p>Use an explicit wait for the relevant state, reacquire elements after rerendering, and inspect overlays or navigation instead of relying on arbitrary sleeps. Keep locators meaningful and test data controlled. Follow-up: what causes a stale-element reference, and why is retrying the same reference insufficient?</p></details><details><summary>Explain the difference between Implicit Wait, Explicit Wait, and Fluent Wait in Selenium WebDriver.</summary><p>Explicit waits target specific expected conditions per element rather than globally delaying lookups.</p></details><details><summary>How does Selenium Grid facilitate distributed test execution?</summary><p>Selenium Grid allows tests to be run across multiple machines and browsers, enabling parallel execution and reducing test time.</p></details><details><summary>Where have you used Selenium, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Selenium fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand Selenium&#39;s WebDriver architecture”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>WebDriver Protocol</dt><dd>W3C HTTP JSON standard translating test commands into native browser actions</dd></div><div class="cheat-item"><dt>Page Object Model</dt><dd>Encapsulates page locators and actions behind reusable classes</dd></div><div class="cheat-item"><dt>Explicit Wait</dt><dd><code>WebDriverWait(driver, 10).until(EC.element_to_be_clickable(LOCATOR))</code></dd></div><div class="cheat-item"><dt>Wait Rule</dt><dd>Never mix <code>implicitly_wait(&gt;0)</code> with <code>WebDriverWait</code></dd></div><div class="cheat-item"><dt>Cleanup</dt><dd>Always invoke <code>driver.quit()</code> (not only <code>close()</code>) inside teardown</dd></div><div class="cheat-item"><dt>Page Object</dt><dd>Store <code>By</code> tuples/locators rather than pre-fetched <code>WebElement</code> references</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="playwright.html">Playwright</a> <span class="muted">related</span></li><li><a href="java.html">Java</a> <span class="muted">related</span></li><li><a href="python.html">Python</a> <span class="muted">related</span></li><li><a href="pytest.html">Pytest</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://www.selenium.dev/documentation/">Official documentation for Selenium ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="playwright.html">Playwright</a></span>
+        <span><a data-next-entry href="pytest.html">Pytest</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

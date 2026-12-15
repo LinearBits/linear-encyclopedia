@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Jenkins · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Jenkins","termCode":"jenkins","description":"Self-hosted automation server for building, testing, and deploying software via declarative Groovy pipelines.","alternateName":["jenkinsfile","jenkins ci"],"url":"https://linearbits.com/learn/tech/jenkins","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/devops.html">DevOps &amp; Infra</a> <span aria-hidden="true">/</span> <span>Jenkins</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#D24939"><circle cx="12" cy="11.5" r="7.8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.5" r="2.7"/><path d="m7.2 15.6 4.8 1.6 4.8-1.6-1 3.6-3.8-1.2-3.8 1.2z"/></svg><h1>Jenkins</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">jenkinsfile</span><span class="pill">jenkins ci</span></div>
+    <div class="entry-toolbar" data-entry-actions="jenkins">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#jenkins">Compare ⇄</a>
+        <a href="../graph.html#jenkins">Ecosystem Graph</a>
+        <a href="../adr.html#jenkins">Draft ADR</a>
+        <a href="../audit.html#jenkins">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/devops.html">DevOps &amp; Infra</a></div>
+    <p class="lead">Self-hosted automation server for building, testing, and deploying software via declarative Groovy pipelines.</p>
+    <p class="description">Jenkins orchestrates CI/CD pipelines across distributed build agents using Jenkinsfiles and a vast plugin ecosystem, remaining a staple of enterprise on-prem and hybrid build infrastructure.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>compile-time</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Self-hosted enterprise CI/CD requiring custom hardware runners, air-gapped networks, or complex matrix builds</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Self-hosted enterprise CI/CD requiring custom hardware runners, air-gapped networks, or complex matrix builds</li><li>Managing complex build pipelines that require integration with legacy systems or custom scripts not easily supported by cloud-native CI/CD solutions.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Cloud-native repositories where managed GitHub Actions or GitLab CI eliminate controller maintenance</li><li>Modern GitHub/GitLab repositories wanting ephemeral zero-maintenance SaaS runners instead of patching a controller.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Disable builds on the Jenkins controller node (<code>numExecutors: 0</code>) and run ephemeral container/K8s agents.</li><li>Manage plugins and controller config via Jenkins Configuration as Code (JCasC) with locked plugin versions.</li><li>Enforce <code>disableConcurrentBuilds()</code>, timeouts, and <code>cleanWs()</code> so stale artifacts never poison subsequent builds.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Snowflake controller plugin sprawl.</strong><p><strong>Root cause:</strong> Unpinned plugins and UI-configured jobs drift rapidly; enforce declarative Jenkinsfiles and CasC.</p><p><strong>Immediate mitigation:</strong> Disable builds on the Jenkins controller node (<code>numExecutors: 0</code>) and run ephemeral container/K8s agents.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Neglecting Jenkinsfile Best Practices.</strong><p><strong>Root cause:</strong> Failing to adhere to best practices in Jenkinsfile can lead to brittle pipelines and maintenance challenges.</p><p><strong>Immediate mitigation:</strong> Manage plugins and controller config via Jenkins Configuration as Code (JCasC) with locked plugin versions.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Declarative Jenkinsfile with ephemeral container agent &amp; test gate</strong>
+        <div><span class="pill">groovy</span> <button type="button" class="copy-btn" data-copy-target="ex-jenkins-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-jenkins-0">pipeline {
+  agent { docker { image &quot;node:24.19.0-alpine&quot; } }
+  options { timeout(time: 15, unit: &quot;MINUTES&quot;); disableConcurrentBuilds() }
+  stages {
+    stage(&quot;Test&quot;) { steps { sh &quot;npm ci &amp;&amp; npm test&quot; } }
+  }
+  post { always { cleanWs() } }
+}</code></pre>
+      <p>Runs each build inside an isolated container, bounds runtime, and cleans workspace artifacts afterward.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Scoped secret binding without leaking env in logs</strong>
+        <div><span class="pill">groovy</span> <button type="button" class="copy-btn" data-copy-target="ex-jenkins-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-jenkins-1">withCredentials([string(credentialsId: &quot;registry-token&quot;, variable: &quot;REG_TOKEN&quot;)]) {
+  sh &quot;echo $REG_TOKEN | docker login ghcr.io -u bot --password-stdin&quot;
+}</code></pre>
+      <p>Masks credential output automatically and scopes the variable strictly inside the block.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Snowflake controller plugin sprawl</summary><p>Unpinned plugins and UI-configured jobs drift rapidly; enforce declarative Jenkinsfiles and CasC.</p></details><details><summary>Neglecting Jenkinsfile Best Practices</summary><p>Failing to adhere to best practices in Jenkinsfile can lead to brittle pipelines and maintenance challenges.</p></details><details><summary>Running contributor pull requests on static shared agents with access to deploy credentials</summary><p>Never grant forked/untrusted PR jobs access to prod secrets or persistent mutable workspaces.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Implement Declarative Pipelines</summary><p>Use Jenkinsfiles to define pipelines declaratively, ensuring version control and reproducibility.</p></details><details><summary>Secure Jenkins Controller</summary><p>Ensure the Jenkins controller is secured with proper access controls and isolated from build agents.</p></details><details><summary>Utilize Shared Libraries</summary><p>Leverage shared libraries to promote code reuse and maintainability across Jenkins pipelines.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>How would you prevent a build job from leaking credentials or contaminating the next build?</summary><p>Use isolated agents, scoped credential binding, protected logs, and controlled workspace cleanup. Treat pull-request code as untrusted and keep privileged publishing steps behind an appropriate trust boundary. Pin build inputs and preserve artifact provenance. Follow-up: which credentials should never be available to a forked pull request?</p></details><details><summary>How do you secure and scale a Jenkins controller with ephemeral Kubernetes build agents?</summary><p>Never run builds on the controller node; use pod templates, credentials binding, and Shared Libraries.</p></details><details><summary>What strategies can be employed to manage Jenkins plugin dependencies effectively?</summary><p>Discuss the importance of pinning plugin versions and using Configuration as Code (CasC) for consistency.</p></details><details><summary>Where have you used Jenkins, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Jenkins fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Implement Declarative Pipelines”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Jenkinsfile</dt><dd>Version-controlled Declarative or Scripted Groovy pipeline definition</dd></div><div class="cheat-item"><dt>Agent / Node</dt><dd>Isolated worker environment executing pipeline stages</dd></div><div class="cheat-item"><dt>JCasC</dt><dd>Jenkins Configuration as Code—version-controls controller setup cleanly in YAML.</dd></div><div class="cheat-item"><dt>withCredentials</dt><dd>Binds secrets strictly to scoped blocks and masks them in console logs.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="ci-cd.html">CI/CD</a> <span class="muted">related</span></li><li><a href="github-actions.html">GitHub Actions</a> <span class="muted">alternative</span></li><li><a href="docker.html">Docker</a> <span class="muted">pairs with</span></li><li><a href="git.html">Git</a> <span class="muted">depends on</span></li></ul><h3>Referenced by</h3><ul><li><a href="ci-cd.html">CI/CD</a> <span class="muted">(alternative → Jenkins)</span></li><li><a href="github-actions.html">GitHub Actions</a> <span class="muted">(alternative → Jenkins)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="jenkins" placeholder="Record architecture notes, production gotchas, or links for Jenkins (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://www.jenkins.io/doc/">Official documentation for Jenkins ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="duckdb.html">DuckDB</a></span>
+        <span><a data-next-entry href="github-actions.html">GitHub Actions</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/jenkins">Open Jenkins in Learn</a></p></main>
+</body>
+</html>

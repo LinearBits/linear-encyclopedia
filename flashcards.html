@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Flashcard Trainer · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog-data.js" defer></script>
+  <script src="search.js" defer></script>
+  <script src="tools.js" defer></script>
+</head>
+<body data-home="" data-tool-page="flashcards">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="compare.html">Compare</a><a href="graph.html">Graph</a><a href="stacks.html">Stacks</a><a href="roadmaps.html">Roadmaps</a><a href="adr.html">ADR</a><a href="audit.html">Audit</a><a href="interview.html">Interview</a><a href="flashcards.html" aria-current="page">Flashcards</a><a href="glossary.html">Glossary</a><a href="snippets.html">Snippets</a>
+      <a href="offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Flashcards</span></nav>
+<h1>Spaced-Repetition Flashcard Trainer</h1>
+<p class="lead">Drill 800 synthesized recall cards covering cheat-sheet terminology, architectural decision boundaries, and production pitfalls. Press <span class="kbd">Space</span> to flip and <span class="kbd">1</span>–<span class="kbd">4</span> to rate confidence.</p>
+<div class="panel">
+  <div class="form-row">
+    <label class="field-label">Category
+      <select id="fc-cat" class="input-field">
+        <option value="all">All categories</option>
+        <option value="language">Languages</option><option value="frontend">Frontend</option><option value="backend">Backend</option><option value="api">APIs</option><option value="database">Databases</option><option value="data">Data &amp; Streaming</option><option value="cloud">Cloud</option><option value="devops">DevOps &amp; Infra</option><option value="ai-ml">AI &amp; ML</option><option value="mobile">Mobile</option><option value="architecture">Architecture &amp; Systems</option><option value="security">Security &amp; Identity</option><option value="testing">Testing &amp; Quality</option><option value="observability">Observability &amp; SRE</option><option value="concept">Concepts</option>
+      </select>
+    </label>
+    <label class="field-label">Card Type
+      <select id="fc-type" class="input-field">
+        <option value="all">All card types</option>
+        <option value="term">Cheat-Sheet Terms</option>
+        <option value="decision">Decision Boundaries</option>
+        <option value="pitfall">Failure Modes &amp; Pitfalls</option>
+      </select>
+    </label>
+    <label class="field-label">Study Queue
+      <select id="fc-due" class="input-field">
+        <option value="all">All matching cards</option>
+        <option value="due">Due for review now</option>
+      </select>
+    </label>
+    <div>
+      <a id="fc-export-anki" class="btn" href="linearbits-encyclopedia-anki.tsv" download>Export Anki .tsv</a>
+    </div>
+  </div>
+  <p id="fc-status" class="muted" style="margin:.75rem 0 0"></p>
+</div>
+<div id="fc-stage" class="flashcard-stage" role="button" tabindex="0" aria-label="Flashcard — click or press Space to flip">
+  <div id="fc-meta" class="muted"></div>
+  <div id="fc-front" class="flashcard-prompt">Loading deck…</div>
+  <div id="fc-back" class="flashcard-answer" hidden></div>
+  <div class="muted" style="font-size:.82rem">Click card or press <span class="kbd">Space</span> to toggle answer</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem">
+  <button type="button" class="btn" data-fc-rate="1">1 · Again (1m)</button>
+  <button type="button" class="btn" data-fc-rate="2">2 · Hard (15m)</button>
+  <button type="button" class="btn btn-primary" data-fc-rate="3">3 · Good (12h+)</button>
+  <button type="button" class="btn" data-fc-rate="4">4 · Easy (2d–7d)</button>
+</div></main>
+</body>
+</html>

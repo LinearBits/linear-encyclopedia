@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Svelte · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Svelte</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#FF3E00"><path d="M15.8 4.2c-1.7-1.1-3.9-1-5.4.2L7.6 6.5a3.4 3.4 0 00-1.3 2.3 3.5 3.5 0 00.5 2.5 3.3 3.3 0 00-.7 1.1 3.6 3.6 0 00.1 2.6l1.5 2.7a3.7 3.7 0 003.4 1.9c.6 0 1.2-.1 1.8-.5l2.8-2a3.4 3.4 0 001.3-2.3 3.5 3.5 0 00-.5-2.5 3.3 3.3 0 00.7-1.1 3.6 3.6 0 00-.1-2.6L15.6 5a3.6 3.6 0 00.2-.8zm-2.2 9.6-2.8 2a1.7 1.7 0 01-2.4-.5l-1.5-2.7a1.7 1.7 0 01.5-2.3l.4-.3 1.9 3.3a.9.9 0 001.2.4l3.3-2.4.3.2a1.7 1.7 0 01-.9 2.3zm5-4.4-.4.3-1.9-3.3a.9.9 0 00-1.2-.4l-3.3 2.4-.3-.2a1.7 1.7 0 01.9-2.3l2.8-2a1.7 1.7 0 012.4.5l1.5 2.7a1.7 1.7 0 01-.5 2.3z"/></svg><h1>Svelte</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill">sveltekit</span><span class="pill">svelte5</span></div>
+    
+    <div class="categories"><span>Frontend &amp; Mobile</span></div>
+    <p class="lead">Compiler-based UI framework that ships minimal runtime JavaScript.</p>
+    <p class="description">Svelte compiles components to efficient imperative DOM updates, avoiding a virtual DOM runtime. SvelteKit adds routing, SSR, and adapters for deployment. The mental model is small: reactive assignments, stores, and straightforward markup.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Apps that want tiny bundles and a simple reactivity model.</li><li>Greenfield products open to SvelteKit instead of the React default.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Enterprises that require React/Angular talent pools and component ecosystems.</li><li>Enterprises demanding huge off-the-shelf third-party UI suites where React has broader ecosystem coverage.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Always provide a unique key expression in <code>{#each items as item (item.id)}</code> blocks.</li><li>Keep SvelteKit server-only secrets inside <code>+page.server.ts</code> / <code>$env/static/private</code>.</li><li>Return cleanup functions from <code>$effect</code> whenever attaching listeners or timers.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Reactive counter</strong>
+        <div><span class="pill">svelte</span> <button type="button" class="copy-btn" data-copy-target="ex-svelte-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-svelte-0">&lt;script&gt;
+  let n = 0;
+&lt;/script&gt;
+
+&lt;button on:click={() =&gt; n += 1}&gt;{n}&lt;/button&gt;</code></pre>
+      <p>Svelte shifts reactivity compilation to build time so direct assignments trigger minimal targeted DOM updates without a VDOM.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Derived state and cleanup in Svelte</strong>
+        <div><span class="pill">svelte</span> <button type="button" class="copy-btn" data-copy-target="ex-svelte-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-svelte-1">&lt;script&gt;
+  let items = $state([&quot;go&quot;, &quot;rust&quot;]);
+  let query = $state(&quot;&quot;);
+  let filtered = $derived(items.filter((i) =&gt; i.includes(query)));
+&lt;/script&gt;
+&lt;input bind:value={query} placeholder=&quot;Filter&quot; /&gt;
+&lt;ul&gt;{#each filtered as item (item)}&lt;li&gt;{item}&lt;/li&gt;{/each}&lt;/ul&gt;</code></pre>
+      <p>Keyed <code>{#each}</code> preserves DOM identity and <code>$derived</code> stays pure without manual effect syncing.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Reactivity gotchas</summary><p>Assignments trigger updates; mutating nested fields without reassignment can miss updates (version-dependent).</p></details><details><summary>Ecosystem size</summary><p>Fewer off-the-shelf enterprise kits than React — budget for building more yourself.</p></details><details><summary>Duplicating state with $effect instead of deriving values</summary><p>Synchronizing two state variables via <code>$effect</code> introduces circular updates and stale frames; compute directly with <code>$derived</code>.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>How would you avoid two parts of a Svelte UI disagreeing about the same value?</summary><p>Choose one owner for the state and derive dependent values rather than synchronizing duplicate copies with effects. Use the reactive primitives appropriate to the project version and separate derived computation from side effects. Clean up external subscriptions. Follow-up: when should state stay local instead of moving into a shared store?</p></details><details><summary>How does Svelte differ from React’s virtual DOM approach?</summary><p>Compile-time generation of surgical DOM instructions vs runtime reconciliation.</p></details><details><summary>What does SvelteKit add on top of Svelte?</summary><p>Routing, SSR/SSG adapters, load functions, and progressive enhancement patterns.</p></details><details><summary>Where have you used Svelte, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Svelte fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Compiler approach”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>compile step</dt><dd><code>.svelte</code> becomes vanilla JS that updates the DOM directly.</dd></div><div class="cheat-item"><dt>store</dt><dd>Reactive shared state with subscribe/set/update.</dd></div><div class="cheat-item"><dt>SvelteKit</dt><dd>Meta-framework for routing, SSR, and deployment adapters.</dd></div><div class="cheat-item"><dt>$state / $derived</dt><dd>Svelte 5 runes for reactive state and pure computed derivations.</dd></div><div class="cheat-item"><dt>SvelteKit load()</dt><dd>Isomorphic data loader running on SSR and client navigation.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="react.html">React</a> <span class="muted">related</span></li><li><a href="vue.html">Vue</a> <span class="muted">related</span></li><li><a href="vite.html">Vite</a> <span class="muted">related</span></li><li><a href="typescript.html">TypeScript</a> <span class="muted">related</span></li><li><a href="web-performance.html">Web Performance &amp; Core Web Vitals</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://svelte.dev/docs">Official documentation for Svelte ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="angular.html">Angular</a></span>
+        <span><a data-next-entry href="graphql.html">GraphQL</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

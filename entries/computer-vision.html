@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Computer Vision · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Computer Vision","termCode":"computer-vision","description":"Systems that interpret images and video.","alternateName":["cv"],"url":"https://linearbits.com/learn/tech/computer-vision","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/ai-ml.html">AI &amp; ML</a> <span aria-hidden="true">/</span> <span>Computer Vision</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0EA5E9"><path d="M12 6.5c-4.5 0-8.2 2.8-9.5 5.5 1.3 2.7 5 5.5 9.5 5.5s8.2-2.8 9.5-5.5C20.2 9.3 16.5 6.5 12 6.5zm0 9a3.5 3.5 0 110-7 3.5 3.5 0 010 7zm0-5.5a2 2 0 100 4 2 2 0 000-4z"/></svg><h1>Computer Vision</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">cv</span></div>
+    <div class="entry-toolbar" data-entry-actions="computer-vision">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#computer-vision">Compare ⇄</a>
+        <a href="../graph.html#computer-vision">Ecosystem Graph</a>
+        <a href="../adr.html#computer-vision">Draft ADR</a>
+        <a href="../audit.html#computer-vision">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/ai-ml.html">AI &amp; ML</a></div>
+    <p class="lead">Systems that interpret images and video.</p>
+    <p class="description">Computer vision extracts meaning from pixels: classification, detection, segmentation, OCR, and tracking. Modern approaches use convolutional networks and vision transformers, with careful dataset design and augmentation for robustness.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>tens-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Detecting/classifying objects, OCR, medical imaging, visual QA, and video analytics.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Detecting/classifying objects, OCR, medical imaging, visual QA, and video analytics.</li><li>When cameras or images are a primary signal for the product.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Problems fully solved by metadata or sensors without needing pixel understanding.</li><li>Tasks where barcodes, structured API telemetry, or OCR metadata solve the problem without training vision networks.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Verify RGB vs BGR color channel order and exact resize/interpolation parity between training and serving.</li><li>Benchmark latency and accuracy after quantization (INT8/FP16) on target edge/GPU hardware.</li><li>Evaluate model performance across lighting, camera angle, and occlusion slices before rollout.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Dataset bias and domain shift.</strong><p><strong>Root cause:</strong> Models trained on one camera/lighting fail in the wild without careful eval.</p><p><strong>Immediate mitigation:</strong> Verify RGB vs BGR color channel order and exact resize/interpolation parity between training and serving.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Wrong task framing.</strong><p><strong>Root cause:</strong> Classification vs detection vs segmentation need different labels and metrics.</p><p><strong>Immediate mitigation:</strong> Benchmark latency and accuracy after quantization (INT8/FP16) on target edge/GPU hardware.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Consistent inference preprocessing pipeline (PyTorch/TorchVision)</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-computer-vision-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-computer-vision-0">from torchvision import transforms
+
+infer_tf = transforms.Compose([
+    transforms.Resize(256),
+    transforms.CenterCrop(224),
+    transforms.ToTensor(),
+    transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
+])</code></pre>
+      <p>Locks spatial resize, RGB scaling, and ImageNet normalization identically to training.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Bounding-box IoU calculation for detection eval</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-computer-vision-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-computer-vision-1">def iou(a: tuple[float, float, float, float], b: tuple[float, float, float, float]) -&gt; float:
+    ix1, iy1 = max(a[0], b[0]), max(a[1], b[1])
+    ix2, iy2 = min(a[2], b[2]), min(a[3], b[3])
+    inter = max(0.0, ix2 - ix1) * max(0.0, iy2 - iy1)
+    area_a = (a[2] - a[0]) * (a[3] - a[1])
+    area_b = (b[2] - b[0]) * (b[3] - b[1])
+    return inter / max(1e-9, area_a + area_b - inter)</code></pre>
+      <p>Measures box localization overlap directly during object-detection validation.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Dataset bias and domain shift</summary><p>Models trained on one camera/lighting fail in the wild without careful eval.</p></details><details><summary>Wrong task framing</summary><p>Classification vs detection vs segmentation need different labels and metrics.</p></details><details><summary>Mismatching RGB/BGR channel order or normalization mean/std between train and inference</summary><p>OpenCV loads BGR by default while PIL/PyTorch expect RGB; assert channel order and preprocessing transforms in an end-to-end test.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Task types</summary><p>Classify, detect, segment, or embed — pick metrics accordingly.</p></details><details><summary>Data quality</summary><p>Label noise and imbalance dominate model choice for many CV products.</p></details><details><summary>Latency budgets</summary><p>Edge/mobile inference constrains model size and resolution.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A vision model fails on a new camera despite strong test scores. What changed?</summary><p>Compare resolution, compression, lighting, viewpoint, preprocessing, and label distribution. Build representative held-out sets and inspect failure slices rather than relying on one aggregate score. Augmentation must preserve label meaning. Follow-up: how would you separate a data-pipeline bug from genuine domain shift?</p></details><details><summary>Classification vs object detection — what changes in labels and metrics?</summary><p>Detection needs boxes/classes and mAP; classification needs image-level labels.</p></details><details><summary>Why data augmentation?</summary><p>Improves robustness to crop/flip/color shifts; must match real variations.</p></details><details><summary>Where have you used Computer Vision, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Computer Vision fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Task types”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>CNN</dt><dd>Convolutional neural network — classic vision backbone.</dd></div><div class="cheat-item"><dt>Bounding box</dt><dd>Rectangle localizing an object for detection.</dd></div><div class="cheat-item"><dt>mAP</dt><dd>Mean average precision — common detection metric.</dd></div><div class="cheat-item"><dt>IoU (Intersection over Union)</dt><dd>Box overlap ratio determining true vs false detection hits.</dd></div><div class="cheat-item"><dt>ViT (Vision Transformer)</dt><dd>Splits images into fixed patches processed via self-attention.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="machine-learning.html">Machine Learning</a> <span class="muted">prerequisite</span></li><li><a href="pytorch.html">PyTorch</a> <span class="muted">pairs with</span></li><li><a href="python.html">Python</a> <span class="muted">pairs with</span></li><li><a href="huggingface.html">Hugging Face</a> <span class="muted">related</span></li></ul><h3>Referenced by</h3><ul><li><a href="pytorch.html">PyTorch</a> <span class="muted">(pairs with → Computer Vision)</span></li><li><a href="tensorflow.html">TensorFlow</a> <span class="muted">(pairs with → Computer Vision)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="computer-vision" placeholder="Record architecture notes, production gotchas, or links for Computer Vision (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://pytorch.org/vision/stable/index.html">Official documentation for Computer Vision ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="nlp.html">NLP</a></span>
+        <span><a data-next-entry href="rest.html">REST</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/computer-vision">Open Computer Vision in Learn</a></p></main>
+</body>
+</html>

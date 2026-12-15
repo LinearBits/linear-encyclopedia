@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Valkey · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"Valkey","termCode":"valkey","description":"Linux Foundation open-source in-memory data structure server delivering sub-millisecond caching, pub/sub, and multi-threaded I/O.","alternateName":["valkey 8","open-source redis fork","linux foundation valkey"],"url":"https://linearbits.com/learn/tech/valkey","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/database.html">Databases</a> <span aria-hidden="true">/</span> <span>Valkey</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#6366F1"><polygon points="12,2.6 20,7.2 20,16.8 12,21.4 4,16.8 4,7.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10.2" r="2.2"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 12.4v4.8m0-1.6h2.2"/></svg><h1>Valkey</h1></div>
+    <div class="meta-row"><span class="pill">database</span><span class="pill pill-ops-moderate">Ops: moderate</span><span class="pill">valkey 8</span><span class="pill">open-source redis fork</span><span class="pill">linux foundation valkey</span></div>
+    <div class="entry-toolbar" data-entry-actions="valkey">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#valkey">Compare ⇄</a>
+        <a href="../graph.html#valkey">Ecosystem Graph</a>
+        <a href="../adr.html#valkey">Draft ADR</a>
+        <a href="../audit.html#valkey">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/database.html">Databases</a> <a href="../categories/backend.html">Backend</a> <a href="../categories/architecture.html">Architecture &amp; Systems</a></div>
+    <p class="lead">Linux Foundation open-source in-memory data structure server delivering sub-millisecond caching, pub/sub, and multi-threaded I/O.</p>
+    <p class="description">Valkey is the vendor-neutral BSD-3-Clause successor forked from Redis 7.2.4 under the Linux Foundation and backed by AWS, Google Cloud, Oracle, and Ericsson. Valkey 8+ preserves drop-in RESP2/RESP3 protocol compatibility while introducing asynchronous I/O threading, dual-channel replication, and denser hash-table memory layouts that push single-node throughput past one million ops/sec.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>sub-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>moderate</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Drop-in BSD-licensed replacement for Redis caching, distributed rate-limiting, session stores, and leaderboards.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Drop-in BSD-licensed replacement for Redis caching, distributed rate-limiting, session stores, and leaderboards.</li><li>High-QPS read-heavy hot paths benefiting from Valkey 8 multi-threaded network I/O and memory-efficient dict layouts.</li><li>Cloud-managed ElastiCache or Memorystore deployments standardizing on open-governance RESP3 engines.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Durable primary system-of-record workloads requiring multi-key ACID transactions with strict fsync guarantees.</li><li>Multi-terabyte cold datasets where NVMe/object-backed analytical or relational storage is orders of magnitude cheaper.</li><li>Pure volatile string-blob caching across dozens of CPU cores on a single VM where Memcached slab allocation suffices.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Cap maxmemory at &lt;= 65-70% of container RAM to leave headroom for replication buffers and BGSAVE copy-on-write pages.</li><li>Set explicit connect/command timeouts and jittered TTLs in clients, and ban KEYS * in production via rename-command or ACLs.</li><li>Enable lazyfree-lazy-eviction and monitor evicted_keys, latest_fork_usec, and replication lag in Prometheus.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Main command thread blocked by O(N) scans or Lua scripts.</strong><p><strong>Root cause:</strong> Even with async I/O threads offloading socket reads/writes, command execution remains single-threaded; KEYS *, huge SMEMBERS, or slow Lua scripts stall all concurrent clients.</p><p><strong>Immediate mitigation:</strong> Cap maxmemory at &lt;= 65-70% of container RAM to leave headroom for replication buffers and BGSAVE copy-on-write pages.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Cache stampede on hot-key TTL expiration.</strong><p><strong>Root cause:</strong> Synchronized TTL expiry on a celebrity or config key triggers thousands of concurrent DB rebuilds; add random TTL jitter and singleflight request coalescing.</p><p><strong>Immediate mitigation:</strong> Set explicit connect/command timeouts and jittered TTLs in clients, and ban KEYS * in production via rename-command or ACLs.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Atomic sliding-window quota check via Valkey Lua script</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-valkey-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-valkey-0">const SLIDING_LIMIT = `
+  local key = KEYS[1]
+  local now = tonumber(ARGV[1])
+  local window = tonumber(ARGV[2])
+  local limit = tonumber(ARGV[3])
+  redis.call(&#39;ZREMRANGEBYSCORE&#39;, key, 0, now - window)
+  local count = redis.call(&#39;ZCARD&#39;, key)
+  if count &gt;= limit then return 0 end
+  redis.call(&#39;ZADD&#39;, key, now, now .. &#39;:&#39; .. ARGV[4])
+  redis.call(&#39;PEXPIRE&#39;, key, window)
+  return 1
+`;
+const allowed = await valkey.eval(SLIDING_LIMIT, 1, `rl:${tenantId}`, Date.now(), 60_000, 120, reqId);</code></pre>
+      <p>Executes prune, count, insert, and TTL refresh atomically on the Valkey command thread without race conditions.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Production valkey.conf tuning for caching and async I/O</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-valkey-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-valkey-1">valkey-server --maxmemory 12gb \
+  --maxmemory-policy allkeys-lfu \
+  --io-threads 4 \
+  --lazyfree-lazy-eviction yes \
+  --lazyfree-lazy-expire yes</code></pre>
+      <p>Enables LFU eviction, async UNLINK-style background memory freeing, and multi-threaded socket I/O.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Main command thread blocked by O(N) scans or Lua scripts</summary><p>Even with async I/O threads offloading socket reads/writes, command execution remains single-threaded; KEYS *, huge SMEMBERS, or slow Lua scripts stall all concurrent clients.</p></details><details><summary>Cache stampede on hot-key TTL expiration</summary><p>Synchronized TTL expiry on a celebrity or config key triggers thousands of concurrent DB rebuilds; add random TTL jitter and singleflight request coalescing.</p></details><details><summary>Fork copy-on-write memory spikes during RDB snapshots</summary><p>Heavy write traffic during BGSAVE duplicates dirty memory pages via OS copy-on-write, risking Linux OOM kills if maxmemory exceeds ~65% of host RAM.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Explicit maxmemory and eviction policy</summary><p>Verify caches configure allkeys-lfu or volatile-lru rather than noeviction unless acting as a queue.</p></details><details><summary>Bounded collection cardinality</summary><p>Ensure hashes, sets, and sorted sets have explicit trimming (ZREMRANGEBYRANK / XTRIM) so keys never grow unbounded.</p></details><details><summary>Lazy-free deletion for large keys</summary><p>Use UNLINK instead of DEL on multi-megabyte collections to avoid main-thread deallocation stalls.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Your primary Valkey cache hits 95% CPU on a single hot thread even after upgrading to a 16-core VM, and p99 latency jumps to 40ms. How do you diagnose and resolve it?</summary><p>Command mutation remains single-threaded even when io-threads handle socket reads/writes. Inspect SLOWLOG, latency doctor, and hotkeys/bigkeys to spot O(N) scans, slow Lua scripts, or a single ultra-hot key; enable io-threads for network/TLS offload, replace DEL with UNLINK, add local L1 short-TTL in-process caching for hot keys, or shard across Valkey Cluster slots. Follow-up: how do you migrate from Redis 7.2 to Valkey 8 with zero downtime?</p></details><details><summary>How does Valkey 8 scale past classic Redis single-thread limits while keeping atomic command semantics?</summary><p>Valkey 8 offloads socket read/parse and write/flush plus TLS encryption onto worker I/O threads while serializing actual data-structure mutations on the main thread—preserving lock-free atomicity for INCR, ZADD, and Lua.</p></details><details><summary>Walk through migrating a live production Redis 7 cluster to Valkey with zero downtime.</summary><p>Attach Valkey 8 replicas to existing Redis 7.2 primaries using wire-compatible replication, verify replica lag reaches zero and client RESP compatibility, then execute controlled failover.</p></details><details><summary>Where have you used Valkey, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Valkey fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Explicit maxmemory and eviction policy”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>io-threads</dt><dd>Offloads socket read/parsing and TLS I/O across CPU cores while preserving atomic command execution.</dd></div><div class="cheat-item"><dt>allkeys-lfu</dt><dd>Frequency-aware eviction policy ideal for skewed power-law cache access distributions.</dd></div><div class="cheat-item"><dt>RESP3</dt><dd>Typed wire protocol supporting maps, sets, doubles, and client-side cache invalidation push messages.</dd></div><div class="cheat-item"><dt>Dual-Channel Replication</dt><dd>Streams RDB snapshot and incremental replication backlog concurrently to cut full-sync memory overhead.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="redis.html">Redis</a> <span class="muted">alternative</span></li><li><a href="memcached.html">Memcached</a> <span class="muted">alternative</span></li><li><a href="caching.html">Caching</a> <span class="muted">related</span></li><li><a href="rate-limiting.html">Rate Limiting &amp; Backpressure</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="redis.html">Redis</a> <span class="muted">(alternative → Valkey)</span></li><li><a href="caching.html">Caching</a> <span class="muted">(related → Valkey)</span></li><li><a href="memcached.html">Memcached</a> <span class="muted">(alternative → Valkey)</span></li></ul><div class="meta-row" style="margin-top:.75rem">
+        <a class="pill" href="../compare.html#redis-vs-valkey-vs-memcached">Matchup: Redis vs Valkey vs Memcached</a>
+        <a class="pill" href="../stacks.html#multi-tenant-b2b-saas">Stack: Multi-Tenant B2B SaaS Platform</a><a class="pill" href="../stacks.html#production-rag-llm-inference">Stack: Production Hybrid RAG &amp; High-Throughput LLM Inference</a>
+        <a class="pill" href="../roadmaps.html#backend-distributed-systems">Roadmap: Backend &amp; Distributed Systems Engineer</a><a class="pill" href="../roadmaps.html#applied-ai-ml-systems">Roadmap: Applied AI &amp; ML Systems Engineer</a>
+      </div></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="valkey" placeholder="Record architecture notes, production gotchas, or links for Valkey (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://valkey.io/topics/">Official documentation for Valkey ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="web-performance.html">Web Performance &amp; Core Web Vitals</a></span>
+        <span><a data-next-entry href="memcached.html">Memcached</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/valkey">Open Valkey in Learn</a></p></main>
+</body>
+</html>

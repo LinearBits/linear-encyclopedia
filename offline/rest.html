@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>REST · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>REST</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0EA5E9"><path d="M4.5 7.5h15v2.2h-15zm0 4.4h10v2.2h-10zm0 4.4h13v2.2h-13z"/><circle cx="19" cy="12.6" r="1.8"/></svg><h1>REST</h1></div>
+    <div class="meta-row"><span class="pill">concept</span><span class="pill">restful</span><span class="pill">rest api</span></div>
+    
+    <div class="categories"><span>Backend &amp; APIs</span></div>
+    <p class="lead">Resource-oriented HTTP APIs using standard methods and status codes.</p>
+    <p class="description">REST styles APIs around resources identified by URLs, manipulated with HTTP verbs (GET/POST/PUT/PATCH/DELETE) and communicated via representations (usually JSON). Good REST design emphasizes clear resources, idempotent methods where appropriate, and meaningful status codes.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Public or internal HTTP APIs that map cleanly to resources and CRUD-ish operations.</li><li>When broad client support, caching, and simple tooling matter more than a custom RPC schema.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>High-chattiness service meshes needing typed contracts and streaming — consider gRPC.</li><li>High-frequency internal binary RPC streams or real-time full-duplex multiplayer updates where gRPC or WebSockets shine.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Support <code>Idempotency-Key</code> backed by unique database constraints on non-idempotent POST operations.</li><li>Paginate every collection endpoint (prefer cursor/keyset pagination) with strict max <code>limit</code> caps.</li><li>Document endpoints in OpenAPI and avoid breaking schema changes on deployed versions.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Idempotent POST with ETag optimistic concurrency</strong>
+        <div><span class="pill">http</span> <button type="button" class="copy-btn" data-copy-target="ex-rest-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-rest-0">POST /api/payments HTTP/1.1
+Idempotency-Key: 9b2e8c20-3f7b-4f88-90aa-61e0c4d11111
+Content-Type: application/json
+
+{&quot;orderId&quot;: &quot;ord_123&quot;, &quot;amountCents&quot;: 4900}</code></pre>
+      <p>Allows safe automatic client retries after ambiguous gateway timeouts.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>RFC 9457 structured JSON error response</strong>
+        <div><span class="pill">json</span> <button type="button" class="copy-btn" data-copy-target="ex-rest-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-rest-1">{
+  &quot;type&quot;: &quot;https://api.example.com/errors/validation&quot;,
+  &quot;title&quot;: &quot;Invalid input&quot;,
+  &quot;status&quot;: 422,
+  &quot;detail&quot;: &quot;amountCents must be greater than zero&quot;,
+  &quot;requestId&quot;: &quot;req_8f12ab&quot;
+}</code></pre>
+      <p>Gives clients stable machine-readable error fields plus correlation IDs for support.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>RPC-over-HTTP pretending to be REST</summary><p>POST /doSomething everywhere loses caching, idempotency, and clarity.</p></details><details><summary>Ignoring idempotency and status codes</summary><p>Clients cannot safely retry; 200-for-everything hides failures.</p></details><details><summary>Returning 200 OK with <code>{ ok: false }</code> or ignoring <code>Idempotency-Key</code> on retries</summary><p>Breaking HTTP status semantics tricks caches and client retry logic; pair proper 4xx/5xx statuses with durable Idempotency-Keys on mutations.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A client times out after creating an order. How can it retry without creating a duplicate?</summary><p>Define an idempotency contract using a stable operation key, persist the key and effect consistently, and return the prior result for an equivalent retry. Distinguish HTTP method semantics from business guarantees. Timeouts leave the outcome unknown. Follow-up: what should happen if the same key is reused with a different payload?</p></details><details><summary>Is REST a protocol? What makes an API RESTful?</summary><p>Architectural style: resources, uniform interface, representations, often HATEOAS in theory.</p></details><details><summary>PUT vs PATCH vs POST — when do you use each?</summary><p>POST create/non-idempotent; PUT replace; PATCH partial update.</p></details><details><summary>Where have you used REST, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why REST fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Uniform interface”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Resource</dt><dd>Noun-like entity addressed by a URL.</dd></div><div class="cheat-item"><dt>Idempotent</dt><dd>Repeating the request has the same effect (GET/PUT/DELETE).</dd></div><div class="cheat-item"><dt>Status code</dt><dd>2xx success, 4xx client error, 5xx server error.</dd></div><div class="cheat-item"><dt>Idempotency-Key</dt><dd>Client-generated UUID ensuring network retries never double-charge or duplicate writes.</dd></div><div class="cheat-item"><dt>409 / 422 / 429</dt><dd>Conflict (state race), Unprocessable validation error, Rate limited (with Retry-After).</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="graphql.html">GraphQL</a> <span class="muted">related</span></li><li><a href="grpc.html">gRPC</a> <span class="muted">related</span></li><li><a href="auth-oauth.html">Auth &amp; OAuth</a> <span class="muted">related</span></li><li><a href="websocket.html">WebSocket</a> <span class="muted">related</span></li><li><a href="openapi.html">OpenAPI &amp; API Contracts</a> <span class="muted">related</span></li><li><a href="http-networking.html">HTTP, DNS &amp; TCP/IP</a> <span class="muted">related</span></li><li><a href="rate-limiting.html">Rate Limiting &amp; Backpressure</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://developer.mozilla.org/en-US/docs/Glossary/REST">Official documentation for REST ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="computer-vision.html">Computer Vision</a></span>
+        <span><a data-next-entry href="grpc.html">gRPC</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

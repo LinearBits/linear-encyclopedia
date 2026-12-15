@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>scikit-learn · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>scikit-learn</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#F7931E"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4.5 18.5C8 14 12.5 10 19.5 6.5"/><circle cx="7" cy="12" r="2.1"/><circle cx="12" cy="7.5" r="2.1"/><circle cx="16.5" cy="14" r="2.1"/><circle cx="10.5" cy="17.5" r="2.1"/></svg><h1>scikit-learn</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill">sklearn</span><span class="pill">scikit learn</span></div>
+    
+    <div class="categories"><span>AI &amp; ML</span></div>
+    <p class="lead">Industry-standard Python library for classical machine learning, pipelines, and model evaluation.</p>
+    <p class="description">scikit-learn provides a unified fit/transform/predict API across classification, regression, clustering, dimensionality reduction, preprocessing Pipelines, and stratified cross-validation.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Tabular machine learning baselines, regularized linear models, tree ensembles, and leak-free preprocessing Pipelines</li><li>Implementing stratified cross-validation to ensure balanced class distributions across folds.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Deep learning on raw images, audio, or large transformer language models (use PyTorch)</li><li>Unstructured deep learning on vision/audio/text tokens where PyTorch or Transformers are needed.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Wrap all imputers, scalers, and encoders inside a single <code>Pipeline</code> / <code>ColumnTransformer</code> before cross-validation.</li><li>Use <code>GroupKFold</code> or <code>TimeSeriesSplit</code> whenever rows repeat per user or carry temporal order.</li><li>Record exact scikit-learn version and feature schema metadata alongside serialized artifacts.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Leak-free ColumnTransformer + Pipeline for mixed tabular data</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-scikit-learn-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-scikit-learn-0">from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.ensemble import HistGradientBoostingClassifier
+
+pre = ColumnTransformer([
+    (&quot;num&quot;, Pipeline([(&quot;imp&quot;, SimpleImputer()), (&quot;sc&quot;, StandardScaler())]), [&quot;age&quot;, &quot;tenure&quot;]),
+    (&quot;cat&quot;, OneHotEncoder(handle_unknown=&quot;ignore&quot;), [&quot;plan&quot;]),
+])
+clf = Pipeline([(&quot;pre&quot;, pre), (&quot;model&quot;, HistGradientBoostingClassifier(random_state=42))])</code></pre>
+      <p>Prevents validation fold leakage and handles unseen category levels gracefully in production.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Nested/grouped cross-validation preventing entity leakage</strong>
+        <div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-scikit-learn-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-scikit-learn-1">from sklearn.model_selection import GroupKFold, cross_val_score
+scores = cross_val_score(clf, X, y, groups=user_ids, cv=GroupKFold(n_splits=5), scoring=&quot;average_precision&quot;)</code></pre>
+      <p>Keeps all rows from the same user strictly in train OR validation so identity cannot leak.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Data leakage by fitting scalers/imputers before train-test split</summary><p>Always wrap StandardScaler/ColumnTransformer inside an sklearn.pipeline.Pipeline so fit runs only on train folds.</p></details><details><summary>Ignoring feature scaling for distance-based algorithms</summary><p>Algorithms like KNN and SVM are sensitive to feature scales. Always apply StandardScaler or MinMaxScaler within a Pipeline.</p></details><details><summary>Optimizing accuracy on 99:1 imbalanced fraud/churn datasets</summary><p>Predicting the majority class scores 99% accuracy while catching zero positives; tune thresholds using PR-AUC, F1, or business cost matrices.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>Why should scaling and feature selection be inside the cross-validation pipeline?</summary><p>Fitting transformations on the whole dataset lets validation information influence training and inflates scores. Fit each transformation only on the training fold through a pipeline, and use a split appropriate to time or grouped entities. Follow-up: when would you need nested cross-validation for hyperparameter selection?</p></details><details><summary>How does scikit-learn’s Pipeline prevent target/feature leakage during cross-validation?</summary><p>Each fold fits transformers strictly on the training split and calls transform() on the validation split.</p></details><details><summary>What are the benefits of using scikit-learn&#39;s GridSearchCV for hyperparameter tuning?</summary><p>Discuss cross-validation, parallel processing, and the ability to search over multiple parameter combinations efficiently.</p></details><details><summary>Where have you used scikit-learn, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why scikit-learn fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Understand the fit/transform/predict paradigm”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Pipeline</dt><dd>Chains transformers and an estimator so cross-validation never leaks test statistics</dd></div><div class="cheat-item"><dt>ColumnTransformer</dt><dd>Applies distinct preprocessing (e.g., OneHotEncoder vs StandardScaler) per column group</dd></div><div class="cheat-item"><dt>StratifiedKFold</dt><dd>Preserves class balance across every cross-validation fold.</dd></div><div class="cheat-item"><dt>HistGradientBoostingClassifier</dt><dd>Built-in fast LightGBM-style histogram tree booster for large tabular data.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="python.html">Python</a> <span class="muted">related</span></li><li><a href="machine-learning.html">Machine Learning</a> <span class="muted">related</span></li><li><a href="numpy.html">NumPy</a> <span class="muted">related</span></li><li><a href="pandas.html">Pandas</a> <span class="muted">related</span></li><li><a href="pytest.html">Pytest</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://scikit-learn.org/stable/">Official documentation for scikit-learn ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="numpy.html">NumPy</a></span>
+        <span><a data-next-entry href="langchain.html">LangChain</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

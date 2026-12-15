@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Git · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Git</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#F05032"><path d="M21.2 11.1 12.9 2.8a2.1 2.1 0 00-3 0l-2 2 2.5 2.5a2 2 0 012.1.5 2 2 0 01.5 2.1l2.4 2.4a2 2 0 012.6 2.6 2.1 2.1 0 01-3.5.6 2.1 2.1 0 01-.4-2.3l-2.3-2.3v5.9a2.1 2.1 0 01.6 3.4 2.1 2.1 0 01-3 0 2.1 2.1 0 01.6-3.4V9.6a2.1 2.1 0 01-.6-3.5L6.7 4 2.8 7.9a2.1 2.1 0 000 3l8.3 8.3a2.1 2.1 0 003 0l8.1-8.1a2.1 2.1 0 000-3z"/></svg><h1>Git</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">git cli</span><span class="pill">version control</span><span class="pill">rebase</span></div>
+    
+    <div class="categories"><span>DevOps &amp; Observability</span></div>
+    <p class="lead">Distributed version control — the standard for tracking source code history.</p>
+    <p class="description">Git records snapshots of a project as commits on branches, enabling parallel work, code review, and safe rollback. Almost every modern engineering workflow (PRs, CI, releases) is built on Git history.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Any collaborative software project that needs history, branches, and reviewable changes.</li><li>Release tagging, bisecting regressions, and auditing who changed what.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Storing large binary datasets or secrets — use artifact stores and secret managers instead.</li><li>Versioning multi-gigabyte ML model checkpoints or raw video assets directly without Git LFS or object storage.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Protect <code>main</code> / release branches against force-pushes and require passing CI checks before merge.</li><li>Use <code>git revert</code> (never <code>reset --hard</code> + force-push) to undo commits already shared with others.</li><li>Configure <code>.gitignore</code> and secret-scanning hooks so credentials and local artifacts stay out of history.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Feature branch workflow</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-git-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-git-0">git switch -c feature/add-cache
+# ... edit ...
+git add -A &amp;&amp; git commit -m &quot;Add Redis cache for session lookups&quot;
+git push -u origin HEAD</code></pre>
+      <p>Keep branches short-lived, stage explicitly (<code>git add -p</code>), and avoid rewriting history on shared protected branches.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Safe history inspection and automated bisect</strong>
+        <div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-git-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-git-1">git bisect start HEAD v1.4.0
+git bisect run npm test -- src/cache.test.ts
+# Inspect or revert safely on shared branches:
+git revert --no-edit &lt;bad-commit-sha&gt;</code></pre>
+      <p>Locates regressions in logarithmic commits and reverts without rewriting shared branch history.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Rewriting shared history</summary><p>Force-pushing rewritten main/shared branches breaks collaborators and CI.</p></details><details><summary>Giant commits and unclear messages</summary><p>Hard to review, revert, and bisect; prefer small intentional commits.</p></details><details><summary>Using <code>git push --force</code> instead of <code>--force-with-lease</code> on rebased PR branches</summary><p>Blind <code>--force</code> clobbers teammate commits pushed since your last fetch; <code>--force-with-lease</code> fails safely if upstream moved.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>When would you revert a shared commit instead of resetting the branch?</summary><p>A revert records an inverse change while preserving shared history; resetting and force-pushing rewrite what collaborators may already depend on. Inspect dependencies and test the resulting state, especially for merge commits. Neither operation reverses an external deployment or database change by itself. Follow-up: how would you recover a local commit that no branch currently references?</p></details><details><summary>What is the difference between merge and rebase?</summary><p>Merge preserves history with a merge commit; rebase replays onto a new base.</p></details><details><summary>How does git bisect help find a regression?</summary><p>Binary search across commits with a test to find the first bad change.</p></details><details><summary>Where have you used Git, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Git fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Working tree vs index vs HEAD”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Commit</dt><dd>Snapshot of the tree plus metadata and parent pointer(s).</dd></div><div class="cheat-item"><dt>Branch</dt><dd>Movable pointer to a commit — cheap parallel line of work.</dd></div><div class="cheat-item"><dt>Remote</dt><dd>Named reference to another repository (e.g. origin).</dd></div><div class="cheat-item"><dt>git revert &lt;sha&gt;</dt><dd>Appends a safe inverse commit preserving public shared history.</dd></div><div class="cheat-item"><dt>git bisect</dt><dd>O(log N) binary search across commits to locate the exact regression commit.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="ci-cd.html">CI/CD</a> <span class="muted">related</span></li><li><a href="linux.html">Linux</a> <span class="muted">related</span></li><li><a href="github-actions.html">GitHub Actions</a> <span class="muted">related</span></li><li><a href="jira.html">Jira</a> <span class="muted">related</span></li><li><a href="bash.html">Bash &amp; Shell Scripting</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://git-scm.com/doc">Official documentation for Git ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="ci-cd.html">CI/CD</a></span>
+        <span><a data-next-entry href="linux.html">Linux</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

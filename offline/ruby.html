@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ruby · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Ruby</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#CC342D"><path d="M18.8 8.1 12.6 2.4H7.4L3.2 7.7l8.7 13.9 9.1-8.3zm-7.3 11.6L4.5 8.3l2.5-3.1 7.8 2.7zm6.6-7.7-2.2 2-5.4-7.2 2.1-2z"/></svg><h1>Ruby</h1></div>
+    <div class="meta-row"><span class="pill">language</span><span class="pill">rb</span><span class="pill">mri</span><span class="pill">bundler</span></div>
+    
+    <div class="categories"><span>Languages</span></div>
+    <p class="lead">Dynamic language best known for the Rails web framework.</p>
+    <p class="description">Ruby emphasizes programmer happiness with expressive syntax and a strong object model (everything is an object). Rails made Ruby a web staple; the language still shines for DSLs, scripting, and convention-heavy CRUD apps. Blocks and metaprogramming are core idioms.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Rails web apps and internal tools where developer velocity is the priority.</li><li>DSLs and scripting where expressive syntax improves clarity.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>CPU-bound or large-scale polyglot platforms where Ruby runtime/hiring constraints dominate.</li><li>Compute-heavy ML training or high-fan-out multi-core pipelines constrained by GVL thread serialization.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Add <code># frozen_string_literal: true</code> and RuboCop checks to curb unnecessary string allocations.</li><li>Configure Puma worker count and database connection pool size to match container vCPU and Postgres max_connections.</li><li>Avoid monkey-patching core Ruby classes; prefer explicit modules or refinements.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Enumerable map</strong>
+        <div><span class="pill">ruby</span> <button type="button" class="copy-btn" data-copy-target="ex-ruby-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-ruby-0">names = users.select(&amp;:active?).map(&amp;:name)</code></pre>
+      <p>Symbol-to-proc (<code>&amp;:name</code>) expresses concise readable collection pipelines across Rails and plain Ruby objects.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Safe keyword-arg service object with Result pattern</strong>
+        <div><span class="pill">ruby</span> <button type="button" class="copy-btn" data-copy-target="ex-ruby-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-ruby-1"># frozen_string_literal: true
+
+class ApplyDiscount
+  def self.call(total_cents:, pct:)
+    raise ArgumentError, &quot;invalid pct&quot; unless (0..100).cover?(pct)
+    (total_cents * (100 - pct)) / 100
+  end
+end</code></pre>
+      <p>Explicit keyword arguments prevent positional parameter mix-ups and isolate business rules.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Implicit monkey patches</summary><p>Reopening core classes can create surprising global behavior — prefer refinements/wrappers.</p></details><details><summary>N+1 in ORMs</summary><p>ActiveRecord convenience hides query cost — watch association loading.</p></details><details><summary>Symbol/string allocation churn and missing frozen_string_literal</summary><p>Repeatedly mutating strings in tight loops spikes GC pause latency; add <code># frozen_string_literal: true</code>.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A request allocates many temporary objects and latency spikes. What do you investigate before rewriting it?</summary><p>Profile allocation and garbage-collection behavior alongside database and network time. Reduce repeated parsing, unnecessary collection copies, and unbounded object retention where measurements justify it. In common MRI deployments, threads can overlap I/O but do not imply parallel Ruby CPU execution. Follow-up: what benchmark would distinguish allocation pressure from slow queries?</p></details><details><summary>What are blocks, procs, and lambdas — how do they differ?</summary><p>Callable objects with different return/arity semantics; blocks are syntactic sugar.</p></details><details><summary>How does Ruby metaprogramming show up in Rails?</summary><p>method_missing, macros, and DSLs (has_many, validations) generate behavior at runtime.</p></details><details><summary>Where have you used Ruby, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Ruby fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Everything is an object”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>block</dt><dd>Anonymous chunk of code passed to a method (<code>do…end</code> / <code>{}</code>).</dd></div><div class="cheat-item"><dt>symbol</dt><dd>Immutable identifier often used as hash keys (<code>:id</code>).</dd></div><div class="cheat-item"><dt>duck typing</dt><dd>Responds-to-methods matters more than class hierarchy.</dd></div><div class="cheat-item"><dt>frozen_string_literal</dt><dd>Magic pragma making string literals immutable to cut heap allocations.</dd></div><div class="cheat-item"><dt>Bundler (Gemfile.lock)</dt><dd>Locks exact transitive gem versions across dev and production.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="rails.html">Rails</a> <span class="muted">related</span></li><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">related</span></li><li><a href="python.html">Python</a> <span class="muted">related</span></li><li><a href="redis.html">Redis</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://www.ruby-lang.org/en/documentation/">Official documentation for Ruby ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="csharp.html">C#</a></span>
+        <span><a data-next-entry href="php.html">PHP</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

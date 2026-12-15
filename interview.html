@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Interview Simulator · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog-data.js" defer></script>
+  <script src="search.js" defer></script>
+  <script src="tools.js" defer></script>
+</head>
+<body data-home="" data-tool-page="interview">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="compare.html">Compare</a><a href="graph.html">Graph</a><a href="stacks.html">Stacks</a><a href="roadmaps.html">Roadmaps</a><a href="adr.html">ADR</a><a href="audit.html">Audit</a><a href="interview.html" aria-current="page">Interview</a><a href="flashcards.html">Flashcards</a><a href="glossary.html">Glossary</a><a href="snippets.html">Snippets</a>
+      <a href="offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Interview Simulator</span></nav>
+<h1>Senior Architecture Interview Simulator</h1>
+<p class="lead">Practice timed production incident &amp; design drills drawn across all 160 entries, inspect follow-up rubric guidance, and track self-graded readiness.</p>
+<div class="panel">
+  <div class="form-row">
+    <label class="field-label">Category
+      <select id="iv-cat" class="input-field">
+        <option value="all">All categories</option>
+        <option value="language">Languages</option><option value="frontend">Frontend</option><option value="backend">Backend</option><option value="api">APIs</option><option value="database">Databases</option><option value="data">Data &amp; Streaming</option><option value="cloud">Cloud</option><option value="devops">DevOps &amp; Infra</option><option value="ai-ml">AI &amp; ML</option><option value="mobile">Mobile</option><option value="architecture">Architecture &amp; Systems</option><option value="security">Security &amp; Identity</option><option value="testing">Testing &amp; Quality</option><option value="observability">Observability &amp; SRE</option><option value="concept">Concepts</option>
+      </select>
+    </label>
+    <label class="field-label">Entry Kind
+      <select id="iv-kind" class="input-field">
+        <option value="all">All kinds</option>
+        <option value="language">language</option><option value="library">library</option><option value="framework">framework</option><option value="concept">concept</option><option value="platform">platform</option><option value="database">database</option><option value="tool">tool</option><option value="cloud">cloud</option>
+      </select>
+    </label>
+    <label class="field-label">Countdown Timer
+      <select id="iv-duration" class="input-field">
+        <option value="180">3 minutes (Lightning)</option>
+        <option value="300" selected>5 minutes (Standard)</option>
+        <option value="600">10 minutes (Deep Dive)</option>
+      </select>
+    </label>
+    <div style="display:flex;gap:.5rem;align-items:center">
+      <button type="button" id="iv-draw" class="btn btn-primary">Draw Scenario ↻</button>
+      <button type="button" id="iv-timer-toggle" class="btn">Start Timer</button>
+      <strong id="iv-timer" style="font-variant-numeric:tabular-nums;font-size:1.15rem">05:00</strong>
+    </div>
+  </div>
+  <p id="iv-score-summary" class="muted" style="margin:.75rem 0 0"></p>
+</div>
+<div class="panel">
+  <div id="iv-skill-badge" class="meta-row"></div>
+  <h2 id="iv-prompt">Loading scenario…</h2>
+  <label class="field-label" style="margin-top:.85rem">Your Structured Answer Notes (Problem → Bottleneck → Mitigation → Tradeoffs)
+    <textarea id="iv-scratchpad" class="notes-area" placeholder="Outline your diagnosis, instrumentation signals, and architectural tradeoffs before revealing the rubric…"></textarea>
+  </label>
+  <details id="iv-rubric-details" style="margin-top:1rem">
+    <summary>Reveal Senior Answer Rubric &amp; Follow-Up</summary>
+    <p id="iv-rubric-notes"></p>
+  </details>
+  <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;align-items:center">
+    <span class="muted">Self-grade &amp; advance:</span>
+    <button type="button" class="btn btn-primary" data-iv-grade="nailed">Nailed it</button>
+    <button type="button" class="btn" data-iv-grade="partial">Partial</button>
+    <button type="button" class="btn" data-iv-grade="review">Needs Review</button>
+  </div>
+</div></main>
+</body>
+</html>

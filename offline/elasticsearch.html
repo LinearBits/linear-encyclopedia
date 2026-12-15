@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Elasticsearch · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Elasticsearch</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#005571"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.2 9.2h15.6M4.2 12h15.6M4.2 14.8h15.6"/></svg><h1>Elasticsearch</h1></div>
+    <div class="meta-row"><span class="pill">tool</span><span class="pill">elastic</span><span class="pill">es</span><span class="pill">opensearch</span></div>
+    
+    <div class="categories"><span>Data Pipelines</span></div>
+    <p class="lead">Search and analytics engine for full-text and log data.</p>
+    <p class="description">Elasticsearch indexes JSON documents for fast full-text search, aggregations, and log analytics. It is commonly paired with Beats/Logstash/Kibana (or OpenSearch alternatives) for observability and product search.</p>
+    
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Full-text product search, autocomplete, and relevance-tuned document retrieval.</li><li>Log/metrics search and aggregations at volume where inverted indexes shine.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Primary transactional store requiring strong relational integrity and multi-row ACID updates.</li><li>Financial transactions, strict multi-document constraints, or raw high-throughput OLAP joins.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Disable unbounded dynamic field mapping (<code>dynamic: strict</code> or explicit index templates) to avoid mapping explosions.</li><li>Use <code>filter</code> context for exact boolean/date constraints so filter caches work without scoring cost.</li><li>Use <code>search_after</code> instead of deep <code>from/size</code> pagination and plan zero-downtime reindexing via index aliases.</li></ul></section>
+    
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Match query</strong>
+        <div><span class="pill">json</span> <button type="button" class="copy-btn" data-copy-target="ex-elasticsearch-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-elasticsearch-0">{
+  &quot;query&quot;: {
+    &quot;match&quot;: { &quot;title&quot;: &quot;kubernetes probes&quot; }
+  }
+}</code></pre>
+      <p>Specify exact pagination bounds (<code>size</code>) and <code>track_total_hits: false</code> when total counts aren’t required for faster search.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Bool filter + full-text query with search_after cursor</strong>
+        <div><span class="pill">json</span> <button type="button" class="copy-btn" data-copy-target="ex-elasticsearch-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-elasticsearch-1">{
+  &quot;size&quot;: 20,
+  &quot;query&quot;: {
+    &quot;bool&quot;: {
+      &quot;must&quot;: [{ &quot;match&quot;: { &quot;title&quot;: &quot;zero trust&quot; } }],
+      &quot;filter&quot;: [{ &quot;term&quot;: { &quot;status.keyword&quot;: &quot;published&quot; } }]
+    }
+  },
+  &quot;sort&quot;: [{ &quot;published_at&quot;: &quot;desc&quot; }, { &quot;_id&quot;: &quot;asc&quot; }]
+}</code></pre>
+      <p>Separates cached exact filters from BM25 scoring and uses deterministic sort tie-breakers.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Mapping explosions</summary><p>Dynamic fields with high cardinality can blow up cluster state and memory.</p></details><details><summary>Using it as a database of record</summary><p>Near-real-time search with eventual consistency is not a substitute for Postgres.</p></details><details><summary>Deep pagination with <code>from + size</code> exceeding 10,000 results</summary><p>Each shard sorts <code>from + size</code> docs per page; use <code>search_after</code> with a deterministic tie-breaker ID instead.</p></details></section>
+    
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A newly indexed document is not immediately visible in search. What distinction matters?</summary><p>Search visibility depends on refresh behavior and is different from accepting a write or durably recording it. Set a freshness contract and use supported refresh controls sparingly. Inspect mappings, analyzers, and query semantics before concluding data is missing. Follow-up: why can forcing a refresh on every write hurt throughput?</p></details><details><summary>How does inverted indexing enable full-text search?</summary><p>Terms map to posting lists of documents; scoring ranks hits.</p></details><details><summary>What is a mapping, and why is it hard to change later?</summary><p>Field types are fixed per index; wrong types force reindex.</p></details><details><summary>Where have you used Elasticsearch, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why Elasticsearch fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Analyzers”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>Index</dt><dd>Logical collection of documents (like a table, loosely).</dd></div><div class="cheat-item"><dt>Mapping</dt><dd>Schema of field types and analyzers for an index.</dd></div><div class="cheat-item"><dt>Shard</dt><dd>Horizontal slice of an index distributed across nodes.</dd></div><div class="cheat-item"><dt>search_after</dt><dd>Cursor-based pagination scaling cleanly past 10k hits.</dd></div><div class="cheat-item"><dt>keyword vs text</dt><dd>Exact-match filtering/aggregations (<code>keyword</code>) vs tokenized full-text (<code>text</code>).</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="postgresql.html">PostgreSQL</a> <span class="muted">related</span></li><li><a href="kafka.html">Kafka</a> <span class="muted">related</span></li><li><a href="observability.html">Observability</a> <span class="muted">related</span></li><li><a href="cdc.html">Change Data Capture (CDC)</a> <span class="muted">related</span></li><li><a href="rag.html">Retrieval-Augmented Generation (RAG)</a> <span class="muted">related</span></li></ul></section>
+    
+    <div class="cta-row"><a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html">Official documentation for Elasticsearch ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="kafka.html">Kafka</a></span>
+        <span><a data-next-entry href="spark.html">Spark</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li></ul>
+  </aside>
+</div></main>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NestJS · LinearBits Tech Encyclopedia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"NestJS","termCode":"nestjs","description":"Opinionated TypeScript Node framework with modules, DI, and Angular-inspired structure.","alternateName":["nest","nestjs framework"],"url":"https://linearbits.com/learn/tech/nestjs","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
+      <a href="../offline/index.html">Mobile</a>
+      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Theme: Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </div></header>
+  <main class="wrap"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/backend.html">Backend</a> <span aria-hidden="true">/</span> <span>NestJS</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#E0234E"><path d="M12 2.3c-.5 0-1 .2-1.3.6L4.5 9.2A4.4 4.4 0 004 11.8v.4c0 1 .4 2 1.1 2.7l5.6 5.5c.7.7 1.7 1.1 2.7 1.1h.4a4.4 4.4 0 002.6-.9l5.5-4.2c.7-.5 1.1-1.3 1.1-2.2V11c0-.8-.3-1.6-.9-2.1l-6.5-6c-.5-.4-1.1-.6-1.6-.6zm0 3.2 5.8 5.3v1.8l-4.5 3.4v-3.2c0-1.1-.9-2-2-2h-1.4l2.1-5.3zM9.6 12h1.4v6.3l-3.8-3.7V12.8c0-.5.4-.8.8-.8z"/></svg><h1>NestJS</h1></div>
+    <div class="meta-row"><span class="pill">framework</span><span class="pill pill-ops-low">Ops: low</span><span class="pill">nest</span><span class="pill">nestjs framework</span></div>
+    <div class="entry-toolbar" data-entry-actions="nestjs">
+        <button type="button" class="filter-btn" data-bookmark-toggle aria-pressed="false">☆ Bookmark</button>
+        <button type="button" class="filter-btn" data-mastery-set="studying" aria-pressed="false">Studying</button>
+        <button type="button" class="filter-btn" data-mastery-set="mastered" aria-pressed="false">✓ Mastered</button>
+        <button type="button" class="filter-btn" data-mastery-set="none" aria-pressed="true">Reset</button>
+        <a href="../compare.html#nestjs">Compare ⇄</a>
+        <a href="../graph.html#nestjs">Ecosystem Graph</a>
+        <a href="../adr.html#nestjs">Draft ADR</a>
+        <a href="../audit.html#nestjs">Launch Audit</a>
+      </div>
+    <div class="categories"><a href="../categories/backend.html">Backend</a></div>
+    <p class="lead">Opinionated TypeScript Node framework with modules, DI, and Angular-inspired structure.</p>
+    <p class="description">NestJS brings modules, providers, and dependency injection to Node — familiar to Angular developers. It sits on Express or Fastify and supports REST, GraphQL, microservices, and websockets with decorators. Strong for large TypeScript backends that need structure.</p>
+    <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
+        <div class="scale-item"><span>Latency Tier</span><strong>low-ms</strong></div>
+        <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
+        <div class="scale-item"><span>Learning Curve</span><strong>gentle</strong></div>
+        <div class="scale-item"><span>Ecosystem Maturity</span><strong>mainstream</strong></div>
+      </div>
+      <p class="muted"><strong>Best-fit workload:</strong> Large TypeScript Node services that want modules, DI, and testable providers.</p></section>
+    
+    
+    <section id="decisions" class="entry-section"><h2>Decision guide</h2><div class="decision-grid">
+        <div class="decision-card good"><h3>When to use it</h3><ul><li>Large TypeScript Node services that want modules, DI, and testable providers.</li><li>Teams building GraphQL/microservices on Node with consistent patterns.</li></ul></div>
+        <div class="decision-card avoid"><h3>When to avoid it</h3><ul><li>Tiny scripts or single-file APIs where Express alone is clearer.</li><li>Serverless edge functions (Cloudflare Workers) where Nest’s reflection/DI startup footprint is excessive.</li></ul></div>
+      </div></section>
+    <section id="checklist" class="entry-section"><h2>Production readiness checklist</h2><ul class="checklist"><li>Enable global <code>ValidationPipe</code> with <code>whitelist: true</code> and <code>forbidNonWhitelisted: true</code>.</li><li>Enforce authorization in Guards and object-ownership checks in Services—not only in DTOs.</li><li>Enable <code>app.enableShutdownHooks()</code> for graceful container SIGTERM draining.</li></ul></section>
+    <section id="incident-playbooks" class="entry-section"><h2>Incident playbooks</h2><div class="playbook-grid"><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Over-nesting modules.</strong><p><strong>Root cause:</strong> Keep module boundaries aligned with domains — avoid a junk-drawer shared module.</p><p><strong>Immediate mitigation:</strong> Enable global <code>ValidationPipe</code> with <code>whitelist: true</code> and <code>forbidNonWhitelisted: true</code>.</p></div><div class="playbook-card"><strong>Symptom: Production degradation or reliability alert triggered around: Decorator opacity.</strong><p><strong>Root cause:</strong> Know what guards/interceptors/pipes run in the request lifecycle.</p><p><strong>Immediate mitigation:</strong> Enforce authorization in Guards and object-ownership checks in Services—not only in DTOs.</p></div></div></section>
+    <section id="examples" class="entry-section"><h2>Examples</h2><div class="example">
+      <div class="example-head">
+        <strong>Controller</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-nestjs-0">Copy</button></div>
+      </div>
+      <pre><code id="ex-nestjs-0">@Controller(&quot;health&quot;)
+export class HealthController {
+  @Get()
+  check() {
+    return { ok: true };
+  }
+}</code></pre>
+      <p>Attach global <code>ValidationPipe({ whitelist: true })</code> so controller DTOs drop unexpected payload properties automatically.</p>
+    </div><div class="example">
+      <div class="example-head">
+        <strong>Guard + strict ValidationPipe boundary</strong>
+        <div><span class="pill">typescript</span> <button type="button" class="copy-btn" data-copy-target="ex-nestjs-1">Copy</button></div>
+      </div>
+      <pre><code id="ex-nestjs-1">app.useGlobalPipes(new ValidationPipe({
+  whitelist: true,
+  forbidNonWhitelisted: true,
+  transform: true,
+}));</code></pre>
+      <p>Rejects mass-assignment fields automatically across every controller.</p>
+    </div></section>
+    <section id="pitfalls" class="entry-section"><h2>Pitfalls</h2><details><summary>Over-nesting modules</summary><p>Keep module boundaries aligned with domains — avoid a junk-drawer shared module.</p></details><details><summary>Decorator opacity</summary><p>Know what guards/interceptors/pipes run in the request lifecycle.</p></details><details><summary>Forgetting whitelist: true on global ValidationPipe</summary><p>Without <code>whitelist: true</code> and <code>forbidNonWhitelisted</code>, clients can sneak extra unvalidated properties into DTOs.</p></details></section>
+    <section id="review-points" class="entry-section"><h2>Review points</h2><details><summary>Modular architecture</summary><p>Feature modules export providers and keep boundaries explicit.</p></details><details><summary>DI-first</summary><p>Constructor injection makes unit testing straightforward.</p></details><details><summary>Transport flexibility</summary><p>Same structure for HTTP, GraphQL, and microservice transports.</p></details></section>
+    <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>How would you separate validation, authorization, and business rules in a NestJS endpoint?</summary><p>Use validation at the input boundary, guards for access decisions, and services for business invariants and transaction work. Dependency injection makes ownership explicit but does not make provider state request-safe automatically. Choose provider scope deliberately. Follow-up: where would you test an owner-only update so another controller cannot bypass it?</p></details><details><summary>How does Nest’s DI container differ from plain Express?</summary><p>Providers are constructed/injected; modules encapsulate exports/imports.</p></details><details><summary>Guards vs interceptors vs pipes — responsibilities?</summary><p>Guards authorize; pipes transform/validate; interceptors wrap before/after handlers.</p></details><details><summary>Where have you used NestJS, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why NestJS fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Modular architecture”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
+    <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>module</dt><dd>Unit that groups controllers and providers.</dd></div><div class="cheat-item"><dt>provider</dt><dd>Injectable service registered in a module.</dd></div><div class="cheat-item"><dt>guard</dt><dd>Authorization/activation check before a route handler.</dd></div><div class="cheat-item"><dt>ValidationPipe({ whitelist: true })</dt><dd>Strips unexpected properties and validates DTOs globally.</dd></div><div class="cheat-item"><dt>@UseGuards()</dt><dd>Executes authentication/RBAC checks prior to pipe/handler execution.</dd></div></dl></section>
+    <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="nodejs.html">Node.js</a> <span class="muted">depends on</span></li><li><a href="typescript.html">TypeScript</a> <span class="muted">depends on</span></li><li><a href="express.html">Express</a> <span class="muted">related</span></li><li><a href="graphql.html">GraphQL</a> <span class="muted">pairs with</span></li><li><a href="microservices.html">Microservices</a> <span class="muted">related</span></li><li><a href="jest.html">Jest</a> <span class="muted">pairs with</span></li></ul><h3>Referenced by</h3><ul><li><a href="nodejs.html">Node.js</a> <span class="muted">(pairs with → NestJS)</span></li><li><a href="express.html">Express</a> <span class="muted">(alternative → NestJS)</span></li></ul></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="nestjs" placeholder="Record architecture notes, production gotchas, or links for NestJS (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <div class="cta-row"><a href="https://docs.nestjs.com/">Official documentation for NestJS ↗</a></div>
+    
+    <nav class="pager" aria-label="Adjacent entries">
+        <span>← <a data-prev-entry href="express.html">Express</a></span>
+        <span><a data-next-entry href="vite.html">Vite</a> →</span>
+      </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#overview">Overview</a></li><li><a href="#scale-envelope">Scale envelope</a></li><li><a href="#decisions">When to use vs avoid</a></li><li><a href="#checklist">Production checklist</a></li><li><a href="#incident-playbooks">Incident playbooks</a></li><li><a href="#examples">Code examples</a></li><li><a href="#pitfalls">Pitfalls</a></li><li><a href="#review-points">Review points</a></li><li><a href="#interview-practice">Interview practice</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#related">Related entries</a></li><li><a href="#personal-notes">Personal notes</a></li></ul>
+  </aside>
+</div>
+<p class="cta-row"><a href="https://linearbits.com/learn/tech/nestjs">Open NestJS in Learn</a></p></main>
+</body>
+</html>
