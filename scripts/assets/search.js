@@ -153,7 +153,7 @@
 
   function applyFilter() {
     if (!entries.length) return;
-    const query = (input?.value ?? '').trim().toLowerCase();
+    const query = searchQuery(input?.value ?? '', 'phrase');
     const bookmarks = getBookmarks();
     const mastery = getMasteryMap();
     let matches = 0;
@@ -169,7 +169,7 @@
       else if (activeSaved === 'mastered') savedMatch = mastery[sid] === 'mastered';
       else if (activeSaved === 'studying') savedMatch = mastery[sid] === 'studying';
 
-      const textMatch = !query || (entry.dataset.search || '').includes(query);
+      const textMatch = query.matches(entry.dataset.search || '');
       const show = kindMatch && opsMatch && savedMatch && textMatch;
       entry.hidden = !show;
       if (show) matches += 1;
@@ -304,7 +304,7 @@
         items.push({
           title: skill.name,
           meta: `${skill.kind} · ${skill.scaleProfile?.opsComplexity || 'low'} ops`,
-          search: `${skill.name} ${skill.id} ${(skill.aliases || []).join(' ')} ${skill.summary}`.toLowerCase(),
+          search: skillDocument(skill, 'palette').text,
           path: `${homePrefix}entries/${skill.id}.html`,
         });
       }
@@ -373,10 +373,10 @@
 
   function renderCmdkList() {
     if (!cmdkList || !cmdkInput) return;
-    const q = cmdkInput.value.trim().toLowerCase();
+    const query = searchQuery(cmdkInput.value, 'phrase');
     const all = paletteItems ??= buildPaletteItems();
-    currentMatches = (q
-      ? all.filter((it) => (it.search || it.title.toLowerCase()).includes(q))
+    currentMatches = (query.text
+      ? all.filter((it) => query.matches(it.search || it.title.toLowerCase()))
       : all
     ).slice(0, 24);
     activeIdx = 0;

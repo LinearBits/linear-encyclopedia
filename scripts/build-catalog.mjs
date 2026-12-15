@@ -7,9 +7,7 @@ import { REFERENCE_STACKS } from '../dist/stacks.js';
 import { CAREER_ROADMAPS } from '../dist/roadmaps.js';
 import { LESSON_LINKS } from '../dist/course-links.js';
 
-function clean(value) {
-  return String(value ?? '').trim();
-}
+import { clean, normalizeSkill } from './skillProjection.mjs';
 
 function normalizeCategory(cat, index) {
   return {
@@ -18,72 +16,6 @@ function normalizeCategory(cat, index) {
     summary: clean(cat.summary),
     icon: clean(cat.icon),
     sortOrder: index,
-  };
-}
-
-function normalizeSkill(skill, index) {
-  return {
-    id: clean(skill.id),
-    name: clean(skill.name),
-    lexiconName: clean(skill.lexiconName),
-    kind: clean(skill.kind) || 'skill',
-    categoryIds: (skill.categoryIds ?? []).map(clean).filter(Boolean),
-    aliases: (skill.aliases ?? []).map(clean).filter(Boolean),
-    summary: clean(skill.summary),
-    description: clean(skill.description),
-    whenToUse: (skill.whenToUse ?? []).map(clean).filter(Boolean),
-    whenNot: (skill.whenNot ?? []).map(clean).filter(Boolean),
-    pitfalls: (skill.pitfalls ?? []).map((p) => ({
-      title: clean(p.title),
-      detail: clean(p.detail),
-    })),
-    interviewAngles: (skill.interviewAngles ?? []).map((a) => ({
-      prompt: clean(a.prompt),
-      notes: clean(a.notes),
-    })),
-    cheatSheet: (skill.cheatSheet ?? []).map((c) => ({
-      term: clean(c.term),
-      meaning: clean(c.meaning),
-    })),
-    docsUrl: clean(skill.docsUrl),
-    usageExamples: (skill.usageExamples ?? []).map((ex) => ({
-      title: clean(ex.title),
-      lang: clean(ex.lang).toLowerCase(),
-      code: ex.code ?? '',
-      note: clean(ex.note),
-    })),
-    reviewPoints: (skill.reviewPoints ?? []).map((rp) => ({
-      point: clean(rp.point),
-      detail: clean(rp.detail),
-    })),
-    productionChecklist: (skill.productionChecklist ?? []).map(clean).filter(Boolean),
-    scaleProfile: skill.scaleProfile
-      ? {
-          latencyTier: clean(skill.scaleProfile.latencyTier),
-          opsComplexity: clean(skill.scaleProfile.opsComplexity),
-          learningCurve: clean(skill.scaleProfile.learningCurve),
-          maturity: clean(skill.scaleProfile.maturity),
-          bestForWorkload: clean(skill.scaleProfile.bestForWorkload),
-        }
-      : undefined,
-    incidentPlaybooks: (skill.incidentPlaybooks ?? []).map((pb) => ({
-      symptom: clean(pb.symptom),
-      rootCause: clean(pb.rootCause),
-      mitigation: clean(pb.mitigation),
-    })),
-    courseLinks: (skill.courseLinks ?? []).map((cl) => ({
-      courseSlug: clean(cl.courseSlug),
-      title: clean(cl.title),
-      path: clean(cl.path),
-      focus: clean(cl.focus),
-    })),
-    related: (skill.related ?? []).map((rel) => ({
-      toId: clean(rel.toId),
-      kind: clean(rel.kind) || 'related',
-    })),
-    icon: clean(skill.icon),
-    sortOrder: index,
-    metadata: skill.metadata ?? {},
   };
 }
 

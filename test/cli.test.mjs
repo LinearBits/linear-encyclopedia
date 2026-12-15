@@ -40,3 +40,11 @@ test('new output directories and mixed-case stack names work', (t) => {
   }
   assert.match(cli('audit', '--stack=Production-RAG-LLM-Inference').stdout, /Readiness Audit/);
 });
+
+test('CLI readiness checklists always start unchecked', () => {
+  const result = cli('audit', 'postgresql,valkey');
+  assert.equal(result.status, 0);
+  assert.match(result.stdout, /- \[ \] /);
+  assert.doesNotMatch(result.stdout, /- \[x\] /i);
+  assert.match(result.stdout, /Runbook/);
+});
