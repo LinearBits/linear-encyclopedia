@@ -146,7 +146,7 @@
       ctx.fill();
       if (isSelected) {
         ctx.lineWidth = 3;
-        ctx.strokeStyle = '#ffffff';
+        ctx.strokeStyle = labelColor;
         ctx.stroke();
       }
       if (isSelected || isNeighbor || zoom > 1.15) {
@@ -229,6 +229,10 @@
     scheduleDraw();
   });
   window.addEventListener('resize', scheduleDraw);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', scheduleDraw);
+  new MutationObserver(scheduleDraw).observe(document.documentElement, {
+    attributes: true, attributeFilter: ['data-theme'],
+  });
 
   updateInspector();
   draw();

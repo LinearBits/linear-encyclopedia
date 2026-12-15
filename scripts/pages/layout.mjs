@@ -4,17 +4,23 @@ import { source } from '../site-notices.mjs';
 export const ALLOWED_PROTOCOLS = ['http:', 'https:'];
 
 export const NAV_PAGES = [
-  ['compare.html', 'Compare'],
-  ['graph.html', 'Graph'],
-  ['stacks.html', 'Stacks'],
-  ['roadmaps.html', 'Roadmaps'],
-  ['adr.html', 'ADR'],
-  ['audit.html', 'Audit'],
-  ['interview.html', 'Interview'],
-  ['flashcards.html', 'Flashcards'],
-  ['glossary.html', 'Glossary'],
-  ['snippets.html', 'Snippets'],
+  ['compare.html', 'Compare', 'M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4'],
+  ['graph.html', 'Graph', 'M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4'],
+  ['stacks.html', 'Stacks', 'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5'],
+  ['roadmaps.html', 'Roadmaps', 'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z'],
+  ['adr.html', 'ADR', 'M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3'],
+  ['audit.html', 'Audit', 'M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10'],
+  ['interview.html', 'Interview', 'M3 4h18v13H9l-6 4zM8 9h8M8 13h5'],
+  ['flashcards.html', 'Flashcards', 'M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4'],
+  ['glossary.html', 'Glossary', 'M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16'],
+  ['snippets.html', 'Snippets', 'M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18'],
+  ['offline/index.html', 'Mobile', 'M6 2h12v20H6zM11 18h2'],
 ];
+
+function navLink(href, label, path, current = false) {
+  const icon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"></path></svg>`;
+  return `<a href="${escape(href)}"${current ? ' aria-current="page"' : ''}>${icon}${escape(label)}</a>`;
+}
 
 export function escape(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => ({
@@ -49,13 +55,11 @@ export function mark(skill) {
 
 export function page(title, body, home, opts = {}, appOrigin = new URL('https://linearbits.com')) {
   const { toolPage = '', jsonLd = null, activeNav = '' } = opts;
-  const navHtml = NAV_PAGES.map(([file, label]) => {
-    const current = activeNav === file ? ' aria-current="page"' : '';
-    return `<a href="${home}${file}"${current}>${escape(label)}</a>`;
-  }).join('');
+  const navHtml = NAV_PAGES.map(([file, label, path]) =>
+    navLink(home + file, label, path, activeNav === file)
+  ).join('');
   const navigation = `<nav class="nav-links" aria-label="Site navigation">${navHtml}
-    <a href="${home}offline/index.html">Mobile</a>
-    <a href="${escape(new URL('/learn/tech', appOrigin))}">Learn ↗</a>
+    ${navLink(new URL('/learn/tech', appOrigin), 'Learn', 'M10 4H3v17h17v-7M14 3h7v7M21 3 10 14')}
   </nav>`;
   const ldScript = jsonLd
     ? `\n  <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>`
@@ -68,8 +72,15 @@ export function page(title, body, home, opts = {}, appOrigin = new URL('https://
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${escape(title)} · LinearBits Tech Encyclopedia</title>
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="${home}style.css">${ldScript}
   <script src="${home}${catalogScript}" defer></script>
   <script src="${home}search.js" defer></script>${toolScript}

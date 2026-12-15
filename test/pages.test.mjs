@@ -11,6 +11,20 @@ import { entryBody } from '../scripts/pages/entryPage.mjs';
 
 const preview = new URL('../preview/', import.meta.url);
 
+test('the full and compact tool navigations keep an icon and label on every link', () => {
+  const html = readFileSync(new URL('compare.html', preview), 'utf8');
+  const menus = [...html.matchAll(/<nav class="nav-links"[^>]*>([\s\S]*?)<\/nav>/g)];
+  assert.equal(menus.length, 2);
+  assert.equal(menus[0][1], menus[1][1]);
+  const links = [...menus[0][1].matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)];
+  assert.equal(links.length, 12);
+  for (const [, content] of links) {
+    assert.match(content, /<svg\b[^>]*aria-hidden="true"[^>]*>[\s\S]+<\/svg>/);
+    assert.ok(content.replace(/<[^>]+>/g, '').trim());
+  }
+  assert.match(menus[0][1], /href="compare.html" aria-current="page"/);
+});
+
 test('the preview carries local notices, attribution and matching digests', () => {
   const manifest = JSON.parse(readFileSync(new URL('notices.json', preview)));
   for (const name of ['LICENSE', 'NOTICE', 'LICENSE-MAP.md', 'LICENSE-CONTENT.md', 'CLA.md', 'TRADEMARKS.md', 'COMMERCIAL-LICENSE.md']) {
