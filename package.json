@@ -41,6 +41,9 @@
     "COMMERCIAL-LICENSE.md",
     "CLA.md",
     "TRADEMARKS.md",
+    "src",
+    "scripts",
+    "tsconfig.json",
     "dist",
     "!dist/markdown"
   ],
@@ -80,7 +83,7 @@
   },
   "scripts": {
     "prepare:sources": "node scripts/prepare-linear-bits.mjs",
-    "postinstall": "if [ \"${LINEARBITS_SKIP_PREPARE_SOURCES:-0}\" != \"1\" ]; then node scripts/prepare-linear-bits.mjs; fi",
+    "postinstall": "if [ \"${LINEARBITS_SKIP_PREPARE_SOURCES:-0}\" != \"1\" ] && [ ! -f dist/index.js ]; then node scripts/prepare-linear-bits.mjs; fi",
     "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
     "pretypecheck": "npm run prepare:sources",
     "typecheck": "tsc --noEmit -p tsconfig.json",

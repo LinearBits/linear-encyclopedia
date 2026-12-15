@@ -283,4 +283,4 @@ Corrections and improvements are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md
 
 ## License
 
-Copyright © 2026 LinearBits. The pack's code (scripts, tests and build files) is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE), the same license as Linear Pad. Its lesson content (`src/` and the lesson data built from it) is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), and its artwork under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). For commercial reuse of restricted material, see [commercial licensing](COMMERCIAL-LICENSE.md) and the [license map](LICENSE-MAP.md).
+The software, including executable code in `src/`, uses [AGPL-3.0-or-later](LICENSE) with the attribution terms in [NOTICE](NOTICE). Original entry text uses [CC BY-NC-SA 4.0](LICENSE-CONTENT.md) and original artwork uses [CC BY-NC-ND 4.0](LICENSE-CONTENT.md). These distinctions also apply to generated catalogs and exports. Third-party logos retain their owners’ rights. See the [license map](LICENSE-MAP.md) and [commercial licensing](COMMERCIAL-LICENSE.md).

@@ -12,8 +12,10 @@ import { loadLessonDirectory } from './course-lessons.mjs';
 import { ALLOWED_PROTOCOLS, cards, controls, escape, inline, page, slug } from './pages/layout.mjs';
 import { buildInboundMap, entryBody } from './pages/entryPage.mjs';
 import { writeToolPages } from './pages/toolPages.mjs';
+import { writeSiteNotices } from './site-notices.mjs';
 
 const output = new URL('../preview/', import.meta.url);
+writeSiteNotices(fileURLToPath(output));
 const appOrigin = new URL(process.env.LINEAR_ENCYCLOPEDIA_APP_ORIGIN || 'https://linearbits.com');
 if (!ALLOWED_PROTOCOLS.includes(appOrigin.protocol)) throw new Error('Use an HTTP origin for Learn links.');
 

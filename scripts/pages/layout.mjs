@@ -1,4 +1,5 @@
 import { TECH_SKILL_MARKS } from '../../dist/marks.js';
+import { source } from '../site-notices.mjs';
 
 export const ALLOWED_PROTOCOLS = ['http:', 'https:'];
 
@@ -98,9 +99,9 @@ export function page(title, body, home, opts = {}, appOrigin = new URL('https://
   </div></header>
   <main id="encyclopedia-main" class="wrap" tabindex="-1">${body}</main>
   <footer class="wrap"><p>
-    <a href="https://github.com/LinearBits/linear-encyclopedia-oss">Source</a> ·
-    <a href="https://github.com/LinearBits/linear-encyclopedia-oss/blob/main/LICENSE-MAP.md">Software, content and artwork licenses</a> ·
-    <a href="https://github.com/LinearBits/linear-encyclopedia-oss/blob/main/NOTICE">Attribution</a>
+    <a href="${source}">Source</a> ·
+    <a href="${home}LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="${home}NOTICE">Attribution</a>
   </p></footer>
 </body>
 </html>

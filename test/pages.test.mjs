@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -9,6 +10,22 @@ import { formatAnkiDeck } from '../scripts/anki.mjs';
 import { entryBody } from '../scripts/pages/entryPage.mjs';
 
 const preview = new URL('../preview/', import.meta.url);
+
+test('the preview carries local notices, attribution and matching digests', () => {
+  const manifest = JSON.parse(readFileSync(new URL('notices.json', preview)));
+  for (const name of ['LICENSE', 'NOTICE', 'LICENSE-MAP.md', 'LICENSE-CONTENT.md', 'CLA.md', 'TRADEMARKS.md', 'COMMERCIAL-LICENSE.md']) {
+    const bytes = readFileSync(new URL(`../${name}`, import.meta.url));
+    assert.deepEqual(readFileSync(new URL(name, preview)), bytes);
+    assert.equal(manifest.sha256[name], createHash('sha256').update(bytes).digest('hex'));
+  }
+  for (const prefix of ['', 'offline/', 'entries/']) {
+    const file = prefix === 'entries/' ? TECH_SKILLS[0].id : 'index';
+    const html = readFileSync(new URL(`${prefix}${file}.html`, preview), 'utf8');
+    assert.ok(html.includes(`href="${manifest.source}"`));
+    assert.ok(html.includes(`href="${prefix ? '../' : ''}LICENSE-MAP.md"`));
+    assert.ok(html.includes(`href="${prefix ? '../' : ''}NOTICE"`));
+  }
+});
 
 test('the preview links and renders every authored article, category, and offline entry', () => {
   const paths = [
