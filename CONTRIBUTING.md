@@ -25,8 +25,21 @@ Open an issue with the **Content error** template. Name the entry, comparison, s
 
 ## Contributor agreement and license
 
-Contributions are accepted under the [LinearBits Contributor Assignment Agreement](CLA.md). When you open your first pull request, the CLA check asks you to confirm that agreement in a comment. See [LICENSE-MAP.md](LICENSE-MAP.md) for the code ([AGPL-3.0-or-later](LICENSE)), content (`CC-BY-NC-SA-4.0`), and artwork (`CC-BY-NC-ND-4.0`) licenses, and [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) for commercial licensing.
+Contributions are accepted under the [LinearBits Contributor Assignment Agreement](CLA.md). Read the acceptance instructions in the agreement before contributing. See [LICENSE-MAP.md](LICENSE-MAP.md) for the code ([AGPL-3.0-or-later](LICENSE)), content (`CC-BY-NC-SA-4.0`), and artwork (`CC-BY-NC-ND-4.0`) licenses, and [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) for commercial licensing.
+
+If no bot responds, follow the **How to accept** section of [CLA.md](CLA.md) and link to your acceptance comment or arrange a paper signature as described there. Maintainers verify the agreement before merging a contribution.
 
 ## Conduct and security
 
 Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately as described in [SECURITY.md](SECURITY.md), not in a public issue.
+
+## Review and merge
+
+Open a focused pull request against `main`. Use a title that will make sense in the commit history. Link the issue, explain the trade-offs and include the checks you ran, their results and any gaps.
+
+- A [code owner](.github/CODEOWNERS) reviews the change. A new change to the diff dismisses stale approvals.
+- Resolve review conversations before merging. If an administrator is the only eligible reviewer and wrote the change, they can use the review exception on the pull request and record the reason there.
+- Squash the pull request into one commit. GitHub removes the merged branch in this repository. Direct pushes, force pushes and deletion of the default branch are blocked.
+- Treat `v*` and `release/*` tags as permanent. Publish a new version to correct a release.
+
+See [Support](SUPPORT.md) for questions, the [code of conduct](CODE_OF_CONDUCT.md) for participation standards and the [security policy](SECURITY.md) for confidential reports.

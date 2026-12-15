@@ -1,6 +1,10 @@
 <div align="center">
 
+<img src=".github/icon.svg" width="84" height="84" alt="A magnifying glass over a stack of reference books">
+
 # Tech Encyclopedia
+
+[Discussions](https://github.com/LinearBits/linear-encyclopedia-oss/discussions) · [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
 
 **160 languages, frameworks, databases, cloud platforms, security practices, AI/ML systems and architecture ideas, each with a decision guide, a production checklist, incident playbooks, runnable examples and interview drills.**
 

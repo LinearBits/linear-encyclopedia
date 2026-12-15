@@ -1,7 +1,7 @@
 name: Content error
 description: Report a mistake in an entry, comparison, stack, roadmap or course lesson link.
 title: "[Content] "
-labels: [content]
+labels: [content, "needs triage"]
 body:
   - type: input
     id: item
