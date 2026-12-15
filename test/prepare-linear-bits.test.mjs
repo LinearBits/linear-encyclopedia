@@ -75,6 +75,17 @@ for (const fail of [false, true]) {
       assert.equal(config.include[1], join(dir, input));
       assert.equal(config.compilerOptions.rootDir, join(dir, 'src'));
       assert.equal(config.compilerOptions.outDir, join(dir, 'dist'));
+      if (input.includes('plugin')) {
+        assert.equal(config.compilerOptions.strict, true);
+        assert.equal(config.compilerOptions.exactOptionalPropertyTypes, true);
+        assert.equal(config.compilerOptions.noUncheckedIndexedAccess, true);
+        assert.deepEqual(config.compilerOptions.paths['@linear-anim/runtime/core/types'], [
+          join(dir, '../anim-runtime/dist/core/types.d.ts'),
+        ]);
+        assert.match(stub, /declare module '@linear-anim\/runtime\/board'/);
+      } else {
+        assert.match(stub, /ComponentType/);
+      }
     }
   });
 }

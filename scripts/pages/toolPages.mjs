@@ -1,3 +1,5 @@
+import { browserScript } from './browserScript.mjs';
+import { buildReadinessAudit } from '../readiness.mjs';
 import { readFileSync } from 'node:fs';
 import { escape, inline, kindLabel, list, page, slug } from './layout.mjs';
 
@@ -13,9 +15,10 @@ const TOOL_MODULE_ORDER = [
 ];
 
 export function bundleToolsScript() {
-  return TOOL_MODULE_ORDER
+  const handlers = TOOL_MODULE_ORDER
     .map((file) => readFileSync(new URL(`../tools/${file}`, import.meta.url), 'utf8'))
     .join('\n');
+  return browserScript(handlers, buildReadinessAudit);
 }
 
 export function writeToolPages({

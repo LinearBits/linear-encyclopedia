@@ -1,3 +1,4 @@
+import { bundleSearchScript } from './pages/browserScript.mjs';
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { TECH_SKILL_CATEGORIES, TECH_SKILLS, synthesizeFlashcards } from '../dist/index.js';
@@ -164,7 +165,6 @@ writeToolPages({
   flashcards: FLASHCARDS,
 });
 
-for (const file of ['style.css', 'search.js']) {
-  cpSync(new URL(`assets/${file}`, import.meta.url), new URL(file, output));
-}
+cpSync(new URL('assets/style.css', import.meta.url), new URL('style.css', output));
+write('search.js', bundleSearchScript());
 console.log(`Preview: ${fileURLToPath(new URL('index.html', output))}`);

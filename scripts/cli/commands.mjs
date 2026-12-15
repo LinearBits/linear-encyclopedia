@@ -1,3 +1,5 @@
+import { rankSkills, searchQuery } from '../search.mjs';
+import { buildReadinessAudit } from '../readiness.mjs';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import {
@@ -88,28 +90,14 @@ export function cmdStats(flags) {
 }
 
 export function cmdSearch(args, flags) {
-  const q = args.join(' ').trim().toLowerCase().replace(/\s+/g, ' ');
+  const query = searchQuery(args.join(' '), 'words');
+  const q = query.text;
   if (!q) {
     console.error('Usage: npm run cli -- search <query>');
     process.exit(1);
   }
   const limit = Number(flags.limit || 12);
-  const scored = [];
-  for (const s of TECH_SKILLS) {
-    let score = 0;
-    if (s.id === q || s.name.toLowerCase() === q) score += 100;
-    else if (s.id.includes(q) || s.name.toLowerCase().includes(q)) score += 50;
-    if ((s.aliases || []).some((a) => a.toLowerCase().includes(q))) score += 35;
-    if (s.summary.toLowerCase().includes(q)) score += 20;
-    if ((s.cheatSheet || []).some((c) => `${c.term} ${c.meaning}`.toLowerCase().includes(q))) score += 15;
-    if (!score && q.includes(' ')) {
-      const text = [s.id, s.name, ...(s.aliases ?? []), s.summary,
-        ...(s.cheatSheet ?? []).map((c) => `${c.term} ${c.meaning}`)].join(' ').toLowerCase();
-      if (q.split(' ').every((word) => text.includes(word))) score = 10;
-    }
-    if (score > 0) scored.push({ s, score });
-  }
-  scored.sort((a, b) => b.score - a.score || a.s.name.localeCompare(b.s.name));
+  const scored = rankSkills(TECH_SKILLS, query);
   console.log(`Found ${scored.length} matching entries for "${q}":`);
   for (const { s } of scored.slice(0, limit)) {
     console.log(`  - ${s.id.padEnd(20)} [${s.kind} · ${s.scaleProfile?.opsComplexity} ops] ${s.name}: ${s.summary}`);
@@ -374,11 +362,12 @@ export function cmdAudit(args, flags) {
       console.error('No valid skill IDs provided for stack audit.');
       process.exit(1);
     }
-    console.log(`# Pre-Launch Readiness Audit (${skills.map((s) => s.name).join(', ')})\n`);
-    for (const s of skills) {
-      console.log(`## ${s.name} [opsComplexity: ${s.scaleProfile?.opsComplexity}]`);
-      for (const check of s.productionChecklist || []) console.log(`- [ ] ${check}`);
-      for (const pb of s.incidentPlaybooks || []) {
+    const { sections } = buildReadinessAudit(skills);
+    console.log(`# Pre-Launch Readiness Audit (${sections.map((s) => s.name).join(', ')})\n`);
+    for (const s of sections) {
+      console.log(`## ${s.name} [opsComplexity: ${s.complexity}]`);
+      for (const { item } of s.checks) console.log(`- [ ] ${item}`);
+      for (const pb of s.runbooks) {
         console.log(`  - Runbook (${pb.symptom}): ${pb.mitigation}`);
       }
       console.log('');

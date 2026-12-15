@@ -1,3 +1,4 @@
+import { searchSkill, toolSkill } from '../skillProjection.mjs';
 import { readFileSync, statSync } from 'node:fs';
 import { TECH_SKILL_CATEGORIES, TECH_SKILLS } from '../../dist/index.js';
 import { TECH_COMPARISONS } from '../../dist/comparisons.js';
@@ -8,34 +9,14 @@ export function catalogAssets(version, flashcards) {
   const clientBundle = {
     version,
     categories: TECH_SKILL_CATEGORIES,
-    skills: TECH_SKILLS.map((s) => ({
-      id: s.id,
-      name: s.name,
-      lexiconName: s.lexiconName,
-      kind: s.kind,
-      categoryIds: s.categoryIds,
-      aliases: s.aliases,
-      summary: s.summary,
-      scaleProfile: s.scaleProfile,
-      whenToUse: s.whenToUse,
-      whenNot: s.whenNot,
-      pitfalls: s.pitfalls,
-      productionChecklist: s.productionChecklist,
-      incidentPlaybooks: s.incidentPlaybooks,
-      interviewAngles: s.interviewAngles,
-      cheatSheet: s.cheatSheet,
-      related: s.related,
-      docsUrl: s.docsUrl,
-    })),
+    skills: TECH_SKILLS.map(toolSkill),
     comparisons: TECH_COMPARISONS,
     stacks: REFERENCE_STACKS,
     roadmaps: CAREER_ROADMAPS,
     flashcards,
   };
   const searchIndex = {
-    skills: TECH_SKILLS.map(({ id, name, kind, aliases, summary, scaleProfile }) => ({
-      id, name, kind, aliases, summary, scaleProfile: { opsComplexity: scaleProfile?.opsComplexity },
-    })),
+    skills: TECH_SKILLS.map(searchSkill),
     comparisons: TECH_COMPARISONS.map(({ id, title, domain }) => ({ id, title, domain })),
     stacks: REFERENCE_STACKS.map(({ id, title, tagline }) => ({ id, title, tagline })),
   };

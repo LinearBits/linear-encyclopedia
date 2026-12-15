@@ -1,21 +1,17 @@
 #!/usr/bin/env node
-import { createHash } from 'node:crypto';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { installPinnedSource } from './vendor/pinned-source.mjs';
+import { execFileSync } from 'node:child_process';
 import {
   existsSync,
   lstatSync,
   mkdirSync,
-  mkdtempSync,
   readFileSync,
   realpathSync,
-  renameSync,
-  rmSync,
   statSync,
   symlinkSync,
   unlinkSync,
-  writeFileSync,
 } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { buildPluginSdk } from './vendor/sdk-build.mjs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -59,70 +55,6 @@ function verifySourceObjects(directory, source) {
   }
 }
 
-function installBundle(source, stage, git, environment) {
-  const { url, sha256, commit } = source.bundle;
-  const local = environment.LINEARBITS_SOURCE_BUNDLE;
-  const bytes = local ? readFileSync(local) : execFileSync('curl', [
-    '--disable', '--fail', '--silent', '--show-error', '--location', '--proto', '=https',
-    '--retry', '2', '--max-time', '90', url,
-  ], { maxBuffer: 8 * 1024 * 1024 });
-  if (createHash('sha256').update(bytes).digest('hex') !== sha256) {
-    throw new Error('Unexpected LinearBits SDK bundle checksum.');
-  }
-  const file = join(stage, '.git', 'sdk.bundle');
-  writeFileSync(file, bytes);
-  git('bundle', 'unbundle', file);
-  writeFileSync(join(stage, '.git', 'info', 'exclude'), '/packages/*/dist/\n');
-  git('checkout', '--quiet', '--detach', commit);
-  rmSync(file);
-}
-
-function fetchSparseLinearBits(source, target, environment) {
-  const remote = environment[source.remoteEnv] || source.remote;
-  const { LINEARBITS_SOURCE_TOKEN: token, ...env } = environment;
-  for (const key of ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY',
-    'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_SHALLOW_FILE', 'GIT_QUARANTINE_PATH', 'GIT_CONFIG']) {
-    delete env[key];
-  }
-  env.GIT_TERMINAL_PROMPT = '0';
-  const gitOptions = [];
-  if (token && remote === source.remote) {
-    env.LINEARBITS_SOURCE_AUTH_HEADER = `Authorization: Basic ${Buffer.from(`x-access-token:${token}`).toString('base64')}`;
-    gitOptions.push(`--config-env=http.${source.remote}.extraheader=LINEARBITS_SOURCE_AUTH_HEADER`);
-  }
-  mkdirSync(dirname(target), { recursive: true });
-  const stage = mkdtempSync(join(dirname(target), `.${source.name}-build-`));
-  const git = (...args) => {
-    const res = spawnSync('git', [...gitOptions, ...args], { cwd: stage, env, stdio: 'inherit' });
-    if (res.error) throw res.error;
-    if (res.status !== 0) throw new Error(`git ${args[0]} failed while preparing ${source.name}.`);
-  };
-  try {
-    git('init', '--quiet');
-    if (source.bundle && !environment[source.remoteEnv]) {
-      installBundle(source, stage, git, environment);
-    } else {
-      git('remote', 'add', 'origin', remote);
-      git('config', 'remote.origin.promisor', 'true');
-      git('config', 'remote.origin.partialclonefilter', 'blob:none');
-      git('sparse-checkout', 'set', ...source.sparse);
-      git('fetch', '--quiet', '--no-tags', '--depth=1', '--filter=blob:none', 'origin', source.revision);
-      git('checkout', '--quiet', '--detach', 'FETCH_HEAD');
-    }
-    verifySourceObjects(stage, source);
-    if (!hasRequired(stage, source.required)) {
-      throw new Error(`Pinned ${source.name} revision is missing required packages.`);
-    }
-    try {
-      renameSync(stage, target);
-    } catch (error) {
-      if (!hasRequired(target, source.required)) throw error;
-    }
-  } finally {
-    rmSync(stage, { recursive: true, force: true });
-  }
-}
-
 export function resolveLinearBitsRoot(root = REPO_ROOT, environment = process.env) {
   const [source] = JSON.parse(
     readFileSync(new URL('./source-revisions.json', import.meta.url), 'utf8'),
@@ -142,51 +74,8 @@ export function resolveLinearBitsRoot(root = REPO_ROOT, environment = process.en
   if (lstatSync(cached, { throwIfNoEntry: false })) {
     throw new Error(`Incomplete LinearBits checkout at ${cached}. Move it aside or set LINEAR_BITS_ROOT before retrying.`);
   }
-  fetchSparseLinearBits(source, cached, environment);
+  installPinnedSource(source, cached, environment, { hasRequired, verify: verifySourceObjects });
   return cached;
-}
-
-function compileTypes(tscBin, cwd, { stub, include, exclude = [], options = {} }) {
-  const project = mkdtempSync(join(tmpdir(), 'linear-encyclopedia-types-'));
-  try {
-    const config = join(project, 'tsconfig.json');
-    writeFileSync(join(project, 'stubs.d.ts'), stub);
-    writeFileSync(config, JSON.stringify({
-      compilerOptions: {
-        target: 'ES2023',
-        lib: ['ES2023', 'DOM', 'DOM.Iterable'],
-        module: 'ESNext',
-        moduleResolution: 'bundler',
-        strict: true,
-        declaration: true,
-        declarationMap: true,
-        sourceMap: true,
-        skipLibCheck: true,
-        rootDir: join(cwd, 'src'),
-        outDir: join(cwd, 'dist'),
-        ...options,
-      },
-      include: ['stubs.d.ts', join(cwd, include)],
-      exclude: exclude.map((pattern) => join(cwd, pattern)),
-    }));
-    execFileSync(process.execPath, [tscBin, '-p', config], { cwd, stdio: 'inherit' });
-  } finally {
-    rmSync(project, { recursive: true, force: true });
-  }
-}
-
-function ensureRuntimeTypesBuilt(linearBitsRoot, tscBin) {
-  const runtimeDir = join(linearBitsRoot, 'packages/anim-runtime');
-  if (
-    existsSync(join(runtimeDir, 'dist/core/types.d.ts')) &&
-    existsSync(join(runtimeDir, 'dist/core/types.js'))
-  ) {
-    return;
-  }
-  compileTypes(tscBin, runtimeDir, {
-    stub: "declare module 'react' {\n  export type ComponentType<P = Record<string, unknown>> = (props: P) => unknown;\n}\n",
-    include: 'src/core/types.ts',
-  });
 }
 
 function ensurePluginSdkBuilt(linearBitsRoot, root) {
@@ -194,35 +83,7 @@ function ensurePluginSdkBuilt(linearBitsRoot, root) {
   const expected = ['dist/plugin/index.js', 'dist/plugin/index.d.ts'];
   if (expected.every((rel) => existsSync(join(sdkDir, rel)))) return;
   const tscBin = join(root, 'node_modules/typescript/bin/tsc');
-  if (!existsSync(tscBin)) {
-    throw new Error(`Missing typescript compiler at ${tscBin}; run npm ci first.`);
-  }
-  ensureRuntimeTypesBuilt(linearBitsRoot, tscBin);
-  compileTypes(tscBin, sdkDir, {
-    stub: [
-      "declare module 'react' {",
-      '  export function createElement(...args: unknown[]): unknown;',
-      '}',
-      "declare module '@linear-anim/runtime/board' {",
-      '  export const ArrayRow: unknown;',
-      '}',
-      '',
-    ].join('\n'),
-    include: 'src/plugin/**/*.ts',
-    exclude: ['src/plugin/**/*.test.ts'],
-    options: {
-      exactOptionalPropertyTypes: true,
-      noImplicitOverride: true,
-      noUncheckedIndexedAccess: true,
-      noUnusedLocals: true,
-      noUnusedParameters: true,
-      noImplicitReturns: true,
-      noFallthroughCasesInSwitch: true,
-      paths: {
-        '@linear-anim/runtime/core/types': [join(linearBitsRoot, 'packages/anim-runtime/dist/core/types.d.ts')],
-      },
-    },
-  });
+  buildPluginSdk(linearBitsRoot, tscBin, 'encyclopedia');
 }
 
 export function prepareLinearBits(root = REPO_ROOT, environment = process.env) {

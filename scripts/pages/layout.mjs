@@ -1,3 +1,4 @@
+import { skillDocument } from '../search.mjs';
 import { TECH_SKILL_MARKS } from '../../dist/marks.js';
 import { source } from '../site-notices.mjs';
 
@@ -139,16 +140,9 @@ export function kindLabel(kind) {
 
 export function cards(skills, entryPrefix) {
   return `<p id="results-count" class="results-meta">Showing ${skills.length} of ${skills.length} entries</p><ul id="entry-list" class="entry-list">${skills.map((skill) => {
-    const searchTokens = [
-      skill.name,
-      skill.summary,
-      skill.lexiconName,
-      ...(skill.aliases ?? []),
-      skill.category,
-      ...(skill.cheatSheet ?? []).map((c) => c.term),
-    ].filter(Boolean).join(' ');
+    const { text } = skillDocument(skill, 'cards');
     const ops = skill.scaleProfile?.opsComplexity || '';
-    return `<li data-search="${escape(searchTokens.toLowerCase())}" data-kind="${escape(skill.kind)}" data-ops="${escape(ops)}" data-skill-id="${escape(skill.id)}"><a href="${entryPrefix}${slug(skill.id)}.html">${mark(skill)}<span><span class="entry-card-title"><strong>${escape(skill.name)}</strong><span class="entry-kind">${escape(kindLabel(skill.kind))}</span></span><span class="entry-card-summary">${escape(skill.summary)}</span></span></a></li>`;
+    return `<li data-search="${escape(text)}" data-kind="${escape(skill.kind)}" data-ops="${escape(ops)}" data-skill-id="${escape(skill.id)}"><a href="${entryPrefix}${slug(skill.id)}.html">${mark(skill)}<span><span class="entry-card-title"><strong>${escape(skill.name)}</strong><span class="entry-kind">${escape(kindLabel(skill.kind))}</span></span><span class="entry-card-summary">${escape(skill.summary)}</span></span></a></li>`;
   }).join('')}</ul>`;
 }
 

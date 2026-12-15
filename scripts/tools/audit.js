@@ -46,24 +46,25 @@
     }
   }
 
+  function selectedAudit() {
+    const skills = [...selected].map((id) => skillById.get(id)).filter(Boolean);
+    return buildReadinessAudit(skills, state.readJson(AUDIT_KEY, {}));
+  }
+
   function buildAuditMarkdown() {
-    const checked = state.readJson(AUDIT_KEY, {});
-    const chosenSkills = [...selected].map((id) => skillById.get(id)).filter(Boolean);
+    const { sections } = selectedAudit();
     const lines = [
       `# Pre-Launch Production Readiness Audit`,
       ``,
       `- **Generated**: ${new Date().toISOString().slice(0, 10)}`,
-      `- **Audited Stack (${chosenSkills.length})**: ${chosenSkills.map((s) => s.name).join(', ')}`,
+      `- **Audited Stack (${sections.length})**: ${sections.map((s) => s.name).join(', ')}`,
       ``,
     ];
-    for (const s of chosenSkills) {
-      lines.push(`## ${s.name} (\`opsComplexity: ${s.scaleProfile?.opsComplexity}\`)`);
-      (s.productionChecklist || []).forEach((item, i) => {
-        const mark = checked[`${s.id}::${i}`] ? 'x' : ' ';
-        lines.push(`- [${mark}] ${item}`);
-      });
+    for (const s of sections) {
+      lines.push(`## ${s.name} (\`opsComplexity: ${s.complexity}\`)`);
+      for (const { item, verified } of s.checks) lines.push(`- [${verified ? 'x' : ' '}] ${item}`);
       lines.push(``, `### Incident Runbooks`);
-      (s.incidentPlaybooks || []).forEach((pb) => {
+      s.runbooks.forEach((pb) => {
         lines.push(`- **${pb.symptom}** -> *Mitigation*: ${pb.mitigation}`);
       });
       lines.push(``);
@@ -73,43 +74,35 @@
 
   function renderAudit() {
     if (!checklistContainer) return;
-    const checked = state.readJson(AUDIT_KEY, {});
-    const chosenSkills = [...selected].map((id) => skillById.get(id)).filter(Boolean);
-    let total = 0;
-    let done = 0;
+    const { sections, total, done, percent: pct } = selectedAudit();
 
-    if (!chosenSkills.length) {
+    if (!sections.length) {
       checklistContainer.innerHTML = '<p class="muted">Select at least one technology above to synthesize your launch readiness checklist.</p>';
       if (progressFill) progressFill.style.width = '0%';
       if (progressLabel) progressLabel.textContent = '0 / 0 checks verified (0%)';
       return;
     }
 
-    checklistContainer.innerHTML = chosenSkills.map((s) => {
-      const checks = (s.productionChecklist || []).map((item, idx) => {
-        const key = `${s.id}::${idx}`;
-        total += 1;
-        const isChecked = Boolean(checked[key]);
-        if (isChecked) done += 1;
+    checklistContainer.innerHTML = sections.map((s) => {
+      const checks = s.checks.map(({ item, key, verified }) => {
         return `<label class="audit-check-item">
-          <input type="checkbox" data-audit-key="${esc(key)}" ${isChecked ? 'checked' : ''}>
+          <input type="checkbox" data-audit-key="${esc(key)}" ${verified ? 'checked' : ''}>
           <span>${esc(item)}</span>
         </label>`;
       }).join('');
-      const runbooks = (s.incidentPlaybooks || []).map((pb) =>
+      const runbooks = s.runbooks.map((pb) =>
         `<div class="playbook-card"><strong>Symptom: ${esc(pb.symptom)}</strong><p><em>Root cause:</em> ${esc(pb.rootCause)}</p><p><em>Mitigation:</em> ${esc(pb.mitigation)}</p></div>`,
       ).join('');
       return `<section class="panel">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
           <h3><a href="entries/${esc(s.id)}.html">${esc(s.name)}</a></h3>
-          <span class="pill pill-ops-${esc(s.scaleProfile?.opsComplexity)}">Ops complexity: ${esc(s.scaleProfile?.opsComplexity)}</span>
+          <span class="pill pill-ops-${esc(s.complexity)}">Ops complexity: ${esc(s.complexity)}</span>
         </div>
         ${checks}
-        <details><summary>Day-2 Incident Playbooks (${(s.incidentPlaybooks || []).length})</summary><div class="playbook-grid" style="margin-top:.6rem">${runbooks}</div></details>
+        <details><summary>Day-2 Incident Playbooks (${s.runbooks.length})</summary><div class="playbook-grid" style="margin-top:.6rem">${runbooks}</div></details>
       </section>`;
     }).join('');
 
-    const pct = total ? Math.round((done / total) * 100) : 0;
     if (progressFill) progressFill.style.width = `${pct}%`;
     if (progressLabel) progressLabel.textContent = `${done} / ${total} launch readiness checks verified (${pct}%)`;
 
