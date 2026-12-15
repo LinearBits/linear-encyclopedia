@@ -39,7 +39,7 @@
 
   // 1. Theme Switcher (Auto / Light / Dark / Blueprint)
   const themeSelect = document.querySelector('#theme-select');
-  function applyTheme(mode) {
+  function applyTheme(mode, save = false) {
     const cleanMode = ['auto', 'light', 'dark', 'blueprint'].includes(mode) ? mode : 'auto';
     if (cleanMode === 'auto') {
       delete document.documentElement.dataset.theme;
@@ -49,6 +49,7 @@
     if (themeSelect && themeSelect.value !== cleanMode) {
       themeSelect.value = cleanMode;
     }
+    if (!save) return;
     try {
       localStorage.setItem(STORAGE.theme, cleanMode);
     } catch {
@@ -61,7 +62,10 @@
   } catch {
     applyTheme('auto');
   }
-  themeSelect?.addEventListener('change', () => applyTheme(themeSelect.value));
+  themeSelect?.addEventListener('change', () => applyTheme(themeSelect.value, true));
+  window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE.theme || event.key === null) applyTheme(event.newValue);
+  });
 
   // 2. Bookmarks & Mastery State Helpers
   function getBookmarks() {

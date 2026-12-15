@@ -152,6 +152,8 @@ test('all 10 new interactive preview pages, catalog-data bundle, JSON-LD, themes
     assert.match(html, /catalog-data\.js/);
     assert.match(html, /tools\.js/);
     assert.match(html, /id="theme-select"/);
+    assert.match(html, /name="color-scheme" content="light dark"/);
+    assert.match(html, /getItem\('lb_enc_v1_theme'\)[\s\S]*<link rel="stylesheet"/);
     assert.match(html, /id="cmdk-trigger"/);
     for (const [, target] of html.matchAll(/\b(?:href|src)="([^":]+)"/g)) {
       assert.doesNotMatch(target, /\?/, `${rel} must not use query string in static target ${target}`);
