@@ -1,0 +1,14 @@
+{
+  "siteRevision": "d5c78f9828c6138b8ba04548b865245597ce3574",
+  "noticeRevision": "d5c78f9828c6138b8ba04548b865245597ce3574",
+  "source": "https://github.com/LinearBits/linear-encyclopedia-oss/tree/d5c78f9828c6138b8ba04548b865245597ce3574",
+  "sha256": {
+    "LICENSE": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "NOTICE": "f6ed916738ced8dfc90040735be7a6faeac0a52711cbe32b68b17413b164762e",
+    "LICENSE-MAP.md": "8a998c3b0e33958678443cad12a87e17115308f0e4be2c3b182737c9da30caac",
+    "LICENSE-CONTENT.md": "18b8e3c76b6db4de41efbc4c07b8a95e2c537cc5234e8cf975abc3e82041f885",
+    "CLA.md": "229434391856d5762788c420cfdb50b25869062e153e7af9bee424a2cbfe2537",
+    "TRADEMARKS.md": "4fb9412691117db6be5972b96af7f0e7a8b8b05ebae603d1bcf315632d3e72f0",
+    "COMMERCIAL-LICENSE.md": "5ba1e55b7aca04169783885663a0038c6da6c99bebacc43d339ff9ce22ac0a45"
+  }
+}
