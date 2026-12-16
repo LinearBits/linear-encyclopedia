@@ -1,37 +1,77 @@
-<div align="center">
+# ![Tech Encyclopedia](docs/showcase/cover.svg)
 
-<img src=".github/icon.svg" width="84" height="84" alt="A magnifying glass over a stack of reference books">
+**When would you choose PostgreSQL over SQLite?** Select PostgreSQL on the graph, follow its connections and compare the storage models, operational costs and trade-offs.
 
-# Tech Encyclopedia
+[**Explore the knowledge graph**](https://encyclopedia.linearbits.com/graph.html#postgresql) · [Features](#features) · [First contribution](#first-contribution) · [Run locally](#run-it-locally)
 
-[Discussions](https://github.com/LinearBits/linear-encyclopedia/discussions) · [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
-
-**160 languages, frameworks, databases, cloud platforms, security practices, AI/ML systems and architecture ideas, each with a decision guide, a production checklist, incident playbooks, runnable examples and interview drills.**
-
-[![License: AGPL-3.0-or-later code, CC BY-NC-SA 4.0 content](https://img.shields.io/badge/license-AGPL--3.0%20code%20%7C%20CC%20BY--NC--SA%204.0%20content-2563eb)](#license)
-[![Version 1.3.1](https://img.shields.io/badge/version-1.3.1-0f766e)](package.json)
-![160 entries](https://img.shields.io/badge/entries-160-0ea5e9)
-![15 categories](https://img.shields.io/badge/categories-15-f59e0b)
-![324 code examples](https://img.shields.io/badge/code%20examples-324-7c3aed)
-![800 flashcards](https://img.shields.io/badge/flashcards-800-16a34a)
-![50 linked lessons](https://img.shields.io/badge/linked%20lessons-50-db2777)
-
-[**Browse the live encyclopedia**](https://encyclopedia.linearbits.com/) · [Learn](https://linearbits.com/learn/tech) · [GitHub release](https://github.com/LinearBits/linear-encyclopedia/releases/tag/release/2026-12-15-oss)
-
-See the [PostgreSQL entry](https://encyclopedia.linearbits.com/entries/postgresql.html) on [desktop](docs/screenshots/postgresql.png) or [mobile](docs/screenshots/postgresql-mobile.png).
-
-[Why](#why-this-encyclopedia) · [What it covers](#what-it-covers) · [What's inside](#whats-inside) · [Learn it in a course](#learn-it-in-a-course) · [Tools](#interactive-tools) · [Tour](#a-tour-of-the-encyclopedia) · [CLI](#encyclopedia-cli) · [Package](#package-exports) · [Run it locally](#run-it-locally) · [Install in Linear Pad](#install-in-linear-pad) · [Contributing](CONTRIBUTING.md)
-
-<br>
-
-<a href="https://linearbits.com/learn/tech">
+<a href="https://encyclopedia.linearbits.com/graph.html#postgresql">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/catalog-dark.webp">
-    <img src="docs/screenshots/catalog.webp" alt="The Tech Encyclopedia home: 160 entries, 15 categories, the interactive tools and the search bar" width="100%">
+    <source media="(max-width: 600px)" srcset="docs/showcase/narrow.png">
+    <img src="docs/showcase/network.png" alt="Knowledge graph centered on PostgreSQL, with outgoing connections to SQL, Node.js, Redis and other entries" width="100%">
   </picture>
 </a>
 
-</div>
+## Features
+
+- <img src="docs/showcase/search.svg" width="22" height="22" alt=""> **Look up a concept.** Search [160 entries](https://encyclopedia.linearbits.com/) across 15 categories, with examples and links to lessons.
+- <img src="docs/showcase/map.svg" width="22" height="22" alt=""> **Follow a dependency.** Inspect what a technology needs, what works with it and what could replace it.
+- <img src="docs/showcase/layers.svg" width="22" height="22" alt=""> **Plan a system.** Compare stacks, draft an architecture decision and prepare a launch checklist.
+- <img src="docs/showcase/card.svg" width="22" height="22" alt=""> **Practice an explanation.** Try a timed interview, review flashcards or export a deck to Anki.
+
+<a href="docs/showcase/workflow.svg">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/showcase/steps.svg">
+    <img src="docs/showcase/workflow.svg" alt="Choose a tool → Compare options → Record a decision" width="100%">
+  </picture>
+</a>
+
+<details>
+<summary><strong>Reference, decisions and operations</strong></summary>
+
+- Read decision guides, scaling limits, common mistakes, review questions, production checklists and incident playbooks.
+- Use the comparison tool for two or three entries or open a curated matchup. Explore reference stacks, career roadmaps and dependency relationships.
+- Draft an architecture decision record with rejected alternatives. Combine selected technologies into a launch audit with recovery steps.
+- Search the glossary or filter the snippet collection by language. Connect entries to relevant [course lessons](#learn-it-in-a-course).
+
+</details>
+
+<details>
+<summary><strong>Practice, personalization and developer tools</strong></summary>
+
+- Run a timed scenario, reveal the rubric and grade your answer. Use spaced repetition or export to Anki.
+- Keep bookmarks, notes and study progress in the browser. Switch between light, dark and blueprint views or print an entry.
+- Use the [CLI](#encyclopedia-cli) to search, compare, audit and export Markdown. Import the [package exports](#package-exports) in a project or build the static preview.
+
+</details>
+
+<details>
+<summary><strong>See a database comparison</strong></summary>
+
+[Compare PostgreSQL, MySQL and SQLite](https://encyclopedia.linearbits.com/compare.html#postgresql-vs-mysql-vs-sqlite) side by side.
+
+![Compare PostgreSQL, MySQL and SQLite side by side.](docs/showcase/compare.png)
+
+</details>
+
+## First contribution
+
+Read the [PostgreSQL entry](https://encyclopedia.linearbits.com/entries/postgresql.html) next to [the database source](src/databases.ts). If an example is unclear, [report the entry and expected result](https://github.com/LinearBits/linear-encyclopedia/issues/new?template=content-error.yml). After [local setup](#run-it-locally), inspect your edit and run the tests.
+
+```sh
+npm run --silent cli -- entry postgresql
+npm test
+```
+
+[Contributing](CONTRIBUTING.md) · [Open an issue](https://github.com/LinearBits/linear-encyclopedia/issues/new/choose) · [Discussions](https://github.com/LinearBits/linear-encyclopedia/discussions) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [License map](LICENSE-MAP.md)
+
+<details>
+<summary><strong>Setup help</strong></summary>
+
+Missing lesson IDs during the audit usually mean the [course packs](https://github.com/LinearBits/linear-courses) need to be built beside this checkout. See [the CLI guide](#encyclopedia-cli).
+
+</details>
+
+[Catalog](https://encyclopedia.linearbits.com/) · [PostgreSQL on a phone](docs/screenshots/postgresql-mobile.png) · [Source releases](https://github.com/LinearBits/linear-encyclopedia/releases) · [CLI](#encyclopedia-cli) · [Authoring](#authoring)
 
 ## Why this encyclopedia
 
