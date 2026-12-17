@@ -11,6 +11,27 @@
 
   if (!(canvas instanceof HTMLCanvasElement)) return;
   const ctx = canvas.getContext('2d');
+  const graphHost = canvas.parentElement;
+  let fallbackPanel = document.querySelector('#graph-a11y-list');
+  if (!fallbackPanel && graphHost) {
+    fallbackPanel = document.createElement('div');
+    fallbackPanel.id = 'graph-a11y-list';
+    fallbackPanel.style.cssText = 'margin-top:0.75rem;';
+    graphHost.appendChild(fallbackPanel);
+  }
+  let emptyBanner = document.querySelector('#graph-empty-state');
+  if (!emptyBanner && graphHost) {
+    emptyBanner = document.createElement('div');
+    emptyBanner.id = 'graph-empty-state';
+    emptyBanner.setAttribute('role', 'status');
+    emptyBanner.hidden = true;
+    emptyBanner.style.cssText = 'padding:1rem;border:1px solid var(--border,#334155);border-radius:10px;margin-top:0.75rem;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;';
+    emptyBanner.innerHTML = '<span>No matching nodes for the current filters.</span><button type="button" class="btn btn-sm" id="graph-empty-reset">Reset filters</button>';
+    graphHost.appendChild(emptyBanner);
+  }
+  if (!ctx) {
+    canvas.hidden = true;
+  }
   const catOrder = data.categories.map((c) => c.id);
   const palette = [
     '#3b82f6', '#06b6d4', '#10b981', '#8b9cf6', '#f59e0b',
@@ -89,16 +110,39 @@
       <ul>${inbound || '<li>None</li>'}</ul>`;
   }
 
-  function draw() {
-    const dpr = window.devicePixelRatio || 1;
-    const rect = canvas.getBoundingClientRect();
-    const width = Math.max(1, Math.floor(rect.width * dpr));
-    const height = Math.max(1, Math.floor(rect.height * dpr));
-    if (canvas.width !== width) canvas.width = width;
-    if (canvas.height !== height) canvas.height = height;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, rect.width, rect.height);
+  function renderAccessibleList(visibleList) {
+    if (!fallbackPanel) return;
+    const summaryLabel = ctx
+      ? `Browse visible nodes (${visibleList.length})`
+      : `Knowledge Graph list view (${visibleList.length} nodes — 2D canvas unavailable)`;
+    const items = visibleList
+      .slice(0, 80)
+      .map(
+        (n) =>
+          `<li><button type="button" class="btn btn-xs" data-graph-node="${esc(n.id)}" aria-pressed="${
+            n.id === selectedId ? 'true' : 'false'
+          }">${esc(n.skill.name)}</button></li>`,
+      )
+      .join('');
+    fallbackPanel.innerHTML = `<details ${ctx ? '' : 'open'}>
+      <summary>${summaryLabel}</summary>
+      <ul style="display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:8px 0 0;margin:0;">${
+        items || '<li class="muted">No matching nodes.</li>'
+      }</ul>
+    </details>`;
+    fallbackPanel.querySelectorAll('[data-graph-node]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-graph-node');
+        if (!id) return;
+        selectedId = id;
+        window.history.replaceState(null, '', `#${id}`);
+        updateInspector();
+        scheduleDraw();
+      });
+    });
+  }
 
+  function draw() {
     const catFilter = catSelect?.value || 'all';
     const relFilter = relSelect?.value || 'all';
     const query = (searchInput?.value || '').trim().toLowerCase();
@@ -116,6 +160,26 @@
       (!egoOnly || neighborIds.has(n.id)) &&
       (!query || n.id === selectedId || `${n.skill.name} ${n.id}`.toLowerCase().includes(query))
     );
+    renderAccessibleList(renderedNodes);
+    if (emptyBanner) {
+      emptyBanner.hidden = renderedNodes.length > 0;
+      const emptyReset = emptyBanner.querySelector('#graph-empty-reset');
+      if (emptyReset && !emptyReset.dataset.bound) {
+        emptyReset.dataset.bound = '1';
+        emptyReset.addEventListener('click', () => resetBtn?.click());
+      }
+    }
+    if (!ctx) return;
+
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const width = Math.max(1, Math.floor(rect.width * dpr));
+    const height = Math.max(1, Math.floor(rect.height * dpr));
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, rect.width, rect.height);
+
     const visibleNodes = new Set(renderedNodes.map((node) => node.id));
     const labelColor = getComputedStyle(document.body).color;
 
