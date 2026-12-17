@@ -113,7 +113,22 @@
   const empty = document.createElement('p');
   empty.hidden = true;
   empty.setAttribute('role', 'status');
-  empty.textContent = 'No matching entries found. Try clearing active filters.';
+  empty.textContent = 'No matching entries found. ';
+  const resetEmptyBtn = document.createElement('button');
+  resetEmptyBtn.type = 'button';
+  resetEmptyBtn.className = 'btn btn-xs';
+  resetEmptyBtn.textContent = 'Reset all filters';
+  resetEmptyBtn.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    activeKind = 'all';
+    activeOps = 'all';
+    activeSaved = 'all';
+    kindButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filterKind === 'all')));
+    opsButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filterOps === 'all')));
+    savedButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filterSaved === 'all')));
+    applyFilters();
+  });
+  empty.appendChild(resetEmptyBtn);
   document.querySelector('#entry-list')?.after(empty);
 
   function decorateEntryBadges() {
@@ -381,6 +396,18 @@
     ).slice(0, 24);
     activeIdx = 0;
     cmdkList.textContent = '';
+    cmdkList.setAttribute('role', 'listbox');
+    if (currentMatches.length === 0) {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'status');
+      li.className = 'muted';
+      li.style.padding = '10px 12px';
+      li.textContent = query.text
+        ? `No matches for "${cmdkInput.value.trim()}".`
+        : 'No entries available.';
+      cmdkList.appendChild(li);
+      return;
+    }
     for (const [idx, item] of currentMatches.entries()) {
       const li = document.createElement('li');
       const a = document.createElement('a');
