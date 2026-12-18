@@ -19,6 +19,13 @@ const output = new URL('../preview/', import.meta.url);
 writeSiteNotices(fileURLToPath(output));
 const appOrigin = new URL(process.env.LINEAR_ENCYCLOPEDIA_APP_ORIGIN || 'https://linearbits.com');
 if (!ALLOWED_PROTOCOLS.includes(appOrigin.protocol)) throw new Error('Use an HTTP origin for Learn links.');
+const siteOrigin = new URL(process.env.LINEAR_ENCYCLOPEDIA_PUBLIC_URL || 'https://encyclopedia.linearbits.com');
+if (!ALLOWED_PROTOCOLS.includes(siteOrigin.protocol)) throw new Error('Use an HTTP origin for public URLs.');
+const siteUrl = (path = '') => String(new URL(path, siteOrigin));
+const sitemapUrls = [];
+const trackUrl = (path, priority = '0.7', changefreq = 'monthly') => {
+  sitemapUrls.push({ loc: siteUrl(path), priority, changefreq });
+};
 
 const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const FLASHCARDS = synthesizeFlashcards(TECH_SKILLS);
@@ -71,14 +78,30 @@ const toolsHubHtml = `<div class="tools-hub" aria-label="Interactive engineering
   <a class="tool-card" href="snippets.html"><strong>Runnable Snippet Explorer</strong><span>${totalExamples} multi-language code patterns</span></a>
 </div>`;
 
+const indexDescription = `Production-grade systems engineering encyclopedia covering ${TECH_SKILLS.length} languages, databases, cloud platforms, AI infrastructure, and architecture concepts.`;
 const indexJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'DefinedTermSet',
-  name: 'LinearBits Tech Encyclopedia',
-  description: `Production systems engineering encyclopedia covering ${TECH_SKILLS.length} languages, databases, cloud platforms, AI infrastructure, and architecture concepts.`,
-  url: String(new URL('/learn/tech', appOrigin)),
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl('/')}#organization`,
+      name: 'LinearBits',
+      url: String(appOrigin),
+      logo: String(new URL('/assets/logo-icon-256.webp', appOrigin)),
+    },
+    {
+      '@type': 'DefinedTermSet',
+      '@id': `${siteUrl('/')}#termset`,
+      name: 'LinearBits Tech Encyclopedia',
+      description: indexDescription,
+      url: siteUrl('/'),
+      inLanguage: 'en',
+      publisher: { '@id': `${siteUrl('/')}#organization` },
+    },
+  ],
 };
 
+trackUrl('/', '1.0', 'weekly');
 write('index.html', page('Overview',
   `<h1>Tech Encyclopedia</h1>
 <p class="lead">Production-grade systems engineering field manual covering decision boundaries, scale envelopes, incident playbooks, idiomatic code, and senior architecture interview drills.</p>
@@ -94,30 +117,66 @@ ${toolsHubHtml}
 <div class="categories">${categoryNav}</div>
 <p><a href="offline/index.html">Browse mobile offline snapshot (${MOBILE_SKILLS.length} skills)</a></p>
 ${controls(TECH_SKILLS, true)}
-${cards(TECH_SKILLS, 'entries/')}`, '', { jsonLd: indexJsonLd }, appOrigin));
+${cards(TECH_SKILLS, 'entries/')}`, '', { description: indexDescription, canonicalUrl: siteUrl('/'), jsonLd: indexJsonLd }, appOrigin));
 
 for (const category of TECH_SKILL_CATEGORIES) {
   const skills = skillsByCategory.get(category.id);
-  write(`categories/${slug(category.id)}.html`, page(category.title,
+  const relPath = `categories/${slug(category.id)}.html`;
+  const canonicalUrl = siteUrl(`/${relPath}`);
+  trackUrl(`/${relPath}`, '0.8', 'monthly');
+  const categoryJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: `${category.title} · LinearBits Tech Encyclopedia`,
+        description: category.summary,
+        url: canonicalUrl,
+        inLanguage: 'en',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Tech Encyclopedia', item: siteUrl('/') },
+          { '@type': 'ListItem', position: 2, name: category.title, item: canonicalUrl },
+        ],
+      },
+    ],
+  };
+  write(relPath, page(category.title,
     `<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <span>${escape(category.title)}</span></nav>
 <h1>${escape(category.title)}</h1>
 <p class="lead">${inline(category.summary)}</p>
 ${controls(skills, true)}
-${cards(skills, '../entries/')}`, '../', {}, appOrigin));
+${cards(skills, '../entries/')}`, '../', { description: category.summary, canonicalUrl, jsonLd: categoryJsonLd }, appOrigin));
 }
 
 TECH_SKILLS.forEach((skill, idx) => {
+  const relPath = `entries/${slug(skill.id)}.html`;
+  const canonicalUrl = siteUrl(`/${relPath}`);
+  trackUrl(`/${relPath}`, '0.8', 'monthly');
   const termJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'DefinedTerm',
-    name: skill.name,
-    termCode: skill.id,
-    description: skill.summary,
-    alternateName: skill.aliases ?? [],
-    url: String(new URL(`/learn/tech/${slug(skill.id)}`, appOrigin)),
-    inDefinedTermSet: String(new URL('/learn/tech', appOrigin)),
+    '@graph': [
+      {
+        '@type': 'DefinedTerm',
+        name: skill.name,
+        termCode: skill.id,
+        description: skill.summary,
+        alternateName: skill.aliases ?? [],
+        url: canonicalUrl,
+        inDefinedTermSet: siteUrl('/'),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Tech Encyclopedia', item: siteUrl('/') },
+          { '@type': 'ListItem', position: 2, name: skill.name, item: canonicalUrl },
+        ],
+      },
+    ],
   };
-  write(`entries/${slug(skill.id)}.html`, page(skill.name,
+  write(relPath, page(skill.name,
     `${entryBody(skill, {
       ...fullEntryOptions,
       byId: skillMap,
@@ -125,7 +184,7 @@ TECH_SKILLS.forEach((skill, idx) => {
       previous: TECH_SKILLS[idx - 1],
       next: TECH_SKILLS[idx + 1],
     })}
-<p class="cta-row"><a href="${escape(new URL(`/learn/tech/${slug(skill.id)}`, appOrigin))}">Open ${escape(skill.name)} in Learn</a></p>`, '../', { jsonLd: termJsonLd }, appOrigin));
+<p class="cta-row"><a href="${escape(new URL(`/learn/tech/${slug(skill.id)}`, appOrigin))}">Open ${escape(skill.name)} in Learn</a></p>`, '../', { description: skill.summary, canonicalUrl, ogType: 'article', jsonLd: termJsonLd }, appOrigin));
 });
 
 const mobileSkillMap = new Map(MOBILE_SKILLS.map((skill) => [skill.id, skill]));
@@ -135,7 +194,11 @@ write('offline/index.html', page('Mobile offline catalog',
 <h1>Mobile offline catalog</h1>
 <p class="lead">Complete ${MOBILE_SKILLS.length}-entry offline reference bundle shipped directly in LinearBits Mobile.</p>
 ${controls(MOBILE_SKILLS, false)}
-${cards(MOBILE_SKILLS, '')}`, '../', {}, appOrigin));
+${cards(MOBILE_SKILLS, '')}`, '../', {
+    description: `Mobile offline reference snapshot of ${MOBILE_SKILLS.length} engineering entries in the LinearBits Tech Encyclopedia.`,
+    canonicalUrl: siteUrl('/'),
+    robots: 'noindex,follow',
+  }, appOrigin));
 
 MOBILE_SKILLS.forEach((skill, idx) => {
   const mobileEntry = {
@@ -143,6 +206,7 @@ MOBILE_SKILLS.forEach((skill, idx) => {
     categoryIds: [skill.categoryId],
     related: skill.relatedIds.filter((id) => mobileSkillMap.has(id)).map((id) => ({ toId: id, kind: 'related' })),
   };
+  const hasFull = skillMap.has(skill.id);
   write(`offline/${slug(skill.id)}.html`, page(skill.name,
     entryBody(mobileEntry, {
       byId: mobileSkillMap,
@@ -150,12 +214,18 @@ MOBILE_SKILLS.forEach((skill, idx) => {
       homeHref: 'index.html',
       previous: MOBILE_SKILLS[idx - 1],
       next: MOBILE_SKILLS[idx + 1],
-    }), '../', {}, appOrigin));
+    }), '../', {
+      description: skill.summary,
+      canonicalUrl: hasFull ? siteUrl(`/entries/${slug(skill.id)}.html`) : siteUrl('/'),
+      robots: 'noindex,follow',
+    }, appOrigin));
 });
 
 writeToolPages({
   write,
   appOrigin,
+  siteOrigin,
+  trackUrl,
   skills: TECH_SKILLS,
   categories: TECH_SKILL_CATEGORIES,
   skillMap,
@@ -164,6 +234,124 @@ writeToolPages({
   roadmaps: CAREER_ROADMAPS,
   flashcards: FLASHCARDS,
 });
+
+const xmlEscape = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const sitemapXml = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...sitemapUrls.map(({ loc, priority, changefreq }) =>
+    `  <url>\n    <loc>${xmlEscape(loc)}</loc>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`),
+  '</urlset>',
+  '',
+].join('\n');
+write('sitemap.xml', sitemapXml);
+
+const robotsTxt = [
+  '# robots.txt for LinearBits Tech Encyclopedia',
+  '# AUTO-GENERATED by scripts/build-pages.mjs — do not edit by hand.',
+  '',
+  'User-agent: *',
+  'Allow: /',
+  'Disallow: /offline/',
+  '',
+  'User-agent: OAI-SearchBot',
+  'User-agent: ChatGPT-User',
+  'User-agent: Claude-SearchBot',
+  'User-agent: Claude-User',
+  'User-agent: PerplexityBot',
+  'User-agent: Perplexity-User',
+  'User-agent: DuckAssistBot',
+  'User-agent: MistralAI-User',
+  'User-agent: Applebot',
+  'User-agent: YouBot',
+  'User-agent: Meta-ExternalFetcher',
+  'User-agent: Meta-WebIndexer',
+  'User-agent: Google-CloudVertexBot',
+  'Allow: /',
+  'Disallow: /offline/',
+  '',
+  'User-agent: GPTBot',
+  'User-agent: ClaudeBot',
+  'User-agent: Google-Extended',
+  'User-agent: Applebot-Extended',
+  'User-agent: Meta-ExternalAgent',
+  'User-agent: CCBot',
+  'User-agent: Amazonbot',
+  'Allow: /',
+  'Disallow: /offline/',
+  '',
+  `Sitemap: ${siteUrl('/sitemap.xml')}`,
+  `# LLM-readable index: ${siteUrl('/llms.txt')}`,
+  `# Full LLM context: ${siteUrl('/llms-full.txt')}`,
+  '',
+].join('\n');
+write('robots.txt', robotsTxt);
+
+const toolSummaries = [
+  ['Side-by-Side Comparator', 'compare.html', `${TECH_COMPARISONS.length} curated technology matchups and interactive comparison.`],
+  ['Ecosystem Knowledge Graph', 'graph.html', `Interactive ${TECH_SKILLS.length}-node dependency explorer.`],
+  ['Reference Architecture Stacks', 'stacks.html', `${REFERENCE_STACKS.length} production architecture blueprints.`],
+  ['Role Career Roadmaps', 'roadmaps.html', `${CAREER_ROADMAPS.length} staged engineering mastery paths.`],
+  ['ADR Markdown Generator', 'adr.html', 'Draft grounded Architecture Decision Records.'],
+  ['Launch Readiness Auditor', 'audit.html', 'Unified pre-launch checklist and runbooks.'],
+  ['Senior Interview Simulator', 'interview.html', 'Timed scenario drills with self-grading.'],
+  ['Spaced-Repetition Deck', 'flashcards.html', `${FLASHCARDS.length} recall cards with Anki TSV export.`],
+  ['Master A–Z Lexicon', 'glossary.html', `${totalGlossaryTerms}+ systems terms and aliases.`],
+  ['Runnable Snippet Explorer', 'snippets.html', `${totalExamples} multi-language code patterns.`],
+];
+
+const llmsTxt = [
+  '# LinearBits Tech Encyclopedia',
+  '',
+  `> ${indexDescription}`,
+  '',
+  `Production-grade systems engineering field manual covering ${TECH_SKILLS.length} entries across ${TECH_SKILL_CATEGORIES.length} categories, with decision guides, scale envelopes, incident playbooks, ${totalExamples} code examples, and ${FLASHCARDS.length} flashcards.`,
+  '',
+  '## Interactive tools',
+  '',
+  ...toolSummaries.map(([name, file, desc]) => `- [${name}](${siteUrl(`/${file}`)}): ${desc}`),
+  '',
+  '## Categories',
+  '',
+  ...TECH_SKILL_CATEGORIES.map((category) => `- [${category.title}](${siteUrl(`/categories/${slug(category.id)}.html`)}): ${category.summary}`),
+  '',
+  '## Entries',
+  '',
+  ...TECH_SKILLS.map((skill) => `- [${skill.name}](${siteUrl(`/entries/${slug(skill.id)}.html`)}): ${skill.summary}`),
+  '',
+  '## Optional',
+  '',
+  `- [LinearBits Platform](${String(appOrigin)}): Main coding interview preparation platform.`,
+  `- [Full plain-text encyclopedia index](${siteUrl('/llms-full.txt')}): Expanded summaries, aliases, and category groupings.`,
+  '',
+].join('\n');
+write('llms.txt', llmsTxt);
+
+const llmsFullTxt = [
+  '# LinearBits Tech Encyclopedia — Full Reference Index',
+  '',
+  `> ${indexDescription}`,
+  '',
+  ...TECH_SKILL_CATEGORIES.flatMap((category) => {
+    const skills = skillsByCategory.get(category.id);
+    return [
+      `## ${category.title}`,
+      '',
+      category.summary,
+      '',
+      ...skills.map((skill) => {
+        const aliases = skill.aliases?.length ? ` (aliases: ${skill.aliases.join(', ')})` : '';
+        return `- **${skill.name}**${aliases} — [${siteUrl(`/entries/${slug(skill.id)}.html`)}](${siteUrl(`/entries/${slug(skill.id)}.html`)}): ${skill.summary}`;
+      }),
+      '',
+    ];
+  }),
+  '## Curated comparisons',
+  '',
+  ...TECH_COMPARISONS.map((cmp) => `- **${cmp.title}**: ${cmp.summary ?? cmp.decision ?? ''}`.trim()),
+  '',
+].join('\n');
+write('llms-full.txt', llmsFullTxt);
 
 cpSync(new URL('assets/style.css', import.meta.url), new URL('style.css', output));
 write('search.js', bundleSearchScript());

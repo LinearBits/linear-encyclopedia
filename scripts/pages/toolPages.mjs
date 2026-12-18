@@ -24,6 +24,8 @@ export function bundleToolsScript() {
 export function writeToolPages({
   write,
   appOrigin,
+  siteOrigin = new URL('https://encyclopedia.linearbits.com'),
+  trackUrl = () => {},
   skills,
   categories,
   skillMap,
@@ -32,7 +34,86 @@ export function writeToolPages({
   roadmaps,
   flashcards,
 }) {
-  const renderToolPage = (title, body, opts) => page(title, body, '', opts, appOrigin);
+  const TOOL_META = {
+    'compare.html': {
+      type: 'WebApplication',
+      description: `Compare any 2 or 3 of ${skills.length} engineering technologies side by side, with ${comparisons.length} curated architectural matchups.`,
+    },
+    'graph.html': {
+      type: 'WebApplication',
+      description: `Explore dependencies and architectural relationships across all ${skills.length} systems engineering entries in an interactive knowledge graph.`,
+    },
+    'adr.html': {
+      type: 'WebApplication',
+      description: 'Draft grounded Architecture Decision Records (ADRs) as Markdown from verified technology trade-offs and migration triggers.',
+    },
+    'interview.html': {
+      type: 'WebApplication',
+      description: 'Practice timed senior systems-architecture interview scenarios with structured rubrics and self-grading.',
+    },
+    'flashcards.html': {
+      type: 'WebApplication',
+      description: `Review ${flashcards.length} spaced-repetition engineering flashcards in the browser or export them as an Anki TSV deck.`,
+    },
+    'audit.html': {
+      type: 'WebApplication',
+      description: 'Generate unified production launch-readiness checklists and incident runbooks for your chosen stack.',
+    },
+    'stacks.html': {
+      type: 'CollectionPage',
+      description: `Browse ${stacks.length} battle-tested production reference architecture stacks with trade-offs and component links.`,
+    },
+    'roadmaps.html': {
+      type: 'CollectionPage',
+      description: `Follow ${roadmaps.length} staged engineering career roadmaps with capstone architecture scenarios.`,
+    },
+    'glossary.html': {
+      type: 'DefinedTermSet',
+      description: 'Search the master A–Z systems engineering lexicon of terms, aliases, and concise technical definitions.',
+    },
+    'snippets.html': {
+      type: 'CollectionPage',
+      description: 'Browse runnable multi-language engineering code snippets and idioms across the Tech Encyclopedia.',
+    },
+  };
+  const siteUrl = (path = '') => String(new URL(path, siteOrigin));
+  const renderToolPage = (title, body, opts) => {
+    const file = opts.activeNav;
+    const meta = file ? TOOL_META[file] : undefined;
+    const canonicalUrl = file ? siteUrl(`/${file}`) : '';
+    if (file) trackUrl(`/${file}`, '0.7', 'monthly');
+    const jsonLd = meta
+      ? {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': meta.type,
+              name: `${title} · LinearBits Tech Encyclopedia`,
+              description: meta.description,
+              url: canonicalUrl,
+              inLanguage: 'en',
+              ...(meta.type === 'WebApplication'
+                ? { applicationCategory: 'DeveloperApplication', operatingSystem: 'Web browser' }
+                : {}),
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Tech Encyclopedia', item: siteUrl('/') },
+                { '@type': 'ListItem', position: 2, name: title, item: canonicalUrl },
+              ],
+            },
+          ],
+        }
+      : null;
+    return page(
+      title,
+      body,
+      '',
+      { ...opts, ...(meta ? { description: meta.description, canonicalUrl, jsonLd } : {}) },
+      appOrigin,
+    );
+  };
 
   write('compare.html', renderToolPage('Technology Comparator',
     `<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Comparator</span></nav>
