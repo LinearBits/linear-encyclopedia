@@ -6,3 +6,7 @@ preview/
 .DS_Store
 .local/
 .sources/
+
+# Local agent skills
+.agents/
+skills-lock.json
