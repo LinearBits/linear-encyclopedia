@@ -87,3 +87,104 @@ test('the browser bundle keeps saved filters, navigation entries and a 24-result
   assert.equal(list.children.length, 24);
   assert.equal(list.children[23].children[0].href, '../entries/skill-23.html');
 });
+
+test('empty-state "Reset all filters" button clears search input, resets filter pills, and re-renders results', () => {
+  const created = [];
+  function element(dataset = {}) {
+    const listeners = {};
+    const attrs = {};
+    const el = {
+      dataset,
+      children: [],
+      afterNodes: [],
+      value: '',
+      hidden: false,
+      set textContent(value) { this.children = []; this.text = value; },
+      get textContent() { return this.text ?? ''; },
+      setAttribute(k, v) { attrs[k] = v; this[k] = v; },
+      getAttribute(k) { return attrs[k]; },
+      addEventListener(k, fn) { listeners[k] = fn; },
+      dispatch(k, ev = {}) { listeners[k]?.(ev); },
+      append(...children) { this.children.push(...children); },
+      appendChild(child) { this.children.push(child); return child; },
+      after(node) { this.afterNodes.push(node); },
+      querySelector: () => null,
+      focus() {},
+      showModal() {},
+    };
+    created.push(el);
+    return el;
+  }
+
+  const search = element();
+  const entryList = element();
+  const resultsCount = element();
+  const kindAll = element({ filterKind: 'all' });
+  const kindDb = element({ filterKind: 'database' });
+  const opsAll = element({ filterOps: 'all' });
+  const opsHigh = element({ filterOps: 'high' });
+  const savedAll = element({ filterSaved: 'all' });
+  const savedBm = element({ filterSaved: 'bookmarked' });
+  const entries = [
+    element({ skillId: 'postgresql', kind: 'database', ops: 'moderate', search: 'postgresql relational sql' }),
+    element({ skillId: 'valkey', kind: 'cache', ops: 'low', search: 'valkey memory cache' }),
+  ];
+
+  const document = {
+    body: element({ home: '' }),
+    documentElement: element(),
+    addEventListener() {},
+    querySelector: (sel) => ({
+      '#search': search,
+      '#entry-list': entryList,
+      '#results-count': resultsCount,
+    })[sel] ?? null,
+    querySelectorAll: (sel) => ({
+      '#entry-list [data-search]': entries,
+      '[data-filter-kind]': [kindAll, kindDb],
+      '[data-filter-ops]': [opsAll, opsHigh],
+      '[data-filter-saved]': [savedAll, savedBm],
+    })[sel] ?? [],
+    createElement: () => element(),
+  };
+  const localStorage = {
+    getItem: (key) => ({ lb_enc_v1_bookmarks: '["postgresql"]' })[key] ?? null,
+    setItem() {},
+  };
+  const window = { addEventListener() {}, __LINEAR_ENCYCLOPEDIA__: { skills: [] } };
+
+  runInNewContext(bundleSearchScript(), {
+    document,
+    window,
+    localStorage,
+    HTMLTextAreaElement: class {},
+  });
+
+  const emptyStatus = entryList.afterNodes[0];
+  assert.ok(emptyStatus, 'expected empty-state status paragraph inserted after #entry-list');
+  const resetBtn = emptyStatus.children.find((c) => c.textContent === 'Reset all filters');
+  assert.ok(resetBtn, 'expected "Reset all filters" button inside empty-state element');
+
+  kindDb.dispatch('click');
+  opsHigh.dispatch('click');
+  savedBm.dispatch('click');
+  search.value = 'no-such-skill-xyz';
+  search.dispatch('input');
+
+  assert.equal(emptyStatus.hidden, false);
+  assert.ok(entries.every((e) => e.hidden));
+  assert.equal(resultsCount.textContent, 'Showing 0 of 2 entries');
+
+  assert.doesNotThrow(() => resetBtn.dispatch('click'));
+
+  assert.equal(search.value, '');
+  assert.equal(kindAll.getAttribute('aria-pressed'), 'true');
+  assert.equal(kindDb.getAttribute('aria-pressed'), 'false');
+  assert.equal(opsAll.getAttribute('aria-pressed'), 'true');
+  assert.equal(opsHigh.getAttribute('aria-pressed'), 'false');
+  assert.equal(savedAll.getAttribute('aria-pressed'), 'true');
+  assert.equal(savedBm.getAttribute('aria-pressed'), 'false');
+  assert.equal(emptyStatus.hidden, true);
+  assert.ok(entries.every((e) => !e.hidden));
+  assert.equal(resultsCount.textContent, 'Showing 2 of 2 entries');
+});

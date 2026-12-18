@@ -19,6 +19,20 @@
     fallbackPanel.style.cssText = 'margin-top:0.75rem;';
     graphHost.appendChild(fallbackPanel);
   }
+  if (fallbackPanel) {
+    fallbackPanel.addEventListener('click', (event) => {
+      const btn = typeof event.target?.closest === 'function'
+        ? event.target.closest('[data-graph-node]')
+        : null;
+      if (!btn || (typeof fallbackPanel.contains === 'function' && !fallbackPanel.contains(btn))) return;
+      const id = btn.getAttribute('data-graph-node');
+      if (!id) return;
+      selectedId = id;
+      window.history.replaceState(null, '', `#${id}`);
+      updateInspector();
+      scheduleDraw();
+    });
+  }
   let emptyBanner = document.querySelector('#graph-empty-state');
   if (!emptyBanner && graphHost) {
     emptyBanner = document.createElement('div');
@@ -89,6 +103,8 @@
   let lastY = 0;
   let frame = null;
   let renderedNodes = [];
+  let lastA11ySignature = null;
+  let cachedLabelColor = null;
 
   function updateInspector() {
     const s = skillById.get(selectedId);
@@ -112,6 +128,11 @@
 
   function renderAccessibleList(visibleList) {
     if (!fallbackPanel) return;
+    const signature = `${selectedId}|${visibleList.map((n) => n.id).join(',')}`;
+    if (signature === lastA11ySignature) return;
+    lastA11ySignature = signature;
+
+    const wasOpen = fallbackPanel.querySelector('details')?.open ?? !ctx;
     const summaryLabel = ctx
       ? `Browse visible nodes (${visibleList.length})`
       : `Knowledge Graph list view (${visibleList.length} nodes — 2D canvas unavailable)`;
@@ -124,22 +145,12 @@
           }">${esc(n.skill.name)}</button></li>`,
       )
       .join('');
-    fallbackPanel.innerHTML = `<details ${ctx ? '' : 'open'}>
+    fallbackPanel.innerHTML = `<details${wasOpen ? ' open' : ''}>
       <summary>${summaryLabel}</summary>
       <ul style="display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:8px 0 0;margin:0;">${
         items || '<li class="muted">No matching nodes.</li>'
       }</ul>
     </details>`;
-    fallbackPanel.querySelectorAll('[data-graph-node]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-graph-node');
-        if (!id) return;
-        selectedId = id;
-        window.history.replaceState(null, '', `#${id}`);
-        updateInspector();
-        scheduleDraw();
-      });
-    });
   }
 
   function draw() {
@@ -181,7 +192,10 @@
     ctx.clearRect(0, 0, rect.width, rect.height);
 
     const visibleNodes = new Set(renderedNodes.map((node) => node.id));
-    const labelColor = getComputedStyle(document.body).color;
+    if (cachedLabelColor === null) {
+      cachedLabelColor = getComputedStyle(document.body).color;
+    }
+    const labelColor = cachedLabelColor;
 
     ctx.save();
     ctx.translate(rect.width / 2 + panX, rect.height / 2 + panY);
@@ -293,8 +307,12 @@
     scheduleDraw();
   });
   window.addEventListener('resize', scheduleDraw);
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', scheduleDraw);
-  new MutationObserver(scheduleDraw).observe(document.documentElement, {
+  const invalidateThemeAndDraw = () => {
+    cachedLabelColor = null;
+    scheduleDraw();
+  };
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', invalidateThemeAndDraw);
+  new MutationObserver(invalidateThemeAndDraw).observe(document.documentElement, {
     attributes: true, attributeFilter: ['data-theme'],
   });
 

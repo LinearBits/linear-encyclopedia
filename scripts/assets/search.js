@@ -119,14 +119,14 @@
   resetEmptyBtn.className = 'btn btn-xs';
   resetEmptyBtn.textContent = 'Reset all filters';
   resetEmptyBtn.addEventListener('click', () => {
-    if (searchInput) searchInput.value = '';
+    if (input) input.value = '';
     activeKind = 'all';
     activeOps = 'all';
     activeSaved = 'all';
     kindButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filterKind === 'all')));
     opsButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filterOps === 'all')));
     savedButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filterSaved === 'all')));
-    applyFilters();
+    applyFilter();
   });
   empty.appendChild(resetEmptyBtn);
   document.querySelector('#entry-list')?.after(empty);
