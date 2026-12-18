@@ -85,6 +85,7 @@
     "prepare:sources": "node scripts/prepare-linear-bits.mjs",
     "postinstall": "if [ \"${LINEARBITS_SKIP_PREPARE_SOURCES:-0}\" != \"1\" ] && [ ! -f dist/index.js ]; then node scripts/prepare-linear-bits.mjs; fi",
     "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "arch": "node scripts/check-arch.mjs",
     "pretypecheck": "npm run prepare:sources",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "prebuild": "npm run prepare:sources",
@@ -94,7 +95,8 @@
     "cli": "node scripts/cli.mjs",
     "prepack": "npm run build",
     "pretest": "npm run prepare:sources",
-    "test": "npm run pages:build && node --test test/*.test.mjs"
+    "test": "npm run pages:build && node --test test/*.test.mjs",
+    "check": "npm run arch && npm run typecheck && npm test"
   },
   "peerDependencies": {
     "@linearbits/sdk": ">=1.0.0"

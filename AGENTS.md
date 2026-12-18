@@ -13,7 +13,7 @@ This repository owns the Tech Encyclopedia, published as `@linearbits/encycloped
 
 ## Verification
 
-- Run `npm run typecheck`, `npm test` and `npm run build` before handoff. Tests must fail, not skip, when a sibling they need is missing.
+- Run `make check` (`npm run arch && npm run typecheck && npm test`) and `npm run build` before handoff (`make help` lists all root targets). Tests must fail, not skip, when a sibling they need is missing. See [`docs/README.md`](docs/README.md).
 
 ## Git hygiene
 
