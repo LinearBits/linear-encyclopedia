@@ -54,8 +54,24 @@ export function mark(skill) {
   return `<svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:${escape(icon.color)}">${icon.paths}</svg>`;
 }
 
+function clipText(value, limit = 160) {
+  const clean = String(value ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (clean.length <= limit) return clean;
+  const head = clean.slice(0, limit - 1);
+  const cut = head.lastIndexOf(' ');
+  return `${(cut > 40 ? head.slice(0, cut) : head).replace(/[\s,;:—–-]+$/, '')}…`;
+}
+
 export function page(title, body, home, opts = {}, appOrigin = new URL('https://linearbits.com')) {
-  const { toolPage = '', jsonLd = null, activeNav = '' } = opts;
+  const {
+    toolPage = '',
+    jsonLd = null,
+    activeNav = '',
+    description = '',
+    canonicalUrl = '',
+    robots = 'index,follow',
+    ogType = 'website',
+  } = opts;
   const navHtml = NAV_PAGES.map(([file, label, path]) =>
     navLink(home + file, label, path, activeNav === file)
   ).join('');
@@ -64,6 +80,13 @@ export function page(title, body, home, opts = {}, appOrigin = new URL('https://
   </nav>`;
   const ldScript = jsonLd
     ? `\n  <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>`
+    : '';
+  const fullTitle = `${title} · LinearBits Tech Encyclopedia`;
+  const metaDescription = clipText(
+    description || `${title} — production systems engineering reference in the LinearBits Tech Encyclopedia.`,
+  );
+  const canonicalTag = canonicalUrl
+    ? `\n  <link rel="canonical" href="${escape(canonicalUrl)}">\n  <meta property="og:url" content="${escape(canonicalUrl)}">`
     : '';
   const toolScript = toolPage ? `\n  <script src="${home}tools.js" defer></script>` : '';
   const catalogScript = toolPage ? 'catalog-data.js' : 'search-index.js';
@@ -74,8 +97,22 @@ export function page(title, body, home, opts = {}, appOrigin = new URL('https://
 <head>
   <meta charset="utf-8">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>${escape(title)} · LinearBits Tech Encyclopedia</title>
+  <title>${escape(fullTitle)}</title>
+  <meta name="description" content="${escape(metaDescription)}">
+  <meta name="robots" content="${escape(robots)}">${canonicalTag}
+  <meta property="og:type" content="${escape(ogType)}">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="${escape(fullTitle)}">
+  <meta property="og:description" content="${escape(metaDescription)}">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escape(fullTitle)}">
+  <meta name="twitter:description" content="${escape(metaDescription)}">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
   <script>
     try {
       const theme = localStorage.getItem('lb_enc_v1_theme');

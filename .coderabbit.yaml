@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+inheritance: false
+
+reviews:
+  high_level_summary: false
+  path_filters:
+    - '!**/node_modules/**'
+    - '!**/dist/**'
+    - '!package-lock.json'
+    - '!preview/**'
+
+  path_instructions:
+    - path: 'src/**'
+      instructions: |
+        Verify encyclopedia entries keep valid cross-links, clear technical
+        accuracy, and consistent @linearbits/encyclopedia schema fields.

@@ -13,10 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -28,7 +28,7 @@ jobs:
         run: npm run prepare:sources
       - name: Typecheck
         run: npm run typecheck
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: LinearBits/linear-courses
           ref: release/2026-12-15-oss
@@ -41,7 +41,7 @@ jobs:
           npm --prefix ../linear-courses run build
       - name: Check the live host sitemap when the maintainer checkout is available
         if: github.event_name == 'push' && vars.LINEARBITS_HOST_CHECKS == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: LinearBits/linear-bits
           ref: d43508f3561997da8aa8418ccaed5894a050eed8
