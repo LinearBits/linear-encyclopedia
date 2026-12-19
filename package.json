@@ -78,6 +78,8 @@
     },
     "./catalog.json": "./dist/catalog.json",
     "./skill-extras.json": "./dist/skill-extras.json",
+    "./resume-signals.json": "./dist/resume-signals.json",
+    "./interview-questions.json": "./dist/interview-questions.json",
     "./mobile.json": "./dist/mobile.json",
     "./flashcards.json": "./dist/flashcards.json"
   },

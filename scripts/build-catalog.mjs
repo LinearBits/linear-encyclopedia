@@ -79,6 +79,27 @@ function validate() {
     if (!(skill.interviewAngles?.length >= 3)) {
       throw new Error(`tech skill "${skill.id}" requires at least 3 interviewAngles`);
     }
+    if (!(skill.interviewQuestions?.length >= 3)) {
+      throw new Error(`tech skill "${skill.id}" requires at least 3 interviewQuestions`);
+    }
+    const qIds = new Set();
+    for (const q of skill.interviewQuestions) {
+      if (!q.id?.trim() || !q.question?.trim() || !q.conciseAnswer?.trim() || !q.deepAnswer?.trim()) {
+        throw new Error(`tech skill "${skill.id}" interview question "${q.id}" is incomplete`);
+      }
+      if (qIds.has(q.id)) {
+        throw new Error(`tech skill "${skill.id}" duplicates interview question id "${q.id}"`);
+      }
+      qIds.add(q.id);
+    }
+    if (
+      !skill.resumeSignals?.canonicalCategory?.trim() ||
+      !(skill.resumeSignals.expertiseLevels?.length >= 3) ||
+      !(skill.resumeSignals.strongBulletPatterns?.length >= 2) ||
+      !(skill.resumeSignals.weakBulletFlags?.length >= 2)
+    ) {
+      throw new Error(`tech skill "${skill.id}" is missing valid resumeSignals`);
+    }
     if (!(skill.cheatSheet?.length >= 4)) {
       throw new Error(`tech skill "${skill.id}" requires at least 4 cheatSheet items`);
     }
@@ -200,7 +221,15 @@ const skillExtras = Object.fromEntries(
     { scaleProfile, incidentPlaybooks, courseLinks },
   ]),
 );
+const resumeSignalsById = Object.fromEntries(
+  TECH_SKILLS.map(({ id, resumeSignals }) => [id, resumeSignals]),
+);
+const interviewQuestionsById = Object.fromEntries(
+  TECH_SKILLS.map(({ id, interviewQuestions }) => [id, interviewQuestions]),
+);
 writeFileSync(new URL('../dist/skill-extras.json', import.meta.url), JSON.stringify(skillExtras) + '\n');
+writeFileSync(new URL('../dist/resume-signals.json', import.meta.url), JSON.stringify(resumeSignalsById) + '\n');
+writeFileSync(new URL('../dist/interview-questions.json', import.meta.url), JSON.stringify(interviewQuestionsById) + '\n');
 writeFileSync(new URL('../dist/catalog.json', import.meta.url), build());
 writeFileSync(
   new URL('../dist/mobile.json', import.meta.url),

@@ -759,7 +759,7 @@ export const EXPANDED_SKILL_BASE_PART1: readonly TechSkillDef[] = [
     lexiconName: 'GitHub Actions',
     kind: 'tool',
     categoryIds: ['devops'],
-    aliases: ['gha', 'github workflows'],
+    aliases: ['gha', 'gh actions', 'github workflows'],
     summary:
       'Event-driven CI/CD and repository automation platform integrated natively into GitHub.',
     description:
