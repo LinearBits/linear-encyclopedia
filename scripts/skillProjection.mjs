@@ -47,6 +47,38 @@ export function normalizeSkill(skill, index) {
       prompt: clean(a.prompt),
       notes: clean(a.notes),
     })),
+    interviewQuestions: (skill.interviewQuestions ?? []).map((q) => ({
+      id: clean(q.id),
+      kind: clean(q.kind) || 'concept',
+      difficulty: clean(q.difficulty) || 'production',
+      question: clean(q.question),
+      whyAsked: clean(q.whyAsked),
+      keyPoints: (q.keyPoints ?? []).map(clean).filter(Boolean),
+      conciseAnswer: clean(q.conciseAnswer),
+      deepAnswer: clean(q.deepAnswer),
+      redFlags: (q.redFlags ?? []).map(clean).filter(Boolean),
+      followUps: (q.followUps ?? []).map(clean).filter(Boolean),
+      ...(q.roles?.length ? { roles: q.roles.map(clean).filter(Boolean) } : {}),
+      source: q.source === 'curated' ? 'curated' : 'derived',
+    })),
+    resumeSignals: skill.resumeSignals
+      ? {
+          canonicalCategory: clean(skill.resumeSignals.canonicalCategory),
+          typicalRoles: (skill.resumeSignals.typicalRoles ?? []).map(clean).filter(Boolean),
+          expertiseLevels: (skill.resumeSignals.expertiseLevels ?? []).map((lvl) => ({
+            level: clean(lvl.level),
+            signals: (lvl.signals ?? []).map(clean).filter(Boolean),
+          })),
+          strongBulletPatterns: (skill.resumeSignals.strongBulletPatterns ?? [])
+            .map(clean)
+            .filter(Boolean),
+          weakBulletFlags: (skill.resumeSignals.weakBulletFlags ?? []).map(clean).filter(Boolean),
+          verificationHints: (skill.resumeSignals.verificationHints ?? [])
+            .map(clean)
+            .filter(Boolean),
+          atsAliases: (skill.resumeSignals.atsAliases ?? []).map(clean).filter(Boolean),
+        }
+      : undefined,
     cheatSheet: (skill.cheatSheet ?? []).map((c) => ({
       term: clean(c.term),
       meaning: clean(c.meaning),

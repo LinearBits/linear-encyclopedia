@@ -91,6 +91,46 @@ export interface TechSkillCategoryDef {
   readonly icon?: string;
 }
 
+export type InterviewQuestionKind =
+  | 'concept'
+  | 'tradeoff'
+  | 'pitfall'
+  | 'system_design'
+  | 'debugging'
+  | 'resume_verify';
+
+export type InterviewQuestionDifficulty = 'core' | 'production' | 'staff';
+
+export interface TechSkillInterviewQuestion {
+  readonly id: string;
+  readonly kind: InterviewQuestionKind;
+  readonly difficulty: InterviewQuestionDifficulty;
+  readonly question: string;
+  readonly whyAsked: string;
+  readonly keyPoints: readonly string[];
+  readonly conciseAnswer: string;
+  readonly deepAnswer: string;
+  readonly redFlags: readonly string[];
+  readonly followUps: readonly string[];
+  readonly roles?: readonly string[];
+  readonly source: 'curated' | 'derived';
+}
+
+export interface TechSkillExpertiseLevel {
+  readonly level: 'foundational' | 'production' | 'staff';
+  readonly signals: readonly string[];
+}
+
+export interface TechSkillResumeSignals {
+  readonly canonicalCategory: string;
+  readonly typicalRoles: readonly string[];
+  readonly expertiseLevels: readonly TechSkillExpertiseLevel[];
+  readonly strongBulletPatterns: readonly string[];
+  readonly weakBulletFlags: readonly string[];
+  readonly verificationHints: readonly string[];
+  readonly atsAliases: readonly string[];
+}
+
 export interface TechSkillDef {
   readonly id: string;
   readonly name: string;
@@ -104,6 +144,8 @@ export interface TechSkillDef {
   readonly whenNot?: readonly string[];
   readonly pitfalls?: readonly TechSkillPitfall[];
   readonly interviewAngles?: readonly TechSkillInterviewAngle[];
+  readonly interviewQuestions?: readonly TechSkillInterviewQuestion[];
+  readonly resumeSignals?: TechSkillResumeSignals;
   readonly cheatSheet?: readonly TechSkillCheatSheetEntry[];
   readonly docsUrl?: string;
   readonly usageExamples?: readonly TechSkillUsageExample[];

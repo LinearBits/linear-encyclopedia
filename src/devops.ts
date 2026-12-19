@@ -161,7 +161,7 @@ export const DEVOPS_SKILLS: readonly TechSkillDef[] = [
     lexiconName: 'Terraform',
     kind: 'tool',
     categoryIds: ['devops', 'cloud'],
-    aliases: ['iac'],
+    aliases: ['iac', 'tf'],
     summary: 'Infrastructure-as-code tool for declaratively provisioning cloud resources.',
     description:
       'Terraform describes cloud infrastructure as code and uses a plan/apply workflow against a state file. Providers cover AWS, GCP, Azure, Kubernetes, and many SaaS APIs so teams can review infra changes like application PRs.',

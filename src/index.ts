@@ -13,6 +13,11 @@ export type {
   TechSkillReviewPoint,
   TechSkillPitfall,
   TechSkillInterviewAngle,
+  InterviewQuestionKind,
+  InterviewQuestionDifficulty,
+  TechSkillInterviewQuestion,
+  TechSkillExpertiseLevel,
+  TechSkillResumeSignals,
   TechSkillCheatSheetEntry,
   TechSkillRelation,
   TechSkillDef,
@@ -22,6 +27,7 @@ export { TECH_SKILL_CATEGORIES } from './categories.js';
 export { SKILL_COURSE_BRIDGES } from './courses.js';
 export { synthesizeFlashcards } from './flashcards.js';
 export type { FlashcardType, TechFlashcard } from './flashcards.js';
+export { CURATED_INTERVIEW_QUESTIONS } from './interviewQuestions/index.js';
 
 import type { TechSkillDef } from './types.js';
 import { LANGUAGES } from './languages.js';
@@ -38,6 +44,8 @@ import { FRONTIER_SKILLS } from './frontier.js';
 import { applySkillEnrichment } from './enrichment/index.js';
 import { enrichInterviewSkill } from './interview/index.js';
 import { enrichOperationalSkill } from './operational.js';
+import { enrichInterviewQuestions } from './interviewQuestions/index.js';
+import { enrichResumeSignals } from './resumeSignals/index.js';
 
 /** Flat catalog assembled from category modules (authoring source of truth). */
 export const TECH_SKILLS: readonly TechSkillDef[] = [
@@ -55,4 +63,6 @@ export const TECH_SKILLS: readonly TechSkillDef[] = [
 ]
   .map(applySkillEnrichment)
   .map(enrichInterviewSkill)
-  .map(enrichOperationalSkill);
+  .map(enrichOperationalSkill)
+  .map(enrichInterviewQuestions)
+  .map(enrichResumeSignals);
