@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
-import { prepareLinearBits, resolveLinearBitsRoot } from '../scripts/prepare-linear-bits.mjs';
+import { ensurePluginSdkBuilt, prepareLinearBits, resolveLinearBitsRoot } from '../scripts/prepare-linear-bits.mjs';
 
 const [source] = JSON.parse(readFileSync(new URL('../scripts/source-revisions.json', import.meta.url)));
 
@@ -20,8 +20,7 @@ function put(file, text) {
   writeFileSync(file, text);
 }
 
-function hostFixture(root) {
-  const host = join(root, 'host checkout');
+function hostFixture(root, host = join(root, 'host checkout')) {
   for (const file of source.required) put(join(host, file), file.endsWith('.json') ? '{}' : '');
   return host;
 }
@@ -43,10 +42,35 @@ test('refuses to replace an existing package directory with a link', (t) => {
   assert.equal(readFileSync(file, 'utf8'), 'local edits');
 });
 
+test('never writes stub-typed output into a developer checkout', (t) => {
+  const root = fixture(t);
+  const host = hostFixture(root);
+  assert.throws(() => prepareLinearBits(root, { LINEAR_BITS_ROOT: host }), /missing or stale .*build:workspaces/);
+  assert.equal(existsSync(join(host, 'packages/sdk/dist')), false);
+});
+
+test('asks a developer checkout to rebuild output older than its sources', (t) => {
+  const root = fixture(t);
+  const host = hostFixture(root);
+  const outputs = [
+    'anim-runtime/dist/core/types.js', 'anim-runtime/dist/core/types.d.ts',
+    'sdk/dist/plugin/index.js', 'sdk/dist/plugin/index.d.ts',
+  ].map((name) => join(host, 'packages', name));
+  const future = new Date(Date.now() + 60_000);
+  for (const file of outputs) {
+    put(file, '');
+    utimesSync(file, future, future);
+  }
+  assert.equal(prepareLinearBits(root, { LINEAR_BITS_ROOT: host }), host);
+  const later = new Date(Date.now() + 120_000);
+  utimesSync(join(host, 'packages/sdk/src/plugin/index.ts'), later, later);
+  assert.throws(() => prepareLinearBits(root, { LINEAR_BITS_ROOT: host }), /stale \(@linearbits\/sdk\)/);
+});
+
 for (const fail of [false, true]) {
   test(`keeps developer tsconfigs and removes isolated compiler inputs on ${fail ? 'failure' : 'success'}`, (t) => {
     const root = fixture(t);
-    const host = hostFixture(root);
+    const host = hostFixture(root, join(root, source.path));
     const originals = [
       'anim-runtime/tsconfig.runtime-stubs.d.ts', 'anim-runtime/tsconfig.runtime-types.json',
       'sdk/tsconfig.plugin-stubs.d.ts', 'sdk/tsconfig.plugin-build.json',
@@ -62,9 +86,9 @@ for (const fail of [false, true]) {
       fs.writeFileSync('compiler-record.json', JSON.stringify({ project, config, stub }));
       if (${fail} && path.basename(process.cwd()) === 'sdk') process.exitCode = 1;
     `);
-    const prepare = () => prepareLinearBits(root, { LINEAR_BITS_ROOT: host });
+    const prepare = () => ensurePluginSdkBuilt(host, root);
     if (fail) assert.throws(prepare, /Command failed/);
-    else assert.equal(prepare(), host);
+    else prepare();
     for (const file of originals) assert.equal(readFileSync(file, 'utf8'), 'developer settings');
     for (const [name, input] of [['anim-runtime', 'src/core/types.ts'], ['sdk', 'src/plugin/**/*.ts']]) {
       const dir = join(host, 'packages', name);

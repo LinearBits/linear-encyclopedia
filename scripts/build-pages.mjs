@@ -9,7 +9,7 @@ import { CAREER_ROADMAPS } from '../dist/roadmaps.js';
 import { LESSON_LINKS } from '../dist/course-links.js';
 import { catalogAssets } from './pages/catalogAssets.mjs';
 import { formatAnkiDeck } from './anki.mjs';
-import { loadLessonDirectory } from './course-lessons.mjs';
+import { assertLessonsResolved, loadLessonDirectory } from './course-lessons.mjs';
 import { ALLOWED_PROTOCOLS, cards, controls, escape, inline, page, slug } from './pages/layout.mjs';
 import { buildInboundMap, entryBody } from './pages/entryPage.mjs';
 import { writeToolPages } from './pages/toolPages.mjs';
@@ -31,6 +31,7 @@ const { version } = JSON.parse(readFileSync(new URL('../package.json', import.me
 const FLASHCARDS = synthesizeFlashcards(TECH_SKILLS);
 const lessonIdsByEntry = new Map(LESSON_LINKS.map((link) => [link.entryId, link.lessonIds]));
 const lessonDirectory = await loadLessonDirectory();
+if (process.env.LINEARBITS_ALLOW_MISSING_LESSONS !== '1') assertLessonsResolved(LESSON_LINKS, lessonDirectory);
 const inboundMap = buildInboundMap(TECH_SKILLS);
 const fullEntryOptions = {
   appOrigin,

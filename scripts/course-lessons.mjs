@@ -29,6 +29,16 @@ export async function loadLessonDirectory() {
   return directory;
 }
 
+/** Throws when an entry links a lesson the directory cannot name: the page would show a raw id. */
+export function assertLessonsResolved(links, directory) {
+  const missing = [...new Set(links.flatMap((link) => link.lessonIds))].filter((id) => !directory.get(id)?.title);
+  if (!missing.length) return;
+  throw new Error(
+    `${missing.length} linked lesson(s) have no title, e.g. ${missing.slice(0, 3).join(', ')}. ` +
+      'Run npm ci and npm run build in ../linear-courses, or set LINEARBITS_ALLOW_MISSING_LESSONS=1 for a local preview without titles.',
+  );
+}
+
 export function lessonUrl(lessonId, origin) {
   return new URL(`/learn/studio?item=${encodeURIComponent(lessonId)}`, origin).href;
 }
