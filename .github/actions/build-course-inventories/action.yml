@@ -1,0 +1,17 @@
+name: Build course inventories
+description: Check out the pinned linear-courses beside this repository and build the lesson inventories that entries link to.
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      with:
+        repository: LinearBits/linear-courses
+        # Keep in step with linear-bits' .github/workspace-revisions.json.
+        ref: 4c438fd38f8147bd97cb30895e049bdf0343557e
+        path: .sources/course-checkout
+        persist-credentials: false
+    - shell: bash
+      run: |
+        mv .sources/course-checkout ../linear-courses
+        npm --prefix ../linear-courses ci --no-audit --no-fund
+        npm --prefix ../linear-courses run build

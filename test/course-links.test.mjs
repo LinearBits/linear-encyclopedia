@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { SKILL_COURSE_BRIDGES, TECH_SKILLS } from '../dist/index.js';
 import { LESSON_LINKS } from '../dist/course-links.js';
-import { COURSE_PACK_IDS, loadSiblingCourses } from '../scripts/course-lessons.mjs';
+import { COURSE_PACK_IDS, assertLessonsResolved, loadSiblingCourses } from '../scripts/course-lessons.mjs';
 
 const preview = new URL('../preview/', import.meta.url);
 
@@ -98,6 +98,12 @@ test('every linked lesson exists in the sibling course checkouts', async () => {
       assert.ok(known.has(lessonId), `${link.entryId} links ${lessonId}, which no course publishes`);
     }
   }
+});
+
+test('a preview build refuses lessons it cannot name', () => {
+  const links = [{ entryId: 'go', lessonIds: ['a', 'b'] }];
+  assert.throws(() => assertLessonsResolved(links, new Map()), /2 linked lesson\(s\) have no title/);
+  assert.doesNotThrow(() => assertLessonsResolved(links, new Map([['a', { title: 'A' }], ['b', { title: 'B' }]])));
 });
 
 test('preview entry pages list their course lessons', () => {

@@ -5,6 +5,7 @@ import {
   existsSync,
   lstatSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
   realpathSync,
   statSync,
@@ -16,6 +17,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const npmBin = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 
 function hasRequired(dir, required) {
   return required.every((entry) => statSync(join(dir, entry), { throwIfNoEntry: false })?.isFile());
@@ -78,10 +80,53 @@ export function resolveLinearBitsRoot(root = REPO_ROOT, environment = process.en
   return cached;
 }
 
-function ensurePluginSdkBuilt(linearBitsRoot, root) {
+const SDK_OUTPUTS = ['dist/plugin/index.js', 'dist/plugin/index.d.ts'];
+const RUNTIME_OUTPUTS = ['dist/core/types.d.ts', 'dist/core/types.js'];
+
+/** A host workspace's build is stale when an output is missing or older than its newest input. */
+function hostOutputsStale(packageDir, outputs) {
+  if (outputs.some((rel) => !existsSync(join(packageDir, rel)))) return true;
+  const src = join(packageDir, 'src');
+  const inputs = [
+    ...['package.json', 'tsconfig.json', 'tsconfig.build.json'].map((name) => join(packageDir, name)),
+    ...(existsSync(src) ? readdirSync(src, { recursive: true }) : [])
+      .map(String)
+      .filter((name) => /\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name))
+      .map((name) => join(src, name)),
+  ].filter((file) => existsSync(file));
+  const newest = Math.max(...inputs.map((file) => statSync(file).mtimeMs));
+  return outputs.some((rel) => statSync(join(packageDir, rel)).mtimeMs < newest);
+}
+
+/**
+ * A developer's LinearBits checkout (the sibling or LINEAR_BITS_ROOT) builds its
+ * own packages with its real dependencies, so stub-typed output never lands there.
+ */
+function buildHostWorkspaces(linearBitsRoot) {
+  const stale = [
+    ['@linear-anim/runtime', 'packages/anim-runtime', RUNTIME_OUTPUTS],
+    ['@linearbits/sdk', 'packages/sdk', SDK_OUTPUTS],
+  ].filter(([, dir, outputs]) => hostOutputsStale(join(linearBitsRoot, dir), outputs));
+  if (!stale.length) return;
+  if (!existsSync(join(linearBitsRoot, 'node_modules/.bin/tsc'))) {
+    throw new Error(
+      `The LinearBits packages in ${linearBitsRoot} are missing or stale (${stale.map(([name]) => name).join(', ')}). ` +
+        'Build them there: npm ci && npm run build:workspaces',
+    );
+  }
+  for (const [name] of stale) {
+    execFileSync(npmBin, ['run', 'build', '--workspace', name], { cwd: linearBitsRoot, stdio: 'inherit' });
+  }
+}
+
+export function ensurePluginSdkBuilt(linearBitsRoot, root = REPO_ROOT, { buildHost = buildHostWorkspaces } = {}) {
+  const [source] = JSON.parse(readFileSync(new URL('./source-revisions.json', import.meta.url), 'utf8'));
+  if (resolve(linearBitsRoot) !== resolve(root, source.path)) {
+    buildHost(linearBitsRoot);
+    return;
+  }
   const sdkDir = join(linearBitsRoot, 'packages/sdk');
-  const expected = ['dist/plugin/index.js', 'dist/plugin/index.d.ts'];
-  if (expected.every((rel) => existsSync(join(sdkDir, rel)))) return;
+  if (SDK_OUTPUTS.every((rel) => existsSync(join(sdkDir, rel)))) return;
   const tscBin = join(root, 'node_modules/typescript/bin/tsc');
   buildPluginSdk(linearBitsRoot, tscBin, 'encyclopedia');
 }

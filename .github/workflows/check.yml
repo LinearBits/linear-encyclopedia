@@ -28,17 +28,10 @@ jobs:
         run: npm run prepare:sources
       - name: Typecheck
         run: npm run typecheck
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          repository: LinearBits/linear-courses
-          ref: release/2026-12-15-oss
-          path: .sources/course-checkout
-          persist-credentials: false
+      - name: Check module architecture
+        run: npm run arch
       - name: Build required lesson inventories
-        run: |
-          mv .sources/course-checkout ../linear-courses
-          npm --prefix ../linear-courses ci --no-audit --no-fund
-          npm --prefix ../linear-courses run build
+        uses: ./.github/actions/build-course-inventories
       - name: Check the live host sitemap when the maintainer checkout is available
         if: github.event_name == 'push' && vars.LINEARBITS_HOST_CHECKS == 'true'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
