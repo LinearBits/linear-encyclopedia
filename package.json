@@ -76,6 +76,11 @@
       "types": "./dist/course-links.d.ts",
       "default": "./dist/course-links.js"
     },
+    "./guides": {
+      "types": "./dist/guides/index.d.ts",
+      "default": "./dist/guides/index.js"
+    },
+    "./guides.json": "./dist/guides.json",
     "./catalog.json": "./dist/catalog.json",
     "./skill-extras.json": "./dist/skill-extras.json",
     "./resume-signals.json": "./dist/resume-signals.json",
