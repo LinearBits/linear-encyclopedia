@@ -96,7 +96,8 @@ export const guide: TechGuide = {
         },
         {
           id: 'mutated-state',
-          question: 'You push to an array in state and call the setter with it. Why might nothing change on screen?',
+          question:
+            'You push to an array in state and call the setter with it. Why might nothing change on screen?',
           answer:
             'React compares with `Object.is`, and the array is the same reference as before, so React can skip the render. Pass a new array, such as `[...items, item]`. Mutation also breaks memoized children and anything holding the previous value.',
           points: [
@@ -132,7 +133,8 @@ export const guide: TechGuide = {
       checks: [
         {
           id: 'index-key-bug',
-          question: 'Why does using the array index as a key cause bugs, and when is it acceptable?',
+          question:
+            'Why does using the array index as a key cause bugs, and when is it acceptable?',
           answer:
             'The key is the item’s identity. After an insert, delete or sort, an index points to a different item, so React hands one row’s state and DOM to another. It is acceptable for a static list whose items have no state and never change order.',
           points: [
@@ -144,7 +146,8 @@ export const guide: TechGuide = {
         },
         {
           id: 'reset-with-key',
-          question: 'A profile form keeps the previous user’s draft when you switch users. What is the cleanest fix?',
+          question:
+            'A profile form keeps the previous user’s draft when you switch users. What is the cleanest fix?',
           answer:
             'Give the form `key={userId}`. A new key is a new identity, so React unmounts the old form and mounts a fresh one with initial state. Resetting fields in an effect renders once with stale data first and breaks each time someone adds a field.',
           points: [
@@ -220,7 +223,8 @@ export const guide: TechGuide = {
       checks: [
         {
           id: 'search-race',
-          question: 'A search box sometimes shows results for an earlier query. What is happening and how do you fix it?',
+          question:
+            'A search box sometimes shows results for an earlier query. What is happening and how do you fix it?',
           answer:
             'Requests finish out of order, and an older response sets state after a newer one. Cancel or ignore the old request in the effect’s cleanup, with an `AbortController` or an `ignore` flag. Debouncing sends fewer requests but does not remove the race.',
           points: [
@@ -235,7 +239,11 @@ export const guide: TechGuide = {
           question: 'Why do effects run twice in development, and what should you do about it?',
           answer:
             'Strict Mode mounts each component, unmounts it and mounts it again to show missing cleanup. Do not block the second run with a ref. Return a cleanup that undoes the effect, so that running it twice looks the same as once. Production runs it once.',
-          points: ['Development only', 'Stress-tests cleanup', 'Fix the cleanup, do not suppress it'],
+          points: [
+            'Development only',
+            'Stress-tests cleanup',
+            'Fix the cleanup, do not suppress it',
+          ],
         },
         {
           id: 'effect-vs-layout-effect',
@@ -281,7 +289,8 @@ export const guide: TechGuide = {
         },
         {
           id: 'controlled-vs-uncontrolled',
-          question: 'Controlled or uncontrolled inputs: what is the difference and how do you choose?',
+          question:
+            'Controlled or uncontrolled inputs: what is the difference and how do you choose?',
           answer:
             'A controlled input takes its value from state and reports changes, so you can validate, format or disable as the user types. An uncontrolled input keeps its value in the DOM and you read it on submit, which is less code and renders less. Choose controlled when the UI has to react to each keystroke.',
           points: [
@@ -413,7 +422,8 @@ function CartProvider({ children }: { children: ReactNode }) {
       checks: [
         {
           id: 'slow-typing',
-          question: 'Typing in a filter box on a large dashboard feels slow. How do you investigate and fix it?',
+          question:
+            'Typing in a filter box on a large dashboard feels slow. How do you investigate and fix it?',
           answer:
             'Record it with the Profiler to see what renders per keystroke and whether the time is in React or in layout. Then move the input’s state down, pass heavy parts as children, and virtualize long lists. If filtering is still slow, defer it with `useDeferredValue`. Measure again on a throttled CPU.',
           points: [
@@ -426,7 +436,8 @@ function CartProvider({ children }: { children: ReactNode }) {
         },
         {
           id: 'usememo-usecallback',
-          question: 'What do `memo`, `useMemo` and `useCallback` each do, and when are they useless?',
+          question:
+            'What do `memo`, `useMemo` and `useCallback` each do, and when are they useless?',
           answer:
             '`memo` skips a component whose props are shallowly equal. `useMemo` caches a value and `useCallback` caches a function, so their references stay the same. They are useless when nothing depends on the reference: no memoized child, no dependency array and no costly calculation.',
           points: [
@@ -574,7 +585,8 @@ return (
       checks: [
         {
           id: 'optimistic-update',
-          question: 'How do you build an optimistic "like" button, and what happens when the request fails?',
+          question:
+            'How do you build an optimistic "like" button, and what happens when the request fails?',
           answer:
             'Show the new state immediately with `useOptimistic` inside the action, then await the request and update the real state. If it fails, the optimistic value is dropped when the action ends and the real state shows again. Tell the user, and make the request safe to retry.',
           points: [
