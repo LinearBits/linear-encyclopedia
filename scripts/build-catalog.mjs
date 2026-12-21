@@ -7,6 +7,9 @@ import { REFERENCE_STACKS } from '../dist/stacks.js';
 import { CAREER_ROADMAPS } from '../dist/roadmaps.js';
 import { LESSON_LINKS } from '../dist/course-links.js';
 
+import { GUIDE_ENTRY_IDS, guideQuestionId, loadTechGuide } from '../dist/guides/index.js';
+
+import { guideProblems, summarizeGuide } from './guides.mjs';
 import { clean, normalizeSkill } from './skillProjection.mjs';
 
 function normalizeCategory(cat, index) {
@@ -209,7 +212,25 @@ function validate() {
   }
 }
 
+async function buildGuides() {
+  const entryIds = new Set(TECH_SKILLS.map((skill) => skill.id));
+  const takenQuestionIds = new Set(
+    TECH_SKILLS.flatMap((skill) => skill.interviewQuestions.map((q) => q.id)),
+  );
+  const summaries = {};
+  const problems = [];
+  for (const id of GUIDE_ENTRY_IDS) {
+    const guide = await loadTechGuide(id);
+    if (guide.entryId !== id) problems.push(`guide "${id}" says it is for "${guide.entryId}"`);
+    problems.push(...guideProblems(guide, { entryIds, takenQuestionIds, questionId: guideQuestionId }));
+    summaries[id] = summarizeGuide(guide);
+  }
+  if (problems.length) throw new Error(problems.join('\n'));
+  return summaries;
+}
+
 validate();
+const guides = await buildGuides();
 const flashcards = synthesizeFlashcards(TECH_SKILLS);
 if (flashcards.length < 500) {
   throw new Error(`expected at least 500 flashcards, synthesized ${flashcards.length}`);
@@ -230,6 +251,7 @@ const interviewQuestionsById = Object.fromEntries(
 writeFileSync(new URL('../dist/skill-extras.json', import.meta.url), JSON.stringify(skillExtras) + '\n');
 writeFileSync(new URL('../dist/resume-signals.json', import.meta.url), JSON.stringify(resumeSignalsById) + '\n');
 writeFileSync(new URL('../dist/interview-questions.json', import.meta.url), JSON.stringify(interviewQuestionsById) + '\n');
+writeFileSync(new URL('../dist/guides.json', import.meta.url), JSON.stringify(guides) + '\n');
 writeFileSync(new URL('../dist/catalog.json', import.meta.url), build());
 writeFileSync(
   new URL('../dist/mobile.json', import.meta.url),
