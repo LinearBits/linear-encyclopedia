@@ -293,6 +293,23 @@ h3 { font-size: 1rem; margin: 0 0 .45rem; }
 .description, .entry-section p { white-space: pre-line; }
 .entry-section { padding-block: 1.15rem .35rem; margin-top: 1.15rem; border-top: 1px solid var(--line); }
 
+/* Study guides */
+.guide-concept { max-width: 46rem; margin-top: 2.25rem; scroll-margin-top: 4.8rem; }
+.guide-concept h3 { margin: 0; font-size: 1.15rem; }
+.guide-concept h4 { margin: 1.25rem 0 .25rem; font-size: .9rem; }
+.guide-concept details p { margin-block: .6rem; }
+.guide-concept details ul { margin: 0; padding-inline-start: 1.15rem; color: var(--muted); font-size: .92rem; }
+.guide-gist { font-weight: 500; }
+.guide-table { overflow-x: auto; margin-block: 1rem; }
+.guide-table table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.guide-table :is(th, td) { padding: .5rem .8rem .5rem 0; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.guide-table tbody th { font-weight: 500; }
+.guide-table thead th { color: var(--muted); font-weight: 500; }
+.guide-trap { padding: .7rem .9rem; border-radius: var(--radius); background: var(--warn-bg); }
+.guide-insights { max-width: 46rem; }
+.guide-insights dt { margin-top: 1rem; font-weight: 600; }
+.guide-insights dd { margin: .25rem 0 0; color: var(--muted); }
+
 /* Scale Envelope, Course Bridges & Incident Playbooks */
 .scale-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: .6rem; margin-bottom: .65rem;

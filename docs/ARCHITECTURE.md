@@ -63,6 +63,7 @@ Comparisons, reference stacks, roadmaps, vector marks, course links and flashcar
 | `resume-signals.json` | The resume signals, keyed by entry ID. |
 | `flashcards.json` | `total` and the generated `cards`. |
 | `mobile.json` | A compact offline snapshot with fewer categories. |
+| `guides.json` | For each study guide: scope, review month, reading time, and the IDs of its concepts and questions. The text itself stays in `dist/guides/`. |
 
 `dist/` and `preview/` are build output. Git ignores both.
 
@@ -79,7 +80,8 @@ The package is `@linearbits/encyclopedia`. It is not on npm: use it from a check
 | `./stacks` | `REFERENCE_STACKS`, `getStackById` and `getStacksForSkill`. |
 | `./roadmaps` | `CAREER_ROADMAPS`, `getRoadmapById` and `getRoadmapsForSkill`. |
 | `./course-links` | `LESSON_LINKS` and the `EncyclopediaLessonLink` type. |
-| `./catalog.json`, `./skill-extras.json`, `./interview-questions.json`, `./resume-signals.json`, `./flashcards.json`, `./mobile.json` | The JSON files described above. |
+| `./guides` | `GUIDE_ENTRY_IDS`, `loadTechGuide`, `guideQuestionId` and the guide types. `loadTechGuide` imports one guide at a time, so a page downloads only the guide it opens. |
+| `./catalog.json`, `./skill-extras.json`, `./interview-questions.json`, `./resume-signals.json`, `./flashcards.json`, `./mobile.json`, `./guides.json` | The JSON files described above. |
 
 `@linearbits/sdk` is an optional peer dependency. Only `./plugin` imports it.
 
@@ -92,6 +94,7 @@ Exports and entry IDs are a contract with LinearBits. Add to them; do not rename
 | Path in `preview/` | Contents |
 | --- | --- |
 | `index.html`, `categories/`, `entries/` | The catalog, one page for each category and one for each entry. |
+| `guides/` | A page for each [study guide](AUTHORING.md#study-guides), and an index of them. |
 | `compare.html`, `graph.html`, `stacks.html`, `roadmaps.html`, `adr.html`, `audit.html`, `interview.html`, `flashcards.html`, `glossary.html`, `snippets.html` | The ten interactive tools. |
 | `offline/` | Pages for the compact snapshot. |
 | `catalog-data.js`, `search-index.js`, `search.js`, `tools.js`, `style.css` | Data, search, tool code and styles. |
@@ -113,7 +116,7 @@ Lesson IDs come from the inventories that the [course packs](https://github.com/
 
 [LinearBits](https://github.com/LinearBits/linear-bits) reads this repository as a sibling checkout at `../linear-encyclopedia`. It pins one commit in its [`workspace-revisions.json`](https://github.com/LinearBits/linear-bits/blob/main/.github/workspace-revisions.json), so a merged change reaches readers when that pin moves and LinearBits ships a release. Set `LINEARBITS_ENCYCLOPEDIA_DIR` in LinearBits to use a checkout at another path.
 
-- The web app imports the package for the reader at [linearbits.com/learn/tech](https://linearbits.com/learn/tech): entries, comparisons, stacks, roadmaps, marks, flashcards and lesson links.
+- The web app imports the package for the reader at [linearbits.com/learn/tech](https://linearbits.com/learn/tech): entries, study guides, comparisons, stacks, roadmaps, marks, flashcards and lesson links. It schedules guide questions for review by the ID that `guideQuestionId` returns, so those IDs are permanent.
 - The Go API serves a committed copy of `catalog.json`.
 
 After you commit a change here, move the pin from this directory:
@@ -152,7 +155,7 @@ To move the pin, set `revision`, `objects` and `bundle` to a release that linear
 | --- | --- |
 | `npm run arch` | `src/` stays isolated, there are no import cycles, links in the README, `AGENTS.md`, `CONTRIBUTING.md` and `docs/` resolve, and logic files have at most 600 lines. |
 | `npm run typecheck` | The sources match the types in `src/types.ts`. |
-| `npm run build` | Every entry is complete and every reference between entries, comparisons, stacks, roadmaps and marks resolves. |
+| `npm run build` | Every entry and study guide is complete, and every reference between entries, comparisons, stacks, roadmaps and marks resolves. |
 | `npm test` | The catalog rules, exports, marks, course links, search, CLI and every preview page. |
 | `npm run --silent cli -- audit` | The built preview matches the current catalog and has no broken local links. |
 

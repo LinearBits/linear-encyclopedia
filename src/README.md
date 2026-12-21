@@ -29,6 +29,7 @@ A module with a directory of the same name, such as `languages/`, only joins the
 
 | Module | Content |
 | --- | --- |
+| `guides/` | One study guide per file, registered in `guides/index.ts`. |
 | `comparisons.ts`, `stacks.ts`, `roadmaps.ts` | Comparisons, reference stacks and career roadmaps. |
 | `course-links.ts` | Links from entries to single lessons. |
 | `courses.ts` | Links from entries to whole course maps. |
