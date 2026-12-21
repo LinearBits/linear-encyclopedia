@@ -9,10 +9,12 @@ Open an issue with the **Content error** template. Name the entry, comparison, s
 ## Propose a change
 
 1. Fork the repository and branch from `main`.
-2. Install the prerequisites: Node.js 24.19.0, the version in `.nvmrc`. Build the [seven course packs](README.md) beside this checkout before running `npm ci` and `npm test`.
-3. Edit the sources. The README's **Authoring** section says where each part of the encyclopedia lives.
-4. Run `npm test` until it passes, and open `preview/index.html` to read your change the way a reviewer will.
+2. Install Node.js 24.19.0, the version in `.nvmrc`, and follow the [setup](docs/DEVELOPMENT.md#set-up). The tests need the seven course packs built in `../linear-courses`.
+3. Edit the sources. [Author an entry](docs/AUTHORING.md) says where each part of an entry lives and what every field must contain.
+4. Run `npm run check` until it passes, and open `preview/index.html` to read your change the way a reviewer will.
 5. Open a pull request that says what changed, why, and how you checked it.
+
+If a command fails, look for its message in [Troubleshooting](docs/DEVELOPMENT.md#troubleshooting).
 
 ## Ground rules
 

@@ -8,7 +8,7 @@ This repository owns the Tech Encyclopedia, published as `@linearbits/encycloped
 
 - Keep this checkout beside `../linear-bits` and `../linear-courses`. `npm run prepare:sources` builds against them; never edit their files from here.
 - The package exports are a contract the host and the courses read. Change them additively, and update the consumers in the same change set.
-- After committing a change the host consumes, run `make workspace-sync` in `../linear-bits` and commit the new pin in its `.github/workspace-revisions.json`.
+- After committing a change the host consumes, run `make -C ../linear-bits workspace-sync` and commit the new pin in the host's [`workspace-revisions.json`](https://github.com/LinearBits/linear-bits/blob/main/.github/workspace-revisions.json).
 - Entry text is licensed separately from the code; see [`LICENSE-MAP.md`](LICENSE-MAP.md).
 
 ## Verification
