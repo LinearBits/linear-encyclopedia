@@ -7,11 +7,13 @@ import { TECH_COMPARISONS } from '../dist/comparisons.js';
 import { REFERENCE_STACKS } from '../dist/stacks.js';
 import { CAREER_ROADMAPS } from '../dist/roadmaps.js';
 import { LESSON_LINKS } from '../dist/course-links.js';
+import { loadTechGuide } from '../dist/guides/index.js';
 import { catalogAssets } from './pages/catalogAssets.mjs';
 import { formatAnkiDeck } from './anki.mjs';
 import { assertLessonsResolved, loadLessonDirectory } from './course-lessons.mjs';
 import { ALLOWED_PROTOCOLS, cards, controls, escape, inline, page, slug } from './pages/layout.mjs';
 import { buildInboundMap, entryBody } from './pages/entryPage.mjs';
+import { guideBody, guideFacts, guideIndexBody } from './pages/guidePage.mjs';
 import { writeToolPages } from './pages/toolPages.mjs';
 import { writeSiteNotices } from './site-notices.mjs';
 
@@ -28,6 +30,7 @@ const trackUrl = (path, priority = '0.7', changefreq = 'monthly') => {
 };
 
 const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+const guideSummaries = JSON.parse(readFileSync(new URL('../dist/guides.json', import.meta.url), 'utf8'));
 const FLASHCARDS = synthesizeFlashcards(TECH_SKILLS);
 const lessonIdsByEntry = new Map(LESSON_LINKS.map((link) => [link.entryId, link.lessonIds]));
 const lessonDirectory = await loadLessonDirectory();
@@ -114,6 +117,7 @@ write('index.html', page('Overview',
   <div class="stat-card"><strong>${TECH_COMPARISONS.length}</strong><span>Head-to-head matchups</span></div>
   <div class="stat-card"><strong>${REFERENCE_STACKS.length}</strong><span>Reference stacks</span></div>
 </div>
+<p><a href="guides/index.html">Read ${Object.keys(guideSummaries).length} interview study guides</a></p>
 ${toolsHubHtml}
 <div class="categories">${categoryNav}</div>
 <p><a href="offline/index.html">Browse mobile offline snapshot (${MOBILE_SKILLS.length} skills)</a></p>
@@ -152,6 +156,42 @@ ${controls(skills, true)}
 ${cards(skills, '../entries/')}`, '../', { description: category.summary, canonicalUrl, jsonLd: categoryJsonLd }, appOrigin));
 }
 
+const guides = await Promise.all(TECH_SKILLS.filter((skill) => Object.hasOwn(guideSummaries, skill.id)).map(async (skill) => ({
+  skill,
+  guide: await loadTechGuide(skill.id),
+  summary: guideSummaries[skill.id],
+})));
+const guideIndexDescription = `Interview study guides for ${guides.length} engineering topics, from ${guides[0].skill.name} to ${guides.at(-1).skill.name}, with answers.`;
+trackUrl('/guides/index.html', '0.9', 'monthly');
+write('guides/index.html', page('Interview study guides', guideIndexBody(guides), '../', {
+  description: guideIndexDescription,
+  canonicalUrl: siteUrl('/guides/index.html'),
+}, appOrigin));
+guides.forEach(({ skill, guide, summary }, idx) => {
+  const relPath = `guides/${slug(skill.id)}.html`;
+  const canonicalUrl = siteUrl(`/${relPath}`);
+  const description = `${skill.name} for interviews: ${guideFacts(summary)}, with answers and common mistakes.`;
+  trackUrl(`/${relPath}`, '0.9', 'monthly');
+  write(relPath, page(`${skill.name} interview guide`, guideBody(skill, guide, summary, {
+    appOrigin,
+    previous: guides[idx - 1]?.skill,
+    next: guides[idx + 1]?.skill,
+  }), '../', {
+    description,
+    canonicalUrl,
+    ogType: 'article',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: `${skill.name} interview guide`,
+      description,
+      url: canonicalUrl,
+      dateModified: `${guide.reviewed}-01`,
+      about: { '@type': 'DefinedTerm', name: skill.name, url: siteUrl(`/entries/${slug(skill.id)}.html`) },
+    },
+  }, appOrigin));
+});
+
 TECH_SKILLS.forEach((skill, idx) => {
   const relPath = `entries/${slug(skill.id)}.html`;
   const canonicalUrl = siteUrl(`/${relPath}`);
@@ -180,6 +220,7 @@ TECH_SKILLS.forEach((skill, idx) => {
   write(relPath, page(skill.name,
     `${entryBody(skill, {
       ...fullEntryOptions,
+      guideSummary: guideSummaries[skill.id],
       byId: skillMap,
       categories: categoryMap,
       previous: TECH_SKILLS[idx - 1],
@@ -315,6 +356,10 @@ const llmsTxt = [
   '## Categories',
   '',
   ...TECH_SKILL_CATEGORIES.map((category) => `- [${category.title}](${siteUrl(`/categories/${slug(category.id)}.html`)}): ${category.summary}`),
+  '',
+  '## Study guides',
+  '',
+  ...guides.map(({ skill, summary }) => `- [${skill.name} interview guide](${siteUrl(`/guides/${slug(skill.id)}.html`)}): ${guideFacts(summary)}`),
   '',
   '## Entries',
   '',

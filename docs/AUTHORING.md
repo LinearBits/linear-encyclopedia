@@ -7,6 +7,7 @@ This guide shows where each part of the encyclopedia lives, what every field mea
 - [Add an entry](#add-an-entry)
 - [Entry schema](#entry-schema)
 - [Interview questions and resume signals](#interview-questions-and-resume-signals)
+- [Study guides](#study-guides)
 - [Comparisons, stacks and roadmaps](#comparisons-stacks-and-roadmaps)
 - [Link an entry to a course](#link-an-entry-to-a-course)
 - [Check your change](#check-your-change)
@@ -24,6 +25,7 @@ Complete the [setup](DEVELOPMENT.md#set-up) first. [Architecture](ARCHITECTURE.m
 | Incident playbooks | `CURATED_PLAYBOOKS` in [`src/operational.ts`](../src/operational.ts) |
 | The production interview scenario | [`src/interview/`](../src/interview) |
 | Structured interview questions | [`src/interviewQuestions/`](../src/interviewQuestions) |
+| The study guide: concepts, examples and recall questions | [`src/guides/`](../src/guides) |
 | Resume signals | [`src/resumeSignals/overrides.ts`](../src/resumeSignals/overrides.ts) |
 | The icon | [`src/marks.ts`](../src/marks.ts) |
 | Course lessons | [`src/course-links.ts`](../src/course-links.ts) |
@@ -172,6 +174,40 @@ A relation has one of five kinds:
 [`curated2.ts`](../src/interviewQuestions/curated2.ts) has complete examples for Rust. A new file must be added to [`index.ts`](../src/interviewQuestions/index.ts).
 
 `resumeSignals` describes how a skill appears on a resume: `canonicalCategory`, `typicalRoles`, three `expertiseLevels` (`foundational`, `production` and `staff`), `strongBulletPatterns`, `weakBulletFlags`, `verificationHints` and `atsAliases`. An override replaces only the fields it names, except that its `atsAliases` are added to the entry's own names.
+
+## Study guides
+
+A study guide teaches one entry from its mental model to the questions a senior interviewer asks. It lives in `src/guides/<entry-id>.ts`, and the entry ID is registered in [`src/guides/index.ts`](../src/guides/index.ts). An entry without a guide still has its reference material. [`react.ts`](../src/guides/react.ts) is the example to follow.
+
+LinearBits shows the text concept by concept and schedules every recall question for spaced review. A question has to be answerable from the text above it, and its ID is permanent once published.
+
+| Field | Rule |
+| --- | --- |
+| `reviewed`, `scope` | The month you checked the facts, and the versions they hold for. |
+| `model` | One paragraph: the picture that makes the rest predictable. |
+| `concepts` | 8 to 14, ordered `core`, then `production`, then `staff`, with at least one of each. |
+| `gist` | The concept in one sentence, at most 220 characters. |
+| `body` | Two to five paragraphs. Only `` `code` `` and `**bold**` are rendered. |
+| `example` | At least five per guide. At most 32 lines of 92 characters, and the note says what to notice. |
+| `table` | Optional, for a real comparison. |
+| `trap` | One mistake people really make, and what goes wrong. |
+| `checks` | One to three per concept and at least 14 per guide. `answer` is 15 to 90 words, as you would say it. `points` are the two to five things it must mention. |
+| `insights` | Three things experience teaches that the documentation does not say. |
+
+How to write one:
+
+- **Explain the mechanism before the rule.** "Don't use the index as a key" is a rule. "The key is the identity React attaches state to" lets a reader answer a follow-up nobody listed.
+- **Cover what is asked, not everything that exists.** Pick the concepts a candidate meets in a real interview for this topic, and leave the rest to the official documentation.
+- **Ask the way interviewers ask**: predict this output, debug this symptom, choose between these two, explain why. Avoid "What is X?" when a sharper question exists.
+- **Use plain words and short sentences.** Define a term where it first appears. Do not write filler such as "powerful", "robust" or "in today's world".
+- **Give numbers only when you can source them**, and say what they depend on.
+- **Run the examples.** Predicted output in a note must be the real output.
+
+Check a guide while you write, without a build:
+
+```sh
+node scripts/guides.mjs react
+```
 
 ## Comparisons, stacks and roadmaps
 

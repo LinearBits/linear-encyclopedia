@@ -2,6 +2,7 @@ import { getComparisonsForSkill } from '../../dist/comparisons.js';
 import { getStacksForSkill } from '../../dist/stacks.js';
 import { getRoadmapsForSkill } from '../../dist/roadmaps.js';
 import { lessonUrl } from '../course-lessons.mjs';
+import { guideFacts } from './guidePage.mjs';
 import {
   ALLOWED_PROTOCOLS,
   details,
@@ -36,6 +37,7 @@ export function entryBody(skill, {
   lessonIdsByEntry,
   lessonDirectory,
   isFullEntry = false,
+  guideSummary,
 }) {
   const categoryLinks = skill.categoryIds.map((id) => {
     const category = categories.get(id);
@@ -205,6 +207,7 @@ export function entryBody(skill, {
     <div class="categories">${categoryLinks}</div>
     <p class="lead">${inline(skill.summary)}</p>
     ${skill.description ? `<p class="description">${inline(skill.description)}</p>` : ''}
+    ${guideSummary ? `<p><a href="../guides/${slug(skill.id)}.html">Read the ${escape(skill.name)} interview guide</a> <span class="muted">(${guideFacts(guideSummary)})</span></p>` : ''}
     ${section('scale-envelope', 'Scale & operational envelope', scaleEnvelope)}
     ${section('course-lessons', 'Learn it in a course', courseLessons)}
     ${section('course-bridges', 'Interactive LinearBits courses', courseBridges)}

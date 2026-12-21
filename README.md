@@ -47,6 +47,7 @@ This repository holds the entries and the tools that turn them into a static sit
 <details>
 <summary><strong>Practice, personalization and developer tools</strong></summary>
 
+- Read a study guide with worked examples and common mistakes, and answer the interview questions beside each concept.
 - Run a timed scenario, reveal the rubric and grade your answer. Use spaced repetition or export to Anki.
 - Use structured interview questions with a short answer, a full answer, red flags and follow-ups, and see what each skill looks like on a resume. These two collections are in the [package data](#package-exports) and on [LinearBits](https://linearbits.com/learn/tech), not on the public site or in the CLI.
 - Keep bookmarks, notes and study progress in the browser. Switch between light, dark and blueprint views or print an entry.
@@ -94,6 +95,7 @@ An entry can sit in several categories, so the counts add up to more than 160.
 | **765 cheat-sheet terms** | Collected into an A–Z glossary that links back to each entry. |
 | **640 interview prompts** | Each with answer notes, including a production scenario written for every entry. |
 | **843 interview questions** | Structured questions with a short answer, a full answer, red flags and follow-ups. 43 entries have curated sets, 258 questions in all; the rest are generated from the entry. |
+| **25 study guides** | Languages, frontend, backend, databases, systems, infrastructure and LLMs, from the mental model to senior questions: 348 concepts and 690 questions with answers. Read them on the [public site](https://encyclopedia.linearbits.com/guides/index.html). |
 | **160 resume profiles** | For each entry: signals at three levels, strong and weak bullet patterns, and questions that verify the claim. |
 | **16 comparisons** | Head-to-head matchups such as PostgreSQL vs MySQL vs SQLite and Kafka vs RabbitMQ vs NATS, with per-dimension breakdowns, a winner by constraint and migration triggers. |
 | **8 reference stacks** | Multi-layer production blueprints with a target SLO, trade-offs and failure drills. |
@@ -216,8 +218,8 @@ console.log(redis?.whenNot, getComparisonsForSkill('redis').map((item) => item.t
 | Export | What it provides |
 | --- | --- |
 | `@linearbits/encyclopedia` | Entries, categories, course-map links, curated interview questions, the flashcard generator and all types. |
-| `/marks`, `/comparisons`, `/stacks`, `/roadmaps`, `/course-links` | Vector marks, comparisons, reference stacks, roadmaps and lesson links. |
-| `/catalog.json`, `/skill-extras.json`, `/interview-questions.json`, `/resume-signals.json`, `/flashcards.json`, `/mobile.json` | The same data as JSON for other languages and tools. |
+| `/marks`, `/comparisons`, `/stacks`, `/roadmaps`, `/course-links`, `/guides` | Vector marks, comparisons, reference stacks, roadmaps, lesson links and study guides. |
+| `/catalog.json`, `/skill-extras.json`, `/interview-questions.json`, `/resume-signals.json`, `/flashcards.json`, `/mobile.json`, `/guides.json` | The same data as JSON for other languages and tools. |
 | `/plugin` | The manifest that LinearBits registers. |
 
 [Architecture](docs/ARCHITECTURE.md#package-exports) lists every name and file.

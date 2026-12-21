@@ -28,7 +28,7 @@ const SKIP_DIRS = new Set([
 ]);
 const CODE_EXT = /\.(?:[cm]?js|[cm]?ts|tsx|jsx)$/;
 const DATA_CATALOG_RE =
-  /^src\/(?:additions|enrichment|expanded|frameworks|frontier)\/|^src\/(?:comparisons|concepts|devops|marks)\.ts$/;
+  /^src\/(?:additions|enrichment|expanded|frameworks|frontier|guides)\/|^src\/(?:comparisons|concepts|devops|marks)\.ts$/;
 const IMPORT_RE =
   /(?:^|[^\w$])(?:import|export)\s+(?:[^'"]*?\s+from\s+)?['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)/gm;
 const MD_LINK_RE = /\[[^\]]*\]\(([^)]+)\)/g;
