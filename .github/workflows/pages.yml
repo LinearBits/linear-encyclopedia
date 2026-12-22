@@ -36,7 +36,7 @@ jobs:
       - name: Prepare LinearBits SDK sources
         run: npm run prepare:sources
       - name: Build required lesson inventories
-        uses: ./.github/actions/build-course-inventories
+        uses: $/.github/actions/build-course-inventories
       - name: Build encyclopedia preview site
         run: npm run pages:build
       - name: Upload preview artifact
