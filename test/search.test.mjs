@@ -25,6 +25,7 @@ test('CLI ranking and browser phrases share fields without expanding compact doc
   const cohort = [redis, { ...redis, name: 'Another', id: 'other' }, { ...redis, name: 'Cache', id: 'cache' }];
   const ranked = rankSkills(cohort, searchQuery('cache', 'words'));
   assert.deepEqual(ranked.map(({ s, score }) => [s.name, score]), [['Cache', 135], ['Another', 35], ['Redis', 35]]);
+  assert.deepEqual(rankSkills(cohort, searchQuery('   ', 'words')), []);
 });
 
 test('the browser bundle keeps saved filters, navigation entries and a 24-result palette', () => {

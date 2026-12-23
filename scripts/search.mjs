@@ -23,7 +23,7 @@ export function skillDocument(skill, surface) {
 
 export function searchQuery(raw, mode) {
   const input = raw.trim().toLowerCase();
-  const words = mode === 'words' ? input.split(/\s+/) : [input];
+  const words = input ? (mode === 'words' ? input.split(/\s+/) : [input]) : [];
   return {
     text: words.join(' '),
     matches: text => words.every(word => text.includes(word)),
@@ -32,6 +32,7 @@ export function searchQuery(raw, mode) {
 
 export function rankSkills(skills, query) {
   const q = query.text;
+  if (!q) return [];
   const ranked = [];
   for (const s of skills) {
     const doc = skillDocument(s, 'cli');
