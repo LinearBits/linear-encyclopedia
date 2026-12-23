@@ -22,9 +22,9 @@ const SITEMAP_COURSE_MAP_IDS = [
   'backtracking', 'graphs', 'binary-search', 'dynamic-programming', 'greedy',
   'sliding-window', 'sorting', 'intervals', 'prefix-sum', 'math', 'streams-io',
   'algorithm-patterns', 'pointer-memory-class',
-  'design',
+  'data-structures', 'algorithms', 'design',
 ];
-const TRACK_MAP_IDS = ['data-structures', 'algorithms'];
+const TRACK_MAP_IDS = [];
 const LEARN_COURSE_MAP_IDS = new Set([...SITEMAP_COURSE_MAP_IDS, ...TRACK_MAP_IDS]);
 const hostSitemap = [
   new URL('../.sources/linear-bits-pins/web/public/sitemap.xml', import.meta.url),
