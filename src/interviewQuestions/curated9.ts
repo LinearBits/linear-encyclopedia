@@ -153,7 +153,7 @@ export const CURATED_SET_9: Readonly<Record<string, readonly TechSkillInterviewQ
       'resume-bigo-story',
       'resume_verify',
       'production',
-      'Describe a real algorithm or data-structure optimization you shipped outside LeetCode (turning O(N²) into O(N) or bounding memory).',
+      'Describe a real algorithm or data-structure optimization you shipped outside coding practice (turning O(N²) into O(N) or bounding memory).',
       'Connects CS theory directly to shipped work.',
       ['Concrete production dataset/scale', 'Old vs new time/space complexity', 'Measured runtime or memory win'],
       'Walk through the real bottleneck (e.g. quadratic diffing, huge in-memory sort, repeated linear scan, or Bloom-filter shield), its complexity drop, and the measured speedup or RAM saved.',
