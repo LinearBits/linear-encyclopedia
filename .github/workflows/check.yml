@@ -37,7 +37,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: LinearBits/linear-bits
-          ref: d43508f3561997da8aa8418ccaed5894a050eed8
+          ref: ec5b2060d07eb92b7f2c5c5d7f1f7c1913bdcaa1
           path: .sources/linear-bits-pins
           sparse-checkout: web/public/sitemap.xml
           sparse-checkout-cone-mode: false

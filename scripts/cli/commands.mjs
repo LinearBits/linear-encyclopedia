@@ -96,7 +96,8 @@ export function cmdSearch(args, flags) {
     console.error('Usage: npm run cli -- search <query>');
     process.exit(1);
   }
-  const limit = Number(flags.limit || 12);
+  const parsedLimit = flags.limit === undefined ? 12 : Number(flags.limit);
+  const limit = Number.isInteger(parsedLimit) && parsedLimit > 0 ? parsedLimit : 12;
   const scored = rankSkills(TECH_SKILLS, query);
   console.log(`Found ${scored.length} matching entries for "${q}":`);
   for (const { s } of scored.slice(0, limit)) {
@@ -246,7 +247,11 @@ export async function cmdMarkdown(args, flags) {
     console.log(`Exported ${TECH_SKILLS.length} Markdown manuals to ${outDir}`);
     return;
   }
-  const id = args[0].trim().toLowerCase();
+  const id = (args[0] || '').trim().toLowerCase();
+  if (!id) {
+    console.error('Usage: npm run cli -- markdown <skillId> | --all [--out path]');
+    process.exit(1);
+  }
   const s = skillById.get(id);
   if (!s) {
     console.error(`Unknown skill "${id}".`);

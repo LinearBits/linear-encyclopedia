@@ -1,10 +1,12 @@
 {
-  "revision": "d43508f3561997da8aa8418ccaed5894a050eed8",
+  "revision": "ec5b2060d07eb92b7f2c5c5d7f1f7c1913bdcaa1",
   "mapIds": [
     "algorithm-patterns",
+    "algorithms",
     "arrays",
     "backtracking",
     "binary-search",
+    "data-structures",
     "database",
     "design",
     "dynamic-programming",
