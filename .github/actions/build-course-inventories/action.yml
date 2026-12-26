@@ -7,7 +7,7 @@ runs:
       with:
         repository: LinearBits/linear-courses
         # Keep in step with linear-bits' .github/workspace-revisions.json.
-        ref: 3fed0a76e51f7a4a5a9e52c3a4e39f94c3eb8e7d
+        ref: 1d957c4f28920c1ef8d18e259dab6f33387a439a
         path: .sources/course-checkout
         persist-credentials: false
     - shell: bash
