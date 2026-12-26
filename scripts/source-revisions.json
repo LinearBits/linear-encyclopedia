@@ -5,7 +5,7 @@
     "path": ".sources/linear-bits",
     "remote": "https://github.com/LinearBits/linear-bits.git",
     "remoteEnv": "LINEARBITS_SOURCE_REMOTE",
-    "revision": "ec5b2060d07eb92b7f2c5c5d7f1f7c1913bdcaa1",
+    "revision": "aebebd6d933483e323474e9abba4a7785009137a",
     "sparse": [
       "packages/sdk",
       "packages/anim-runtime"
@@ -17,13 +17,13 @@
       "packages/anim-runtime/src/core/types.ts"
     ],
     "objects": {
-      "packages/sdk": "a1627e05ac39cfa0d8cfa728b9fa38d07d035ee4",
+      "packages/sdk": "a919f5b045150c89960441063844f9ff6c66c4c9",
       "packages/anim-runtime": "cfbe2b8f3b00f8ac53415d1e6bf9029c91b01ab5"
     },
     "bundle": {
-      "url": "https://github.com/LinearBits/linear-courses/releases/download/release%2F2026-12-23-course-sdk/linearbits-course-sdk.bundle",
-      "commit": "9b86968faf3d4783835884ea2a610fac6a84cf87",
-      "sha256": "f1e6ace1b5e9a2831d1804754f4624c9a9c669f6cb8eac9dd4fb9eaa28f167e4"
+      "url": "https://github.com/LinearBits/linear-courses/releases/download/release%2F2026-12-26-course-sdk/linearbits-course-sdk.bundle",
+      "commit": "10a183ee826faede1af2c5aec42d9943e097c03f",
+      "sha256": "f0f30fb72b0a05db896f9d160680f324ef41f50b21220097f0462e33ba951939"
     }
   }
 ]
