@@ -1,4 +1,4 @@
-(window.__LB_TOOL_HANDLERS__ = window.__LB_TOOL_HANDLERS__ || []).push(({ data, state, toolPage, esc }) => {
+(window.__LB_TOOL_HANDLERS__ = window.__LB_TOOL_HANDLERS__ || []).push(({ data, state, toolPage, esc, inline }) => {
   if (toolPage !== 'interview') return;
 
   const catSel = document.querySelector('#iv-cat');
@@ -71,14 +71,16 @@
 
   function drawQuestion() {
     rebuildPool();
-    currentDrill = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+    const fresh = pool.filter(({ prompt }) => prompt !== currentDrill?.prompt);
+    const drills = fresh.length ? fresh : pool;
+    currentDrill = drills.length ? drills[Math.floor(Math.random() * drills.length)] : null;
     if (skillBadge) {
       skillBadge.innerHTML = currentDrill
         ? `<a href="entries/${esc(currentDrill.skill.id)}.html">${esc(currentDrill.skill.name)}</a> · <span class="pill">${esc(currentDrill.skill.kind)}</span>`
         : '';
     }
-    if (promptEl) promptEl.textContent = currentDrill?.prompt || 'No prompts match current filters.';
-    if (rubricNotes) rubricNotes.textContent = currentDrill?.notes || '';
+    if (promptEl) promptEl.innerHTML = inline(currentDrill?.prompt || 'No prompts match current filters.');
+    if (rubricNotes) rubricNotes.innerHTML = inline(currentDrill?.notes);
     if (rubricDetails instanceof HTMLDetailsElement) rubricDetails.open = false;
     for (const btn of gradeBtns) btn.disabled = !currentDrill;
     const scratch = document.querySelector('#iv-scratchpad');

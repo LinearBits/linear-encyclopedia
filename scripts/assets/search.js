@@ -168,7 +168,7 @@
 
   function applyFilter() {
     if (!entries.length) return;
-    const query = searchQuery(input?.value ?? '', 'phrase');
+    const query = searchQuery(input?.value ?? '');
     const bookmarks = getBookmarks();
     const mastery = getMasteryMap();
     let matches = 0;
@@ -197,6 +197,8 @@
 
   decorateEntryBadges();
   input?.addEventListener('input', applyFilter);
+  // Going back to the list restores the search text after this script ran, without an input event.
+  window.addEventListener('pageshow', () => { if (input?.value) applyFilter(); });
 
   function bindPillGroup(buttons, attr, onSelect) {
     for (const btn of buttons) {
@@ -264,20 +266,23 @@
   }
 
   // 5. Copy Buttons (delegated so dynamically rendered code blocks work too!)
+  const copyTimers = new WeakMap();
   document.addEventListener('click', async (event) => {
     const target = event.target instanceof Element ? event.target.closest('[data-copy-target]') : null;
     if (!target) return;
     const id = target.getAttribute('data-copy-target');
     const code = id ? document.getElementById(id)?.textContent ?? '' : '';
     if (!code) return;
+    let result = 'Copied';
     try {
       await navigator.clipboard.writeText(code);
-      const prev = target.textContent;
-      target.textContent = 'Copied';
-      setTimeout(() => { target.textContent = prev; }, 1400);
     } catch {
-      target.textContent = 'Copy';
+      result = 'Copy failed';
     }
+    const label = target.dataset.copyLabel ??= target.textContent;
+    target.textContent = result;
+    clearTimeout(copyTimers.get(target));
+    copyTimers.set(target, setTimeout(() => { target.textContent = label; }, 1400));
   });
 
   // 6. Global Command Palette (⌘K / Ctrl+K) & Keyboard Shortcuts Modal (?)
@@ -287,6 +292,7 @@
   function buildPaletteItems() {
     const items = [
       { title: 'Encyclopedia Overview', meta: 'Page', path: `${homePrefix}index.html` },
+      { title: 'Interview Study Guides', meta: 'Page', path: `${homePrefix}guides/index.html` },
       { title: 'Side-by-Side Technology Comparator', meta: 'Tool', path: `${homePrefix}compare.html` },
       { title: 'Interactive Ecosystem Knowledge Graph', meta: 'Tool', path: `${homePrefix}graph.html` },
       { title: 'Reference Production Architecture Stacks', meta: 'Tool', path: `${homePrefix}stacks.html` },
@@ -320,6 +326,7 @@
           title: skill.name,
           meta: `${skill.kind} · ${skill.scaleProfile?.opsComplexity || 'low'} ops`,
           search: skillDocument(skill, 'palette').text,
+          names: [skill.name, skill.id, ...(skill.aliases ?? [])].map((name) => name.toLowerCase()),
           path: `${homePrefix}entries/${skill.id}.html`,
         });
       }
@@ -386,12 +393,26 @@
     links[activeIdx]?.scrollIntoView({ block: 'nearest' });
   }
 
+  // An exact name comes first, then an exact alias, then the shortest title that starts with the text.
+  function rankPalette(items, text) {
+    const rank = ({ title, names }) => {
+      const name = title.toLowerCase();
+      if (name === text) return -1;
+      if (names?.includes(text)) return 0;
+      return name.startsWith(text) ? name.length : Infinity;
+    };
+    return items
+      .map((item) => [rank(item), item])
+      .sort(([a], [b]) => (a === b ? 0 : a - b))
+      .map(([, item]) => item);
+  }
+
   function renderCmdkList() {
     if (!cmdkList || !cmdkInput) return;
-    const query = searchQuery(cmdkInput.value, 'phrase');
+    const query = searchQuery(cmdkInput.value);
     const all = paletteItems ??= buildPaletteItems();
     currentMatches = (query.text
-      ? all.filter((it) => query.matches(it.search || it.title.toLowerCase()))
+      ? rankPalette(all.filter((it) => query.matches(it.search || it.title.toLowerCase())), query.text)
       : all
     ).slice(0, 24);
     activeIdx = 0;
@@ -444,9 +465,10 @@
         '<h2>Keyboard shortcuts</h2>',
         '<ul>',
         '<li><span class="kbd">⌘K</span> / <span class="kbd">Ctrl+K</span> — Open global Command Palette</li>',
-        '<li><span class="kbd">/</span> — Focus page search bar</li>',
+        '<li><span class="kbd">/</span> — Search this page, or open the Command Palette</li>',
         '<li><span class="kbd">[</span> / <span class="kbd">]</span> — Previous / Next encyclopedia entry</li>',
         '<li><span class="kbd">Space</span> — Flip active flashcard</li>',
+        '<li><span class="kbd">1</span>–<span class="kbd">4</span> — Rate active flashcard</li>',
         '<li><span class="kbd">?</span> — Toggle this keyboard shortcut guide</li>',
         '<li><span class="kbd">Esc</span> — Close active modal</li>',
         '</ul>',
@@ -481,6 +503,9 @@
       return;
     }
     if (inEditable || cmdkModal?.open) return;
+    // Cmd+[ and Cmd+] are the browser's Back and Forward. AltGr, which types brackets on
+    // some keyboards, reports Ctrl and Alt together.
+    if (event.metaKey || (event.ctrlKey && !event.altKey)) return;
     if (event.key === '?') {
       event.preventDefault();
       toggleShortcutsModal();
@@ -488,9 +513,11 @@
     }
     if (helpModal?.open) return;
 
-    if (event.key === '/' && input) {
+    if (event.key === '/') {
       event.preventDefault();
-      input.focus();
+      const pageSearch = input ?? document.querySelector('#tool-search');
+      if (pageSearch) pageSearch.focus();
+      else openCmdk();
     } else if (event.key === '[') {
       const prev = document.querySelector('[data-prev-entry]');
       if (prev instanceof HTMLAnchorElement) window.location.assign(prev.href);

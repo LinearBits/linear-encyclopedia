@@ -92,8 +92,9 @@ npm run --silent cli -- adr valkey redis,memcached --context "High-QPS session a
 | `audit` | | A check of the catalog, the preview and the course links. |
 | `audit <id> [id]` | or `--stack <id>` | A launch checklist and runbooks for the technologies you name. |
 
-Two things to know:
+Three things to know:
 
+- `node scripts/cli.mjs --help` lists every command. A failed command prints the reason and exits with 1.
 - Use `--out` to write a file. The npm script prepares the SDK first and prints a line about it, so a shell redirect would capture that line too. After a build, `node scripts/cli.mjs stats --json` prints only JSON.
 - `audit` without arguments needs a built preview and built course packs. Run `npm run pages:build` first.
 

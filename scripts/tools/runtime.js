@@ -19,6 +19,18 @@
     })[ch]);
   }
 
+  /** Escaped text with `code` marks shown as code, as the built pages show them. */
+  function inline(val) {
+    return esc(val).replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  }
+
+  /** Today in the reader's time zone, as YYYY-MM-DD. */
+  function today() {
+    const now = new Date();
+    return [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+      .map((part) => String(part).padStart(2, '0')).join('-');
+  }
+
   function downloadBlob(filename, content, mime = 'text/plain;charset=utf-8') {
     const blob = new Blob([content], { type: mime });
     const url = URL.createObjectURL(blob);
@@ -31,7 +43,7 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  const ctx = { data, state, skillById, catById, toolPage, esc, downloadBlob };
+  const ctx = { data, state, skillById, catById, toolPage, esc, inline, today, downloadBlob };
   const handlers = window.__LB_TOOL_HANDLERS__ || [];
   for (const handler of handlers) handler(ctx);
 })();

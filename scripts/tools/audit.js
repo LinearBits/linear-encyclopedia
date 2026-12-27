@@ -1,4 +1,4 @@
-(window.__LB_TOOL_HANDLERS__ = window.__LB_TOOL_HANDLERS__ || []).push(({ data, state, skillById, toolPage, esc, downloadBlob }) => {
+(window.__LB_TOOL_HANDLERS__ = window.__LB_TOOL_HANDLERS__ || []).push(({ data, state, skillById, toolPage, esc, inline, today, downloadBlob }) => {
   if (toolPage !== 'audit') return;
 
   const AUDIT_KEY = 'lb_enc_v1_audit';
@@ -17,6 +17,7 @@
     if (st) {
       selected.clear();
       st.skillIds.forEach((id) => selected.add(id));
+      if (stackSelect) stackSelect.value = st.id;
     }
   } else if (skillById.has(rawHash)) {
     selected.clear();
@@ -25,10 +26,13 @@
     (s.related || []).slice(0, 2).forEach((r) => selected.add(r.toId));
   }
 
+  const pickerButtons = new Map();
+
   function renderSkillPicker() {
     if (!pickerBox) return;
     const q = (pickerFilter?.value || '').trim().toLowerCase();
     pickerBox.innerHTML = '';
+    pickerButtons.clear();
     for (const s of data.skills) {
       if (q && !`${s.name} ${s.id}`.toLowerCase().includes(q) && !selected.has(s.id)) continue;
       const btn = document.createElement('button');
@@ -39,10 +43,13 @@
       btn.addEventListener('click', () => {
         if (selected.has(s.id)) selected.delete(s.id);
         else selected.add(s.id);
+        if (stackSelect) stackSelect.value = '';
         renderSkillPicker();
         renderAudit();
+        (pickerButtons.get(s.id) ?? pickerFilter)?.focus();
       });
       pickerBox.appendChild(btn);
+      pickerButtons.set(s.id, btn);
     }
   }
 
@@ -56,7 +63,7 @@
     const lines = [
       `# Pre-Launch Production Readiness Audit`,
       ``,
-      `- **Generated**: ${new Date().toISOString().slice(0, 10)}`,
+      `- **Generated**: ${today()}`,
       `- **Audited Stack (${sections.length})**: ${sections.map((s) => s.name).join(', ')}`,
       ``,
     ];
@@ -72,9 +79,15 @@
     return lines.join('\n');
   }
 
+  function renderProgress({ total, done, percent }) {
+    if (progressFill) progressFill.style.width = `${percent}%`;
+    if (progressLabel) progressLabel.textContent = `${done} / ${total} launch readiness checks verified (${percent}%)`;
+  }
+
   function renderAudit() {
     if (!checklistContainer) return;
-    const { sections, total, done, percent: pct } = selectedAudit();
+    const audit = selectedAudit();
+    const { sections } = audit;
 
     if (!sections.length) {
       checklistContainer.innerHTML = '<p class="muted">Select at least one technology above to synthesize your launch readiness checklist.</p>';
@@ -87,11 +100,11 @@
       const checks = s.checks.map(({ item, key, verified }) => {
         return `<label class="audit-check-item">
           <input type="checkbox" data-audit-key="${esc(key)}" ${verified ? 'checked' : ''}>
-          <span>${esc(item)}</span>
+          <span>${inline(item)}</span>
         </label>`;
       }).join('');
       const runbooks = s.runbooks.map((pb) =>
-        `<div class="playbook-card"><strong>Symptom: ${esc(pb.symptom)}</strong><p><em>Root cause:</em> ${esc(pb.rootCause)}</p><p><em>Mitigation:</em> ${esc(pb.mitigation)}</p></div>`,
+        `<div class="playbook-card"><strong>Symptom: ${inline(pb.symptom)}</strong><p><em>Root cause:</em> ${inline(pb.rootCause)}</p><p><em>Mitigation:</em> ${inline(pb.mitigation)}</p></div>`,
       ).join('');
       return `<section class="panel">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
@@ -103,8 +116,7 @@
       </section>`;
     }).join('');
 
-    if (progressFill) progressFill.style.width = `${pct}%`;
-    if (progressLabel) progressLabel.textContent = `${done} / ${total} launch readiness checks verified (${pct}%)`;
+    renderProgress(audit);
 
     for (const box of checklistContainer.querySelectorAll('[data-audit-key]')) {
       box.addEventListener('change', () => {
@@ -113,7 +125,8 @@
         if (box.checked) latest[k] = true;
         else delete latest[k];
         state.writeJson(AUDIT_KEY, latest);
-        renderAudit();
+        // Redrawing the list here would drop keyboard focus and close open playbooks.
+        renderProgress(selectedAudit());
       });
     }
   }

@@ -50,6 +50,8 @@ test('audit panel and Markdown use the same saved checks across selection change
       return { 'postgresql::1': true, 'valkey::0': true };
     } },
     esc: String,
+    inline: String,
+    today: () => '2026-01-05',
     downloadBlob(_name, text) { markdown = text; },
   };
   for (const setup of window.__LB_TOOL_HANDLERS__) setup(ctx);

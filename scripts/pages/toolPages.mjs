@@ -1,5 +1,6 @@
 import { browserScript } from './browserScript.mjs';
 import { buildReadinessAudit } from '../readiness.mjs';
+import { searchQuery } from '../search.mjs';
 import { readFileSync } from 'node:fs';
 import { escape, inline, kindLabel, list, page, slug } from './layout.mjs';
 
@@ -18,7 +19,7 @@ export function bundleToolsScript() {
   const handlers = TOOL_MODULE_ORDER
     .map((file) => readFileSync(new URL(`../tools/${file}`, import.meta.url), 'utf8'))
     .join('\n');
-  return browserScript(handlers, buildReadinessAudit);
+  return browserScript(handlers, buildReadinessAudit, searchQuery);
 }
 
 export function writeToolPages({
@@ -142,7 +143,7 @@ export function writeToolPages({
   write('graph.html', renderToolPage('Ecosystem Knowledge Graph',
     `<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">All entries</a> <span aria-hidden="true">/</span> <span>Knowledge Graph</span></nav>
 <h1>Interactive Ecosystem &amp; Dependency Graph</h1>
-<p class="lead">Explore how all ${skills.length} languages, databases, runtimes, and architectural patterns connect via <code>depends_on</code>, <code>pairs_with</code>, <code>alternative</code>, and <code>prerequisite</code> edges. Drag to pan, scroll to zoom, and click any node to inspect.</p>
+<p class="lead">Explore how all ${skills.length} languages, databases, runtimes, and architectural patterns connect via <code>depends_on</code>, <code>pairs_with</code>, <code>alternative</code>, and <code>prerequisite</code> edges. Drag to pan, scroll or use the zoom buttons, and select any node to inspect it.</p>
 <div class="panel">
   <div class="form-row">
     <label class="field-label">Highlight / Filter Node<input type="search" id="graph-search" class="input-field" placeholder="e.g. postgresql, envoy, vllm…"></label>
@@ -162,8 +163,10 @@ export function writeToolPages({
         <option value="related">related</option>
       </select>
     </label>
-    <div style="display:flex;gap:.6rem;align-items:center">
+    <div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center">
       <label style="font-size:.86rem"><input type="checkbox" id="graph-ego"> Ego network only</label>
+      <button type="button" id="graph-zoom-out" class="btn" aria-label="Zoom out">−</button>
+      <button type="button" id="graph-zoom-in" class="btn" aria-label="Zoom in">+</button>
       <button type="button" id="graph-reset" class="btn">Reset View</button>
     </div>
   </div>
@@ -293,12 +296,17 @@ export function writeToolPages({
   </div>
   <p id="fc-status" class="muted" style="margin:.75rem 0 0"></p>
 </div>
-<div id="fc-stage" class="flashcard-stage" role="button" tabindex="0" aria-label="Flashcard — click or press Space to flip">
+<section id="fc-stage" class="flashcard-stage" aria-label="Flashcard">
   <div id="fc-meta" class="muted"></div>
-  <div id="fc-front" class="flashcard-prompt">Loading deck…</div>
-  <div id="fc-back" class="flashcard-answer" hidden></div>
-  <div class="muted" style="font-size:.82rem">Click card or press <span class="kbd">Space</span> to toggle answer</div>
-</div>
+  <div aria-live="polite">
+    <div id="fc-front" class="flashcard-prompt">Loading deck…</div>
+    <div id="fc-back" class="flashcard-answer" hidden></div>
+  </div>
+  <div class="muted" style="font-size:.82rem">
+    <button type="button" id="fc-flip" class="btn" aria-expanded="false" aria-controls="fc-back">Show answer</button>
+    or press <span class="kbd">Space</span>
+  </div>
+</section>
 <div style="display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem">
   <button type="button" class="btn" data-fc-rate="1">1 · Again (1m)</button>
   <button type="button" class="btn" data-fc-rate="2">2 · Hard (15m)</button>
@@ -436,7 +444,7 @@ ${roadmaps.map((roadmap) => `<section id="${slug(roadmap.id)}" class="panel">
     </div>
   </div>
 </div>
-<p id="tool-results-count" class="results-meta">Showing ${glossaryItems.length} of ${glossaryItems.length} items</p>
+<p id="tool-results-count" class="results-meta" role="status">Showing ${glossaryItems.length} of ${glossaryItems.length} items</p>
 <dl class="cheat-grid">
   ${glossaryItems.map((g) => `<div class="cheat-item" data-filter-item data-item-tag="${escape(g.letter)}" data-item-search="${escape(`${g.term} ${g.meaning} ${g.skillName}`.toLowerCase())}">
     <dt>${inline(g.term)} <a class="pill" href="entries/${slug(g.skillId)}.html">${escape(g.skillName)}</a></dt>
@@ -477,11 +485,11 @@ ${roadmaps.map((roadmap) => `<section id="${slug(roadmap.id)}" class="panel">
     </div>
   </div>
 </div>
-<p id="tool-results-count" class="results-meta">Showing ${allSnippets.length} of ${allSnippets.length} items</p>
+<p id="tool-results-count" class="results-meta" role="status">Showing ${allSnippets.length} of ${allSnippets.length} items</p>
 <div>
   ${allSnippets.map((sn) => `<div class="example" data-filter-item data-item-tag="${escape(sn.lang)}" data-item-search="${escape(`${sn.title} ${sn.skillName} ${sn.lang} ${sn.note} ${sn.code}`.toLowerCase())}">
     <div class="example-head">
-      <span><strong>${escape(sn.title)}</strong> · <a href="entries/${slug(sn.skillId)}.html">${escape(sn.skillName)}</a></span>
+      <span><strong>${inline(sn.title)}</strong> · <a href="entries/${slug(sn.skillId)}.html">${escape(sn.skillName)}</a></span>
       <div><span class="pill">${escape(sn.lang)}</span> <button type="button" class="copy-btn" data-copy-target="${sn.id}">Copy</button></div>
     </div>
     <pre><code id="${sn.id}">${escape(sn.code)}</code></pre>

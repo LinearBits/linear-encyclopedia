@@ -21,9 +21,8 @@ export function skillDocument(skill, surface) {
   };
 }
 
-export function searchQuery(raw, mode) {
-  const input = raw.trim().toLowerCase();
-  const words = input ? (mode === 'words' ? input.split(/\s+/) : [input]) : [];
+export function searchQuery(raw) {
+  const words = raw.toLowerCase().split(/\s+/).filter(Boolean);
   return {
     text: words.join(' '),
     matches: text => words.every(word => text.includes(word)),

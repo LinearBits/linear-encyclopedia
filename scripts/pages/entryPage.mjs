@@ -172,7 +172,7 @@ export function entryBody(skill, {
     ? section(
         'personal-notes',
         'Personal engineering notes',
-        `<textarea class="notes-area" data-entry-notes="${slug(skill.id)}" placeholder="Record architecture notes, production gotchas, or links for ${escape(skill.name)} (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p>`,
+        `<textarea class="notes-area" aria-label="Personal notes for ${escape(skill.name)}" aria-describedby="notes-save-status" data-entry-notes="${slug(skill.id)}" placeholder="Record architecture notes, production gotchas, or links for ${escape(skill.name)} (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted" role="status">Stored only in this browser.</p>`,
       )
     : '';
 

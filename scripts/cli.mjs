@@ -14,6 +14,19 @@ import {
 
 import { parseArgs } from 'node:util';
 
+const HELP = `Usage: npm run --silent cli -- <command> [options]
+
+  stats [--json]                                    Counts of entries, examples, terms and links (default)
+  search <query> [--limit <n>]                      Ranked matches in names, aliases, summaries and terms
+  entry <id>                                        One entry as Markdown
+  compare <id> <id> [id]                            Two or more entries, or one comparison ID
+  adr <id> [alt,alt] [--title] [--context] [--out]  An architecture decision record
+  stacks [id]                                       Reference stacks
+  roadmaps [id]                                     Career roadmaps
+  anki [--out <file>]                               The flashcards as an Anki deck
+  markdown <id> | --all [--out <path>]              Entries as Markdown
+  audit [id ...] | --stack <id>                     A launch checklist, or a check of the whole catalog`;
+
 function parseCommand(argv) {
   const { values, positionals, tokens } = parseArgs({
     args: argv,
@@ -22,19 +35,21 @@ function parseCommand(argv) {
     options: {
       json: { type: 'boolean' }, all: { type: 'boolean' },
       out: { type: 'string' }, context: { type: 'string' }, title: { type: 'string' },
-      stack: { type: 'string' }, limit: { type: 'string' },
+      stack: { type: 'string' }, limit: { type: 'string' }, help: { type: 'boolean', short: 'h' },
     },
   });
   const [cmd = 'stats', ...args] = positionals;
+  if (values.help || cmd === 'help') return { cmd: 'help', args: [], flags: {} };
   const commands = new Map([
-    ['stats', ['json']], ['search', ['limit']], ['adr', ['context', 'title', 'out']],
-    ['anki', ['out']], ['markdown', ['all', 'out']], ['audit', ['stack']],
+    ['stats', ['json']], ['search', ['limit']], ['entry', []], ['compare', []], ['adr', ['context', 'title', 'out']],
+    ['stacks', []], ['roadmaps', []], ['anki', ['out']], ['markdown', ['all', 'out']], ['audit', ['stack']],
   ]);
+  if (!commands.has(cmd)) throw new Error(`Unknown command "${cmd}". Available: ${[...commands.keys()].join(', ')}`);
   const seen = new Set();
   for (const token of tokens) {
     if (token.kind !== 'option') continue;
     const { name, value } = token;
-    if (!commands.get(cmd)?.includes(name)) throw new Error(`Unexpected --${name} for ${cmd}`);
+    if (!commands.get(cmd).includes(name)) throw new Error(`Unexpected --${name} for ${cmd}`);
     if (seen.has(name)) throw new Error(`Duplicate --${name}`);
     if (value !== undefined && !value.trim()) throw new Error(`Empty --${name}`);
     seen.add(name);
@@ -57,8 +72,17 @@ try {
   console.error(error.message);
   process.exit(1);
 }
+// A reader such as `head` closes the pipe once it has enough. That is not a failure.
+process.stdout.on('error', (error) => {
+  if (error.code !== 'EPIPE') throw error;
+  process.exit(0);
+});
+
 const { cmd, args, flags } = command;
 switch (cmd) {
+  case 'help':
+    console.log(HELP);
+    break;
   case 'stats':
     cmdStats(flags);
     break;
@@ -89,7 +113,4 @@ switch (cmd) {
   case 'audit':
     await cmdAudit(args, flags);
     break;
-  default:
-    console.error(`Unknown command "${cmd}". Available: stats, search, entry, compare, adr, stacks, roadmaps, anki, markdown, audit`);
-    process.exit(1);
 }
