@@ -34,6 +34,7 @@ export function writeSiteNotices(destination) {
     writeFileSync(target, bytes);
     manifest.sha256[file] = sha256(bytes);
   }
+  writeFileSync(join(destination, '.nojekyll'), '');
   writeFileSync(join(destination, 'revision.txt'), `${rev ?? 'local'}\n`);
   writeFileSync(join(destination, 'notices.json'), JSON.stringify(manifest, null, 2) + '\n');
 }
