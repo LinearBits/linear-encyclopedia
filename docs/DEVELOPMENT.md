@@ -60,13 +60,15 @@ LINEARBITS_SOURCE_BUNDLE=/path/to/linearbits-course-sdk.bundle npm ci
 | --- | --- |
 | `npm run build` | Compile `src/`, validate every entry and write the JSON files in `dist/`. |
 | `npm run pages:build` | Build, then write the static site to `preview/`. |
-| `npm test` | Build the site, then run every test in `test/`. |
+| `npm test` | Build the site, then run `test:unit`. |
+| `npm run test:unit` | Run every test in `test/` against the already-built `dist/` and `preview/`. |
 | `npm run typecheck` | Check types without writing files. |
 | `npm run arch` | Check import boundaries, cycles, file size and documentation links. |
 | `npm run check` | Run `arch`, `typecheck` and `test`. |
 | `npm run --silent cli -- <command>` | Run the [command line](#command-line). |
 | `npm run clean` | Delete `dist/`. |
 | `npm run prepare:sources` | Link and build the SDK. Other commands run it for you. |
+| `npm run pin:linear-bits` | Move `scripts/source-revisions.json` to a committed revision of a local `linear-bits` checkout. |
 
 `make help` lists the same gates as `make` targets.
 
@@ -108,10 +110,13 @@ None of these variables is required.
 | `LINEAR_ENCYCLOPEDIA_APP_ORIGIN` | `https://linearbits.com` | Address that lesson and course links point to. |
 | `LINEAR_ENCYCLOPEDIA_PUBLIC_URL` | `https://encyclopedia.linearbits.com` | Site address written into canonical links and the sitemap. |
 | `LINEAR_BITS_ROOT` | `../linear-bits` when present | Use a LinearBits checkout at another path. |
+| `LINEARBITS_ALLOW_UNPINNED_SIBLINGS` | unset | Set to `1` to downgrade a pinned-source mismatch warning in a sibling checkout instead of failing. |
+| `LINEARBITS_BUILD_HOST_WORKSPACES` | unset | Set to `1` to let `prepare:sources` rebuild missing or stale SDK outputs inside a sibling checkout. |
 | `LINEARBITS_SOURCE_BUNDLE` | unset | Read the SDK bundle from a local file. Its checksum is still verified. |
 | `LINEARBITS_SOURCE_REMOTE` | unset | Fetch the pinned commit from this Git remote instead of using the bundle. |
 | `LINEARBITS_SOURCE_TOKEN` | unset | A token for a Git fetch from the default remote. The bundle does not need one. |
 | `LINEARBITS_SKIP_PREPARE_SOURCES` | unset | Set to `1` to skip source preparation after `npm ci`. |
+| `LINEARBITS_PREPARE_SOURCES_DONE` | unset | Set to `1` after running `npm run prepare:sources` once so later lifecycle hooks skip repeating it. |
 
 ## Testing
 

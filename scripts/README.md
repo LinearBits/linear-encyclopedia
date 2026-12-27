@@ -39,6 +39,8 @@ The [command reference](../docs/DEVELOPMENT.md#command-line) lists every argumen
 | File | Purpose |
 | --- | --- |
 | `prepare-linear-bits.mjs` | Links `@linearbits/sdk` from `LINEAR_BITS_ROOT`, a `../linear-bits` checkout, the local cache or a verified download, in that order. |
+| `pin-linear-bits.mjs` | Moves `source-revisions.json` to a committed revision of a local `linear-bits` checkout. |
+| `lib/linear-bits-source.mjs` | Reads `source-revisions.json`, checks host checkout drift and verifies cached Git objects. |
 | `postinstall.mjs` | Runs the preparation after `npm ci`. It does nothing when `LINEARBITS_SKIP_PREPARE_SOURCES=1` is set or `dist/` already exists. |
 | `source-revisions.json` | The pinned commit, package tree IDs, bundle address and checksum. |
 | `vendor/` | Helpers copied from linear-bits and linear-courses. Edit them there, not here. |

@@ -5,6 +5,10 @@ on:
     branches: [development, main]
   pull_request:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -15,33 +19,62 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Detect docs-only pull request
+        id: scope
+        shell: bash
+        run: |
+          docs_only=false
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ] && git rev-parse --verify HEAD^1 >/dev/null 2>&1; then
+            changed="$(git diff --name-only HEAD^1 HEAD)"
+            if [ -n "$changed" ] && ! printf '%s\n' "$changed" | grep -qvE '^(README\.md|AGENTS\.md|CONTRIBUTING\.md|docs/.+\.md)$'; then
+              docs_only=true
+            fi
+          fi
+          echo "docs_only=${docs_only}" >> "$GITHUB_OUTPUT"
+      - name: Check module architecture
+        run: npm run arch
       - name: Install dependencies
+        if: steps.scope.outputs.docs_only != 'true'
         env:
           LINEARBITS_SKIP_PREPARE_SOURCES: '1'
         run: npm ci --no-audit --no-fund
       - name: Prepare LinearBits SDK sources
-        run: npm run prepare:sources
+        if: steps.scope.outputs.docs_only != 'true'
+        shell: bash
+        run: |
+          npm run prepare:sources
+          echo "LINEARBITS_PREPARE_SOURCES_DONE=1" >> "$GITHUB_ENV"
       - name: Typecheck
+        if: steps.scope.outputs.docs_only != 'true'
         run: npm run typecheck
-      - name: Check module architecture
-        run: npm run arch
       - name: Build required lesson inventories
+        if: steps.scope.outputs.docs_only != 'true'
         uses: $/.github/actions/build-course-inventories
+      - name: Read pinned LinearBits revision
+        id: source-pin
+        if: steps.scope.outputs.docs_only != 'true' && github.event_name == 'push' && vars.LINEARBITS_HOST_CHECKS == 'true'
+        shell: bash
+        run: echo "revision=$(jq -er '.[0].revision' scripts/source-revisions.json)" >> "$GITHUB_OUTPUT"
       - name: Check the live host sitemap when the maintainer checkout is available
-        if: github.event_name == 'push' && vars.LINEARBITS_HOST_CHECKS == 'true'
+        if: steps.scope.outputs.docs_only != 'true' && github.event_name == 'push' && vars.LINEARBITS_HOST_CHECKS == 'true'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: LinearBits/linear-bits
-          ref: aebebd6d933483e323474e9abba4a7785009137a
+          ref: ${{ steps.source-pin.outputs.revision }}
           path: .sources/linear-bits-pins
           sparse-checkout: web/public/sitemap.xml
           sparse-checkout-cone-mode: false
           token: ${{ secrets.LINEARBITS_SOURCE_TOKEN || github.token }}
           persist-credentials: false
-      - name: Build and test
-        run: npm test
+      - name: Build preview site
+        if: steps.scope.outputs.docs_only != 'true'
+        run: npm run pages:build
+      - name: Run tests
+        if: steps.scope.outputs.docs_only != 'true'
+        run: npm run test:unit
