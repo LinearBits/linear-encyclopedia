@@ -18,7 +18,7 @@ export function synthesizeFlashcards(skills: readonly TechSkillDef[]): readonly 
 
   for (const skill of skills) {
     const primaryCat = skill.categoryIds[0] ?? 'concept';
-    const baseTags = [skill.id, primaryCat, skill.kind];
+    const baseTags = [...new Set([skill.id, primaryCat, skill.kind])];
 
     // 1. High-signal cheat-sheet terminology cards (up to 3 per skill => ~480 cards)
     for (const [idx, item] of (skill.cheatSheet ?? []).slice(0, 3).entries()) {

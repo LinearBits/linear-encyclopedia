@@ -22,8 +22,8 @@ function reviewedLabel(month) {
   return new Date(`${month}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
-function guideTable({ columns, rows }) {
-  return `<div class="guide-table"><table><thead><tr>${columns.map((cell) => `<th scope="col">${rich(cell)}</th>`).join('')}</tr></thead><tbody>${rows.map(([head, ...cells]) =>
+function guideTable({ columns, rows }, label) {
+  return `<div class="guide-table" tabindex="0" role="region" aria-label="${escape(label)} table"><table><thead><tr>${columns.map((cell) => `<th scope="col">${rich(cell)}</th>`).join('')}</tr></thead><tbody>${rows.map(([head, ...cells]) =>
     `<tr><th scope="row">${rich(head)}</th>${cells.map((cell) => `<td>${rich(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
@@ -44,7 +44,7 @@ function guideConcept(concept) {
     <h3>${escape(concept.title)}</h3>
     <p class="guide-gist">${rich(concept.gist)}</p>
     ${concept.body.map((paragraph) => `<p>${rich(paragraph)}</p>`).join('\n    ')}
-    ${concept.table ? guideTable(concept.table) : ''}
+    ${concept.table ? guideTable(concept.table, concept.title) : ''}
     ${concept.example ? guideExample(concept.example, `ex-${slug(concept.id)}`) : ''}
     <p class="guide-trap"><strong>Common mistake.</strong> ${rich(concept.trap)}</p>
     <h4>Interview questions</h4>
@@ -71,8 +71,8 @@ export function guideBody(skill, guide, summary, { appOrigin, previous, next }) 
     <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights">${guide.insights.map((insight) =>
       `<dt>${rich(insight.title)}</dt><dd>${rich(insight.detail)}</dd>`).join('')}</dl></section>
     <nav class="pager" aria-label="Adjacent guides">
-      <span>${previous ? `← <a href="${slug(previous.id)}.html">${escape(previous.name)}</a>` : ''}</span>
-      <span>${next ? `<a href="${slug(next.id)}.html">${escape(next.name)}</a> →` : ''}</span>
+      <span>${previous ? `← <a data-prev-entry href="${slug(previous.id)}.html">${escape(previous.name)}</a>` : ''}</span>
+      <span>${next ? `<a data-next-entry href="${slug(next.id)}.html">${escape(next.name)}</a> →` : ''}</span>
     </nav>
   </article>
   <aside class="toc-rail" aria-label="On this page">

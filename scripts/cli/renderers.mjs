@@ -63,10 +63,11 @@ export function renderSkillMarkdown(
   return lines.join('\n');
 }
 
-export function renderAdrMarkdown({ chosen, alts, title, context }) {
+export function renderAdrMarkdown({ chosen, alts, title, context, date }) {
   return [
     `# ADR: ${title}`,
     ``,
+    `- **Date**: ${date}`,
     `- **Status**: Accepted`,
     `- **Chosen**: ${chosen.name} (\`${chosen.id}\`)`,
     `- **Rejected Alternatives**: ${alts.map((a) => a.name).join(', ') || 'None'}`,

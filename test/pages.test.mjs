@@ -73,6 +73,15 @@ test('the preview links and renders every authored article, category, and offlin
   assert.equal([...mobileLanding.matchAll(/<li data-search=/g)].length, MOBILE_SKILLS.length);
 });
 
+test('the not-found page works at any depth and stays out of search results', () => {
+  const html = readFileSync(new URL('404.html', preview), 'utf8');
+  assert.match(html, /name="robots" content="noindex/);
+  for (const [, target] of html.matchAll(/\b(?:href|src)="([^":#]+)"/g)) {
+    assert.ok(target.startsWith('/'), target);
+    assert.ok(existsSync(new URL(`.${target}`, preview)), target);
+  }
+});
+
 test('tool pages receive their data while the search index omits tool payloads', () => {
   const tool = readFileSync(new URL('flashcards.html', preview), 'utf8');
   const index = readFileSync(new URL('search-index.js', preview), 'utf8');
@@ -101,5 +110,5 @@ test('the offline flashcard download matches the CLI Anki deck and retains code 
   const cli = fileURLToPath(new URL('../scripts/cli.mjs', import.meta.url));
   assert.equal(execFileSync(process.execPath, [cli, 'anki'], { encoding: 'utf8' }), browserDeck);
   assert.ok(readFileSync(new URL('flashcards.html', preview), 'utf8').includes(`href="${filename}" download`));
-  assert.match(formatAnkiDeck([{ front: 'a < b && b > c', back: 'first\r\nsecond' }]), /a &lt; b &amp;&amp; b &gt; c\tfirst<br>second/);
+  assert.match(formatAnkiDeck([{ front: 'a < b && b > c', back: 'first\r\nsecond' }]), /^#tags column:3$[\s\S]*a &lt; b &amp;&amp; b &gt; c\tfirst<br>second/m);
 });

@@ -4,6 +4,7 @@
   const AUDIT_KEY = 'lb_enc_v1_audit';
   const pickerFilter = document.querySelector('#audit-skill-filter');
   const pickerBox = document.querySelector('#audit-skill-picker');
+  const pickerStatus = document.querySelector('#audit-picker-status');
   const stackSelect = document.querySelector('#audit-stack-preset');
   const progressFill = document.querySelector('#audit-progress-fill');
   const progressLabel = document.querySelector('#audit-progress-label');
@@ -30,11 +31,14 @@
 
   function renderSkillPicker() {
     if (!pickerBox) return;
-    const q = (pickerFilter?.value || '').trim().toLowerCase();
+    const query = searchQuery(pickerFilter?.value || '');
+    let found = 0;
     pickerBox.innerHTML = '';
     pickerButtons.clear();
     for (const s of data.skills) {
-      if (q && !`${s.name} ${s.id}`.toLowerCase().includes(q) && !selected.has(s.id)) continue;
+      const matches = query.matches(`${s.name} ${s.id} ${(s.aliases || []).join(' ')}`.toLowerCase());
+      if (matches) found += 1;
+      if (!matches && !selected.has(s.id)) continue;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'filter-btn';
@@ -50,6 +54,9 @@
       });
       pickerBox.appendChild(btn);
       pickerButtons.set(s.id, btn);
+    }
+    if (pickerStatus) {
+      pickerStatus.textContent = found ? '' : 'No technology matches this filter. Your selection is still listed.';
     }
   }
 
@@ -88,6 +95,7 @@
     if (!checklistContainer) return;
     const audit = selectedAudit();
     const { sections } = audit;
+    if (dlBtn) dlBtn.disabled = !sections.length;
 
     if (!sections.length) {
       checklistContainer.innerHTML = '<p class="muted">Select at least one technology above to synthesize your launch readiness checklist.</p>';

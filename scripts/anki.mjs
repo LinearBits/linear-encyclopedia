@@ -6,7 +6,7 @@ export function formatAnkiDeck(cards) {
     .replaceAll('\t', '  ')
     .replace(/\r\n?|\n/g, '<br>');
 
-  const header = ['#separator:tab', '#html:true', '#deck:LinearBits Tech Encyclopedia'];
+  const header = ['#separator:tab', '#html:true', '#deck:LinearBits Tech Encyclopedia', '#tags column:3'];
   const rows = cards.map(card => [
     field(card.front),
     field(card.back),
