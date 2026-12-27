@@ -3,15 +3,49 @@ description: Check out the pinned linear-courses beside this repository and buil
 runs:
   using: composite
   steps:
-    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+    - name: Restore cached course inventories
+      id: inventories-cache
+      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+      with:
+        path: .sources/course-inventories
+        key: course-inventories-${{ runner.os }}-7a6d3601864aaad86ee9b13c16309e3699be1899-${{ hashFiles('.github/actions/build-course-inventories/action.yml') }}
+    - name: Check out pinned linear-courses
+      if: steps.inventories-cache.outputs.cache-hit != 'true'
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       with:
         repository: LinearBits/linear-courses
-        # Keep in step with linear-bits' .github/workspace-revisions.json.
-        ref: 1d957c4f28920c1ef8d18e259dab6f33387a439a
+        # Synced with LinearBits/linear-courses origin/main.
+        ref: 7a6d3601864aaad86ee9b13c16309e3699be1899
         path: .sources/course-checkout
         persist-credentials: false
-    - shell: bash
+    - name: Build and snapshot course inventories
+      if: steps.inventories-cache.outputs.cache-hit != 'true'
+      shell: bash
       run: |
+        set -euo pipefail
+        rm -rf ../linear-courses
         mv .sources/course-checkout ../linear-courses
-        npm --prefix ../linear-courses ci --no-audit --no-fund
-        npm --prefix ../linear-courses run build
+        LINEARBITS_SKIP_PREPARE_SOURCES=1 npm --prefix ../linear-courses ci --no-audit --no-fund
+        npm --prefix ../linear-courses run prepare:sources
+        npm --prefix ../linear-courses run build --workspaces --if-present
+        rm -rf .sources/course-inventories
+        mkdir -p .sources/course-inventories/courses .sources/course-inventories/node_modules/@linearbits .sources/course-inventories/node_modules/@linear-anim
+        for pack in algorithms data-structures design; do
+          mkdir -p ".sources/course-inventories/courses/$pack/src"
+          cp "../linear-courses/courses/$pack/package.json" ".sources/course-inventories/courses/$pack/package.json"
+          cp "../linear-courses/courses/$pack/src/"{review,lessons,navigation}.json ".sources/course-inventories/courses/$pack/src/"
+        done
+        for pack in go java math python; do
+          mkdir -p ".sources/course-inventories/courses/$pack"
+          cp "../linear-courses/courses/$pack/package.json" ".sources/course-inventories/courses/$pack/package.json"
+          cp -R "../linear-courses/courses/$pack/dist" ".sources/course-inventories/courses/$pack/dist"
+        done
+        cp -RL "../linear-courses/node_modules/@linearbits/sdk" ".sources/course-inventories/node_modules/@linearbits/sdk"
+        cp -RL "../linear-courses/node_modules/@linear-anim/runtime" ".sources/course-inventories/node_modules/@linear-anim/runtime"
+    - name: Install cached course inventories beside this repository
+      if: steps.inventories-cache.outputs.cache-hit == 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        rm -rf ../linear-courses
+        cp -a .sources/course-inventories ../linear-courses

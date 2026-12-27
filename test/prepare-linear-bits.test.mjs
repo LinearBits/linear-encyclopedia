@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { ensurePluginSdkBuilt, prepareLinearBits, resolveLinearBitsRoot } from '../scripts/prepare-linear-bits.mjs';
+import { checkHostCheckout } from '../scripts/lib/linear-bits-source.mjs';
 
 const [source] = JSON.parse(readFileSync(new URL('../scripts/source-revisions.json', import.meta.url)));
 
@@ -120,4 +123,64 @@ test('rejects a corrupted SDK bundle before importing its objects', (t) => {
   put(bundle, 'not the pinned bundle');
   assert.throws(() => resolveLinearBitsRoot(root, { LINEARBITS_SOURCE_BUNDLE: bundle }), /checksum/);
   assert.equal(existsSync(join(root, source.path)), false);
+});
+
+test('refuses an unpinned git host checkout unless LINEARBITS_ALLOW_UNPINNED_SIBLINGS=1', (t) => {
+  const root = fixture(t);
+  const host = hostFixture(root);
+  execFileSync('git', ['init', '--quiet'], { cwd: host });
+  execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: host });
+  execFileSync('git', ['config', 'user.name', 'Test'], { cwd: host });
+  execFileSync('git', ['add', '.'], { cwd: host });
+  execFileSync('git', ['commit', '--quiet', '-m', 'init'], { cwd: host });
+  assert.throws(() => checkHostCheckout(host, source, {}), /does not match the LinearBits sources pinned/);
+  const warnings = [];
+  checkHostCheckout(host, source, { LINEARBITS_ALLOW_UNPINNED_SIBLINGS: '1' }, (msg) => warnings.push(msg));
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /does not match the LinearBits sources pinned/);
+});
+
+test('reuses cached SDK outputs when build stamp matches and rebuilds when stamp drifts', (t) => {
+  const root = fixture(t);
+  const host = hostFixture(root, join(root, source.path));
+  const outputs = [
+    'anim-runtime/dist/core/types.js', 'anim-runtime/dist/core/types.d.ts',
+    'sdk/dist/plugin/index.js', 'sdk/dist/plugin/index.d.ts',
+  ].map((name) => join(host, 'packages', name));
+  for (const file of outputs) put(file, '// built');
+  const stampPath = join(host, 'packages/sdk/dist/.linear-encyclopedia-build.json');
+  put(stampPath, `${JSON.stringify({ revision: source.revision, objects: source.objects })}\n`);
+  let tscRuns = 0;
+  put(join(root, 'node_modules/typescript/bin/tsc'), `
+    require('node:fs').appendFileSync(${JSON.stringify(join(root, 'tsc.log'))}, 'run\\n');
+  `);
+  ensurePluginSdkBuilt(host, root);
+  assert.equal(existsSync(join(root, 'tsc.log')), false);
+  put(stampPath, `${JSON.stringify({ revision: '0'.repeat(40), objects: source.objects })}\n`);
+  ensurePluginSdkBuilt(host, root);
+  tscRuns = readFileSync(join(root, 'tsc.log'), 'utf8').trim().split('\n').length;
+  assert.ok(tscRuns >= 1);
+  assert.equal(JSON.parse(readFileSync(stampPath, 'utf8')).revision, source.revision);
+});
+
+test('refuses to refresh a cached checkout with local edits', (t) => {
+  const root = fixture(t);
+  const cached = hostFixture(root, join(root, source.path));
+  execFileSync('git', ['init', '--quiet'], { cwd: cached });
+  execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: cached });
+  execFileSync('git', ['config', 'user.name', 'Test'], { cwd: cached });
+  execFileSync('git', ['add', '.'], { cwd: cached });
+  execFileSync('git', ['commit', '--quiet', '-m', 'init'], { cwd: cached });
+  put(join(cached, 'packages/sdk/src/plugin/index.ts'), 'local edit');
+  assert.throws(() => resolveLinearBitsRoot(root, { PATH: process.env.PATH }), /has local edits/);
+});
+
+test('skips CLI preparation when LINEARBITS_PREPARE_SOURCES_DONE=1', () => {
+  const script = fileURLToPath(new URL('../scripts/prepare-linear-bits.mjs', import.meta.url));
+  const result = spawnSync(process.execPath, [script], {
+    encoding: 'utf8',
+    env: { ...process.env, LINEARBITS_PREPARE_SOURCES_DONE: '1' },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout, '');
 });
