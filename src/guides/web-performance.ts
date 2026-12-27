@@ -285,9 +285,12 @@ button.addEventListener('pointerenter', load, { once: true });
 
 button.addEventListener('click', async () => {
   button.disabled = true;
-  const { exportToPdf } = await load();
-  await exportToPdf();
-  button.disabled = false;
+  try {
+    const { exportToPdf } = await load();
+    await exportToPdf();
+  } finally {
+    button.disabled = false;
+  }
 });`,
         note: 'A second import() of the same module does not download it again. Most visitors never export, and they pay nothing for this feature.',
       },

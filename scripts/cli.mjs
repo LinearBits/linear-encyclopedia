@@ -19,7 +19,7 @@ const HELP = `Usage: npm run --silent cli -- <command> [options]
   stats [--json]                                    Counts of entries, examples, terms and links (default)
   search <query> [--limit <n>]                      Ranked matches in names, aliases, summaries and terms
   entry <id>                                        One entry as Markdown
-  compare <id> <id> [id]                            Two or more entries, or one comparison ID
+  compare [id] [id] [id]                            Two or more entries, or one comparison ID. No ID lists them
   adr <id> [alt,alt] [--title] [--context] [--out]  An architecture decision record
   stacks [id]                                       Reference stacks
   roadmaps [id]                                     Career roadmaps
