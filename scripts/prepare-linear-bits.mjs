@@ -142,6 +142,11 @@ export function prepareLinearBits(root = REPO_ROOT, environment = process.env) {
 }
 
 if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
-  const linearBitsRoot = prepareLinearBits();
-  console.log(`✓ prepared @linearbits/sdk from ${linearBitsRoot}`);
+  try {
+    const linearBitsRoot = prepareLinearBits();
+    console.log(`✓ prepared @linearbits/sdk from ${linearBitsRoot}`);
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
 }

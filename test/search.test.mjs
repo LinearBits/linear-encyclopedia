@@ -90,12 +90,12 @@ test('the browser bundle keeps saved filters, navigation entries and a 24-result
 });
 
 /** Runs the site script against a page with the given elements and returns its document listeners. */
-function loadPage({ elements = {}, catalog, navigator, setTimeout } = {}) {
+function loadPage({ elements = {}, catalog, navigator, setTimeout, localStorage = { getItem: () => null } } = {}) {
   const listeners = {};
   const visited = [];
   const created = [];
   class El {
-    constructor() { this.children = []; this.dataset = {}; this.value = ''; created.push(this); }
+    constructor() { this.style = {}; this.children = []; this.dataset = {}; this.value = ''; created.push(this); }
     set textContent(value) { this.children = []; this.text = value; }
     get textContent() { return this.text ?? ''; }
     setAttribute(k, v) { this[k] = v; }
@@ -125,7 +125,7 @@ function loadPage({ elements = {}, catalog, navigator, setTimeout } = {}) {
   };
   runInNewContext(bundleSearchScript(), {
     document, window, navigator, setTimeout, clearTimeout() {}, Element: El, HTMLAnchorElement: El,
-    HTMLTextAreaElement: class {}, localStorage: { getItem: () => null },
+    HTMLTextAreaElement: class {}, localStorage,
   });
   const press = (key, modifiers = {}) => {
     for (const fn of listeners.keydown) fn({ key, preventDefault() {}, ...modifiers });
@@ -136,7 +136,7 @@ function loadPage({ elements = {}, catalog, navigator, setTimeout } = {}) {
     input.input();
     return created.find((el) => el.className === 'cmdk-list').children.map((li) => li.children[0]?.href);
   };
-  return { El, listeners, visited, press, palette };
+  return { El, listeners, visited, press, palette, created, state: window.__LB_STATE__ };
 }
 
 test('the palette puts an exact name or alias first and matches words in any order', () => {
@@ -157,6 +157,30 @@ test('the palette puts an exact name or alias first and matches words in any ord
   assert.equal(palette('golang')[0], 'entries/go.html');
   assert.equal(palette('valkey')[0], 'entries/valkey.html');
   assert.deepEqual(palette('language systems'), ['entries/c.html']);
+});
+
+test('the palette reaches guides, roadmaps and categories and names the active option', () => {
+  const { press, palette, created } = loadPage({ catalog: {
+    guides: ['go'], roadmaps: [{ id: 'backend', title: 'Backend Engineer', roleSummary: 'Services' }],
+    categories: [{ id: 'language', title: 'Languages' }],
+    skills: [{ id: 'go', name: 'Go', aliases: [], summary: '', kind: 'language' }],
+  } });
+  press('/');
+  assert.deepEqual(palette('go'), ['entries/go.html', 'guides/go.html']);
+  const input = created.find((el) => el.className === 'cmdk-input');
+  assert.equal(input['aria-activedescendant'], 'cmdk-option-0');
+  assert.deepEqual(palette('backend engineer'), ['roadmaps.html#backend']);
+  assert.deepEqual(palette('languages'), ['categories/language.html']);
+  palette('zzz');
+  assert.equal(input['aria-expanded'], 'false');
+});
+
+test('a refused save is reported once and the value lasts for the page', () => {
+  const { state, created } = loadPage({ localStorage: { getItem: () => null, setItem() { throw new Error('full'); } } });
+  state.writeJson('k', [1]);
+  state.writeJson('k', [1, 2]);
+  assert.equal(state.readJson('k', []).length, 2);
+  assert.equal(created.filter((el) => el.className === 'storage-warning').length, 1);
 });
 
 test('entry shortcuts leave the browser Back and Forward keys alone', () => {

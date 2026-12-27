@@ -22,6 +22,7 @@ class Control {
 function load(toolPage, { data, hash = '', saved = {}, groups = {}, now } = {}) {
   const controls = new Map();
   const files = [];
+  const timers = [];
   const documentListeners = {};
   const document = {
     querySelector(selector) {
@@ -44,10 +45,11 @@ function load(toolPage, { data, hash = '', saved = {}, groups = {}, now } = {}) 
   runInNewContext(bundleToolsScript(), {
     window, document, HTMLSelectElement: Control, HTMLTextAreaElement: Control, HTMLDetailsElement: Control,
     Element: Control, Blob: class { constructor(parts) { files.push(parts.join('')); } },
-    URL: { createObjectURL: () => '', revokeObjectURL() {} }, setTimeout() {}, setInterval() {}, clearInterval() {},
+    URL: { createObjectURL: () => '', revokeObjectURL() {} }, setTimeout: (fn) => timers.push(fn), clearTimeout() {}, setInterval() {}, clearInterval() {},
     ...(now ? { Date: now } : {}),
   });
-  return { $: (selector) => controls.get(selector), files, press: (key) => documentListeners.keydown({ key, code: key, target: new Control(), preventDefault() {} }) };
+  const press = (key, more) => documentListeners.keydown({ key, code: key, target: new Control(), preventDefault() {}, ...more });
+  return { $: (selector) => controls.get(selector), files, timers, press };
 }
 
 const entry = (id, alternatives = []) => ({
@@ -100,7 +102,51 @@ test('a flashcard rated Hard returns in 15 minutes however well it was known', (
   assert.equal($('#fc-front').innerHTML, 'b?');
   assert.equal($('#fc-back').hidden, true);
   press('3');
+  assert.equal(saved.lb_enc_v1_srs.b, undefined, 'a card cannot be rated before its answer shows');
+  press('Space');
+  press('3', { repeat: true });
+  assert.equal(saved.lb_enc_v1_srs.b, undefined, 'a held key does not rate');
+  press('3');
   assert.equal(saved.lb_enc_v1_srs.b.box, 2);
+});
+
+test('an empty due queue says when the next card returns and refills itself', () => {
+  const saved = { lb_enc_v1_srs: { a: { box: 1, dueAt: Date.now() + 14.5 * 60_000 }, retired: { box: 1, dueAt: 0 } } };
+  const flashcards = [{ id: 'a', skillId: 'a', skillName: 'a', categoryId: 'infra', cardType: 'term', front: 'a?', back: 'A' }];
+  const { $, timers } = load('flashcards', { data: { flashcards }, saved });
+  $('#fc-due').choose('due');
+  assert.match($('#fc-front').textContent, /returns in 15 minutes/);
+  assert.match($('#fc-status').textContent, /1 reviewed/, 'a card that no longer exists is not counted');
+  saved.lb_enc_v1_srs.a.dueAt = 0;
+  timers.at(-1)();
+  assert.equal($('#fc-front').innerHTML, 'a?');
+});
+
+test('an interview filter keeps the scenario and its notes while they still match', () => {
+  const skills = ['redis', 'kafka'].map((id) => ({ ...entry(id), interviewAngles: [{ prompt: id, notes: '' }] }));
+  skills[1].categoryIds = ['streaming'];
+  const { $ } = load('interview', { data: { skills } });
+  const prompt = $('#iv-prompt').innerHTML;
+  $('#iv-scratchpad').value = 'my notes';
+  $('#iv-cat').choose(prompt === 'redis' ? 'infra' : 'streaming');
+  assert.equal($('#iv-prompt').innerHTML, prompt);
+  assert.equal($('#iv-scratchpad').value, 'my notes');
+  $('#iv-cat').choose(prompt === 'redis' ? 'streaming' : 'infra');
+  assert.notEqual($('#iv-prompt').innerHTML, prompt);
+  assert.equal($('#iv-scratchpad').value, '');
+});
+
+test('the audit filter finds aliases, says when nothing matches, and an empty audit cannot be downloaded', () => {
+  const data = { stacks: [], skills: [{ ...entry('postgresql'), aliases: ['pg'] }, { ...entry('kubernetes'), aliases: ['k8s'] }] };
+  const { $ } = load('audit', { data, hash: '#postgresql' });
+  $('#audit-skill-filter').choose('k8s');
+  assert.deepEqual([...new Set($('#audit-skill-picker').children.slice(-2).map((b) => b.textContent))], ['POSTGRESQL', 'KUBERNETES']);
+  assert.equal($('#audit-picker-status').textContent, '');
+  $('#audit-skill-filter').choose('zzz');
+  assert.match($('#audit-picker-status').textContent, /No technology matches/);
+  assert.equal($('#audit-download-md').disabled, false);
+  $('#audit-skill-picker').children.at(-1).dispatch('click');
+  assert.equal($('#audit-download-md').disabled, true);
 });
 
 test('drawing a scenario always changes the question when another one exists', () => {

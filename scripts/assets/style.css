@@ -449,7 +449,7 @@ summary { cursor: pointer; font-weight: 500; }
 .flashcard-answer {
   margin-top: .9rem; padding: .9rem 1rem; border-top: 1px solid var(--line);
   border-left: 3px solid var(--link); border-radius: var(--radius); background: var(--surface-75);
-  white-space: pre-line; color: var(--ink);
+  white-space: pre-line; color: var(--ink); cursor: text; user-select: text;
 }
 .audit-check-item {
   display: flex; align-items: flex-start; gap: .6rem; padding: .55rem .75rem;
@@ -492,6 +492,14 @@ summary { cursor: pointer; font-weight: 500; }
   border: 1px solid var(--line); border-radius: .25rem; background: var(--surface-2);
 }
 
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.storage-warning {
+  position: fixed; inset: auto 1rem 1rem; z-index: 40; max-width: 34rem; margin: 0 auto; padding: .75rem 1rem;
+  border: 1px solid var(--line-stronger); border-radius: var(--radius); background: var(--surface); color: var(--ink);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .progress-fill { transition: none; }
 }
@@ -513,7 +521,7 @@ summary { cursor: pointer; font-weight: 500; }
     --link: #000000 !important;
   }
   .btn-primary { color: var(--ink); background: var(--surface); }
-  .skip-link, .site-header, .controls-bar, .toc-rail, .entry-toolbar, .copy-btn, .pager, .modal-backdrop, #personal-notes {
+  .skip-link, .site-header, .controls-bar, .toc-rail, .entry-toolbar, .copy-btn, .pager, .modal-backdrop, .storage-warning, #personal-notes {
     display: none !important;
   }
   body { font-size: 11pt; line-height: 1.45; }

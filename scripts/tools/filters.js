@@ -16,6 +16,8 @@
         const isMastered = mastery[sid] === 'mastered';
         btn.setAttribute('aria-pressed', String(isMastered));
         btn.textContent = isMastered ? '✓ Mastered' : 'Mark mastered';
+        const name = btn.getAttribute('data-skill-name');
+        if (name) btn.setAttribute('aria-label', `${isMastered ? 'Mastered' : 'Mark mastered'}: ${name}`);
       }
     }
 
@@ -29,6 +31,9 @@
       refreshMasteryProgress();
     });
     window.addEventListener('lb-mastery-change', refreshMasteryProgress);
+    // Going back can restore the page as it was left, before a skill was marked on its own page.
+    window.addEventListener('pageshow', (event) => { if (event.persisted) refreshMasteryProgress(); });
+    window.addEventListener('storage', refreshMasteryProgress);
     refreshMasteryProgress();
   }
 

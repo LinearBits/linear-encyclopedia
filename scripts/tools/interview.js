@@ -12,9 +12,11 @@
   const rubricDetails = document.querySelector('#iv-rubric-details');
   const rubricNotes = document.querySelector('#iv-rubric-notes');
   const scoreSummary = document.querySelector('#iv-score-summary');
+  const announceEl = document.querySelector('#iv-announce');
   const gradeBtns = [...document.querySelectorAll('[data-iv-grade]')];
 
   const IV_KEY = 'lb_enc_v1_interview';
+  const HISTORY_LIMIT = 200;
   let pool = [];
   let currentDrill = null;
   let remainingMs = 300_000;
@@ -66,7 +68,14 @@
         timerBtn.textContent = 'Time Up';
         timerBtn.disabled = true;
       }
+      if (announceEl) announceEl.textContent = 'Time is up. Reveal the rubric and grade your answer.';
     }
+  }
+
+  /** A filter that still allows the scenario on screen must not throw away the notes written for it. */
+  function applyFilters() {
+    rebuildPool();
+    if (!pool.some(({ prompt }) => prompt === currentDrill?.prompt)) drawQuestion();
   }
 
   function drawQuestion() {
@@ -85,6 +94,7 @@
     for (const btn of gradeBtns) btn.disabled = !currentDrill;
     const scratch = document.querySelector('#iv-scratchpad');
     if (scratch instanceof HTMLTextAreaElement) scratch.value = '';
+    if (announceEl) announceEl.textContent = '';
     resetTimer();
   }
 
@@ -94,7 +104,7 @@
     const partial = history.filter((h) => h.grade === 'partial').length;
     const review = history.filter((h) => h.grade === 'review').length;
     if (scoreSummary) {
-      scoreSummary.textContent = `Completed ${history.length} drills · Nailed: ${nailed} · Partial: ${partial} · Needs Review: ${review}`;
+      scoreSummary.textContent = `${history.length >= HISTORY_LIMIT ? `Last ${HISTORY_LIMIT}` : `Completed ${history.length}`} drills · Nailed: ${nailed} · Partial: ${partial} · Needs Review: ${review}`;
     }
   }
 
@@ -120,13 +130,13 @@
         grade: btn.getAttribute('data-iv-grade'),
         at: Date.now(),
       });
-      state.writeJson(IV_KEY, history.slice(-200));
+      state.writeJson(IV_KEY, history.slice(-HISTORY_LIMIT));
       renderScores();
       drawQuestion();
     });
   }
 
-  [catSel, kindSel].forEach((el) => el?.addEventListener('change', drawQuestion));
+  [catSel, kindSel].forEach((el) => el?.addEventListener('change', applyFilters));
   durSel?.addEventListener('change', resetTimer);
   drawBtn?.addEventListener('click', drawQuestion);
   renderScores();

@@ -44,6 +44,21 @@ test('help is available from the command line and succeeds', () => {
   }
 });
 
+test('an unknown ID points at the right one, and a cut-off search says so', () => {
+  assert.match(cli('entry', 'postgres').stderr, /Did you mean postgresql/);
+  assert.match(cli('compare', 'postgres', 'mysql').stderr, /Unknown skill IDs: postgres\. Did you mean postgresql/);
+  for (const command of ['stacks', 'roadmaps', 'compare']) {
+    const result = cli(command, 'no-such-id');
+    assert.equal(result.status, 1, command);
+    assert.match(result.stderr, /Available: [a-z0-9-]+, /, command);
+  }
+  assert.match(cli('search', 'a', '--limit', '2').stdout, /Showing 2 of \d+\. Add --limit \d+/);
+  assert.match(cli('search', 'zzzzqq').stdout, /Try fewer or shorter words/);
+  const list = cli('compare');
+  assert.equal(list.status, 0);
+  assert.match(list.stdout, /Curated comparisons \(\d+\)/);
+});
+
 test('new output directories and mixed-case stack names work', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'encyclopedia-output-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));

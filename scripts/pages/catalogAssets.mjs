@@ -6,6 +6,7 @@ import { REFERENCE_STACKS } from '../../dist/stacks.js';
 import { CAREER_ROADMAPS } from '../../dist/roadmaps.js';
 
 export function catalogAssets(version, flashcards) {
+  const guides = Object.keys(JSON.parse(readFileSync(new URL('../../dist/guides.json', import.meta.url), 'utf8')));
   const clientBundle = {
     version,
     categories: TECH_SKILL_CATEGORIES,
@@ -14,11 +15,15 @@ export function catalogAssets(version, flashcards) {
     stacks: REFERENCE_STACKS,
     roadmaps: CAREER_ROADMAPS,
     flashcards,
+    guides,
   };
   const searchIndex = {
     skills: TECH_SKILLS.map(searchSkill),
     comparisons: TECH_COMPARISONS.map(({ id, title, domain }) => ({ id, title, domain })),
     stacks: REFERENCE_STACKS.map(({ id, title, tagline }) => ({ id, title, tagline })),
+    roadmaps: CAREER_ROADMAPS.map(({ id, title, roleSummary }) => ({ id, title, roleSummary })),
+    categories: TECH_SKILL_CATEGORIES.map(({ id, title }) => ({ id, title })),
+    guides,
   };
   const script = (value) => `window.__LINEAR_ENCYCLOPEDIA__ = ${JSON.stringify(value)};\n`;
   return new Map([

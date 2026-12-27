@@ -83,7 +83,7 @@ npm run --silent cli -- adr valkey redis,memcached --context "High-QPS session a
 | `stats` | `--json` | Counts of entries, examples, terms, flashcards and links. The default command. |
 | `search <query>` | `--limit <n>`, default 12 | Ranked matches in names, aliases, summaries and terms. |
 | `entry <id>` | | One entry as Markdown, with its course lessons. |
-| `compare <id> <id> [id]` | or one comparison ID | Operating ratings, and when to use or avoid each one. A curated comparison also prints its dimensions and winners. |
+| `compare [id] [id] [id]` | or one comparison ID; no ID lists them | Operating ratings, and when to use or avoid each one. A curated comparison also prints its dimensions and winners. |
 | `adr <id> [alt,alt]` | `--title`, `--context`, `--out <file>` | An architecture decision record. Without alternatives, it uses the entry's `alternative` relations. |
 | `stacks [id]` | | All reference stacks, or one in detail. |
 | `roadmaps [id]` | | All roadmaps, or one in detail. |

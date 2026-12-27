@@ -38,14 +38,32 @@ function writeExport(path, content) {
   }
 }
 
+/** Entries whose name, alias or ID is close to an unknown ID, such as "postgres" or "k8s". */
+function suggestIds(unknown) {
+  const close = unknown.flatMap((id) => rankSkills(TECH_SKILLS, searchQuery(id.replaceAll('-', ' ')))
+    .slice(0, 3).map(({ s }) => s.id));
+  return close.length
+    ? ` Did you mean ${[...new Set(close)].join(', ')}?`
+    : ' Run "npm run cli -- search <query>" to find IDs.';
+}
+
+function failUnknown(what, id, known) {
+  console.error(`Unknown ${what} "${id}". Available: ${known.map((item) => item.id).join(', ')}`);
+  process.exit(1);
+}
+
 function requireSkills(ids) {
   const unique = [...new Set(ids)];
   const unknown = unique.filter((id) => !skillById.has(id));
   if (unknown.length > 0) {
-    console.error(`Unknown skill IDs: ${unknown.join(', ')}`);
+    console.error(`Unknown skill IDs: ${unknown.join(', ')}.${suggestIds(unknown)}`);
     process.exit(1);
   }
   return unique.map((id) => skillById.get(id));
+}
+
+function localDate(now = new Date()) {
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, '0')).join('-');
 }
 
 export function cmdStats(flags) {
@@ -108,6 +126,8 @@ export function cmdSearch(args, flags) {
   for (const { s } of scored.slice(0, limit)) {
     console.log(`  - ${s.id.padEnd(20)} [${s.kind} · ${s.scaleProfile?.opsComplexity} ops] ${s.name}: ${s.summary}`);
   }
+  if (scored.length > limit) console.log(`Showing ${limit} of ${scored.length}. Add --limit ${scored.length} to see all of them.`);
+  if (!scored.length) console.log('Try fewer or shorter words.');
 }
 
 export async function cmdEntry(args) {
@@ -118,7 +138,7 @@ export async function cmdEntry(args) {
   }
   const s = skillById.get(id);
   if (!s) {
-    console.error(`Unknown skill "${id}". Run "npm run cli -- search <query>" to discover IDs.`);
+    console.error(`Unknown skill "${id}".${suggestIds([id])}`);
     process.exit(1);
   }
   console.log(renderSkillMarkdown(s, { ...renderCtx, lessonDirectory: await loadLessonDirectory() }));
@@ -126,9 +146,15 @@ export async function cmdEntry(args) {
 
 export function cmdCompare(args) {
   let ids = args.map((a) => a.trim().toLowerCase()).filter(Boolean);
+  if (!ids.length) {
+    console.log(`Curated comparisons (${TECH_COMPARISONS.length}). Give one of these IDs, or any two entry IDs:`);
+    for (const c of TECH_COMPARISONS) console.log(`  - ${c.id}: ${c.title}`);
+    return;
+  }
   if (ids.length === 1) {
     const preset = TECH_COMPARISONS.find((c) => c.id === ids[0]);
     if (preset) ids = [...preset.skillIds];
+    else if (!skillById.has(ids[0])) failUnknown('comparison', ids[0], TECH_COMPARISONS);
   }
   const skills = requireSkills(ids);
   if (skills.length < 2) {
@@ -182,7 +208,7 @@ export function cmdAdr(args, flags) {
     flags.context ||
     `We require a production-proven ${chosen.kind} aligned with our latency (${chosen.scaleProfile?.latencyTier}) and operational envelope (${chosen.scaleProfile?.opsComplexity}).`;
 
-  const md = renderAdrMarkdown({ chosen, alts, title, context });
+  const md = renderAdrMarkdown({ chosen, alts, title, context, date: localDate() });
   if (typeof flags.out === 'string') {
     writeExport(flags.out, md);
     console.log(`Wrote ADR to ${resolve(flags.out)}`);
@@ -202,8 +228,7 @@ export function cmdStacks(args) {
   }
   const st = REFERENCE_STACKS.find((x) => x.id === id);
   if (!st) {
-    console.error(`Unknown stack "${id}".`);
-    process.exit(1);
+    failUnknown('stack', id, REFERENCE_STACKS);
   }
   console.log(`# ${st.title}\n${st.tagline}\nSLO: ${st.targetSlo}\n`);
   for (const layer of st.layers) {
@@ -223,8 +248,7 @@ export function cmdRoadmaps(args) {
   }
   const rm = CAREER_ROADMAPS.find((x) => x.id === id);
   if (!rm) {
-    console.error(`Unknown roadmap "${id}".`);
-    process.exit(1);
+    failUnknown('roadmap', id, CAREER_ROADMAPS);
   }
   console.log(`# ${rm.title}\n${rm.roleSummary}\n`);
   for (const stage of rm.stages) {
@@ -262,7 +286,7 @@ export async function cmdMarkdown(args, flags) {
   }
   const s = skillById.get(id);
   if (!s) {
-    console.error(`Unknown skill "${id}".`);
+    console.error(`Unknown skill "${id}".${suggestIds([id])}`);
     process.exit(1);
   }
   const md = renderSkillMarkdown(s, { ...renderCtx, lessonDirectory });
@@ -312,6 +336,7 @@ async function runFullCatalogAudit() {
   check(CAREER_ROADMAPS.length >= 6, `${CAREER_ROADMAPS.length} role-based career roadmaps`);
   check(flashcards.length >= 500, `${flashcards.length} synthesized spaced-repetition flashcards`);
 
+  const guideIds = Object.keys(JSON.parse(readFileSync(new URL('../../dist/guides.json', import.meta.url), 'utf8')));
   const previewDir = new URL('../../preview/', import.meta.url);
   const requiredTools = [
     'index.html', 'compare.html', 'graph.html', 'stacks.html', 'roadmaps.html',
@@ -336,6 +361,8 @@ async function runFullCatalogAudit() {
       ...MOBILE_SKILLS.map((s) => `offline/${s.id}.html`),
       ...TECH_SKILL_CATEGORIES.map((c) => `categories/${c.id}.html`),
       ...TECH_SKILLS.map((s) => `entries/${s.id}.html`),
+      'guides/index.html',
+      ...guideIds.map((id) => `guides/${id}.html`),
     ];
     for (const rel of htmlPages) {
       const pageUrl = new URL(rel, previewDir);
@@ -346,7 +373,9 @@ async function runFullCatalogAudit() {
       const html = readFileSync(pageUrl, 'utf8');
       if (!html.trim()) missingPages.push(rel);
       for (const [, , target] of html.matchAll(/\b(?:href|src)\s*=\s*(["'])([^"':]+)\1/g)) {
-        if (!existsSync(new URL(target, pageUrl))) brokenLinks += 1;
+        if (existsSync(new URL(target, pageUrl))) continue;
+        brokenLinks += 1;
+        console.error(`  ${rel} points to missing ${target}`);
       }
     }
     check(missingPages.length === 0, missingPages.length ? `Missing preview HTML: ${missingPages.join(', ')}` : 'All preview HTML pages are present');
@@ -362,10 +391,7 @@ export function cmdAudit(args, flags) {
     let ids = [];
     if (typeof flags.stack === 'string') {
       const st = REFERENCE_STACKS.find((s) => s.id === flags.stack.trim().toLowerCase());
-      if (!st) {
-        console.error(`Unknown stack "${flags.stack}"`);
-        process.exit(1);
-      }
+      if (!st) failUnknown('stack', flags.stack, REFERENCE_STACKS);
       ids = [...st.skillIds];
     } else {
       ids = args.join(',').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);

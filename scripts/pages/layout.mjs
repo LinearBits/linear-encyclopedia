@@ -136,14 +136,14 @@ export function page(title, body, home, opts = {}, appOrigin = new URL('https://
       ${navigation}
     </details>
     <div class="header-tools">
-      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
       <select id="theme-select" class="theme-select" aria-label="Color theme">
         <option value="auto">Auto</option>
         <option value="light">Light</option>
         <option value="dark">Dark</option>
         <option value="blueprint">Blueprint</option>
       </select>
-      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
     </div>
   </div></header>
   <main id="encyclopedia-main" class="wrap" tabindex="-1">${body}</main>
