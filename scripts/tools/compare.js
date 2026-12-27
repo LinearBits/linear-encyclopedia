@@ -59,7 +59,7 @@
     let curatedHtml = '';
     if (exactMatchup) {
       const dimRows = exactMatchup.dimensions.map((dim) =>
-        `<tr><th>${esc(dim.dimension)}</th>${skills.map((s) => `<td>${inline(dim.breakdown[s.id] || '—')}</td>`).join('')}</tr>`,
+        `<tr><th scope="row">${esc(dim.dimension)}</th>${skills.map((s) => `<td>${inline(dim.breakdown[s.id] || '—')}</td>`).join('')}</tr>`,
       ).join('');
       const verdicts = exactMatchup.winnersByConstraint.map((w) => {
         const winner = skillById.get(w.winnerId);
@@ -70,7 +70,7 @@
         <h2>Curated Architectural Matchup: ${esc(exactMatchup.title)}</h2>
         <p class="muted">${inline(exactMatchup.summary)}</p>
         <div class="compare-table-wrap" tabindex="0" role="region" aria-label="Curated comparison table"><table class="compare-table">
-          <thead><tr><th>Architectural Dimension</th>${skills.map((s) => `<th>${esc(s.name)}</th>`).join('')}</tr></thead>
+          <thead><tr><th scope="col">Architectural Dimension</th>${skills.map((s) => `<th scope="col">${esc(s.name)}</th>`).join('')}</tr></thead>
           <tbody>${dimRows}</tbody>
         </table></div>
         <div class="decision-grid" style="margin-top:1rem">
@@ -80,12 +80,12 @@
       </div>`;
     }
 
-    const row = (label, fn) => `<tr><th>${esc(label)}</th>${skills.map((s) => `<td>${fn(s)}</td>`).join('')}</tr>`;
+    const row = (label, fn) => `<tr><th scope="row">${esc(label)}</th>${skills.map((s) => `<td>${fn(s)}</td>`).join('')}</tr>`;
     const listHtml = (arr) => `<ul>${(arr || []).slice(0, 4).map((x) => `<li>${inline(x)}</li>`).join('')}</ul>`;
 
     output.innerHTML = `${curatedHtml}
     <div class="compare-table-wrap" tabindex="0" role="region" aria-label="Attribute comparison table"><table class="compare-table">
-      <thead><tr><th>Engineering Attribute</th>${skills.map((s) => `<th><a href="entries/${esc(s.id)}.html">${esc(s.name)}</a> <span class="pill">${esc(s.kind)}</span></th>`).join('')}</tr></thead>
+      <thead><tr><th scope="col">Engineering Attribute</th>${skills.map((s) => `<th scope="col"><a href="entries/${esc(s.id)}.html">${esc(s.name)}</a> <span class="pill">${esc(s.kind)}</span></th>`).join('')}</tr></thead>
       <tbody>
         ${row('Summary', (s) => inline(s.summary))}
         ${row('Latency Tier', (s) => `<code>${esc(s.scaleProfile?.latencyTier)}</code>`)}

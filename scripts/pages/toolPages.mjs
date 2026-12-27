@@ -109,7 +109,9 @@ export function writeToolPages({
       : null;
     return page(
       title,
-      body,
+      opts.toolPage && !['stacks', 'roadmaps', 'glossary', 'snippets'].includes(opts.toolPage)
+        ? `<noscript><p class="panel">This tool runs in your browser and needs JavaScript. The <a href="index.html">entries</a> can be read without it.</p></noscript>\n${body}`
+        : body,
       '',
       { ...opts, ...(meta ? { description: meta.description, canonicalUrl, jsonLd } : {}) },
       appOrigin,
@@ -149,7 +151,7 @@ export function writeToolPages({
     <label class="field-label">Highlight / Filter Node<input type="search" id="graph-search" class="input-field" placeholder="e.g. postgresql, envoy, vllm…"></label>
     <label class="field-label">Category
       <select id="graph-cat" class="input-field">
-        <option value="all">All 15 categories</option>
+        <option value="all">All ${categories.length} categories</option>
         ${categories.map((c) => `<option value="${escape(c.id)}">${escape(c.title)}</option>`).join('')}
       </select>
     </label>
@@ -172,7 +174,7 @@ export function writeToolPages({
   </div>
 </div>
 <div class="graph-shell">
-  <div class="graph-canvas-box"><canvas id="knowledge-graph-canvas" aria-label="Interactive technology knowledge graph"></canvas></div>
+  <div class="graph-canvas-box"><canvas id="knowledge-graph-canvas" role="img" aria-label="Technology knowledge graph. The list below it holds the same nodes."></canvas></div>
   <aside class="panel" id="graph-inspector" aria-live="polite"></aside>
 </div>`, { toolPage: 'graph', activeNav: 'graph.html' }));
 
@@ -248,7 +250,8 @@ export function writeToolPages({
 </div>
 <div class="panel">
   <div id="iv-skill-badge" class="meta-row"></div>
-  <h2 id="iv-prompt">Loading scenario…</h2>
+  <p id="iv-announce" role="status" style="margin:0"></p>
+  <h2 id="iv-prompt" aria-live="polite">Loading scenario…</h2>
   <label class="field-label" style="margin-top:.85rem">Your Structured Answer Notes (Problem → Bottleneck → Mitigation → Tradeoffs)
     <textarea id="iv-scratchpad" class="notes-area" placeholder="Outline your diagnosis, instrumentation signals, and architectural tradeoffs before revealing the rubric…"></textarea>
   </label>
@@ -326,10 +329,11 @@ export function writeToolPages({
         ${stacks.map((s) => `<option value="${escape(s.id)}">${escape(s.title)}</option>`).join('')}
       </select>
     </label>
-    <label class="field-label">Filter Technologies<input type="search" id="audit-skill-filter" class="input-field" placeholder="Filter 160 skills…"></label>
+    <label class="field-label">Filter Technologies<input type="search" id="audit-skill-filter" class="input-field" placeholder="Filter ${skills.length} skills…"></label>
     <div><button type="button" id="audit-download-md" class="btn btn-primary">Download Audit Report (.md)</button></div>
   </div>
-  <div id="audit-skill-picker" class="filter-pills" style="margin-top:.85rem;max-height:9.5rem;overflow-y:auto"></div>
+  <div id="audit-skill-picker" class="filter-pills" role="group" aria-label="Technologies in this audit" style="margin-top:.85rem;max-height:9.5rem;overflow-y:auto"></div>
+  <p id="audit-picker-status" class="muted" role="status" style="margin:.35rem 0 0"></p>
   <div style="margin-top:1rem">
     <div style="display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:.35rem">
       <strong>Launch Readiness Progress</strong>
@@ -401,7 +405,7 @@ ${roadmaps.map((roadmap) => `<section id="${slug(roadmap.id)}" class="panel">
           if (!sk) return '';
           return `<li style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
             <a href="entries/${slug(sid)}.html">${escape(sk.name)}</a>
-            <button type="button" class="filter-btn" data-quick-master="${slug(sid)}" aria-pressed="false">Mark mastered</button>
+            <button type="button" class="filter-btn" data-quick-master="${slug(sid)}" data-skill-name="${escape(sk.name)}" aria-pressed="false">Mark mastered</button>
           </li>`;
         }).join('')}
       </ul>

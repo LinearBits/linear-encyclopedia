@@ -29,11 +29,8 @@
       if (!btn || (typeof fallbackPanel.contains === 'function' && !fallbackPanel.contains(btn))) return;
       const id = btn.getAttribute('data-graph-node');
       if (!id) return;
-      selectedId = id;
       window.history.replaceState(null, '', `#${id}`);
-      updateInspector();
-      revealSelected();
-      scheduleDraw();
+      selectNode(id);
     });
   }
   let emptyBanner = document.querySelector('#graph-empty-state');
@@ -130,6 +127,16 @@
     panY = -node.y * zoom;
   }
 
+  function selectNode(id) {
+    selectedId = id;
+    // A relation can lead out of the chosen category, and a selected node must be on screen.
+    const category = catSelect?.value || 'all';
+    if (category !== 'all' && !nodeMap.get(id).skill.categoryIds.includes(category)) catSelect.value = 'all';
+    updateInspector();
+    revealSelected();
+    scheduleDraw();
+  }
+
   function revealSelected() {
     const { width, height } = canvas.getBoundingClientRect();
     const node = nodeMap.get(selectedId);
@@ -184,18 +191,22 @@
           }">${esc(n.skill.name)}</button></li>`,
       )
       .join('');
+    const focusedId = document.activeElement?.closest?.('#graph-a11y-list [data-graph-node]')?.getAttribute('data-graph-node');
     fallbackPanel.innerHTML = `<details${wasOpen ? ' open' : ''}>
       <summary>${summaryLabel}</summary>
       <ul style="display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:8px 0 0;margin:0;">${
         items || '<li class="muted">No matching nodes.</li>'
       }</ul>
     </details>`;
+    if (focusedId) fallbackPanel.querySelector(`[data-graph-node="${focusedId}"]`)?.focus();
   }
 
   function draw() {
     const catFilter = catSelect?.value || 'all';
     const relFilter = relSelect?.value || 'all';
-    const query = (searchInput?.value || '').trim().toLowerCase();
+    const query = searchQuery(searchInput?.value || '');
+    const matchesQuery = ({ id, skill }) =>
+      query.matches(`${skill.name} ${id} ${(skill.aliases || []).join(' ')}`.toLowerCase());
     const egoOnly = egoToggle instanceof HTMLInputElement ? egoToggle.checked : false;
 
     const neighborIds = new Set([selectedId]);
@@ -208,11 +219,12 @@
     renderedNodes = nodes.filter((n) =>
       (catFilter === 'all' || n.skill.categoryIds.includes(catFilter)) &&
       (!egoOnly || neighborIds.has(n.id)) &&
-      (!query || n.id === selectedId || `${n.skill.name} ${n.id}`.toLowerCase().includes(query))
+      (n.id === selectedId || matchesQuery(n))
     );
     renderAccessibleList(renderedNodes);
     if (emptyBanner) {
-      emptyBanner.hidden = renderedNodes.length > 0;
+      // The selected node always stays, so on its own it does not mean that the search found something.
+      emptyBanner.hidden = renderedNodes.some(matchesQuery);
       const emptyReset = emptyBanner.querySelector('#graph-empty-reset');
       if (emptyReset && !emptyReset.dataset.bound) {
         emptyReset.dataset.bound = '1';
@@ -336,19 +348,16 @@
   }
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
-    zoomBy(e.deltaY < 0 ? 1.1 : 0.9);
+    // A trackpad sends many small steps and a mouse a few large ones, some of them counted in lines.
+    const pixels = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * 100 : e.deltaY;
+    zoomBy(Math.exp(-Math.max(-120, Math.min(120, pixels)) * 0.0012));
   }, { passive: false });
   zoomInBtn?.addEventListener('click', () => zoomBy(1.25));
   zoomOutBtn?.addEventListener('click', () => zoomBy(0.8));
 
   window.addEventListener('hashchange', () => {
     const h = window.location.hash.replace(/^#/, '');
-    if (nodeMap.has(h)) {
-      selectedId = h;
-      updateInspector();
-      revealSelected();
-      scheduleDraw();
-    }
+    if (nodeMap.has(h)) selectNode(h);
   });
   [catSelect, relSelect, egoToggle].forEach((el) => el?.addEventListener('change', scheduleDraw));
   searchInput?.addEventListener('input', scheduleDraw);

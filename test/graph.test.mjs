@@ -172,6 +172,7 @@ test('knowledge graph skips fallbackPanel DOM rebuilds and style recalcs on pan/
       {
         id: 'cockroachdb',
         name: 'CockroachDB',
+        aliases: ['CRDB'],
         summary: 'Distributed SQL',
         kind: 'database',
         categoryIds: ['database'],
@@ -283,6 +284,27 @@ test('knowledge graph skips fallbackPanel DOM rebuilds and style recalcs on pan/
   flushRaf();
   assert.equal(innerHTMLWrites, 3);
   assert.equal(detailsEl.open, true, 'filtering while <details> is open must keep <details> open');
+
+  // A search that matches only by alias still finds the node, and one that matches nothing says so
+  // although the selected node stays on screen.
+  searchInput.value = 'crdb';
+  searchInput.dispatch('input');
+  flushRaf();
+  assert.match(fallbackPanel.innerHTML, /data-graph-node="cockroachdb"/);
+  assert.equal(emptyBanner.hidden, true);
+  searchInput.value = 'nothing-like-this';
+  searchInput.dispatch('input');
+  flushRaf();
+  assert.equal(emptyBanner.hidden, false);
+  searchInput.value = '';
+  searchInput.dispatch('input');
+  flushRaf();
+
+  // Selecting a node outside the chosen category clears that category.
+  catSelect.value = 'cache';
+  fallbackPanel.clickNodeButton('postgresql');
+  flushRaf();
+  assert.equal(catSelect.value, 'all');
 
   // 5. Theme change invalidates cached label color once, then caches again across subsequent pan frames.
   currentThemeColor = 'rgb(15, 23, 42)';
