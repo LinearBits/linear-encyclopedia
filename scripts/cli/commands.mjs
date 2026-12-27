@@ -29,8 +29,13 @@ const flashcards = synthesizeFlashcards(TECH_SKILLS);
 const renderCtx = { catById, lessonIdsByEntry, appOrigin };
 
 function writeExport(path, content) {
-  mkdirSync(dirname(resolve(path)), { recursive: true });
-  writeFileSync(resolve(path), content);
+  try {
+    mkdirSync(dirname(resolve(path)), { recursive: true });
+    writeFileSync(resolve(path), content);
+  } catch (error) {
+    console.error(`Could not write ${resolve(path)}: ${error.message}`);
+    process.exit(1);
+  }
 }
 
 function requireSkills(ids) {
@@ -90,7 +95,7 @@ export function cmdStats(flags) {
 }
 
 export function cmdSearch(args, flags) {
-  const query = searchQuery(args.join(' '), 'words');
+  const query = searchQuery(args.join(' '));
   const q = query.text;
   if (!q) {
     console.error('Usage: npm run cli -- search <query>');
@@ -107,6 +112,10 @@ export function cmdSearch(args, flags) {
 
 export async function cmdEntry(args) {
   const id = (args[0] || '').trim().toLowerCase();
+  if (!id) {
+    console.error('Usage: npm run cli -- entry <skillId>');
+    process.exit(1);
+  }
   const s = skillById.get(id);
   if (!s) {
     console.error(`Unknown skill "${id}". Run "npm run cli -- search <query>" to discover IDs.`);
@@ -159,11 +168,11 @@ export function cmdCompare(args) {
 
 export function cmdAdr(args, flags) {
   const chosenId = (args[0] || '').trim().toLowerCase();
-  const chosen = skillById.get(chosenId);
-  if (!chosen) {
-    console.error('Usage: npm run cli -- adr <chosenSkillId> [alt1,alt2] [--context "..."] [--out file.md]');
+  if (!chosenId) {
+    console.error('Usage: npm run cli -- adr <chosenSkillId> [alt1,alt2] [--title "..."] [--context "..."] [--out file.md]');
     process.exit(1);
   }
+  const [chosen] = requireSkills([chosenId]);
   const rawAlts = args[1]
     ? args[1].split(',').map((x) => x.trim().toLowerCase()).filter(Boolean)
     : (chosen.related || []).filter((r) => r.kind === 'alternative').map((r) => r.toId);
@@ -240,9 +249,8 @@ export async function cmdMarkdown(args, flags) {
   const lessonDirectory = await loadLessonDirectory();
   if (flags.all) {
     const outDir = resolve(typeof flags.out === 'string' ? flags.out : 'dist/markdown');
-    mkdirSync(outDir, { recursive: true });
     for (const s of TECH_SKILLS) {
-      writeFileSync(resolve(outDir, `${s.id}.md`), renderSkillMarkdown(s, { ...renderCtx, lessonDirectory }));
+      writeExport(resolve(outDir, `${s.id}.md`), renderSkillMarkdown(s, { ...renderCtx, lessonDirectory }));
     }
     console.log(`Exported ${TECH_SKILLS.length} Markdown manuals to ${outDir}`);
     return;

@@ -9,23 +9,23 @@ const redis = {
   cheatSheet: [{ term: 'TTL', meaning: 'Expiry duration' }],
 };
 
-test('CLI ranking and browser phrases share fields without expanding compact documents', () => {
-  const separated = searchQuery('  REDIS   sessions ', 'words');
+test('CLI ranking and browser search match every word without expanding compact documents', () => {
+  const separated = searchQuery('  REDIS   sessions ');
   assert.equal(separated.text, 'redis sessions');
   assert.equal(rankSkills([redis], separated)[0].score, 10);
   for (const surface of ['palette', 'cards']) {
     const { text } = skillDocument(redis, surface);
-    assert.ok(searchQuery('CACHE', 'phrase').matches(text));
-    assert.ok(!searchQuery('redis sessions', 'phrase').matches(text));
-    assert.ok(!searchQuery('stores   sessions', 'phrase').matches(text));
+    assert.ok(searchQuery('CACHE').matches(text));
+    assert.ok(searchQuery('sessions  redis').matches(text));
+    assert.ok(!searchQuery('redis queue').matches(text));
     assert.equal(text.includes('ttl'), surface === 'cards');
     assert.ok(!text.includes('expiry'));
   }
-  assert.equal(rankSkills([redis], searchQuery('expiry', 'words'))[0].score, 15);
+  assert.equal(rankSkills([redis], searchQuery('expiry'))[0].score, 15);
   const cohort = [redis, { ...redis, name: 'Another', id: 'other' }, { ...redis, name: 'Cache', id: 'cache' }];
-  const ranked = rankSkills(cohort, searchQuery('cache', 'words'));
+  const ranked = rankSkills(cohort, searchQuery('cache'));
   assert.deepEqual(ranked.map(({ s, score }) => [s.name, score]), [['Cache', 135], ['Another', 35], ['Redis', 35]]);
-  assert.deepEqual(rankSkills(cohort, searchQuery('   ', 'words')), []);
+  assert.deepEqual(rankSkills(cohort, searchQuery('   ')), []);
 });
 
 test('the browser bundle keeps saved filters, navigation entries and a 24-result palette', () => {
@@ -87,6 +87,113 @@ test('the browser bundle keeps saved filters, navigation entries and a 24-result
   input.input();
   assert.equal(list.children.length, 24);
   assert.equal(list.children[23].children[0].href, '../entries/skill-23.html');
+});
+
+/** Runs the site script against a page with the given elements and returns its document listeners. */
+function loadPage({ elements = {}, catalog, navigator, setTimeout } = {}) {
+  const listeners = {};
+  const visited = [];
+  const created = [];
+  class El {
+    constructor() { this.children = []; this.dataset = {}; this.value = ''; created.push(this); }
+    set textContent(value) { this.children = []; this.text = value; }
+    get textContent() { return this.text ?? ''; }
+    setAttribute(k, v) { this[k] = v; }
+    getAttribute(k) { return this[k] ?? null; }
+    addEventListener(k, fn) { this[k] = fn; }
+    append(...children) { this.children.push(...children); }
+    appendChild(child) { this.children.push(child); return child; }
+    querySelector() { return null; }
+    querySelectorAll() { return []; }
+    closest() { return this; }
+    focus() { this.focused = true; }
+    showModal() { this.open = true; }
+  }
+  const document = {
+    body: Object.assign(new El(), { dataset: { home: '' } }),
+    documentElement: new El(),
+    activeElement: null,
+    addEventListener(k, fn) { (listeners[k] ??= []).push(fn); },
+    querySelector: (selector) => elements[selector] ?? null,
+    querySelectorAll: () => [],
+    getElementById: (id) => elements[`#${id}`] ?? null,
+    createElement: () => new El(),
+  };
+  const window = {
+    addEventListener() {}, __LINEAR_ENCYCLOPEDIA__: catalog,
+    location: { assign: (href) => visited.push(href) },
+  };
+  runInNewContext(bundleSearchScript(), {
+    document, window, navigator, setTimeout, clearTimeout() {}, Element: El, HTMLAnchorElement: El,
+    HTMLTextAreaElement: class {}, localStorage: { getItem: () => null },
+  });
+  const press = (key, modifiers = {}) => {
+    for (const fn of listeners.keydown) fn({ key, preventDefault() {}, ...modifiers });
+  };
+  const palette = (text) => {
+    const input = created.find((el) => el.className === 'cmdk-input');
+    input.value = text;
+    input.input();
+    return created.find((el) => el.className === 'cmdk-list').children.map((li) => li.children[0]?.href);
+  };
+  return { El, listeners, visited, press, palette };
+}
+
+test('the palette puts an exact name or alias first and matches words in any order', () => {
+  const skill = (id, name, aliases = [], summary = '') => ({ id, name, aliases, summary, kind: 'tool' });
+  const { press, palette } = loadPage({ catalog: {
+    comparisons: [{ id: 'go-vs-rust', title: 'Go vs Rust', domain: 'Languages' }],
+    skills: [
+      ...Array.from({ length: 30 }, (_, i) => skill(`tool-${i}`, `Tool ${i}`, [], 'Works with C and Go')),
+      skill('go', 'Go', ['Golang'], 'Compiled language'), skill('c', 'C', [], 'Systems language'),
+      skill('google-cloud', 'Google Cloud', [], 'Cloud platform'),
+      skill('redis', 'Redis', ['Valkey']), skill('valkey', 'Valkey'),
+    ],
+  } });
+  press('/');
+  assert.equal(palette('go')[0], 'entries/go.html');
+  assert.deepEqual(palette('go').slice(1, 3), ['compare.html#go-vs-rust', 'entries/google-cloud.html']);
+  assert.equal(palette('C')[0], 'entries/c.html');
+  assert.equal(palette('golang')[0], 'entries/go.html');
+  assert.equal(palette('valkey')[0], 'entries/valkey.html');
+  assert.deepEqual(palette('language systems'), ['entries/c.html']);
+});
+
+test('entry shortcuts leave the browser Back and Forward keys alone', () => {
+  const link = (href) => Object.assign(Object.create(null), { href });
+  const elements = {};
+  const { El, press, visited } = loadPage({ elements });
+  elements['[data-prev-entry]'] = Object.assign(new El(), link('prev.html'));
+  elements['[data-next-entry]'] = Object.assign(new El(), link('next.html'));
+  press('[', { metaKey: true });
+  press(']', { metaKey: true });
+  press('[', { ctrlKey: true });
+  assert.deepEqual(visited, []);
+  press('[');
+  press(']', { ctrlKey: true, altKey: true });
+  assert.deepEqual(visited, ['prev.html', 'next.html']);
+});
+
+test('a copy button always returns to its own label and reports a refused copy', async () => {
+  const timers = [];
+  let refuse = false;
+  const elements = {};
+  const { El, listeners } = loadPage({
+    elements,
+    navigator: { clipboard: { writeText: async () => { if (refuse) throw new Error('denied'); } } },
+    setTimeout: (fn) => { timers.push(fn); return timers.length; },
+  });
+  elements['#code'] = Object.assign(new El(), { text: 'go test ./...' });
+  const button = Object.assign(new El(), { text: 'Copy Markdown', 'data-copy-target': 'code' });
+  const click = () => Promise.all(listeners.click.map((fn) => fn({ target: button })));
+  await click();
+  assert.equal(button.textContent, 'Copied');
+  await click();
+  timers.at(-1)();
+  assert.equal(button.textContent, 'Copy Markdown');
+  refuse = true;
+  await click();
+  assert.equal(button.textContent, 'Copy failed');
 });
 
 test('empty-state "Reset all filters" button clears search input, resets filter pills, and re-renders results', () => {

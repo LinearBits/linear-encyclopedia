@@ -21,12 +21,26 @@ test('refuse ambiguous exports and audits before writing or reporting success', 
     ['audit', '--stack'], ['audit', 'go', '--stack', 'production-rag-llm-inference'],
     ['markdown'], ['markdown', '--all', 'go'], ['anki', '--out'],
     ['adr', 'redis', '--context', '  '], ['entry', 'go', 'java'],
+    ['adr', 'no-such-entry'], ['no-such-command', '--json'], ['anki', '--out', tmpdir()],
     ['stats', '--jsn'], ['stats', '--json', '--json'],
     ...['0', '-1', '1.5', 'NaN'].map((v) => ['search', 'go', '--limit=' + v]),
   ]) {
     const result = cli(...args);
     assert.equal(result.status, 1, args.join(' '));
     assert.doesNotMatch(result.stdout, /Audit passed|Exported/);
+    assert.doesNotMatch(result.stderr, /\n\s+at /, args.join(' '));
+  }
+  assert.match(cli('no-such-command', '--json').stderr, /Unknown command "no-such-command"/);
+  assert.match(cli('adr', 'no-such-entry').stderr, /Unknown skill IDs: no-such-entry/);
+});
+
+test('help is available from the command line and succeeds', () => {
+  for (const args of [['--help'], ['-h'], ['help'], ['stats', '--help']]) {
+    const result = cli(...args);
+    assert.equal(result.status, 0, args.join(' '));
+    for (const command of ['stats', 'search', 'entry', 'compare', 'adr', 'stacks', 'roadmaps', 'anki', 'markdown', 'audit']) {
+      assert.match(result.stdout, new RegExp(`^  ${command}\\b`, 'm'));
+    }
   }
 });
 
