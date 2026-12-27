@@ -145,7 +145,7 @@ export function entryBody(skill, {
     const codeId = `ex-${slug(skill.id)}-${exIndex}`;
     return `<div class="example">
       <div class="example-head">
-        <strong>${escape(example.title)}</strong>
+        <strong>${inline(example.title)}</strong>
         <div>${example.lang ? `<span class="pill">${escape(example.lang)}</span> ` : ''}${example.code ? `<button type="button" class="copy-btn" data-copy-target="${codeId}">Copy</button>` : ''}</div>
       </div>
       ${example.code ? `<pre><code id="${codeId}">${escape(example.code)}</code></pre>` : ''}

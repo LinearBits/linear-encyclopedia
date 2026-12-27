@@ -33,8 +33,24 @@
       return true;
     } catch {
       pendingStorage.set(key, raw);
+      warnNotSaved();
       return false;
     }
+  }
+
+  const liveRegion = document.createElement('p');
+  liveRegion.className = 'visually-hidden';
+  liveRegion.setAttribute('role', 'status');
+  document.body.appendChild(liveRegion);
+
+  let storageWarning = null;
+  function warnNotSaved() {
+    if (storageWarning) return;
+    storageWarning = document.createElement('p');
+    storageWarning.className = 'storage-warning';
+    storageWarning.setAttribute('role', 'alert');
+    storageWarning.textContent = 'This browser is not saving your progress. It will be lost when you leave this page.';
+    document.body.appendChild(storageWarning);
   }
 
   // 1. Theme Switcher (Auto / Light / Dark / Blueprint)
@@ -200,6 +216,18 @@
   // Going back to the list restores the search text after this script ran, without an input event.
   window.addEventListener('pageshow', () => { if (input?.value) applyFilter(); });
 
+  // Another tab, or a page restored by Back, can hold study state from before the last change.
+  let syncToolbar = () => {};
+  function refreshStudyState() {
+    decorateEntryBadges();
+    if (activeSaved !== 'all') applyFilter();
+    syncToolbar();
+  }
+  window.addEventListener('pageshow', (event) => { if (event.persisted) refreshStudyState(); });
+  window.addEventListener('storage', (event) => {
+    if ([STORAGE.bookmarks, STORAGE.mastery, null].includes(event.key)) refreshStudyState();
+  });
+
   function bindPillGroup(buttons, attr, onSelect) {
     for (const btn of buttons) {
       btn.addEventListener('click', () => {
@@ -220,7 +248,7 @@
     const bmBtn = toolbar.querySelector('[data-bookmark-toggle]');
     const masteryBtns = [...toolbar.querySelectorAll('[data-mastery-set]')];
 
-    const syncToolbar = () => {
+    syncToolbar = () => {
       if (bmBtn && skillId) {
         const active = getBookmarks().has(skillId);
         bmBtn.setAttribute('aria-pressed', String(active));
@@ -281,8 +309,9 @@
     }
     const label = target.dataset.copyLabel ??= target.textContent;
     target.textContent = result;
+    liveRegion.textContent = result;
     clearTimeout(copyTimers.get(target));
-    copyTimers.set(target, setTimeout(() => { target.textContent = label; }, 1400));
+    copyTimers.set(target, setTimeout(() => { target.textContent = label; liveRegion.textContent = ''; }, 1400));
   });
 
   // 6. Global Command Palette (⌘K / Ctrl+K) & Keyboard Shortcuts Modal (?)
@@ -321,7 +350,32 @@
           path: `${homePrefix}stacks.html#${stack.id}`,
         });
       }
+      for (const roadmap of catalog.roadmaps || []) {
+        items.push({
+          title: roadmap.title,
+          meta: 'Roadmap',
+          search: `${roadmap.title} ${roadmap.roleSummary}`.toLowerCase(),
+          path: `${homePrefix}roadmaps.html#${roadmap.id}`,
+        });
+      }
+      for (const category of catalog.categories || []) {
+        items.push({
+          title: category.title,
+          meta: 'Category',
+          search: `${category.title} ${category.id}`.toLowerCase(),
+          path: `${homePrefix}categories/${category.id}.html`,
+        });
+      }
+      const withGuide = new Set(catalog.guides || []);
       for (const skill of catalog.skills || []) {
+        if (withGuide.has(skill.id)) {
+          items.push({
+            title: `${skill.name} interview guide`,
+            meta: 'Study guide',
+            search: `${skillDocument(skill, 'palette').text} interview study guide`,
+            path: `${homePrefix}guides/${skill.id}.html`,
+          });
+        }
         items.push({
           title: skill.name,
           meta: `${skill.kind} · ${skill.scaleProfile?.opsComplexity || 'low'} ops`,
@@ -362,10 +416,14 @@
     cmdkInput.type = 'search';
     cmdkInput.className = 'cmdk-input';
     cmdkInput.setAttribute('aria-label', 'Find in the encyclopedia');
-    cmdkInput.placeholder = 'Jump to any skill, comparison, stack, or tool…';
+    cmdkInput.placeholder = 'Jump to any skill, guide, comparison, stack, or tool…';
+    cmdkInput.setAttribute('role', 'combobox');
+    cmdkInput.setAttribute('aria-autocomplete', 'list');
+    cmdkInput.setAttribute('aria-controls', 'cmdk-list');
 
     cmdkList = document.createElement('ul');
     cmdkList.className = 'cmdk-list';
+    cmdkList.id = 'cmdk-list';
 
     card.append(cmdkInput, cmdkList);
     cmdkModal.appendChild(card);
@@ -389,7 +447,11 @@
   function highlightCmdk() {
     if (!cmdkList) return;
     const links = [...cmdkList.querySelectorAll('a')];
-    links.forEach((a, idx) => a.setAttribute('data-active', String(idx === activeIdx)));
+    links.forEach((a, idx) => {
+      a.setAttribute('data-active', String(idx === activeIdx));
+      a.setAttribute('aria-selected', String(idx === activeIdx));
+    });
+    cmdkInput.setAttribute('aria-activedescendant', links[activeIdx]?.id ?? '');
     links[activeIdx]?.scrollIntoView({ block: 'nearest' });
   }
 
@@ -417,7 +479,9 @@
     ).slice(0, 24);
     activeIdx = 0;
     cmdkList.textContent = '';
-    cmdkList.setAttribute('role', 'listbox');
+    cmdkList.setAttribute('role', currentMatches.length ? 'listbox' : 'list');
+    cmdkInput.setAttribute('aria-expanded', String(currentMatches.length > 0));
+    cmdkInput.setAttribute('aria-activedescendant', currentMatches.length ? 'cmdk-option-0' : '');
     if (currentMatches.length === 0) {
       const li = document.createElement('li');
       li.setAttribute('role', 'status');
@@ -431,9 +495,13 @@
     }
     for (const [idx, item] of currentMatches.entries()) {
       const li = document.createElement('li');
+      li.setAttribute('role', 'none');
       const a = document.createElement('a');
       a.setAttribute('href', item.path);
+      a.setAttribute('role', 'option');
+      a.setAttribute('id', `cmdk-option-${idx}`);
       a.setAttribute('data-active', String(idx === 0));
+      a.setAttribute('aria-selected', String(idx === 0));
       const strong = document.createElement('strong');
       strong.textContent = item.title;
       const meta = document.createElement('span');
@@ -466,9 +534,9 @@
         '<ul>',
         '<li><span class="kbd">⌘K</span> / <span class="kbd">Ctrl+K</span> — Open global Command Palette</li>',
         '<li><span class="kbd">/</span> — Search this page, or open the Command Palette</li>',
-        '<li><span class="kbd">[</span> / <span class="kbd">]</span> — Previous / Next encyclopedia entry</li>',
+        '<li><span class="kbd">[</span> / <span class="kbd">]</span> — Previous / Next entry or study guide</li>',
         '<li><span class="kbd">Space</span> — Flip active flashcard</li>',
-        '<li><span class="kbd">1</span>–<span class="kbd">4</span> — Rate active flashcard</li>',
+        '<li><span class="kbd">1</span>–<span class="kbd">4</span> — Rate active flashcard once its answer shows</li>',
         '<li><span class="kbd">?</span> — Toggle this keyboard shortcut guide</li>',
         '<li><span class="kbd">Esc</span> — Close active modal</li>',
         '</ul>',

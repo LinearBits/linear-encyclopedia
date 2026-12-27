@@ -263,6 +263,13 @@ MOBILE_SKILLS.forEach((skill, idx) => {
     }, appOrigin));
 });
 
+// GitHub Pages serves this file at any depth, so its links start at the site root.
+write('404.html', page('Page not found',
+  `<h1>Page not found</h1>
+<p class="lead">This address does not match an entry, a study guide or a tool. It may have moved or been renamed.</p>
+<p class="cta-row"><a href="/index.html">Search all ${TECH_SKILLS.length} entries</a> <a href="/guides/index.html">Browse the study guides</a></p>`,
+  '/', { description: 'This page does not exist in the LinearBits Tech Encyclopedia.', robots: 'noindex,follow' }, appOrigin));
+
 writeToolPages({
   write,
   appOrigin,
