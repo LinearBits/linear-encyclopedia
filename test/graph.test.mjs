@@ -78,6 +78,7 @@ test('knowledge graph skips fallbackPanel DOM rebuilds and style recalcs on pan/
     },
   };
 
+  const drawnLabels = [];
   class MockCanvas {
     constructor() {
       this.width = 0;
@@ -102,12 +103,13 @@ test('knowledge graph skips fallbackPanel DOM rebuilds and style recalcs on pan/
         stroke() {},
         arc() {},
         fill() {},
-        fillText() {},
+        measureText: () => ({ width: 40 }),
+        fillText(text) { drawnLabels.push([text, this.font]); },
         restore() {},
       };
     }
     getBoundingClientRect() {
-      return { left: 0, top: 0, width: 800, height: 600 };
+      return { left: 0, top: 0, width: 600, height: 600 };
     }
     setPointerCapture() {}
     addEventListener(type, fn) {
@@ -244,6 +246,11 @@ test('knowledge graph skips fallbackPanel DOM rebuilds and style recalcs on pan/
   assert.equal(innerHTMLWrites, 1);
   assert.equal(detailsEl.open, false);
   assert.equal(styleCalls, 1);
+
+  // The initial view fits every node, and labels stay 12px on screen whatever the zoom is.
+  assert.equal(drawnLabels[0][0], 'PostgreSQL');
+  const zoomLevel = 12 / Number.parseFloat(drawnLabels[0][1].split(' ')[1]);
+  assert.ok((320 + 42) * zoomLevel < 600 / 2, `zoom ${zoomLevel}`);
 
   // 2. Open <details>, then simulate 20 pan + zoom frames.
   detailsEl.open = true;

@@ -176,7 +176,7 @@ export function kindLabel(kind) {
 }
 
 export function cards(skills, entryPrefix) {
-  return `<p id="results-count" class="results-meta">Showing ${skills.length} of ${skills.length} entries</p><ul id="entry-list" class="entry-list">${skills.map((skill) => {
+  return `<p id="results-count" class="results-meta" role="status">Showing ${skills.length} of ${skills.length} entries</p><ul id="entry-list" class="entry-list">${skills.map((skill) => {
     const { text } = skillDocument(skill, 'cards');
     const ops = skill.scaleProfile?.opsComplexity || '';
     return `<li data-search="${escape(text)}" data-kind="${escape(skill.kind)}" data-ops="${escape(ops)}" data-skill-id="${escape(skill.id)}"><a href="${entryPrefix}${slug(skill.id)}.html">${mark(skill)}<span><span class="entry-card-title"><strong>${escape(skill.name)}</strong><span class="entry-kind">${escape(kindLabel(skill.kind))}</span></span><span class="entry-card-summary">${escape(skill.summary)}</span></span></a></li>`;

@@ -1,4 +1,4 @@
-(window.__LB_TOOL_HANDLERS__ = window.__LB_TOOL_HANDLERS__ || []).push(({ data, skillById, toolPage, downloadBlob }) => {
+(window.__LB_TOOL_HANDLERS__ = window.__LB_TOOL_HANDLERS__ || []).push(({ data, skillById, toolPage, today, downloadBlob }) => {
   if (toolPage !== 'adr') return;
 
   const titleIn = document.querySelector('#adr-title');
@@ -24,22 +24,26 @@
   const hashSkill = window.location.hash.replace(/^#/, '');
   if (chosenIn instanceof HTMLSelectElement) {
     chosenIn.value = skillById.has(hashSkill) ? hashSkill : 'postgresql';
-    const chosenObj = skillById.get(chosenIn.value);
-    const alts = (chosenObj?.related || []).filter((r) => r.kind === 'alternative').map((r) => r.toId);
-    if (alt1In instanceof HTMLSelectElement) alt1In.value = alts[0] || 'mysql';
-    if (alt2In instanceof HTMLSelectElement) alt2In.value = alts[1] || 'dynamodb';
+    suggestAlternatives();
+  }
+
+  // Suggest only recorded alternatives: an unrelated technology was never a candidate.
+  function suggestAlternatives() {
+    const alts = (skillById.get(chosenIn?.value)?.related || [])
+      .filter((r) => r.kind === 'alternative').map((r) => r.toId);
+    if (alt1In) alt1In.value = alts[0] || '';
+    if (alt2In) alt2In.value = alts[1] || '';
   }
 
   function buildAdrMarkdown() {
     const chosen = skillById.get(chosenIn?.value) || data.skills[0];
-    const alts = [alt1In?.value, alt2In?.value]
+    const alts = [...new Set([alt1In?.value, alt2In?.value])]
       .filter((id) => id && id !== chosen.id && skillById.has(id))
       .map((id) => skillById.get(id));
     const customTitle = titleIn?.value?.trim() || `Adopt ${chosen.name} for Core Production Workload`;
     const status = statusIn?.value || 'Accepted';
     const ctx = contextIn?.value?.trim() ||
       `We need a dependable ${chosen.kind} meeting our latency, reliability, and team operational-complexity constraints without hidden scaling traps.`;
-    const today = new Date().toISOString().slice(0, 10);
 
     const altLines = alts.length
       ? alts.map((a) => [
@@ -54,7 +58,7 @@
     return [
       `# ADR: ${customTitle}`,
       ``,
-      `- **Date**: ${today}`,
+      `- **Date**: ${today()}`,
       `- **Status**: ${status}`,
       `- **Selected Technology**: ${chosen.name} (\`${chosen.id}\`)`,
       `- **Evaluated Alternatives**: ${alts.map((a) => a.name).join(', ') || 'None'}`,
@@ -94,6 +98,9 @@
   function syncAdr() {
     if (previewPre) previewPre.textContent = buildAdrMarkdown();
   }
+  let ownAlternatives = false;
+  [alt1In, alt2In].forEach((el) => el?.addEventListener('input', () => { ownAlternatives = true; }));
+  chosenIn?.addEventListener('input', () => { if (!ownAlternatives) suggestAlternatives(); });
   [titleIn, statusIn, contextIn, chosenIn, alt1In, alt2In].forEach((el) => el?.addEventListener('input', syncAdr));
   [statusIn, chosenIn, alt1In, alt2In].forEach((el) => el?.addEventListener('change', syncAdr));
   dlBtn?.addEventListener('click', () => {

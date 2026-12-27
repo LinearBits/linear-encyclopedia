@@ -1,4 +1,4 @@
-(window.__LB_TOOL_HANDLERS__ = window.__LB_TOOL_HANDLERS__ || []).push(({ data, skillById, toolPage, esc }) => {
+(window.__LB_TOOL_HANDLERS__ = window.__LB_TOOL_HANDLERS__ || []).push(({ data, skillById, toolPage, esc, inline }) => {
   if (toolPage !== 'compare') return;
 
   const selA = document.querySelector('#cmp-a');
@@ -59,17 +59,17 @@
     let curatedHtml = '';
     if (exactMatchup) {
       const dimRows = exactMatchup.dimensions.map((dim) =>
-        `<tr><th>${esc(dim.dimension)}</th>${skills.map((s) => `<td>${esc(dim.breakdown[s.id] || '—')}</td>`).join('')}</tr>`,
+        `<tr><th>${esc(dim.dimension)}</th>${skills.map((s) => `<td>${inline(dim.breakdown[s.id] || '—')}</td>`).join('')}</tr>`,
       ).join('');
       const verdicts = exactMatchup.winnersByConstraint.map((w) => {
         const winner = skillById.get(w.winnerId);
-        return `<li><strong>${esc(winner?.name || w.winnerId)}</strong> — <em>${esc(w.constraint)}</em>: ${esc(w.rationale)}</li>`;
+        return `<li><strong>${esc(winner?.name || w.winnerId)}</strong> — <em>${inline(w.constraint)}</em>: ${inline(w.rationale)}</li>`;
       }).join('');
-      const triggers = exactMatchup.migrationTriggers.map((t) => `<li>${esc(t)}</li>`).join('');
+      const triggers = exactMatchup.migrationTriggers.map((t) => `<li>${inline(t)}</li>`).join('');
       curatedHtml = `<div class="panel">
         <h2>Curated Architectural Matchup: ${esc(exactMatchup.title)}</h2>
-        <p class="muted">${esc(exactMatchup.summary)}</p>
-        <div class="compare-table-wrap"><table class="compare-table">
+        <p class="muted">${inline(exactMatchup.summary)}</p>
+        <div class="compare-table-wrap" tabindex="0" role="region" aria-label="Curated comparison table"><table class="compare-table">
           <thead><tr><th>Architectural Dimension</th>${skills.map((s) => `<th>${esc(s.name)}</th>`).join('')}</tr></thead>
           <tbody>${dimRows}</tbody>
         </table></div>
@@ -81,17 +81,17 @@
     }
 
     const row = (label, fn) => `<tr><th>${esc(label)}</th>${skills.map((s) => `<td>${fn(s)}</td>`).join('')}</tr>`;
-    const listHtml = (arr) => `<ul>${(arr || []).slice(0, 4).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    const listHtml = (arr) => `<ul>${(arr || []).slice(0, 4).map((x) => `<li>${inline(x)}</li>`).join('')}</ul>`;
 
     output.innerHTML = `${curatedHtml}
-    <div class="compare-table-wrap"><table class="compare-table">
+    <div class="compare-table-wrap" tabindex="0" role="region" aria-label="Attribute comparison table"><table class="compare-table">
       <thead><tr><th>Engineering Attribute</th>${skills.map((s) => `<th><a href="entries/${esc(s.id)}.html">${esc(s.name)}</a> <span class="pill">${esc(s.kind)}</span></th>`).join('')}</tr></thead>
       <tbody>
-        ${row('Summary', (s) => esc(s.summary))}
+        ${row('Summary', (s) => inline(s.summary))}
         ${row('Latency Tier', (s) => `<code>${esc(s.scaleProfile?.latencyTier)}</code>`)}
         ${row('Ops Complexity', (s) => `<span class="pill pill-ops-${esc(s.scaleProfile?.opsComplexity)}">${esc(s.scaleProfile?.opsComplexity)}</span>`)}
         ${row('Learning Curve & Maturity', (s) => `${esc(s.scaleProfile?.learningCurve)} curve · ${esc(s.scaleProfile?.maturity)}`)}
-        ${row('Best-Fit Workload', (s) => esc(s.scaleProfile?.bestForWorkload))}
+        ${row('Best-Fit Workload', (s) => inline(s.scaleProfile?.bestForWorkload))}
         ${row('When to Use', (s) => listHtml(s.whenToUse))}
         ${row('When to Avoid', (s) => listHtml(s.whenNot))}
         ${row('Top Failure Modes', (s) => listHtml((s.pitfalls || []).map((p) => `${p.title}: ${p.detail}`)))}
@@ -103,8 +103,18 @@
 
   applyHashPreset();
   renderComparison();
-  window.addEventListener('hashchange', () => { applyHashPreset(); renderComparison(); });
-  [selA, selB, selC].forEach((el) => el?.addEventListener('change', renderComparison));
+  window.addEventListener('hashchange', () => {
+    if (!window.location.hash) return;
+    applyHashPreset();
+    renderComparison();
+    output?.scrollIntoView({ block: 'start' });
+  });
+  [selA, selB, selC].forEach((el) => el?.addEventListener('change', () => {
+    // The address must not keep naming a matchup that is no longer shown, and
+    // choosing that matchup again has to change it.
+    if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    renderComparison();
+  }));
   swapBtn?.addEventListener('click', () => {
     const tmp = selA.value;
     selA.value = selB.value;

@@ -1,4 +1,4 @@
-(window.__LB_TOOL_HANDLERS__ = window.__LB_TOOL_HANDLERS__ || []).push(({ data, skillById, toolPage, esc }) => {
+(window.__LB_TOOL_HANDLERS__ = window.__LB_TOOL_HANDLERS__ || []).push(({ data, skillById, toolPage, esc, inline }) => {
   if (toolPage !== 'graph') return;
 
   const canvas = document.querySelector('#knowledge-graph-canvas');
@@ -7,6 +7,8 @@
   const searchInput = document.querySelector('#graph-search');
   const egoToggle = document.querySelector('#graph-ego');
   const resetBtn = document.querySelector('#graph-reset');
+  const zoomInBtn = document.querySelector('#graph-zoom-in');
+  const zoomOutBtn = document.querySelector('#graph-zoom-out');
   const inspector = document.querySelector('#graph-inspector');
 
   if (!(canvas instanceof HTMLCanvasElement)) return;
@@ -30,6 +32,7 @@
       selectedId = id;
       window.history.replaceState(null, '', `#${id}`);
       updateInspector();
+      revealSelected();
       scheduleDraw();
     });
   }
@@ -39,7 +42,7 @@
     emptyBanner.id = 'graph-empty-state';
     emptyBanner.setAttribute('role', 'status');
     emptyBanner.hidden = true;
-    emptyBanner.style.cssText = 'padding:1rem;border:1px solid var(--border,#334155);border-radius:10px;margin-top:0.75rem;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;';
+    emptyBanner.className = 'graph-empty';
     emptyBanner.innerHTML = '<span>No matching nodes for the current filters.</span><button type="button" class="btn btn-sm" id="graph-empty-reset">Reset filters</button>';
     graphHost.appendChild(emptyBanner);
   }
@@ -95,7 +98,10 @@
 
   let selectedId = window.location.hash.replace(/^#/, '') || 'postgresql';
   if (!nodeMap.has(selectedId)) selectedId = 'postgresql';
-  let zoom = 0.82;
+  const MIN_ZOOM = 0.4;
+  const MAX_ZOOM = 2.6;
+  const LABEL_SIZE = 12;
+  let zoom = 1;
   let panX = 0;
   let panY = 0;
   let draggingPointer = null;
@@ -105,6 +111,40 @@
   let renderedNodes = [];
   let lastA11ySignature = null;
   let cachedLabelColor = null;
+
+  // Show the whole graph when it stays readable. On a phone it does not, so start at the selected node.
+  function fitView() {
+    const { width, height } = canvas.getBoundingClientRect();
+    const reachX = Math.max(...nodes.map((n) => Math.abs(n.x))) + 24;
+    const reachY = Math.max(...nodes.map((n) => Math.abs(n.y))) + 24;
+    const fit = Math.min(width / (2 * reachX), height / (2 * reachY));
+    panX = 0;
+    panY = 0;
+    zoom = fit >= MIN_ZOOM ? Math.min(1, fit) : 0.82;
+    if (fit < MIN_ZOOM) centerSelected();
+  }
+
+  function centerSelected() {
+    const node = nodeMap.get(selectedId);
+    panX = -node.x * zoom;
+    panY = -node.y * zoom;
+  }
+
+  function revealSelected() {
+    const { width, height } = canvas.getBoundingClientRect();
+    const node = nodeMap.get(selectedId);
+    const x = Math.abs(node.x * zoom + panX);
+    const y = Math.abs(node.y * zoom + panY);
+    if (x > width / 2 - 24 || y > height / 2 - 24) centerSelected();
+  }
+
+  function zoomBy(factor) {
+    const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom * factor));
+    panX *= next / zoom;
+    panY *= next / zoom;
+    zoom = next;
+    scheduleDraw();
+  }
 
   function updateInspector() {
     const s = skillById.get(selectedId);
@@ -117,7 +157,7 @@
       .map((e) => `<li><a href="#${esc(e.from)}">${esc(skillById.get(e.from)?.name || e.from)}</a> <span class="muted">(${esc(e.kind.replaceAll('_', ' '))})</span></li>`)
       .join('');
     inspector.innerHTML = `<h3>${esc(s.name)}</h3>
-      <p class="muted">${esc(s.summary)}</p>
+      <p class="muted">${inline(s.summary)}</p>
       <p><span class="pill">${esc(s.kind)}</span> <span class="pill pill-ops-${esc(s.scaleProfile?.opsComplexity)}">${esc(s.scaleProfile?.opsComplexity)} ops</span></p>
       <p><a class="btn btn-primary" href="entries/${esc(s.id)}.html">Open Full Entry →</a></p>
       <h4>Outbound Relations (${(s.related || []).length})</h4>
@@ -137,7 +177,6 @@
       ? `Browse visible nodes (${visibleList.length})`
       : `Knowledge Graph list view (${visibleList.length} nodes — 2D canvas unavailable)`;
     const items = visibleList
-      .slice(0, 80)
       .map(
         (n) =>
           `<li><button type="button" class="btn btn-xs" data-graph-node="${esc(n.id)}" aria-pressed="${
@@ -227,11 +266,26 @@
         ctx.strokeStyle = labelColor;
         ctx.stroke();
       }
-      if (isSelected || isNeighbor || zoom > 1.15) {
-        ctx.font = isSelected ? '700 12px system-ui, sans-serif' : '500 10.5px system-ui, sans-serif';
-        ctx.fillStyle = labelColor;
-        ctx.fillText(n.skill.name, n.x + 11, n.y + 4);
-      }
+    }
+
+    // Labels keep one size on screen at every zoom. The selected node is named first,
+    // and a label that would cover another waits until you zoom in.
+    const labels = renderedNodes
+      .filter((n) => neighborIds.has(n.id) || zoom > 1.15)
+      .sort((a, b) => (b.id === selectedId) - (a.id === selectedId) || neighborIds.has(b.id) - neighborIds.has(a.id));
+    const placed = [];
+    ctx.fillStyle = labelColor;
+    for (const n of labels) {
+      ctx.font = `${n.id === selectedId ? 700 : 500} ${LABEL_SIZE / zoom}px system-ui, sans-serif`;
+      const box = {
+        left: n.x + 11,
+        right: n.x + 11 + ctx.measureText(n.skill.name).width,
+        top: n.y - LABEL_SIZE / zoom / 2,
+        bottom: n.y + LABEL_SIZE / zoom / 2,
+      };
+      if (placed.some((p) => box.left < p.right && box.right > p.left && box.top < p.bottom && box.bottom > p.top)) continue;
+      placed.push(box);
+      ctx.fillText(n.skill.name, box.left, n.y + LABEL_SIZE / zoom / 3);
     }
     ctx.restore();
   }
@@ -250,7 +304,7 @@
     const wx = (e.clientX - rect.left - rect.width / 2 - panX) / zoom;
     const wy = (e.clientY - rect.top - rect.height / 2 - panY) / zoom;
     let hit;
-    let closest = 12;
+    let closest = (e.pointerType === 'touch' ? 20 : 12) / zoom;
     for (const node of renderedNodes) {
       const distance = Math.hypot(node.x - wx, node.y - wy);
       if (distance < closest) { hit = node; closest = distance; }
@@ -282,24 +336,24 @@
   }
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
-    zoom = Math.min(2.6, Math.max(0.4, zoom * (e.deltaY < 0 ? 1.1 : 0.9)));
-    scheduleDraw();
+    zoomBy(e.deltaY < 0 ? 1.1 : 0.9);
   }, { passive: false });
+  zoomInBtn?.addEventListener('click', () => zoomBy(1.25));
+  zoomOutBtn?.addEventListener('click', () => zoomBy(0.8));
 
   window.addEventListener('hashchange', () => {
     const h = window.location.hash.replace(/^#/, '');
     if (nodeMap.has(h)) {
       selectedId = h;
       updateInspector();
+      revealSelected();
       scheduleDraw();
     }
   });
   [catSelect, relSelect, egoToggle].forEach((el) => el?.addEventListener('change', scheduleDraw));
   searchInput?.addEventListener('input', scheduleDraw);
   resetBtn?.addEventListener('click', () => {
-    zoom = 0.82;
-    panX = 0;
-    panY = 0;
+    fitView();
     if (catSelect) catSelect.value = 'all';
     if (relSelect) relSelect.value = 'all';
     if (searchInput) searchInput.value = '';
@@ -317,5 +371,6 @@
   });
 
   updateInspector();
+  fitView();
   draw();
 });

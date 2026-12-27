@@ -40,19 +40,24 @@
     let activeTag = 'all';
 
     function applyToolFilter() {
-      const q = (qInput?.value || '').trim().toLowerCase();
+      const query = searchQuery(qInput?.value || '');
       let shown = 0;
       for (const item of items) {
         const tag = item.getAttribute('data-item-tag') || '';
         const text = item.getAttribute('data-item-search') || '';
-        const ok = (activeTag === 'all' || tag === activeTag) && (!q || text.includes(q));
+        const ok = (activeTag === 'all' || tag === activeTag) && query.matches(text);
         item.hidden = !ok;
         if (ok) shown += 1;
       }
-      if (countEl) countEl.textContent = `Showing ${shown} of ${items.length} items`;
+      if (countEl) {
+        countEl.textContent = shown
+          ? `Showing ${shown} of ${items.length} items`
+          : 'No items match. Clear the search or choose All.';
+      }
     }
 
     qInput?.addEventListener('input', applyToolFilter);
+    window.addEventListener('pageshow', () => { if (qInput?.value) applyToolFilter(); });
     for (const btn of filterBtns) {
       btn.addEventListener('click', () => {
         activeTag = btn.getAttribute('data-tool-filter') || 'all';
