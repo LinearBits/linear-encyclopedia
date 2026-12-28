@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SQL interview guide · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="SQL for interviews: 14 concepts, 27 questions, 21 min read, with answers and common mistakes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/guides/sql.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/guides/sql.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="SQL interview guide · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="SQL for interviews: 14 concepts, 27 questions, 21 min read, with answers and common mistakes.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SQL interview guide · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="SQL for interviews: 14 concepts, 27 questions, 21 min read, with answers and common mistakes.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SQL interview guide","description":"SQL for interviews: 14 concepts, 27 questions, 21 min read, with answers and common mistakes.","url":"https://encyclopedia.linearbits.com/guides/sql.html","dateModified":"2026-12-01","about":{"@type":"DefinedTerm","name":"SQL","url":"https://encyclopedia.linearbits.com/entries/sql.html"}}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
+    </div>
+  </div></header>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="index.html">Study guides</a> <span aria-hidden="true">/</span> <span>SQL</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#4479A1"><ellipse cx="12" cy="6" rx="8" ry="3.2"/><path d="M4 6v4c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V6"/><path d="M4 10v4c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2v-4"/><path d="M4 14v4c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2v-4"/></svg><h1>SQL interview guide</h1></div>
+    <p class="muted">14 concepts, 27 questions, 21 min read. Standard SQL, with every example run on PostgreSQL 18. Checked December 2026.</p>
+    <p class="lead">A SQL query describes a set of rows, and each clause turns one set of rows into another. If you can say what one row stands for after every clause, you can predict the result. The database is free to compute that result any way it likes, so correctness questions are about rows and performance questions are about how many rows and pages it had to read to get there.</p>
+    <p class="cta-row"><a href="https://linearbits.com/learn/tech/sql">Practice these questions in Learn</a> <a href="../entries/sql.html">SQL reference</a></p>
+    <section class="entry-section"><h2>Core</h2><p class="muted">Asked in almost every interview on this topic.</p><section id="logical-order" class="guide-concept">
+    <h3>Logical query order</h3>
+    <p class="guide-gist">A query is defined as FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT, and that order decides what each clause can see.</p>
+    <p>SQL is written in one order and defined in another. The result has to be as if the database ran <code>FROM</code> and its joins first, then <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, the <code>SELECT</code> list with its window functions, <code>DISTINCT</code>, <code>ORDER BY</code> and finally <code>LIMIT</code>. Each step sees only what the steps before it produced.</p>
+    <p>That explains most &quot;column does not exist&quot; errors. <code>WHERE</code> cannot use an alias from the <code>SELECT</code> list because the list has not been computed yet. <code>ORDER BY</code> can, because it runs later. For the same reason <code>WHERE</code> cannot contain an aggregate or a window function.</p>
+    <p><code>WHERE</code> removes rows before they are grouped. <code>HAVING</code> removes groups after they are computed. A condition about a single row belongs in <code>WHERE</code>: fewer rows reach the grouping step, and an index can help find them.</p>
+    <p>The order is <strong>logical, not physical</strong>. The planner may reorder joins and apply filters early as long as the result is the same. It also promises nothing about row order unless you ask for one with <code>ORDER BY</code>.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>The clauses, numbered in logical order</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-logical-order">Copy</button></div></div>
+      <pre><code id="ex-logical-order">SELECT customer_id, sum(total) AS spent   -- 5
+FROM orders                               -- 1
+WHERE created_at &gt;= &#39;2026-01-01&#39;          -- 2
+GROUP BY customer_id                      -- 3
+HAVING sum(total) &gt; 100                   -- 4
+ORDER BY spent DESC                       -- 6
+LIMIT 10;                                 -- 7</code></pre>
+      <p>The alias spent works in ORDER BY, which is step 6. Writing HAVING spent &gt; 100 fails in PostgreSQL, because step 4 runs before the alias exists.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using <code>LIMIT</code> without <code>ORDER BY</code>, or trusting rows to come back in insertion order. It often looks stable in development, then changes when the plan, the table or the version changes.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why can <code>ORDER BY</code> use a column alias when <code>WHERE</code> cannot, and how do you filter on a computed value?</summary><p>Logically, <code>WHERE</code> runs before the <code>SELECT</code> list is computed and <code>ORDER BY</code> runs after it, so only <code>ORDER BY</code> can see the alias. To filter on the value, repeat the expression in <code>WHERE</code>, or compute it in a subquery or CTE and filter outside.</p><ul><li>WHERE runs before SELECT</li><li>ORDER BY runs after SELECT</li><li>Repeat the expression or wrap the query</li></ul></details>
+  </section><section id="joins" class="guide-concept">
+    <h3>Joins and row multiplication</h3>
+    <p class="guide-gist">A join produces one row for every matching pair, so joining to the &quot;many&quot; side repeats the &quot;one&quot; side.</p>
+    <p>A join pairs each row on the left with <strong>every</strong> row on the right that satisfies the condition. An order with three items becomes three rows, and the order total is now present three times. <code>INNER JOIN</code> drops rows with no match. <code>LEFT JOIN</code> keeps them and fills the right side with NULL. <code>FULL JOIN</code> keeps unmatched rows from both sides.</p>
+    <p>Multiplication is harmless when you want one row per item and wrong when you sum a column from the order. Joining an order to two different &quot;many&quot; tables is worse: three items and two payments give six rows.</p>
+    <p>The fix is to bring each &quot;many&quot; side down to one row per key <strong>before</strong> joining, with an aggregate in a subquery or CTE. If you only need to know that a match exists, use <code>EXISTS</code>, which never adds rows. <code>sum(DISTINCT total)</code> is not a fix, because two different orders can have the same total.</p>
+    <p>In a <code>LEFT JOIN</code>, the place of a condition matters. In <code>ON</code> it decides which right rows match. In <code>WHERE</code> it runs after the join, sees NULL for unmatched rows, and removes them, so the query quietly becomes an inner join.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>The same revenue, counted twice</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-joins">Copy</button></div></div>
+      <pre><code id="ex-joins">-- Customer 1 has two orders: 100 with three items, and 50 with one item.
+SELECT sum(o.total)
+FROM orders o
+JOIN order_items i ON i.order_id = o.id
+WHERE o.customer_id = 1;                 -- 350, wrong
+
+SELECT sum(o.total), sum(i.items)
+FROM orders o
+JOIN (
+  SELECT order_id, count(*) AS items
+  FROM order_items
+  GROUP BY order_id
+) i ON i.order_id = o.id
+WHERE o.customer_id = 1;                 -- 150 and 4, right</code></pre>
+      <p>In the first query the order of 100 appears three times. In the second, the items are reduced to one row per order before the join.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Adding <code>DISTINCT</code> to make duplicates go away. It hides the fan-out for the rows you looked at, costs a sort or a hash, and leaves every <code>sum</code> and <code>count</code> over the joined rows wrong.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Revenue went up after someone joined <code>payments</code> into a report that already joined <code>order_items</code>. What happened and how do you fix it?</summary><p>Each order now appears once per combination of item and payment, so its total is added several times. Aggregate items and payments separately to one row per order, then join those results. If a table was joined only as a filter, use <code>EXISTS</code> instead.</p><ul><li>A join returns every matching pair</li><li>Two one-to-many joins multiply each other</li><li>Aggregate to one row per key before joining</li><li>DISTINCT inside sum is not a fix</li></ul></details><details><summary>You <code>LEFT JOIN</code> orders and add <code>WHERE o.total &gt; 60</code>. Customers without orders disappear. Why?</summary><p>The left join gives those customers NULL for <code>o.total</code>. <code>WHERE</code> runs after the join, <code>NULL &gt; 60</code> is not true, and the row is dropped. Move the condition into <code>ON</code>, so that it decides which orders match instead of which customers survive.</p><ul><li>Unmatched rows carry NULLs</li><li>WHERE runs after the join and keeps only true</li><li>Put the condition in ON</li></ul></details>
+  </section><section id="null-logic" class="guide-concept">
+    <h3>NULL and three-valued logic</h3>
+    <p class="guide-gist">NULL means unknown, comparing with it gives unknown, and WHERE keeps only rows whose condition is true.</p>
+    <p>A condition in SQL is <strong>true, false or unknown</strong>. NULL stands for a missing value, so <code>country &lt;&gt; &#39;PT&#39;</code> is unknown when the country is NULL. <code>WHERE</code> keeps only true, so that row is left out, and <code>NULL = NULL</code> does not match either. Test with <code>IS NULL</code>, or compare with <code>IS DISTINCT FROM</code>, which treats NULL as an ordinary value.</p>
+    <p>Unknown is not contagious everywhere. <code>unknown OR true</code> is true and <code>unknown AND false</code> is false, because the missing value could not change the answer.</p>
+    <p>Aggregates skip NULL inputs. <code>count(*)</code> counts rows, <code>count(country)</code> counts rows where the country is known, and <code>avg</code> divides by the number of known values. Over zero rows <code>count</code> returns 0, but <code>sum</code>, <code>avg</code>, <code>min</code> and <code>max</code> return NULL. Wrap them in <code>coalesce</code> when a report needs a zero.</p>
+    <p>Constraints have their own rules. A <code>CHECK</code> passes unless the result is false, so <code>CHECK (price &gt; 0)</code> accepts a NULL price. A <code>UNIQUE</code> constraint normally allows many NULLs. PostgreSQL 15 and later can forbid that with <code>UNIQUE NULLS NOT DISTINCT</code>. <code>GROUP BY</code> and <code>DISTINCT</code> do the opposite and put all NULLs in one group.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="NULL and three-valued logic table"><table><thead><tr><th scope="col">Expression</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row"><code>NULL = NULL</code></th><td>unknown</td><td>Neither value is known</td></tr><tr><th scope="row"><code>NULL IS DISTINCT FROM 1</code></th><td>true</td><td>NULL is treated as a value</td></tr><tr><th scope="row"><code>NULL OR true</code></th><td>true</td><td>True whatever the value is</td></tr><tr><th scope="row"><code>1 IN (2, NULL)</code></th><td>unknown</td><td>The NULL might be 1</td></tr><tr><th scope="row"><code>sum(x)</code> over no rows</th><td>NULL</td><td>Only <code>count</code> returns 0</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Filtering with <code>status &lt;&gt; &#39;done&#39;</code> and assuming you got everything else. Rows with no status are missing from both <code>= &#39;done&#39;</code> and <code>&lt;&gt; &#39;done&#39;</code>, so the two counts do not add up to the total.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A table has 3 customers: PT, SE and NULL. How many rows does <code>WHERE country &lt;&gt; &#39;PT&#39;</code> return, and how do you include the NULL?</summary><p>One, the SE row. For the NULL row the comparison is unknown, and <code>WHERE</code> keeps only true. Use <code>country IS DISTINCT FROM &#39;PT&#39;</code>, which returns two rows, or add <code>OR country IS NULL</code>.</p><ul><li>Returns one row</li><li>Comparison with NULL is unknown</li><li>WHERE keeps only true</li><li>IS DISTINCT FROM or an explicit IS NULL</li></ul></details><details><summary>What is the difference between <code>count(*)</code>, <code>count(col)</code> and <code>count(DISTINCT col)</code>, and what does <code>sum(col)</code> return when no row matches?</summary><p><code>count(*)</code> counts rows, <code>count(col)</code> counts rows where the column is not NULL, and <code>count(DISTINCT col)</code> counts different known values. With no matching rows every <code>count</code> is 0, but <code>sum</code> returns NULL, so use <code>coalesce(sum(col), 0)</code> if the caller expects a number.</p><ul><li>count(*) counts rows, count(col) skips NULLs</li><li>DISTINCT counts different non-NULL values</li><li>sum over zero rows is NULL</li></ul></details>
+  </section><section id="aggregation" class="guide-concept">
+    <h3>Aggregation and reporting queries</h3>
+    <p class="guide-gist">GROUP BY turns all rows with the same key into one row, so every selected column must be part of the key or inside an aggregate.</p>
+    <p>After <code>GROUP BY customer_id</code>, one row stands for one customer. A bare <code>total</code> has no single value for that row, so PostgreSQL rejects it. Add it to the key, which changes what a row means, or aggregate it.</p>
+    <p>You can compute several counts in one pass with <strong>conditional aggregation</strong>: <code>count(*) FILTER (WHERE total &gt;= 70)</code>. Where <code>FILTER</code> is not supported, <code>sum(CASE WHEN total &gt;= 70 THEN 1 ELSE 0 END)</code> does the same. This replaces several queries, or several self-joins, with one scan.</p>
+    <p><code>GROUP BY</code> can only return groups that have rows. A day with no orders is absent, not zero, and a chart drawn from the result skips it. Start from a complete list of days or customers and <code>LEFT JOIN</code> the facts to it.</p>
+    <p>Check ratios twice. Dividing two integers gives an integer in PostgreSQL, so <code>1/2</code> is 0 until you cast. And an average of daily averages is not the overall average, because small days weigh as much as large ones.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A daily report with no missing days</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-aggregation">Copy</button></div></div>
+      <pre><code id="ex-aggregation">SELECT d::date AS day,
+       count(o.id) AS orders,
+       count(*) FILTER (WHERE o.total &gt;= 70) AS large,
+       coalesce(sum(o.total), 0) AS revenue
+FROM generate_series(&#39;2026-12-01&#39;::date, &#39;2026-12-04&#39;::date, interval &#39;1 day&#39;) AS d
+LEFT JOIN orders o
+  ON o.created_at &gt;= d AND o.created_at &lt; d + interval &#39;1 day&#39;
+GROUP BY d
+ORDER BY d;
+--     day     | orders | large | revenue
+--  2026-12-01 |      1 |     1 |     100
+--  2026-12-02 |      1 |     0 |      50
+--  2026-12-03 |      0 |     0 |       0
+--  2026-12-04 |      1 |     1 |      70</code></pre>
+      <p>count(o.id) is 0 on 3 December because the joined row is all NULL. count(*) would return 1 there.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using <code>count(*)</code> after a <code>LEFT JOIN</code> to count matches. The unmatched left row still exists, so every empty group reports 1.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A daily orders chart skips days with no orders. How do you fix the query?</summary><p><code>GROUP BY</code> only returns groups that have rows. Generate the full list of days, from <code>generate_series</code> or a calendar table, <code>LEFT JOIN</code> the orders to it, and count a column from orders so that empty days give 0. Wrap sums in <code>coalesce</code>.</p><ul><li>Empty groups produce no row</li><li>Start from a complete list of days</li><li>count(o.id), not count(*)</li><li>coalesce for sums</li></ul></details><details><summary>You need total, paid and refunded order counts per customer. How do you do it without three queries?</summary><p>Group once by customer and use conditional aggregates: <code>count(*)</code>, <code>count(*) FILTER (WHERE status = &#39;paid&#39;)</code> and the same for refunded, or <code>sum(CASE ...)</code> where <code>FILTER</code> is missing. One scan produces all three, and they come from the same snapshot of the data.</p><ul><li>Conditional aggregation in one GROUP BY</li><li>FILTER, or CASE inside an aggregate</li><li>One scan and consistent numbers</li></ul></details>
+  </section><section id="subqueries" class="guide-concept">
+    <h3>Subqueries, EXISTS and anti-joins</h3>
+    <p class="guide-gist">EXISTS asks whether a match exists without adding rows, and NOT EXISTS is the safe way to ask for rows with no match.</p>
+    <p>A subquery can return one value, a list for <code>IN</code>, or a table in <code>FROM</code>. A <strong>correlated</strong> subquery refers to the outer row, so it is defined once per outer row, although the planner often rewrites it as a join.</p>
+    <p><code>EXISTS</code> is a <strong>semi-join</strong>: it keeps an outer row if at least one match exists, and it can stop at the first. Two matches do not give two rows, which makes it the right tool for &quot;customers who bought X&quot;. PostgreSQL plans <code>IN (subquery)</code> and <code>EXISTS</code> the same way in the common cases, so choose the one that says what you mean.</p>
+    <p>An <strong>anti-join</strong> keeps rows with no match. Write <code>NOT EXISTS</code>, or <code>LEFT JOIN</code> and test a right-side column for NULL. That column has to be one that is never NULL in a real row, such as the primary key. <code>NOT IN</code> breaks when the subquery returns a NULL, since no row can then be proven absent.</p>
+    <p>A subquery in <code>FROM</code> normally cannot see the tables beside it. <code>LATERAL</code> lifts that limit, so for each customer you can run a small query such as &quot;their three newest orders&quot;. With an index on <code>(customer_id, created_at)</code>, each run reads only a few rows.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>No match, and the newest match</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-subqueries">Copy</button></div></div>
+      <pre><code id="ex-subqueries">-- Customers who never ordered.
+SELECT c.name
+FROM customers c
+WHERE NOT EXISTS (
+  SELECT 1 FROM orders o WHERE o.customer_id = c.id
+);
+
+-- Every customer with their newest order, if any.
+SELECT c.name, latest.id, latest.total
+FROM customers c
+LEFT JOIN LATERAL (
+  SELECT o.id, o.total
+  FROM orders o
+  WHERE o.customer_id = c.id
+  ORDER BY o.created_at DESC, o.id DESC
+  LIMIT 1
+) latest ON true;</code></pre>
+      <p>LEFT JOIN LATERAL ... ON true keeps customers without orders. A plain JOIN LATERAL would drop them.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Joining a table only to filter by it. &quot;Customers who bought a book&quot; written as a join returns a customer once per book, and the <code>DISTINCT</code> added to repair it does extra work that <code>EXISTS</code> avoids.</p>
+    <h4>Interview questions</h4>
+    <details><summary>When do you use <code>EXISTS</code> instead of a <code>JOIN</code>?</summary><p>When you need to know that a match exists but need no columns from it. <code>EXISTS</code> keeps each outer row at most once and can stop at the first match. A join returns a row per match, so it multiplies rows and needs a <code>DISTINCT</code> to undo it.</p><ul><li>Existence only, no columns needed</li><li>Never multiplies rows</li><li>Can stop at the first match</li><li>Join when you need columns from the other table</li></ul></details><details><summary>Write &quot;customers with no orders&quot; two ways. In the <code>LEFT JOIN</code> version, which column do you test for NULL?</summary><p>Use <code>NOT EXISTS</code> with a subquery on <code>customer_id</code>, or <code>LEFT JOIN orders</code> and keep rows where <code>orders.id IS NULL</code>. Test a column that is never NULL in a real order, such as the primary key. Testing a nullable column would also return customers whose order has that field empty.</p><ul><li>NOT EXISTS with a correlated condition</li><li>LEFT JOIN plus IS NULL</li><li>Test the primary key or another NOT NULL column</li></ul></details>
+  </section><section id="window-functions" class="guide-concept">
+    <h3>Window functions</h3>
+    <p class="guide-gist">A window function computes over a set of related rows but keeps every row, which GROUP BY cannot do.</p>
+    <p><code>OVER (PARTITION BY ... ORDER BY ...)</code> says which rows each row can look at and in what order. <code>PARTITION BY</code> restarts the calculation for each group. Ranking, running totals, share of total and &quot;compared with the previous row&quot; are all this shape.</p>
+    <p>The three ranking functions differ only on ties. Pick <code>row_number</code> when you need exactly one row per position, and add a unique column to its <code>ORDER BY</code>, or the winner of a tie can change between runs. Pick <code>rank</code> or <code>dense_rank</code> when tied rows should share a place.</p>
+    <p>Aggregates over a window also have a <strong>frame</strong>. With an <code>ORDER BY</code> and no frame, the default is <code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>, and in <code>RANGE</code> mode &quot;current row&quot; includes every row that ties with it. Write <code>ROWS UNBOUNDED PRECEDING</code> for a total that grows row by row.</p>
+    <p>Windows are computed after <code>WHERE</code>, <code>GROUP BY</code> and <code>HAVING</code>, so none of those clauses can use the result. Put the window in a subquery or CTE and filter outside, as in <code>WHERE rn = 1</code> for the newest row per customer.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Window functions table"><table><thead><tr><th scope="col">Points</th><th scope="col"><code>row_number</code></th><th scope="col"><code>rank</code></th><th scope="col"><code>dense_rank</code></th></tr></thead><tbody><tr><th scope="row">90</th><td>1</td><td>1</td><td>1</td></tr><tr><th scope="row">80</th><td>2</td><td>2</td><td>2</td></tr><tr><th scope="row">80</th><td>3</td><td>2</td><td>2</td></tr><tr><th scope="row">70</th><td>4</td><td>4</td><td>3</td></tr></tbody></table></div>
+    <div class="example">
+      <div class="example-head"><strong>The default frame and ties</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-window-functions">Copy</button></div></div>
+      <pre><code id="ex-window-functions">SELECT d, amount,
+       sum(amount) OVER (ORDER BY d) AS default_frame,
+       sum(amount) OVER (ORDER BY d ROWS UNBOUNDED PRECEDING) AS rows_frame
+FROM pay;
+--      d      | amount | default_frame | rows_frame
+--  2026-12-01 |     10 |            10 |         10
+--  2026-12-02 |     20 |            60 |         30
+--  2026-12-02 |     30 |            60 |         60
+--  2026-12-03 |      5 |            65 |         65</code></pre>
+      <p>Both rows of 2 December show 60 with the default frame, because rows that tie on the ORDER BY enter the total together.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Calling <code>last_value</code> with an <code>ORDER BY</code> and expecting the last row of the partition. The default frame ends at the current row, so you get the current value. Extend the frame to <code>UNBOUNDED FOLLOWING</code>, or sort the other way and use <code>first_value</code>.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Scores are 90, 80, 80 and 70. What do <code>row_number</code>, <code>rank</code> and <code>dense_rank</code> give, and which one returns &quot;everyone in the top three scores&quot;?</summary><p><code>row_number</code> gives 1, 2, 3, 4. <code>rank</code> gives 1, 2, 2, 4 and leaves a gap. <code>dense_rank</code> gives 1, 2, 2, 3 with no gap, so <code>dense_rank &lt;= 3</code> returns everyone who has one of the three highest scores.</p><ul><li>row_number is unique per row</li><li>rank shares places and leaves gaps</li><li>dense_rank shares places without gaps</li><li>dense_rank for the top distinct scores</li></ul></details><details><summary>A running total by date shows the same number on two rows of the same day. Is that a bug, and how do you change it?</summary><p>It is the default frame. With <code>ORDER BY</code> and no frame, SQL uses <code>RANGE</code> up to the current row, which includes all rows that tie with it. Use <code>ROWS UNBOUNDED PRECEDING</code>, and add a unique column to the <code>ORDER BY</code> so that the order within a day is fixed.</p><ul><li>Default frame is RANGE to the current row</li><li>RANGE includes ties</li><li>ROWS counts row by row</li><li>Add a tie-breaker for a fixed order</li></ul></details>
+  </section><section id="keys-and-normal-forms" class="guide-concept">
+    <h3>Keys, constraints and normalization</h3>
+    <p class="guide-gist">Normalization stores each fact in one place, and constraints make the database refuse rows that break your rules.</p>
+    <p>A constraint holds for every writer: your service, a script and two requests at the same instant. Code that checks &quot;does this email exist?&quot; and then inserts has a gap between the two steps, and two requests can both pass the check. Only a <code>UNIQUE</code> constraint closes it.</p>
+    <p>A <strong>primary key</strong> identifies a row. A generated key never has to change, while a natural key such as an email does. A <strong>foreign key</strong> rejects references to rows that do not exist, and its <code>ON DELETE</code> rule decides whether deleting the parent fails, cascades or clears the reference. PostgreSQL does not index the referencing column for you, so without an index each parent delete scans the child table.</p>
+    <p>A table is <strong>normalized</strong> when every column describes the key and nothing else. If each order row also stores the customer’s city, a move means updating many rows, and missing one leaves two answers to the same question. Moving the city to <code>customers</code> removes that possibility.</p>
+    <p><strong>Denormalizing</strong> means keeping a second copy to make a read cheaper, such as a comment count on a post. It is a good trade when the read is hot and you have decided how the copy is updated and how you repair it. The price stored on an order line is not such a copy. It records what was charged, which is a different fact from today’s price.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Rules the database keeps</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-keys-and-normal-forms">Copy</button></div></div>
+      <pre><code id="ex-keys-and-normal-forms">CREATE TABLE members (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  team_id bigint NOT NULL REFERENCES teams ON DELETE CASCADE,
+  email text NOT NULL,
+  role text NOT NULL CHECK (role IN (&#39;owner&#39;, &#39;member&#39;)),
+  UNIQUE (team_id, email)
+);
+
+INSERT INTO members (team_id, email, role)
+VALUES (1, &#39;ana@example.com&#39;, &#39;member&#39;)
+ON CONFLICT (team_id, email) DO NOTHING;</code></pre>
+      <p>Two simultaneous invitations cannot create two rows. The UNIQUE index starts with team_id, so it also serves the cascade from teams.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Leaving uniqueness to the application because &quot;we check first&quot;. It works until two requests arrive together, and by the time someone notices, the duplicates have rows pointing at them.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Your signup code selects by email and inserts if nothing is found. Duplicates still appear. Why, and what is the fix?</summary><p>Two requests can both run the select before either inserts, so both see nothing. A transaction at the default level does not prevent that. Add a <code>UNIQUE</code> constraint and handle the conflict, with <code>ON CONFLICT</code> or by catching the error. The check can stay as a friendlier message.</p><ul><li>Race between the check and the insert</li><li>A transaction alone does not fix it</li><li>UNIQUE constraint is the real guard</li><li>Handle the conflict</li></ul></details><details><summary>When would you denormalize, and what do you owe the system once you do?</summary><p>When a measured, frequent read has to join or aggregate too much and an index is not enough. You then own the copy: decide who updates it, in the same transaction or asynchronously, how stale it may be, and how to rebuild it from the source. Start normalized, since adding a copy is easier than removing one.</p><ul><li>Measured read cost first</li><li>Define how the copy is updated</li><li>Accept and state the staleness</li><li>Have a way to rebuild it</li></ul></details>
+  </section></section><section class="entry-section"><h2>Production</h2><p class="muted">Asked of people who have run it for real users.</p><section id="ctes-and-recursion" class="guide-concept">
+    <h3>CTEs and recursive queries</h3>
+    <p class="guide-gist">A CTE names a step of a query, and a recursive CTE repeats a step until it adds no new rows.</p>
+    <p>A common table expression, written <code>WITH name AS (...)</code>, lets you build a query as a sequence of named steps. It is a tool for the reader. Whether it changes speed depends on the engine.</p>
+    <p>PostgreSQL merges a CTE into the main query when it is referenced once and has no side effects, so filters outside it still reach the indexes inside. If you reference it twice, it is computed once and stored, and an outer filter then has to read the stored rows. <code>MATERIALIZED</code> and <code>NOT MATERIALIZED</code> override the choice.</p>
+    <p>A <strong>recursive</strong> CTE has a starting query, <code>UNION ALL</code>, and a part that refers to the CTE itself. The recursive part sees only the rows that the previous round added. It stops when a round adds nothing. Use it for data of unknown depth: org charts, folders, bills of materials.</p>
+    <p>If the data contains a cycle, no round is ever empty and the query runs until something kills it. <code>UNION</code> removes repeated rows and can end the loop, but not if you carry a depth column, because the depth makes every row new. Use the <code>CYCLE</code> clause, track the visited path, or cap the depth.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Everyone under one manager</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-ctes-and-recursion">Copy</button></div></div>
+      <pre><code id="ex-ctes-and-recursion">WITH RECURSIVE team AS (
+  SELECT id, name, 1 AS depth
+  FROM employees
+  WHERE id = 2
+  UNION ALL
+  SELECT e.id, e.name, t.depth + 1
+  FROM employees e
+  JOIN team t ON e.manager_id = t.id
+) CYCLE id SET is_cycle USING path
+SELECT id, name, depth
+FROM team
+WHERE NOT is_cycle;
+--  id | name | depth
+--   2 | Bo   |     1
+--   4 | Di   |     2
+--   5 | Ed   |     3</code></pre>
+      <p>The CYCLE clause marks a row that was already visited and stops there. Without it, one wrong manager_id that closes a loop makes this query run forever.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Believing a CTE is always cached, or always free. Either assumption can be wrong for the same query after someone references it a second time. Look at the plan.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Does moving part of a query into a CTE make it faster or slower?</summary><p>Neither by itself. In current PostgreSQL a CTE referenced once is merged into the query and plans the same as a subquery. Referenced more than once, it is computed once and stored, which saves repeated work but stops outer filters from reaching the indexes. <code>MATERIALIZED</code> and <code>NOT MATERIALIZED</code> force either behavior.</p><ul><li>Referenced once: merged into the query</li><li>Referenced twice: computed once and stored</li><li>Stored results block filter pushdown</li><li>Can be overridden, check the plan</li></ul></details><details><summary>How does a recursive CTE decide to stop, and how can one run forever?</summary><p>Each round joins only the rows added by the previous round, and it stops when a round adds none. A cycle in the data, such as two managers reporting to each other, keeps producing rows. Guard with the <code>CYCLE</code> clause, a visited path or a depth limit.</p><ul><li>The recursive part sees only the last round</li><li>Stops when no rows are added</li><li>Cycles never run dry</li><li>CYCLE, visited path or depth limit</li></ul></details>
+  </section><section id="indexes" class="guide-concept">
+    <h3>Indexes and sargable predicates</h3>
+    <p class="guide-gist">An index is a sorted copy of some columns, and a condition can use it only if it describes a range of that sorted order.</p>
+    <p>A B-tree index keeps the values of its columns in order, with a pointer to each row. The database walks down to the first match and reads forward. That one ability serves equality, ranges, <code>ORDER BY</code>, prefix matches and <code>min</code> or <code>max</code>.</p>
+    <p>The index stores the column, not the result of a function on it. <code>date(created_at) = &#39;2026-06-01&#39;</code> does not describe a range of <code>created_at</code> that the planner can look up, so it tests every entry. The same condition written as <code>&gt;= &#39;2026-06-01&#39; AND &lt; &#39;2026-06-02&#39;</code> is one short range. A condition that can use an index this way is called <strong>sargable</strong>. The usual offenders are functions, arithmetic and casts on the column, and <code>LIKE</code> with a leading wildcard.</p>
+    <p>For an index on several columns, put the columns you compare with <code>=</code> first, then the one you filter by range or sort by. Rows that satisfy the equality are then together and already in the order you want. If you must search by an expression, index the expression.</p>
+    <p>Every index has to be updated on writes and takes memory that data could have used. The planner is also right to ignore an index when the condition matches a large share of the table, because reading the table once is cheaper than jumping to most of it.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>The same day, two ways, on 1,000,000 rows</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-indexes">Copy</button></div></div>
+      <pre><code id="ex-indexes">-- Index on created_at. Reads every index entry: 2,736 pages, 189 ms.
+SELECT count(*) FROM events
+WHERE date(created_at) = &#39;2026-06-01&#39;;
+
+-- Reads one range of the index: 12 pages, 0.2 ms.
+SELECT count(*) FROM events
+WHERE created_at &gt;= &#39;2026-06-01&#39;
+  AND created_at &lt; &#39;2026-06-02&#39;;</code></pre>
+      <p>Both return 2,880. The first plan reports &quot;Rows Removed by Filter: 997120&quot;, which is the sign of a condition checked row by row. Times are from one laptop, but the page counts show the cause.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Adding an index per column and expecting the database to combine them well. One composite index that matches the query beats three single ones, and each extra index slows every insert.</p>
+    <h4>Interview questions</h4>
+    <details><summary><code>WHERE date(created_at) = &#39;2026-06-01&#39;</code> is slow even though <code>created_at</code> is indexed. Why, and what do you write instead?</summary><p>The index is sorted by <code>created_at</code>, not by <code>date(created_at)</code>, so the function has to be evaluated for every entry. Write a half-open range: <code>created_at &gt;= &#39;2026-06-01&#39; AND created_at &lt; &#39;2026-06-02&#39;</code>. That is a single slice of the index. An index on the expression also works, but the range needs no new index.</p><ul><li>The index stores the raw column</li><li>A function on the column hides the range</li><li>Use a half-open range</li><li>Expression index as an alternative</li></ul></details><details><summary>A column is indexed, but the planner chooses a sequential scan. Give the likely reasons.</summary><p>The condition matches a large part of the table, so reading it once is cheaper. The predicate is not sargable, or the column is not a leading column of the index. The table is small, or statistics are out of date and the row estimate is wrong. Compare estimated and actual rows before forcing anything.</p><ul><li>Low selectivity makes a scan cheaper</li><li>Non-sargable predicate or type mismatch</li><li>Not the leading column of a composite index</li><li>Small table or stale statistics</li></ul></details>
+  </section><section id="query-plans" class="guide-concept">
+    <h3>Reading a query plan</h3>
+    <p class="guide-gist">A plan is a tree of steps, and the first big gap between estimated and actual rows usually shows where it went wrong.</p>
+    <p><code>EXPLAIN</code> shows the plan the database chose, and <code>EXPLAIN ANALYZE</code> runs the query and adds what really happened. Read from the innermost lines outward: leaves read tables, and each parent consumes its children. For a slow <code>UPDATE</code> or <code>DELETE</code>, wrap it in a transaction and roll back, because <code>ANALYZE</code> really executes it.</p>
+    <p>The planner picks a plan by estimating how many rows each step returns, from statistics about each column. So compare <strong>estimated rows with actual rows</strong>. If the planner expected 1 row and got 50,000, every decision above that step was made for the wrong problem.</p>
+    <p>Numbers on a node are per loop. A step that takes 0.02 ms and has <code>loops=50000</code> costs about a second. Also look for many rows removed by a filter, which suggests a missing index, and for a sort or hash that spilled to disk, which means it did not fit in the memory it was allowed.</p>
+    <p>The three join algorithms fail differently. A nested loop is best for few outer rows and terrible when &quot;few&quot; was a bad estimate, which is why wrong estimates so often end in one.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Reading a query plan table"><table><thead><tr><th scope="col">Join</th><th scope="col">How it works</th><th scope="col">Good when</th><th scope="col">Weak when</th></tr></thead><tbody><tr><th scope="row">Nested loop</th><td>For each outer row, look up matches in the inner side</td><td>Few outer rows and an index on the inner side</td><td>The outer side is larger than estimated</td></tr><tr><th scope="row">Hash join</th><td>Build a hash table from one side, probe it with the other</td><td>Large unsorted inputs joined by equality</td><td>The hash table does not fit in memory</td></tr><tr><th scope="row">Merge join</th><td>Walk two sorted inputs together</td><td>Both sides are already sorted, for example by index</td><td>Sorting first costs more than it saves</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Looking for the step with the largest cost number. Cost is an estimate in arbitrary units. Use actual time multiplied by loops, and the pages read.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A plan shows <code>Index Scan ... (actual time=0.010..0.020 rows=1 loops=50000)</code>. How much work is that, and what would you check?</summary><p>Time and rows are averages per loop, so it is about 50,000 times 0.02 ms, roughly one second, and 50,000 rows. It is the inner side of a nested loop. Check whether the outer side was estimated much lower: with a correct estimate the planner might have chosen a hash join.</p><ul><li>Numbers are per loop, so multiply</li><li>About one second in total</li><li>Inner side of a nested loop</li><li>Compare estimated and actual outer rows</li></ul></details><details><summary>When is a nested loop the right join, and when does it become the problem?</summary><p>It is right when the outer side has few rows and the inner side has an index, since each lookup touches a few pages. It becomes the problem when the outer side is much larger than estimated, because the inner side then runs thousands of times. A hash join reads each side once and suits large equality joins.</p><ul><li>Few outer rows plus an inner index</li><li>Cost grows with every outer row</li><li>Bad estimates are the usual cause</li><li>Hash join for large equality joins</li></ul></details>
+  </section><section id="pagination" class="guide-concept">
+    <h3>Pagination that stays fast</h3>
+    <p class="guide-gist">OFFSET reads and discards every skipped row, while keyset pagination starts reading where the last page ended.</p>
+    <p><code>LIMIT 20 OFFSET 500000</code> cannot jump to row 500,000. The database produces the first 500,020 rows in order and throws away all but 20, so each page costs more than the one before.</p>
+    <p>It is also unstable. If a row is inserted at the top while someone reads page 1, the last row of page 1 shows up again on page 2. If a row is deleted, one is skipped.</p>
+    <p><strong>Keyset pagination</strong>, also called cursor or seek pagination, remembers the sort values of the last row shown and asks for the rows after them. With an index on the same columns, every page costs the same. The sort needs a unique last column, or rows that tie at a page border are lost.</p>
+    <p>The price is that you cannot jump to page 37, and changing the sort order starts a new sequence. For an admin table with a few hundred rows, <code>OFFSET</code> is fine and simpler. For feeds, exports and public APIs, use a cursor and return it as an opaque string so that you can change its content later.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Page 25,001 both ways</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-pagination">Copy</button></div></div>
+      <pre><code id="ex-pagination">CREATE INDEX events_page ON events (created_at DESC, id DESC);
+
+-- Reads 500,020 index entries: 1,919 pages.
+SELECT id, created_at FROM events
+ORDER BY created_at DESC, id DESC
+LIMIT 20 OFFSET 500000;
+
+-- Reads 20 index entries: 4 pages.
+SELECT id, created_at FROM events
+WHERE (created_at, id) &lt; ($1, $2)
+ORDER BY created_at DESC, id DESC
+LIMIT 20;</code></pre>
+      <p>$1 and $2 are the values from the last row of the previous page. The row comparison means &quot;earlier, or the same time with a smaller id&quot;.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using only <code>created_at &lt; $1</code> as the cursor. Several rows can share a timestamp, and the ones that did not fit on the page are skipped for good.</p>
+    <h4>Interview questions</h4>
+    <details><summary>An API paginates with <code>OFFSET</code>, and deep pages time out while users report repeated items. Explain both problems and the fix.</summary><p><code>OFFSET</code> still produces every skipped row, so cost grows with depth. And it counts positions, which shift when rows are inserted or deleted between requests. Use a keyset cursor: filter on the last row’s sort values plus a unique tie-breaker, with a matching index. You give up jumping to an arbitrary page.</p><ul><li>OFFSET reads and discards skipped rows</li><li>Positions shift as data changes</li><li>Filter past the last seen sort values</li><li>Unique tie-breaker and matching index</li><li>No jump to page N</li></ul></details>
+  </section><section id="from-application-code" class="guide-concept">
+    <h3>SQL from application code</h3>
+    <p class="guide-gist">Send values as parameters so they can never become SQL, and count round trips, because a loop of small queries is slow.</p>
+    <p><strong>SQL injection</strong> happens when input is pasted into the text of a statement and the database parses it as code. A parameter is different: the statement is sent with a placeholder and the value travels separately, after the structure is fixed. No quote in the value can change what the statement does. Escaping strings by hand tries to get the same result and fails on the case someone forgot.</p>
+    <p>Placeholders stand for values only. A table name, a column name or <code>ASC</code> cannot be a parameter. When the user chooses the sort order, map their choice to a fixed list of SQL fragments that you wrote. An ORM protects you until someone uses its raw-query function with string building.</p>
+    <p>The <strong>N+1 problem</strong> is one query for a list and then one more for each item in it. Each query is fast, so the slow query log shows nothing, but 200 round trips at 1 ms add 200 ms. Fetch the children in one query with a join or <code>WHERE order_id = ANY($1)</code>, or ask the ORM to load them eagerly. Counting queries per request in tests catches it early.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Values as parameters, structure from a list</strong><div><span class="pill">ts</span> <button type="button" class="copy-btn" data-copy-target="ex-from-application-code">Copy</button></div></div>
+      <pre><code id="ex-from-application-code">// Unsafe: the input becomes part of the statement.
+await db.query(`SELECT id FROM users WHERE name = &#39;${name}&#39;`);
+
+// Safe: the value is sent separately.
+await db.query(&#39;SELECT id FROM users WHERE name = $1&#39;, [name]);
+
+// Structure cannot be a parameter, so choose from fixed fragments.
+const ORDERS = new Map([
+  [&#39;newest&#39;, &#39;created_at DESC, id DESC&#39;],
+  [&#39;name&#39;, &#39;name ASC, id ASC&#39;],
+]);
+const orderBy = ORDERS.get(sort) ?? &#39;created_at DESC, id DESC&#39;;
+await db.query(`SELECT id, name FROM users ORDER BY ${orderBy} LIMIT $1`, [limit]);
+
+// One query for all children instead of one per order.
+await db.query(&#39;SELECT * FROM order_items WHERE order_id = ANY($1)&#39;, [orderIds]);</code></pre>
+      <p>With name set to &#39; OR 1=1 -- the first query returns every user and the second returns none. A Map is safer than an object here, since a key like &quot;constructor&quot; finds nothing.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Assuming that validation in the browser, or an ORM, removes the risk. The one raw query with a built string is the one that gets found.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why does a parameterized query stop SQL injection, and what do you do for a user-chosen <code>ORDER BY</code> column?</summary><p>The statement’s structure is fixed when it is parsed, and the value arrives separately as data, so it is never read as SQL. Parameters only stand for values, though. For a column or direction, look the input up in a fixed allow-list and insert your own fragment, never the user’s text.</p><ul><li>Structure and values are sent separately</li><li>The value is never parsed as SQL</li><li>Identifiers cannot be parameters</li><li>Allow-list for columns and direction</li></ul></details><details><summary>An endpoint takes 900 ms, yet no query in the log is slower than 2 ms. What do you suspect?</summary><p>An N+1 pattern: one query for the list, then one per row, so the time is in the number of round trips. Count queries per request to confirm. Load the related rows in one query, by join or with a list of IDs, or turn on eager loading, and add a test that limits the query count.</p><ul><li>Many fast queries, not one slow one</li><li>Count queries per request</li><li>Batch with a join or a list of IDs</li><li>Guard with a query-count test</li></ul></details>
+  </section></section><section class="entry-section"><h2>Staff</h2><p class="muted">Asked for senior and staff roles.</p><section id="transactions" class="guide-concept">
+    <h3>Transactions and isolation anomalies</h3>
+    <p class="guide-gist">A transaction makes a group of changes all-or-nothing, and its isolation level decides which effects of other transactions it can suffer.</p>
+    <p>Atomicity does not make concurrent code correct. Two transactions can each read a balance of 100, subtract their own amount in application code and write the result. Both commit, and one withdrawal is gone. This is a <strong>lost update</strong>, and it happens at the default level of most databases.</p>
+    <p>Isolation levels are defined by the anomalies they allow. The names are standard but the behavior is not. PostgreSQL defaults to Read Committed and MySQL’s InnoDB to Repeatable Read. In PostgreSQL, Repeatable Read stops the second writer with an error. In InnoDB, an <code>UPDATE</code> acts on the latest committed row, so a value computed from an earlier plain read can still overwrite it.</p>
+    <p>Prefer the smallest tool that works. <strong>One conditional statement</strong>, such as <code>UPDATE ... SET balance = balance - 80 WHERE id = 1 AND balance &gt;= 80</code>, needs no extra locking, and zero updated rows means &quot;insufficient funds&quot;. If the decision has to happen in code, lock the row with <code>SELECT ... FOR UPDATE</code>, or keep a version column and update only if it has not changed.</p>
+    <p><strong>Write skew</strong> defeats row locks, because each transaction reads a set of rows and writes a different one. Use Serializable, or make the transactions collide on purpose by locking a shared parent row. At levels that report conflicts as errors, the application must be ready to run the <strong>whole</strong> transaction again, including its reads.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Transactions and isolation anomalies table"><table><thead><tr><th scope="col">Anomaly</th><th scope="col">What goes wrong</th><th scope="col">Typical fix</th></tr></thead><tbody><tr><th scope="row">Dirty read</th><td>You read data that is later rolled back</td><td>Read Committed or higher</td></tr><tr><th scope="row">Non-repeatable read</th><td>The same row differs on a second read</td><td>Repeatable Read</td></tr><tr><th scope="row">Phantom</th><td>A repeated search returns new rows</td><td>Serializable, or a snapshot level</td></tr><tr><th scope="row">Lost update</th><td>Two read-then-write cycles overwrite each other</td><td>Atomic update, row lock, version column</td></tr><tr><th scope="row">Write skew</th><td>Two decisions on shared data write different rows</td><td>Serializable, or lock a common row</td></tr></tbody></table></div>
+    <div class="example">
+      <div class="example-head"><strong>Write skew: at least one doctor must stay on call</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-transactions">Copy</button></div></div>
+      <pre><code id="ex-transactions">-- Ana and Bo are both on call. Two sessions run this at the same time,
+-- one for each name.
+BEGIN ISOLATION LEVEL REPEATABLE READ;
+SELECT count(*) FROM doctors WHERE on_call;          -- 2 in both sessions
+UPDATE doctors SET on_call = false WHERE name = &#39;Ana&#39;;  -- &#39;Bo&#39; in the other
+COMMIT;                                              -- both succeed
+
+SELECT count(*) FROM doctors WHERE on_call;          -- 0
+
+-- With ISOLATION LEVEL SERIALIZABLE, one session fails instead:
+-- ERROR: could not serialize access due to read/write dependencies
+--        among transactions</code></pre>
+      <p>The sessions update different rows, so nothing conflicts at Repeatable Read. Serializable also tracks what was read, and cancels one of them.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Wrapping read-then-write code in <code>BEGIN</code> and <code>COMMIT</code> and considering it safe. The transaction makes the write atomic. It does not stop another one from changing what you read.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Two requests read a balance of 100, subtract 30 and 50 in code, and save. What can the final balance be, and what are your options?</summary><p>It can be 50 or 70 instead of 20, because the second write overwrites the first. Do the arithmetic in one <code>UPDATE</code> with a condition on the balance. If logic must run in code, use <code>SELECT ... FOR UPDATE</code> or an optimistic version check with a retry.</p><ul><li>One update is lost</li><li>Atomic UPDATE with a guard condition</li><li>FOR UPDATE when logic runs in code</li><li>Version column plus retry</li></ul></details><details><summary>What is write skew, and why does locking the row you update not prevent it?</summary><p>Two transactions read the same set of rows, each decides it is safe to act, and each updates a different row. Since the rows differ, their locks never meet, yet together they break the rule. Use Serializable with retries, or lock something both must touch, such as the parent row.</p><ul><li>Overlapping reads, different writes</li><li>Row locks do not collide</li><li>Serializable detects it</li><li>Or lock a shared row</li></ul></details><details><summary>A transaction fails with a serialization error or a deadlock. What exactly should the application retry?</summary><p>The whole transaction from <code>BEGIN</code>, including every read and the decisions based on them, because those values may have changed. Limit the attempts, add a short random delay, and keep effects such as emails or payments outside, so that a retry does not repeat them.</p><ul><li>Retry from the start, not the last statement</li><li>Read values are out of date</li><li>Bounded attempts with random delay</li><li>No external side effects inside</li></ul></details>
+  </section><section id="safe-migrations" class="guide-concept">
+    <h3>Schema changes without downtime</h3>
+    <p class="guide-gist">During a deploy, old and new code use the same schema, so change it in steps that both versions can live with.</p>
+    <p>A deploy is not instant. For a while the old release and the new one run together against one database, and you may have to roll back. Renaming a column in one step breaks one of them. The safe shape is <strong>expand, migrate, contract</strong>: add the new structure, move code and data over, and remove the old structure in a later release.</p>
+    <p>Each step also has to be cheap to lock. Know which statements only change metadata and which rewrite the table or scan it while blocking writes, because that differs between databases and versions. Set a lock timeout so that a migration that cannot get its lock fails and retries instead of holding up everyone behind it.</p>
+    <p>Backfill in small batches with a commit after each. One <code>UPDATE</code> of 50 million rows holds its row locks until the end, produces a burst of work for replicas, and loses everything if it fails. Batches can pause when replicas fall behind and can resume after an error.</p>
+    <p>Check what a rollback means in your database. PostgreSQL can run most schema changes inside a transaction and undo them. In MySQL, <code>ALTER TABLE</code> commits the open transaction, so a failed migration can stop halfway.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Renaming a column in five steps</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-safe-migrations">Copy</button></div></div>
+      <pre><code id="ex-safe-migrations">-- 1. Expand. Old code ignores the new column.
+ALTER TABLE users ADD COLUMN full_name text;
+
+-- 2. Release code that writes both columns, and wait until it runs everywhere.
+
+-- 3. Backfill. Repeat until it reports UPDATE 0.
+UPDATE users SET full_name = name
+WHERE id IN (
+  SELECT id FROM users
+  WHERE full_name IS NULL AND name IS NOT NULL
+  ORDER BY id
+  LIMIT 5000
+);
+
+-- 4. Release code that reads full_name and stops writing name.
+
+-- 5. Contract, in a later release.
+ALTER TABLE users DROP COLUMN name;</code></pre>
+      <p>The backfill comes after step 2. If an old instance still wrote only name, it could change a row that had already been copied.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Testing the migration on a small copy and calling it fast. Lock time depends on table size and on what else is running, so test against production-sized data with traffic.</p>
+    <h4>Interview questions</h4>
+    <details><summary>How do you rename a column on a busy table without downtime?</summary><p>Not with a rename, since the old release still uses the old name. Add the new column, release code that writes both, backfill in batches, release code that reads the new one, then drop the old column in a later release. Every step works with the release before and after it.</p><ul><li>Old and new code run at the same time</li><li>Expand, dual write, backfill, switch, contract</li><li>Backfill after dual writes are everywhere</li><li>Each step can be rolled back</li></ul></details><details><summary>Why not backfill 50 million rows with one <code>UPDATE</code>?</summary><p>It keeps a lock on every row it touched until it commits, floods replication, creates a mass of old row versions, and starts over if it fails. Update a few thousand rows per transaction, commit, watch replica lag, and continue from where you stopped.</p><ul><li>Row locks held until commit</li><li>Replication lag and cleanup work</li><li>All progress lost on failure</li><li>Small committed batches that can resume</li></ul></details>
+  </section></section>
+    <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights"><dt>Most wrong queries have the wrong number of rows</dt><dd>Before you check the numbers, check the grain: what does one row stand for after this join? Run a count at each step and compare it with what you expect. That finds fan-out, dropped rows and lost groups faster than reading the SQL again.</dd><dt>Ask about ties, NULLs and empty groups before you write</dt><dd>Interviewers leave these open on purpose. &quot;What should happen if two people share second place?&quot; shows more than a query typed quickly, and it decides which function you need.</dd><dt>A query can become slow without a deploy</dt><dd>The plan depends on statistics and data size, so the same text can get a different plan overnight. When someone says &quot;nothing changed&quot;, compare the plans and the row counts, not the code.</dd></dl></section>
+    <nav class="pager" aria-label="Adjacent guides">
+      <span>← <a data-prev-entry href="java.html">Java</a></span>
+      <span><a data-next-entry href="react.html">React</a> →</span>
+    </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#logical-order">Logical query order</a></li><li><a href="#joins">Joins and row multiplication</a></li><li><a href="#null-logic">NULL and three-valued logic</a></li><li><a href="#aggregation">Aggregation and reporting queries</a></li><li><a href="#subqueries">Subqueries, EXISTS and anti-joins</a></li><li><a href="#window-functions">Window functions</a></li><li><a href="#keys-and-normal-forms">Keys, constraints and normalization</a></li><li><a href="#ctes-and-recursion">CTEs and recursive queries</a></li><li><a href="#indexes">Indexes and sargable predicates</a></li><li><a href="#query-plans">Reading a query plan</a></li><li><a href="#pagination">Pagination that stays fast</a></li><li><a href="#from-application-code">SQL from application code</a></li><li><a href="#transactions">Transactions and isolation anomalies</a></li><li><a href="#safe-migrations">Schema changes without downtime</a></li><li><a href="#insights">What experience teaches</a></li></ul>
+  </aside>
+</div></main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
+  </p></footer>
+</body>
+</html>

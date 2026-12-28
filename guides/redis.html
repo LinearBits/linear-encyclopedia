@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Redis interview guide · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="Redis for interviews: 14 concepts, 27 questions, 21 min read, with answers and common mistakes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/guides/redis.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/guides/redis.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="Redis interview guide · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="Redis for interviews: 14 concepts, 27 questions, 21 min read, with answers and common mistakes.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Redis interview guide · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="Redis for interviews: 14 concepts, 27 questions, 21 min read, with answers and common mistakes.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Redis interview guide","description":"Redis for interviews: 14 concepts, 27 questions, 21 min read, with answers and common mistakes.","url":"https://encyclopedia.linearbits.com/guides/redis.html","dateModified":"2026-12-01","about":{"@type":"DefinedTerm","name":"Redis","url":"https://encyclopedia.linearbits.com/entries/redis.html"}}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
+    </div>
+  </div></header>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="index.html">Study guides</a> <span aria-hidden="true">/</span> <span>Redis</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#DC382D"><path d="M3.2 14.2 12 18.5l8.8-4.3-8.8-4.2zm0-3.6L12 15l8.8-4.4L12 6.4zm0-3.6L12 11.3l8.8-4.3L12 2.8z"/></svg><h1>Redis interview guide</h1></div>
+    <p class="muted">14 concepts, 27 questions, 21 min read. Redis Open Source 8. Examples ran on 8.6, and newer commands name their version. Checked December 2026.</p>
+    <p class="lead">Redis is a server that keeps data structures in memory and runs commands on them one at a time. One at a time makes every command atomic, and it also means that one slow command makes everybody wait. Memory is the limit on size, and copying to disk and to replicas happens after the reply. Most Redis questions are about those three facts: what blocks the line, what happens when memory is full, and what is lost when a server dies.</p>
+    <p class="cta-row"><a href="https://linearbits.com/learn/tech/redis">Practice these questions in Learn</a> <a href="../entries/redis.html">Redis reference</a></p>
+    <section class="entry-section"><h2>Core</h2><p class="muted">Asked in almost every interview on this topic.</p><section id="one-at-a-time" class="guide-concept">
+    <h3>One command at a time</h3>
+    <p class="guide-gist">Commands run one after another on a single thread, so each is atomic and a slow one delays every client.</p>
+    <p>The main thread takes a command, runs it to the end and takes the next. No locks are needed, because nothing else touches the data in between. That is why <code>INCR</code> from a hundred clients never loses a count. Speed comes from working in memory with short commands, not from parallelism.</p>
+    <p>&quot;Single-threaded&quot; is about <strong>running commands</strong>. Other threads free memory in the background and flush files. Optional I/O threads can read requests and write replies in parallel, but by default <code>io-threads</code> is 1, and execution stays on the main thread either way.</p>
+    <p>The cost of a command is therefore paid by everyone. Learn the complexity of what you call: <code>GET</code> is O(1), <code>HGETALL</code>, <code>SMEMBERS</code> and <code>LRANGE 0 -1</code> grow with the size of the value, and <code>KEYS</code> walks the whole database. Use <code>SCAN</code> instead, which does a little work per call.</p>
+    <p>For one client the network usually costs more than the command. <strong>Pipelining</strong> sends many commands without waiting for each reply, which saves round trips. It is not a transaction, because commands of other clients can run in between.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="One command at a time table"><table><thead><tr><th scope="col">One command on 1,000,000 keys or members</th><th scope="col">Everyone waits, typical run on a laptop</th></tr></thead><tbody><tr><th scope="row"><code>KEYS nomatch*</code></th><td>About 30 ms</td></tr><tr><th scope="row"><code>DEL</code> of a set</th><td>About 50 ms</td></tr><tr><th scope="row"><code>UNLINK</code> of the same set</th><td>Under 0.1 ms, freed by another thread</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Looking at average CPU and deciding that Redis has room. On an 8-core machine, one full core shows up as about 12% and is all that command execution can use.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why is <code>KEYS user:*</code> dangerous in production, and what do you use instead?</summary><p>It walks every key in one command, and no other command runs until it ends. With a million keys that was about 30 ms on a laptop, and it grows with every key. Use <code>SCAN</code> with a cursor, which returns small batches and lets others run in between. Better still, keep a set of the IDs you need, so that no search is necessary.</p><ul><li>O(N) over the whole database</li><li>Blocks all clients while it runs</li><li>SCAN works in small steps</li><li>Or maintain an explicit index set</li></ul></details><details><summary>What is the difference between a pipeline and a <code>MULTI</code> transaction?</summary><p>A pipeline is a network optimization: commands are sent together and replies are read together, but other clients’ commands can run between them. <code>MULTI</code> and <code>EXEC</code> run the queued commands as one uninterrupted block. You can send a transaction inside a pipeline to get both.</p><ul><li>Pipeline saves round trips</li><li>Pipeline gives no isolation</li><li>MULTI/EXEC runs without interruption</li><li>They can be combined</li></ul></details>
+  </section><section id="data-structures" class="guide-concept">
+    <h3>Choosing a data structure</h3>
+    <p class="guide-gist">Pick the structure whose native command answers your question, so the server does the work instead of your application.</p>
+    <p>The value of Redis over a plain key-value cache is that you can change a structure on the server. If you store a leaderboard as one JSON string, each score means reading, parsing, changing and writing all of it, and two writers overwrite each other. With a <strong>sorted set</strong> it is one <code>ZADD</code>.</p>
+    <p>A sorted set keeps members ordered by a numeric score. That covers leaderboards, delayed jobs with the due time as score, and &quot;events in the last minute&quot;. A <strong>hash</strong> holds the fields of one object and can change a single field. Since version 7.4 a field can have its own expiry. A <strong>set</strong> answers membership and intersections.</p>
+    <p>When an exact answer is not needed, probabilistic structures save memory. A HyperLogLog estimates the number of distinct visitors in at most 12 kB with a standard error of 0.81%.</p>
+    <p>Small collections are stored in a compact form that uses much less memory. A hash switches to a real hash table once it has more than 512 fields or a value longer than 64 bytes, by default. One long value is enough to change the whole key.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Choosing a data structure table"><table><thead><tr><th scope="col">You need</th><th scope="col">Use</th><th scope="col">Cost</th></tr></thead><tbody><tr><th scope="row">A cached blob or a counter</th><td>String: <code>SET</code>, <code>INCR</code></td><td>O(1)</td></tr><tr><th scope="row">Fields of one object</th><td>Hash: <code>HSET</code>, <code>HGET</code></td><td>O(1) per field</td></tr><tr><th scope="row">Ranking or a time window</th><td>Sorted set: <code>ZADD</code>, <code>ZRANGE</code></td><td>O(log N), plus the rows returned</td></tr><tr><th scope="row">Is it in the group?</th><td>Set: <code>SADD</code>, <code>SISMEMBER</code></td><td>O(1)</td></tr><tr><th scope="row">A simple queue</th><td>List: <code>LPUSH</code>, <code>BRPOP</code></td><td>O(1) at the ends</td></tr><tr><th scope="row">A log with consumer groups</th><td>Stream: <code>XADD</code>, <code>XREADGROUP</code></td><td>O(1) to append</td></tr><tr><th scope="row">Roughly how many distinct?</th><td>HyperLogLog: <code>PFADD</code>, <code>PFCOUNT</code></td><td>O(1), at most 12 kB</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Storing every field of an object as its own key, like <code>user:1:name</code>. Each key has its own overhead, you cannot expire or read them together, and in a cluster they land on different nodes.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Design a leaderboard with a top 10 and &quot;my rank&quot; for 5 million players.</summary><p>One sorted set with the player ID as member and the score as score. <code>ZADD</code> or <code>ZINCRBY</code> updates in O(log N), <code>ZRANGE ... REV</code> returns the top 10, and <code>ZREVRANK</code> gives one player’s position. Ties sort by member name, so encode a tie-breaker in the score if time matters. Use one key per season and let old ones expire.</p><ul><li>Sorted set: member and score</li><li>O(log N) update and rank</li><li>ZRANGE REV for the top, ZREVRANK for me</li><li>Decide what happens on ties</li></ul></details><details><summary>Session object: one JSON string or a hash?</summary><p>A hash if you read or change single fields, since <code>HSET</code> updates one field atomically and two requests cannot overwrite each other’s changes. A JSON string if you always read and write the whole object, because it is simple and one <code>GET</code>. Do not use one key per field.</p><ul><li>Hash for partial, atomic updates</li><li>String when used as a whole</li><li>Read-modify-write on a string loses updates</li></ul></details>
+  </section><section id="expiry-and-eviction" class="guide-concept">
+    <h3>Expiry and eviction</h3>
+    <p class="guide-gist">Expiry removes keys when their time is up, and eviction removes keys that are still valid because memory is full.</p>
+    <p>Redis does not keep a timer for each key. An expired key is deleted when someone reads it, and a background task repeatedly samples keys that have a TTL and removes the expired ones. So expired keys can hold memory for a while, but clients never see them.</p>
+    <p>A TTL belongs to the key and is easy to lose. <code>SET</code> replaces the value <strong>and removes the TTL</strong> unless you add <code>KEEPTTL</code> or a new expiry. Commands that change the value in place, such as <code>INCR</code> or <code>HSET</code>, keep it.</p>
+    <p><strong>Eviction</strong> starts when used memory passes <code>maxmemory</code>. The default policy is <code>noeviction</code>: writes fail with an error while reads still work, which is right for data you must not lose and wrong for a cache. For a cache choose <code>allkeys-lru</code>, or <code>allkeys-lfu</code> when a few items stay popular for long. The LRU is approximate. Redis samples 5 keys by default and evicts the best candidate.</p>
+    <p>The <code>volatile-*</code> policies consider only keys with a TTL. If there are none, they behave like <code>noeviction</code>. Mixing a cache with data that must stay in one instance depends on every developer setting TTLs correctly, so run two instances instead.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A TTL that disappears</strong><div><span class="pill">text</span> <button type="button" class="copy-btn" data-copy-target="ex-expiry-and-eviction">Copy</button></div></div>
+      <pre><code id="ex-expiry-and-eviction">&gt; SET page:home v1 EX 100
+OK
+&gt; TTL page:home
+(integer) 100
+&gt; SET page:home v2
+OK
+&gt; TTL page:home
+(integer) -1
+&gt; SET page:home v3 EX 100
+OK
+&gt; SET page:home v4 KEEPTTL
+OK
+&gt; TTL page:home
+(integer) 100</code></pre>
+      <p>A TTL of -1 means the key never expires. One code path that writes without an expiry turns a cache entry into a permanent one.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Running a cache with no <code>maxmemory</code>. On a 64-bit system the default is no limit, so Redis grows until the operating system swaps or kills it. Set a limit below the machine’s memory and leave room for buffers and for the copy made while saving.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Writes fail with &quot;OOM command not allowed when used memory &gt; maxmemory&quot;, although the policy is <code>volatile-lru</code>. Why?</summary><p><code>volatile-lru</code> may only evict keys that have a TTL, and there are none left, or never were. Then it behaves like <code>noeviction</code> and refuses writes. For a pure cache use <code>allkeys-lru</code>. If the instance also holds data that must stay, move that data to its own instance.</p><ul><li>volatile-* only touches keys with a TTL</li><li>With no candidates, writes are refused</li><li>allkeys-lru for a cache</li><li>Separate cache from data that must stay</li></ul></details><details><summary>Cache memory grows for weeks, and <code>TTL</code> on many keys returns -1. How did that happen?</summary><p>Something writes them without an expiry. A plain <code>SET</code> on an existing key removes its TTL, and a counter created by <code>INCR</code> has none until someone sets it. Always write the value and expiry in one command, such as <code>SET key value EX 300</code>, and use <code>KEEPTTL</code> when only the value changes.</p><ul><li>-1 means no expiry</li><li>SET without EX clears the TTL</li><li>Set value and expiry in one command</li><li>KEEPTTL keeps the old one</li></ul></details>
+  </section><section id="cache-aside" class="guide-concept">
+    <h3>Cache-aside and invalidation</h3>
+    <p class="guide-gist">The application fills the cache on a miss and deletes the entry after a write, and a TTL limits the damage when that goes wrong.</p>
+    <p><strong>Cache-aside</strong> is the usual pattern. Read from Redis. On a miss, read the database, store the result with a TTL and return it. On a write, change the database first, and after the commit <strong>delete</strong> the cache key. The next reader loads the new value.</p>
+    <p>Delete instead of updating, for two reasons. The cached value is often computed from several rows, so the writer does not have it. And two writers can update the cache in the opposite order from the database, which leaves the old value there. A delete has no order to get wrong.</p>
+    <p>A small race remains. A reader misses and loads the old row. Then a writer commits and deletes the key. Then the reader stores the old value. The TTL limits how long that lasts. If it matters, store a version with the value and refuse to replace a newer one, or invalidate from the database’s change log.</p>
+    <p>With <strong>write-through</strong> the write path updates cache and database together, which keeps reads warm but stores data that no one may read. With <strong>write-behind</strong> the cache accepts the write and saves it later, which is fast and loses data if Redis dies first.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Read and write paths</strong><div><span class="pill">ts</span> <button type="button" class="copy-btn" data-copy-target="ex-cache-aside">Copy</button></div></div>
+      <pre><code id="ex-cache-aside">async function getProduct(id: string): Promise&lt;Product&gt; {
+  const key = `product:v2:${id}`;
+  const hit = await redis.get(key);
+  if (hit !== null) return JSON.parse(hit);
+
+  const product = await db.loadProduct(id);
+  await redis.set(key, JSON.stringify(product), &#39;EX&#39;, 300);
+  return product;
+}
+
+async function renameProduct(id: string, name: string) {
+  await db.updateProductName(id, name); // commits first
+  await redis.del(`product:v2:${id}`);
+}</code></pre>
+      <p>The v2 in the key is the version of the stored shape. When a release changes the shape, bump it, and old and new servers stop reading each other’s entries. The calls are those of ioredis.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Deleting the cache key before the database commit. A reader in between loads the old row and caches it again, and nothing deletes it afterwards.</p>
+    <h4>Interview questions</h4>
+    <details><summary>After a write, why delete the cache key instead of writing the new value into it?</summary><p>Two concurrent writers can reach the cache in a different order than the database, which leaves the older value cached. Deleting has no such order, and the next read loads the current row. The cached value is also often built from more data than the writer has. The cost is one extra miss.</p><ul><li>Concurrent updates can arrive out of order</li><li>A delete is safe to repeat and reorder</li><li>The next reader loads the truth</li><li>Costs one miss</li></ul></details><details><summary>You delete the key after each commit, yet users sometimes see old data until the TTL ends. How is that possible?</summary><p>A reader missed and read the old row before the commit, then stored it after the delete. Reading from a database replica that lags has the same effect. Keep the TTL short enough to accept it, or compare versions when storing, or invalidate from the change log a moment later as well.</p><ul><li>Race between a slow fill and the delete</li><li>A lagging replica can refill old data</li><li>The TTL bounds the staleness</li><li>Version check or change-log invalidation</li></ul></details>
+  </section><section id="atomicity" class="guide-concept">
+    <h3>Transactions, scripts and atomic commands</h3>
+    <p class="guide-gist">One command is atomic, and several commands need MULTI, a script or a conditional command to act as one.</p>
+    <p>The common bug is read, decide, write from the client. Between <code>GET</code> and <code>SET</code> another client can act. First look for a single command that does it: <code>INCRBY</code>, <code>SET ... NX</code>, <code>ZADD ... GT</code>.</p>
+    <p><code>MULTI</code> queues commands and <code>EXEC</code> runs them without interruption. There is <strong>no rollback</strong>. If one of them fails while running, the others still apply. And since commands are only queued, you cannot use the result of one to decide the next.</p>
+    <p><code>WATCH</code> adds optimistic locking: if a watched key changes before <code>EXEC</code>, nothing runs and the client tries again. It works well when conflicts are rare.</p>
+    <p>A <strong>Lua script</strong> runs on the server as one step, so it can read, decide and write. That is the general solution, but nothing else runs meanwhile, so keep it short. After 5 seconds by default, Redis answers other clients with a <code>BUSY</code> error. Since version 7, <strong>functions</strong> are scripts stored in the server and replicated with the data. Since 8.4, <code>SET ... IFEQ</code> and <code>DELEX ... IFEQ</code> cover the most common script, &quot;change it only if it still has this value&quot;.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A failed command does not undo the others</strong><div><span class="pill">text</span> <button type="button" class="copy-btn" data-copy-target="ex-atomicity">Copy</button></div></div>
+      <pre><code id="ex-atomicity">&gt; SET s hello
+OK
+&gt; MULTI
+OK
+&gt; INCR n
+QUEUED
+&gt; INCR s
+QUEUED
+&gt; INCR n
+QUEUED
+&gt; EXEC
+1) (integer) 1
+2) (error) ERR value is not an integer or out of range
+3) (integer) 2
+&gt; GET n
+&quot;2&quot;</code></pre>
+      <p>Both increments of n were kept. A command that is wrong on its face, such as an unknown name, is different: it is rejected while queuing, and EXEC then refuses to run at all.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Calling <code>MULTI</code>/<code>EXEC</code> a transaction in the SQL sense. It gives isolation from other clients, but no rollback, and durability depends on the persistence settings.</p>
+    <h4>Interview questions</h4>
+    <details><summary>When is <code>MULTI</code> not enough, so that you need a Lua script?</summary><p>When a later step depends on an earlier result, as in &quot;decrement stock only if it is above zero&quot;. Commands in <code>MULTI</code> are queued, so you see no result until all have run. <code>WATCH</code> with a retry also works but repeats often under contention. A script reads, decides and writes in one uninterrupted step.</p><ul><li>MULTI cannot branch on results</li><li>WATCH retries under contention</li><li>A script runs as one step</li><li>Keep it short, since it blocks everyone</li></ul></details><details><summary>The third of five commands in <code>MULTI</code>/<code>EXEC</code> fails at runtime. What is the state afterwards?</summary><p>The other four were applied. Redis does not roll back, and <code>EXEC</code> returns an array with an error in the third place, which your code has to check. Runtime errors are usually bugs, such as <code>INCR</code> on text. A syntax error is caught earlier, and then the whole transaction is refused.</p><ul><li>The other commands still apply</li><li>No rollback</li><li>Check each reply</li><li>Queuing errors abort the whole EXEC</li></ul></details>
+  </section></section><section class="entry-section"><h2>Production</h2><p class="muted">Asked of people who have run it for real users.</p><section id="cache-failure-modes" class="guide-concept">
+    <h3>Stampedes, missing keys and mass expiry</h3>
+    <p class="guide-gist">A cache fails when many requests miss at once, so limit who may load, remember what does not exist and spread expiry times.</p>
+    <p>A <strong>stampede</strong> happens when one popular key expires and every request that misses loads it from the database at the same moment. Let one caller do the work. Inside a process, share the pending promise. Across processes, take a short lock with <code>SET key:lock token NX EX 10</code>, and let the others wait briefly or serve the old value.</p>
+    <p>Serving old data is often the best answer. Store the value with a <strong>soft</strong> expiry inside it and a longer TTL on the key. Past the soft expiry, one caller refreshes in the background while everybody else gets the old value at once.</p>
+    <p><strong>Penetration</strong> is a flood of requests for things that do not exist. They miss every time and always reach the database. Cache the &quot;not found&quot; result for a short time, and reject malformed IDs early. For a very large key space, a Bloom filter can say &quot;certainly not there&quot; without a lookup.</p>
+    <p>An <strong>avalanche</strong> is many keys expiring together, for example because a job filled them all at once with the same TTL, or Redis itself going away. Add a random extra to each TTL. For the outage, make sure that the database survives without the cache: limit concurrent loads and shed the rest.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>One load per key and process, with a spread TTL</strong><div><span class="pill">ts</span> <button type="button" class="copy-btn" data-copy-target="ex-cache-failure-modes">Copy</button></div></div>
+      <pre><code id="ex-cache-failure-modes">const inFlight = new Map&lt;string, Promise&lt;string&gt;&gt;();
+
+async function cached(key: string, ttl: number, load: () =&gt; Promise&lt;string&gt;) {
+  const hit = await redis.get(key);
+  if (hit !== null) return hit;
+
+  const running = inFlight.get(key);
+  if (running) return running;
+
+  const work = (async () =&gt; {
+    const value = await load();
+    const spread = Math.floor(Math.random() * ttl * 0.1);
+    await redis.set(key, value, &#39;EX&#39;, ttl + spread);
+    return value;
+  })().finally(() =&gt; inFlight.delete(key));
+
+  inFlight.set(key, work);
+  return work;
+}</code></pre>
+      <p>A hundred simultaneous misses in one process cause one load. With 20 processes the database sees at most 20, which is often enough without a distributed lock.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Adding a lock around the reload with no plan for the ones who lose. If they all wait in a loop, the web servers run out of workers and the outage moves up one level.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Every five minutes, database CPU jumps for two seconds. A popular key has a TTL of 300. What do you change?</summary><p>Each expiry sends all concurrent requests to the database. Let one request reload: share the pending promise per process, and add a short lock if there are many processes. Better, keep the old value past a soft expiry and refresh it in the background, so that no user ever waits for the reload.</p><ul><li>Concurrent misses on one key</li><li>Single load per key</li><li>Serve stale while refreshing</li><li>Losers must not wait forever</li></ul></details><details><summary>A bot requests random product IDs. The cache hit rate falls and the database is busy. What helps?</summary><p>Those IDs do not exist, so nothing is ever cached and each request reaches the database. Cache the &quot;not found&quot; result with a short TTL, validate the ID format first and rate limit the client. With truly random IDs negative entries also fill memory, so a Bloom filter of existing IDs is the better guard.</p><ul><li>Missing rows are never cached</li><li>Cache &quot;not found&quot; briefly</li><li>Validate and rate limit</li><li>Bloom filter for a large key space</li></ul></details>
+  </section><section id="persistence" class="guide-concept">
+    <h3>Persistence: RDB and AOF</h3>
+    <p class="guide-gist">RDB saves a snapshot from time to time, and AOF logs each write, so they differ in how much you lose and how fast you restart.</p>
+    <p>An <strong>RDB</strong> snapshot is a compact file of the whole dataset at one moment. It is good for backups and restarts quickly. If the server dies, you lose everything since the last snapshot, usually minutes.</p>
+    <p>The <strong>append-only file</strong> (AOF) records every write and replays them on restart. <code>appendfsync everysec</code>, the default once AOF is on, flushes once a second, so a crash loses about one second of writes. <code>always</code> flushes before replying and is much slower. The log is rewritten in the background to keep it short. For data you care about, the documentation recommends using both.</p>
+    <p>Snapshots and rewrites <strong>fork</strong> the process. The child writes the file while parent and child share memory pages, and a page is copied only when the parent changes it. So a write-heavy instance can need up to twice its memory during a save. The fork itself pauses Redis, longer for larger datasets.</p>
+    <p>For a pure cache, turning persistence off is reasonable, but plan for the cold start. After a restart every request misses, and the database takes all the load at once.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Persistence: RDB and AOF table"><table><thead><tr><th scope="col"></th><th scope="col">RDB</th><th scope="col">AOF, <code>everysec</code></th></tr></thead><tbody><tr><th scope="row">Lost in a crash</th><td>Minutes, back to the last snapshot</td><td>About one second</td></tr><tr><th scope="row">Restart with large data</th><td>Faster</td><td>Slower</td></tr><tr><th scope="row">Ongoing cost</th><td>A fork at each snapshot</td><td>A flush each second and a fork per rewrite</td></tr><tr><th scope="row">Good for</th><td>Backups, caches that should start warm</td><td>Data that should survive a crash</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Sizing the machine for the dataset only. An instance that fills 90% of memory runs fine until a snapshot starts under heavy writes, and then the operating system kills it.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Redis uses 20 GB of a 32 GB machine and is killed for lack of memory during backups. Why?</summary><p>A snapshot forks the process, and every page written during the save is copied. Under heavy writes, usage can approach double, which is more than 32 GB. Leave headroom, save on a replica or at quiet times, and check that transparent huge pages are off, because they make each copy much larger.</p><ul><li>Fork with copy-on-write</li><li>Extra memory grows with writes during the save</li><li>Leave headroom or save on a replica</li><li>Disable transparent huge pages</li></ul></details><details><summary>With AOF and <code>appendfsync everysec</code>, a client got <code>OK</code> for a write. Can that write be lost?</summary><p>Yes. <code>OK</code> means that it was applied in memory. The log is flushed about once a second, so a power loss can drop the last second. A failover can also lose it, because replication is asynchronous. <code>appendfsync always</code> or <code>WAITAOF</code> narrows the gap, at the price of latency.</p><ul><li>OK means applied in memory</li><li>About one second can be lost</li><li>Failover can lose it as well</li><li>always or WAITAOF for stronger guarantees</li></ul></details>
+  </section><section id="rate-limiting" class="guide-concept">
+    <h3>Rate limiting</h3>
+    <p class="guide-gist">Counting is easy because INCR is atomic, and the work is in choosing the window and setting the expiry in the same step.</p>
+    <p>The simplest limiter is a <strong>fixed window</strong>: <code>INCR</code> a key that contains the user and the current minute, and refuse above the limit. It needs one small key per user. Its flaw is the border. With 100 per minute, a client can send 100 at 11:59:59 and 100 more at 12:00:00.</p>
+    <p>A <strong>sliding log</strong> keeps the time of each request in a sorted set, removes the old ones and counts the rest. It is exact, but stores every request. A <strong>sliding window counter</strong> estimates by weighting the previous window’s count and needs only two counters. A <strong>token bucket</strong> refills at a steady rate up to a maximum, so it allows short bursts and still limits the average.</p>
+    <p>Whatever you choose, checking and updating has to be one atomic step. <code>INCR</code> followed by a separate <code>EXPIRE</code> has a gap: if the client dies in between, the key never expires and the user stays blocked. Use a short script. Redis 8.8 adds <code>INCREX</code>, which increments up to a bound and sets the expiry in one command.</p>
+    <p>Decide what happens when Redis is unreachable. Failing open keeps the product running and suits fairness limits. Failing closed is right for login attempts. Take the time from Redis, not from many application servers whose clocks differ.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Token bucket as a script</strong><div><span class="pill">lua</span> <button type="button" class="copy-btn" data-copy-target="ex-rate-limiting">Copy</button></div></div>
+      <pre><code id="ex-rate-limiting">-- KEYS[1] bucket, ARGV[1] tokens per second, ARGV[2] burst size
+local now = redis.call(&#39;TIME&#39;)
+local ms = now[1] * 1000 + math.floor(now[2] / 1000)
+local rate, burst = tonumber(ARGV[1]), tonumber(ARGV[2])
+
+local b = redis.call(&#39;HMGET&#39;, KEYS[1], &#39;tokens&#39;, &#39;at&#39;)
+local tokens, at = tonumber(b[1]) or burst, tonumber(b[2]) or ms
+tokens = math.min(burst, tokens + (ms - at) * rate / 1000)
+
+local ok = tokens &gt;= 1
+if ok then tokens = tokens - 1 end
+redis.call(&#39;HSET&#39;, KEYS[1], &#39;tokens&#39;, tokens, &#39;at&#39;, ms)
+redis.call(&#39;PEXPIRE&#39;, KEYS[1], math.ceil(burst / rate * 1000))
+return ok and 1 or 0</code></pre>
+      <p>With 2 per second and a burst of 3, five quick calls return 1 1 1 0 0. One second later, three calls return 1 1 0. The key expires once the bucket would be full again.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Forgetting that the limiter is a dependency on the path of every request. Give the call a short timeout and decide in advance whether an error means allow or refuse.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A limiter runs <code>INCR key</code>, and if the result is 1 it runs <code>EXPIRE key 60</code>. What can go wrong?</summary><p>If the process dies or the connection drops between the two commands, the key has no TTL. The count never resets, and once it passes the limit that user is blocked for good. Do both in one script, or create the key with <code>SET key 0 EX 60 NX</code> before the <code>INCR</code>, or use <code>INCREX</code> on 8.8 or later.</p><ul><li>Two commands are not atomic</li><li>A key without TTL never resets</li><li>The user stays blocked</li><li>One script or one command</li></ul></details><details><summary>Fixed window, sliding window or token bucket: how do you choose?</summary><p>A fixed window is one counter and cheap, but allows double the limit around the border. A sliding log is exact but stores each request, so keep it for low limits. A sliding counter is a good approximation with two numbers. A token bucket allows short bursts at a steady average, which suits public APIs.</p><ul><li>Fixed window: cheap, double at the border</li><li>Sliding log: exact, more memory</li><li>Token bucket: bursts with a steady average</li><li>Match it to what the limit protects</li></ul></details>
+  </section><section id="pubsub-and-streams" class="guide-concept">
+    <h3>Pub/Sub, lists and streams</h3>
+    <p class="guide-gist">Pub/Sub delivers to whoever is connected right now, and a stream stores messages and tracks who has processed them.</p>
+    <p><code>PUBLISH</code> sends a message to the current subscribers and forgets it. A subscriber that is restarting, or too slow, misses it for good. That is <strong>at most once</strong>. It fits hints whose loss does no harm, such as &quot;refresh your cache&quot; or presence in a chat.</p>
+    <p>A <strong>list</strong> with <code>LPUSH</code> and <code>BRPOP</code> is a simple queue. The message leaves Redis when it is popped, so a worker that crashes takes it along.</p>
+    <p>A <strong>stream</strong> is an append-only log. A consumer group gives each message to one consumer and keeps it in a <strong>pending</strong> list until that consumer sends <code>XACK</code>. If a consumer dies, <code>XAUTOCLAIM</code> hands its old pending messages to another. So delivery is at least once, and handlers must be safe to repeat. The delivery counter lets you move a message that keeps failing to a dead-letter stream.</p>
+    <p>A stream lives in one key, so it is limited by the memory and speed of one node. Trim it with <code>MAXLEN</code> or <code>MINID</code>. Several consumers in a group also do not keep order between them. If you need long retention, many partitions or replay for many teams, that is what Kafka is built for.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A worker crashes, and another takes over</strong><div><span class="pill">text</span> <button type="button" class="copy-btn" data-copy-target="ex-pubsub-and-streams">Copy</button></div></div>
+      <pre><code id="ex-pubsub-and-streams">&gt; XGROUP CREATE jobs mailers 0 MKSTREAM
+&gt; XADD jobs MAXLEN ~ 100000 * order 42
+&quot;1797860425964-0&quot;
+
+# Worker w1 receives the message and then crashes.
+&gt; XREADGROUP GROUP mailers w1 COUNT 1 STREAMS jobs &gt;
+
+# Later, w2 takes messages that were idle for more than 60 seconds.
+&gt; XAUTOCLAIM jobs mailers w2 60000 0
+&gt; XACK jobs mailers 1797860425964-0
+(integer) 1</code></pre>
+      <p>The symbol &gt; in XREADGROUP means &quot;messages never given to this group&quot;. XACK removes the message from the pending list, but it stays in the stream until trimmed.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Building order processing on Pub/Sub because it was quick to set up. Every deploy restarts the subscribers, and the messages published in those seconds are gone without an error.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Pub/Sub or a stream: how do you decide?</summary><p>Ask what happens if a message is missed. If nothing bad, as with live typing indicators, Pub/Sub is simpler. If it has to be processed, use a stream with a consumer group: messages are stored, acknowledged one by one, and claimed by another worker after a crash. The price is memory, trimming and handling duplicates.</p><ul><li>Pub/Sub is at most once with no storage</li><li>Streams store and track pending messages</li><li>At least once, so make handlers idempotent</li><li>Streams need trimming</li></ul></details><details><summary>A stream consumer dies after reading ten messages. What happens to them?</summary><p>They stay in the group’s pending list under that consumer’s name, because no <code>XACK</code> arrived. Nobody gets them automatically. Another worker has to claim those idle for too long with <code>XAUTOCLAIM</code>. Some may already have been processed, so the handler must be idempotent. Watch the delivery counter for messages that always fail.</p><ul><li>They remain pending</li><li>Another worker must claim them</li><li>Possible double processing</li><li>Delivery count reveals poison messages</li></ul></details>
+  </section><section id="distributed-locks" class="guide-concept">
+    <h3>Distributed locks and their limits</h3>
+    <p class="guide-gist">A Redis lock is a key with an expiry, so it can end while you still think you hold it.</p>
+    <p>Take the lock with <code>SET lock:order:7 &lt;random token&gt; NX PX 30000</code>. <code>NX</code> lets only one client succeed. The expiry frees the lock if that client dies. The <strong>random token</strong> proves ownership at release: delete the key only if it still holds your token, in one atomic step.</p>
+    <p>The expiry is also the weakness. If your process stops for longer than the TTL, because of garbage collection, a slow call or a suspended machine, the lock expires and someone else takes it. When you wake up, two workers act at once. Extending the lock from a background timer makes this rarer but not impossible.</p>
+    <p>Failover adds another hole. Replication is asynchronous, so a new primary may never have seen the lock. <strong>Redlock</strong> takes the lock on a majority of independent Redis servers to survive that, but it still depends on time limits.</p>
+    <p>So separate two uses. If the lock only avoids <strong>duplicate work</strong>, one Redis key is fine. If a double run <strong>corrupts data</strong>, the thing you are changing has to refuse the late writer. Give each holder an increasing number, a <strong>fencing token</strong>, and let the database reject writes with a lower number than it has seen. Often a unique constraint or a row lock in that database makes the Redis lock unnecessary.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Acquire with a number, release, and fence</strong><div><span class="pill">lua</span> <button type="button" class="copy-btn" data-copy-target="ex-distributed-locks">Copy</button></div></div>
+      <pre><code id="ex-distributed-locks">-- Acquire: returns the fencing number, or 0 if the lock is taken.
+-- KEYS: lock:{order:7}, fence:{order:7}    ARGV: random token, TTL in ms
+if redis.call(&#39;SET&#39;, KEYS[1], ARGV[1], &#39;NX&#39;, &#39;PX&#39;, ARGV[2]) then
+  return redis.call(&#39;INCR&#39;, KEYS[2])
+end
+return 0
+
+-- Release: only the owner may delete.
+-- On Redis 8.4 or later: DELEX lock:{order:7} IFEQ &lt;token&gt;
+if redis.call(&#39;GET&#39;, KEYS[1]) == ARGV[1] then
+  return redis.call(&#39;DEL&#39;, KEYS[1])
+end
+return 0
+
+-- Write, in the database, for the holder with number 12:
+-- UPDATE orders SET status = &#39;shipped&#39;, fence = 12
+-- WHERE id = 7 AND fence &lt;= 12;</code></pre>
+      <p>These are two scripts and one statement. If holder 12 wakes up after holder 13 has written, its update matches no row. The number is taken in the same step as the lock, so a holder cannot fall asleep between the two.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Releasing the lock with a plain <code>DEL</code>. If your lock had expired, you delete the lock of the client that took it after you, and a third client gets in.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why does a Redis lock store a random value, and why is release not just <code>DEL</code>?</summary><p>The value shows who owns the lock. If my lock expired while I was working and another client took it, a plain <code>DEL</code> would remove theirs. Compare the value and delete in one atomic step, with a short script or <code>DELEX ... IFEQ</code> on Redis 8.4 or later. A separate <code>GET</code> and <code>DEL</code> has the same race.</p><ul><li>The token identifies the owner</li><li>My lock may have expired</li><li>Compare and delete atomically</li></ul></details><details><summary>What is a fencing token, and which problem does it solve that a longer TTL does not?</summary><p>A number that grows with each lock holder and is sent along with every write. The storage rejects a number lower than one it has already seen. However long the TTL is, a process can pause longer, wake up and write as if it still had the lock. Fencing makes that late write fail.</p><ul><li>An increasing number per holder</li><li>Checked by the resource itself</li><li>A paused holder can outlive any TTL</li><li>Late writes are rejected</li></ul></details>
+  </section><section id="hot-and-big-keys" class="guide-concept">
+    <h3>Hot keys and big keys</h3>
+    <p class="guide-gist">A key lives on one node and is handled by one thread, so one very popular or very large key limits the whole system.</p>
+    <p>Adding nodes spreads <strong>keys</strong>, not requests for one key. If a celebrity’s profile receives half of the traffic, its node is at 100% while the others are idle.</p>
+    <p>For a hot key that is mostly read, put a small cache in the application’s memory for a second or two, which removes most of the traffic. Redis can tell clients when to drop such entries, a feature called client-side caching. You can also store several copies, <code>profile:7:0</code> to <code>profile:7:9</code>, and read a random one, or read from replicas if slightly old data is fine. For a hot <strong>counter</strong>, split it into shards and add them up when reading.</p>
+    <p>A <strong>big key</strong> is a value with many elements or megabytes of data. Reading all of it blocks other clients and fills the network. Deleting it with <code>DEL</code> blocks too, so use <code>UNLINK</code>. Moving it between cluster nodes is slow. Split it by time or by a hash of the member, and put a limit on everything that can grow.</p>
+    <p>Find them before they hurt. <code>redis-cli --bigkeys</code> and <code>--memkeys</code> walk the keyspace with <code>SCAN</code> and report the largest. <code>redis-cli --hotkeys</code> needs an LFU eviction policy. Redis 8.6 adds a <code>HOTKEYS</code> command that tracks CPU time and network bytes per key.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Answering a hot key with &quot;add more shards&quot;. The key hashes to exactly one slot, so it moves to another node with the same load.</p>
+    <h4>Interview questions</h4>
+    <details><summary>One node of a six-node cluster is at 100% CPU and the rest are at 10%. What do you do?</summary><p>Suspect a hot key, or a hash tag that puts too many keys into one slot. Confirm with hot key tracking or client metrics. For a read-heavy key, cache it in the application for a second or keep several copies. For a hot counter, split it into shards and sum them. Adding nodes does not help one key.</p><ul><li>One key lives on one node</li><li>Identify the key first</li><li>Local cache or several copies for reads</li><li>Sharded counters for writes</li></ul></details><details><summary>How does one hash with two million fields hurt unrelated requests?</summary><p><code>HGETALL</code> or <code>DEL</code> on it takes long on the only thread that runs commands, so everyone waits. The reply also fills buffers and the network. Read parts with <code>HSCAN</code> or <code>HMGET</code>, delete with <code>UNLINK</code>, and split it into many smaller hashes by a hash of the field.</p><ul><li>Long commands block all clients</li><li>Large replies fill buffers and network</li><li>HSCAN and UNLINK</li><li>Split into bounded keys</li></ul></details>
+  </section><section id="latency" class="guide-concept">
+    <h3>Debugging latency</h3>
+    <p class="guide-gist">Work out whether the time goes into a slow command, a pause of the whole process, or the path between client and server.</p>
+    <p>Measure from both sides. If the application sees 80 ms and <code>SLOWLOG</code> is empty, no single command was slow. The slow log records only <strong>execution</strong> time. It leaves out the time a command waited in line behind others and the time on the network.</p>
+    <p><strong>Slow commands</strong> come first. <code>SLOWLOG GET</code> lists them with arguments, above 10 ms by default. <code>INFO commandstats</code> shows calls and average time per command. The usual finds are <code>KEYS</code>, <code>SMEMBERS</code> or <code>HGETALL</code> on a large key, a long script, and <code>DEL</code> of something big.</p>
+    <p><strong>Pauses</strong> affect every command for a moment. A fork for a snapshot or AOF rewrite is one, and <code>latest_fork_usec</code> in <code>INFO</code> shows how long it took. Others are a slow disk during AOF flushes, swapping, transparent huge pages, and many keys expiring in the same second. Turn on the latency monitor with <code>latency-monitor-threshold</code> and read <code>LATENCY DOCTOR</code>.</p>
+    <p>Then look <strong>outside</strong>. <code>redis-cli --latency</code> from the application’s host shows the round trip. <code>redis-cli --intrinsic-latency 100</code> on the server shows how much the machine itself stalls. Many short commands in a row also add up, and pipelining fixes that. So does a connection pool that is too small, where requests wait before they ever reach Redis.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Reading an empty <code>SLOWLOG</code> as proof that Redis is fine. A thousand clients queuing behind one 9 ms command every 10 ms will not appear in it at the default threshold.</p>
+    <h4>Interview questions</h4>
+    <details><summary>The application reports slow Redis calls, but <code>SLOWLOG</code> is empty. Where do you look next?</summary><p>The slow log measures execution only. Check time spent waiting: fork time, AOF and disk stalls, swapping, or a mass expiry, using <code>LATENCY DOCTOR</code> and <code>INFO</code>. Then check the path: <code>redis-cli --latency</code> from the client’s host, connection pool waits, and many sequential calls that should be pipelined. Lower the slow log threshold as well.</p><ul><li>Slow log excludes waiting and network</li><li>Fork, disk, swap, mass expiry</li><li>Client pool and round trips</li><li>Lower the threshold and use the latency monitor</li></ul></details>
+  </section></section><section class="entry-section"><h2>Staff</h2><p class="muted">Asked for senior and staff roles.</p><section id="replication-and-failover" class="guide-concept">
+    <h3>Replication and failover</h3>
+    <p class="guide-gist">The primary replies before its replicas have the write, so a failover can lose writes that clients were told had succeeded.</p>
+    <p>A primary sends its stream of writes to replicas <strong>asynchronously</strong>. After a short disconnect a replica asks only for the part it missed, kept in the replication backlog. If the backlog has moved on, it needs a full copy, and that means a fork and a large transfer from the primary. On a busy instance, make the backlog larger than the 1 MB default.</p>
+    <p><strong>Sentinel</strong> watches one primary and its replicas and promotes a replica when the primary fails. Run at least three Sentinels on independent machines. The quorum is how many must agree that the primary is down, but a <strong>majority</strong> of all Sentinels has to authorize the failover, so the side of a network split without a majority never promotes.</p>
+    <p>Lost writes come from two places. Some had not reached the promoted replica. Others went to an old primary that was cut off and later became a replica, which discards its own data. <code>min-replicas-to-write</code> with <code>min-replicas-max-lag</code> makes a primary refuse writes when no replica keeps up, which limits the second case.</p>
+    <p><code>WAIT</code> blocks until a number of replicas have a write. It lowers the risk, but the documentation is clear that it does not make Redis strongly consistent. If a lost write is unacceptable, keep the truth in a database and use Redis as a copy.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Running a primary with persistence off and automatic restart. If it restarts empty before anyone notices, the replicas copy the empty dataset and everything is gone.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A client got <code>OK</code>, then a failover happened and the write is missing. Explain it.</summary><p>The primary replies as soon as it has applied the write and sends it to replicas afterwards. It died in between, and the promoted replica never had it. <code>WAIT</code> and <code>min-replicas-to-write</code> make this rarer, but they do not rule it out. Data that must not be lost belongs in a database that commits to a quorum or to disk.</p><ul><li>Replication is asynchronous</li><li>The reply comes before the copy</li><li>WAIT reduces the risk only</li><li>Keep the truth elsewhere</li></ul></details><details><summary>Why do you need three Sentinels, and what does the quorum setting really control?</summary><p>The quorum is only the number of Sentinels that must agree the primary is unreachable. The failover itself needs a vote from the majority of all Sentinels. With two, losing one machine leaves no majority, so nothing is promoted. Three on independent machines survive one failure and prevent both sides of a split from promoting.</p><ul><li>Quorum detects the failure</li><li>A majority authorizes the failover</li><li>Two Sentinels cannot survive one loss</li><li>Place them on independent machines</li></ul></details>
+  </section><section id="cluster" class="guide-concept">
+    <h3>Redis Cluster and hash slots</h3>
+    <p class="guide-gist">A cluster divides 16,384 hash slots among its primaries, and commands on several keys work only when the keys share a slot.</p>
+    <p>The slot of a key is <code>CRC16(key) mod 16384</code>, and each primary owns a set of slots. There is no proxy. The client keeps a map of slots to nodes and talks to the right one. If it asks the wrong node, it gets <code>MOVED</code> with the correct address and updates its map. <code>ASK</code> is the temporary version while a slot is being moved.</p>
+    <p>A command, transaction or script that touches several keys needs all of them in <strong>one slot</strong>. Otherwise you get <code>CROSSSLOT</code>. A <strong>hash tag</strong> forces it: only the part inside braces is hashed, so <code>cart:{42}</code> and <code>order:{42}</code> are together. Use the smallest natural unit, such as a user ID. Tagging everything with the tenant puts a large tenant on one node.</p>
+    <p>Each primary has replicas, and the primaries vote for a failover, so you need at least three. Writes can be lost here for the same reason as with Sentinel. If a primary fails with no replica to take over, by default the whole cluster stops accepting queries for keys, until <code>cluster-require-full-coverage</code> is turned off.</p>
+    <p>Choose a cluster when the data does not fit one machine or writes exceed one thread. If you only need a second server in case the first one fails, a primary with replicas and Sentinel is simpler and keeps commands on several keys working.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Hash tags</strong><div><span class="pill">text</span> <button type="button" class="copy-btn" data-copy-target="ex-cluster">Copy</button></div></div>
+      <pre><code id="ex-cluster">&gt; CLUSTER KEYSLOT user:1
+(integer) 10778
+&gt; CLUSTER KEYSLOT user:2
+(integer) 6777
+&gt; MSET user:1 a user:2 b
+(error) CROSSSLOT Keys in request don&#39;t hash to the same slot
+
+&gt; CLUSTER KEYSLOT cart:{42}
+(integer) 8000
+&gt; CLUSTER KEYSLOT order:{42}
+(integer) 8000
+&gt; MSET cart:{42} a order:{42} b
+OK</code></pre>
+      <p>The error appears even when one node owns both slots, because the rule is about slots and not about nodes.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Moving an application to a cluster late. Every <code>MGET</code>, <code>MULTI</code>, script and rename on unrelated keys fails, and key names are hard to change with live data. If you may need a cluster, design the hash tags now.</p>
+    <h4>Interview questions</h4>
+    <details><summary>After moving to Redis Cluster, <code>MGET</code> fails with <code>CROSSSLOT</code>. Why, and what are the options?</summary><p>The keys hash to different slots, and a command must stay within one slot. If the keys belong together, give them a shared hash tag such as <code>{user42}</code>. If not, group the keys by slot and send one pipelined request per node, which many clients do for you. Do not put everything under one tag.</p><ul><li>Multi-key commands need one slot</li><li>Hash tags put related keys together</li><li>Split by slot and pipeline otherwise</li><li>One big tag creates a hot node</li></ul></details><details><summary>When do you choose Redis Cluster over a primary with replicas and Sentinel?</summary><p>When the dataset outgrows one machine’s memory or the write rate outgrows one main thread, since the cluster shards both. Sentinel gives automatic failover for one dataset and nothing more, which is simpler and keeps commands across all keys working. Reads alone can often be solved with replicas or local caching.</p><ul><li>Cluster for size or write throughput</li><li>Sentinel for availability only</li><li>Cluster restricts multi-key commands</li><li>Both replicate asynchronously</li></ul></details>
+  </section></section>
+    <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights"><dt>Decide what happens when Redis is gone before you add it</dt><dd>Teams call Redis &quot;just a cache&quot; until it restarts empty and the database falls over within a minute. If the system cannot run without it, it is a primary dependency and needs the same care as the database.</dd><dt>Most lock questions are really database questions</dt><dd>When someone asks for a distributed lock, ask what would break if two workers ran at once. Usually it is one row, and a unique constraint or a conditional update on that row protects it better than any lock service.</dd><dt>Know which Redis you are talking to</dt><dd>Valkey is a BSD-licensed fork of Redis 7.2.4, run under the Linux Foundation since 2024. Redis 7.4 moved to source-available licenses, and Redis 8 added the AGPLv3 as an option. Many managed services offer one or the other, and commands added after the split, such as <code>INCREX</code> and <code>DELEX</code>, may be missing.</dd></dl></section>
+    <nav class="pager" aria-label="Adjacent guides">
+      <span>← <a data-prev-entry href="postgresql.html">PostgreSQL</a></span>
+      <span><a data-next-entry href="kafka.html">Kafka</a> →</span>
+    </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#one-at-a-time">One command at a time</a></li><li><a href="#data-structures">Choosing a data structure</a></li><li><a href="#expiry-and-eviction">Expiry and eviction</a></li><li><a href="#cache-aside">Cache-aside and invalidation</a></li><li><a href="#atomicity">Transactions, scripts and atomic commands</a></li><li><a href="#cache-failure-modes">Stampedes, missing keys and mass expiry</a></li><li><a href="#persistence">Persistence: RDB and AOF</a></li><li><a href="#rate-limiting">Rate limiting</a></li><li><a href="#pubsub-and-streams">Pub/Sub, lists and streams</a></li><li><a href="#distributed-locks">Distributed locks and their limits</a></li><li><a href="#hot-and-big-keys">Hot keys and big keys</a></li><li><a href="#latency">Debugging latency</a></li><li><a href="#replication-and-failover">Replication and failover</a></li><li><a href="#cluster">Redis Cluster and hash slots</a></li><li><a href="#insights">What experience teaches</a></li></ul>
+  </aside>
+</div></main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
+  </p></footer>
+</body>
+</html>

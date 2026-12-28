@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>REST interview guide · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="REST for interviews: 14 concepts, 25 questions, 21 min read, with answers and common mistakes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/guides/rest.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/guides/rest.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="REST interview guide · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="REST for interviews: 14 concepts, 25 questions, 21 min read, with answers and common mistakes.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="REST interview guide · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="REST for interviews: 14 concepts, 25 questions, 21 min read, with answers and common mistakes.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"REST interview guide","description":"REST for interviews: 14 concepts, 25 questions, 21 min read, with answers and common mistakes.","url":"https://encyclopedia.linearbits.com/guides/rest.html","dateModified":"2026-12-01","about":{"@type":"DefinedTerm","name":"REST","url":"https://encyclopedia.linearbits.com/entries/rest.html"}}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
+    </div>
+  </div></header>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="index.html">Study guides</a> <span aria-hidden="true">/</span> <span>REST</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#0EA5E9"><path d="M4.5 7.5h15v2.2h-15zm0 4.4h10v2.2h-10zm0 4.4h13v2.2h-13z"/><circle cx="19" cy="12.6" r="1.8"/></svg><h1>REST interview guide</h1></div>
+    <p class="muted">14 concepts, 25 questions, 21 min read. HTTP APIs with JSON, per RFC 9110 and RFC 9457. Checked December 2026.</p>
+    <p class="lead">A REST API gives every thing a client cares about an address, and lets the client read or change it with a small set of HTTP methods whose meaning is the same everywhere. Because the meaning is shared, software that knows nothing about your business can help: caches can store a GET, clients can repeat a PUT, proxies can read a status code. Good API design is mostly about keeping those promises, and most interview questions ask what happens when a request is repeated, delayed or sent twice at the same time.</p>
+    <p class="cta-row"><a href="https://linearbits.com/learn/tech/rest">Practice these questions in Learn</a> <a href="../entries/rest.html">REST reference</a></p>
+    <section class="entry-section"><h2>Core</h2><p class="muted">Asked in almost every interview on this topic.</p><section id="resources" class="guide-concept">
+    <h3>Resources and representations</h3>
+    <p class="guide-gist">A resource is the thing an address names, and a representation is the JSON, HTML or image that describes its state in one response.</p>
+    <p>A URL such as <code>/orders/42</code> names a <strong>resource</strong>: order 42. What travels over the network is a <strong>representation</strong> of it, and one resource can have several. The <code>Accept</code> header says which formats the client can read, and <code>Content-Type</code> says what a message contains. Your database tables are neither. If the API copies them, every schema change becomes an API change.</p>
+    <p>Name things, not actions. <code>POST /orders</code> and <code>GET /orders/42</code> say what they work on, and the method says what happens. An action that does not fit can often become a thing itself: a refund is <code>POST /payments/9/refunds</code>, which can then be read, listed and audited.</p>
+    <p>Each request is <strong>stateless</strong>: it carries all that the server needs to understand it, including credentials. The server may store orders, but not &quot;where this client is&quot; in a conversation. Any instance can answer any request, which is why you can add servers behind a load balancer.</p>
+    <p>In the strict definition of REST, responses also contain links that tell the client what it can do next (hypermedia). Most APIs that call themselves REST skip this and publish an OpenAPI document. Say so plainly if you are asked.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Resources and representations table"><table><thead><tr><th scope="col">Instead of</th><th scope="col">Use</th><th scope="col">Because</th></tr></thead><tbody><tr><th scope="row"><code>POST /createOrder</code></th><td><code>POST /orders</code></td><td>The method already says &quot;create&quot;</td></tr><tr><th scope="row"><code>GET /orders/42/cancel</code></th><td><code>POST /orders/42/cancellation</code></td><td>A GET must not change anything</td></tr><tr><th scope="row"><code>GET /getUserOrders?id=7</code></th><td><code>GET /users/7/orders</code></td><td>The address names the collection</td></tr><tr><th scope="row"><code>/users/7/orders/42/items/3</code></th><td><code>/order-items/3</code></td><td>Deep paths tie clients to your structure</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Exposing the database row as the response. Internal columns leak, a renamed column breaks clients, and you cannot change storage without a new API version. Define the representation separately and map to it.</p>
+    <h4>Interview questions</h4>
+    <details><summary>How would you model &quot;refund this payment&quot; in a REST API?</summary><p>As a resource: <code>POST /payments/9/refunds</code> creates a refund with its own ID, amount and status. It can be read, listed and retried with an idempotency key, and partial or multiple refunds fit without a change. A verb such as <code>/refundPayment</code> gives you none of that, and a status field hides when and why it happened.</p><ul><li>Turn the action into a noun with its own identity</li><li>It has a state that can be read and audited</li><li>Several partial refunds fit</li><li>Creation can be made safe to retry</li></ul></details><details><summary>REST is stateless, but your API has logins and shopping carts. Is that a contradiction?</summary><p>No. Stateless is about the conversation: each request carries what is needed to process it, such as a token and the cart’s address. The cart itself is resource state, stored on the server under a URL. What you avoid is a server that must remember this client’s previous request to understand the next one.</p><ul><li>Resource state may live on the server</li><li>Each request is understandable alone</li><li>Any instance can answer, so scaling out is simple</li></ul></details>
+  </section><section id="methods" class="guide-concept">
+    <h3>What the methods promise</h3>
+    <p class="guide-gist">Safe means the client asks for no change; idempotent means that sending the request several times has the same intended effect as sending it once.</p>
+    <p><code>GET</code>, <code>HEAD</code> and <code>OPTIONS</code> are <strong>safe</strong>. The client is not asking for a change, so crawlers, prefetching and caches may send them freely. Writing a log line is fine. Deleting a record from a GET link is not, because a crawler will follow it.</p>
+    <p><code>PUT</code> and <code>DELETE</code>, together with the safe methods, are <strong>idempotent</strong>. The promise concerns the effect on the server, not the response. The first <code>DELETE</code> may return 204 and the second 404, and the method is still idempotent because the order is gone either way.</p>
+    <p>This matters when a connection breaks and the client does not know whether the request arrived. It may repeat an idempotent request automatically. <code>POST</code> and <code>PATCH</code> make no such promise, so a retry can create a second order unless you add protection.</p>
+    <p>A body in a <code>GET</code> has no defined meaning, and some servers and proxies reject it. For a search too large for a URL, teams have used <code>POST</code>, which loses caching and safe retries. <strong><code>QUERY</code></strong>, standardized as RFC 10008 in 2026, is a safe and idempotent method with a body. Check that your clients, gateway and framework pass it on before you depend on it.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="What the methods promise table"><table><thead><tr><th scope="col">Method</th><th scope="col">Safe</th><th scope="col">Idempotent</th><th scope="col">Typical use</th></tr></thead><tbody><tr><th scope="row">GET</th><td>Yes</td><td>Yes</td><td>Read</td></tr><tr><th scope="row">QUERY</th><td>Yes</td><td>Yes</td><td>Read with a body</td></tr><tr><th scope="row">PUT</th><td>No</td><td>Yes</td><td>Create or replace at a known URL</td></tr><tr><th scope="row">DELETE</th><td>No</td><td>Yes</td><td>Remove</td></tr><tr><th scope="row">POST</th><td>No</td><td>No</td><td>Create where the server picks the URL, or process something</td></tr><tr><th scope="row">PATCH</th><td>No</td><td>No</td><td>Change part of a resource</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Assuming that the method makes your code idempotent. <code>PUT /counter</code> whose handler adds one to a value breaks the promise, and a proxy that retries it will corrupt your data. The method is a promise that your handler has to keep.</p>
+    <h4>Interview questions</h4>
+    <details><summary>The second <code>DELETE /orders/42</code> returns 404. Is DELETE still idempotent?</summary><p>Yes. Idempotent describes the intended effect on the server, and after one or five calls the order is gone. The response may differ. Whether to return 404 or 204 the second time is a design choice: 204 is easier for clients that retry, 404 tells a person that the ID was wrong.</p><ul><li>It is about server state, not equal responses</li><li>State after one call equals state after many</li><li>204 or 404 on a repeat is a choice</li></ul></details><details><summary>A search has too many filters for a URL. Which method do you use, and what do you give up?</summary><p><code>POST /searches</code> works everywhere, but intermediaries must treat it as unsafe, so there is no automatic retry and in practice no caching. <code>QUERY</code> fits the meaning exactly, safe and idempotent with a body, but it is new and tools may not support it. A body in <code>GET</code> is not an option: its meaning is undefined and proxies may reject it.</p><ul><li>POST is compatible but loses safe semantics</li><li>QUERY is safe, idempotent and has a body</li><li>GET with a body has no defined meaning</li><li>Check support along the whole path</li></ul></details>
+  </section><section id="status-codes" class="guide-concept">
+    <h3>Status codes that clients act on</h3>
+    <p class="guide-gist">The first digit tells any client whether it worked, whether to change the request, or whether to try again later.</p>
+    <p>Generic software reads only the status code. A <strong>2xx</strong> is a success. A <strong>4xx</strong> means the request has to change before it can work. A <strong>5xx</strong> means the server failed, and the same request may work later. If errors come back as 200 with <code>{ &quot;ok&quot;: false }</code>, monitoring shows no errors, and a cache may store the failure.</p>
+    <p>Three codes are confused all the time. <strong>401</strong> means &quot;I do not know who you are&quot; and must include a <code>WWW-Authenticate</code> header. <strong>403</strong> means &quot;I know who you are, and no&quot;. <strong>404</strong> may be used in place of 403 when the existence of the resource is itself a secret.</p>
+    <p>For bad input, <strong>400</strong> covers a request the server cannot read, and <strong>422</strong> one it can read but not accept, such as an end date before the start date. Many APIs use 400 for both. Pick one rule and keep it. <strong>409</strong> means the request conflicts with the current state, for example cancelling an order that has shipped.</p>
+    <p>For creation, return <strong>201</strong> with a <code>Location</code> header. Use <strong>202</strong> when the work has only been accepted, and <strong>204</strong> when there is nothing to return. A client that does not know a code must treat it as the first code of its class, so an unknown 4xx is handled like 400.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Status codes that clients act on table"><table><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th><th scope="col">What the client should do</th></tr></thead><tbody><tr><th scope="row">400 or 422</th><td>The input is wrong</td><td>Fix the request, do not retry</td></tr><tr><th scope="row">401</th><td>Not authenticated</td><td>Sign in or refresh the token</td></tr><tr><th scope="row">403</th><td>Not allowed</td><td>Stop, or ask for access</td></tr><tr><th scope="row">409</th><td>Conflict with the current state</td><td>Read again, then decide</td></tr><tr><th scope="row">412</th><td>A precondition such as <code>If-Match</code> failed</td><td>Read again, merge, retry</td></tr><tr><th scope="row">429</th><td>Too many requests</td><td>Wait for <code>Retry-After</code></td></tr><tr><th scope="row">502, 503, 504</th><td>A server or something behind it is failing</td><td>Retry with backoff if it is safe</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Returning 500 for bad input because an exception was not caught. Clients retry a 5xx, so one malformed request becomes five, and your error alert fires for something a user typed.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A signed-in user opens an invoice that belongs to another company. 401, 403 or 404?</summary><p>Not 401, because we know who the user is. 403 is accurate, but it confirms that this invoice number exists. If IDs can be guessed and existence is sensitive, return 404, exactly as for an ID that does not exist. Use the same rule everywhere, and log the real reason on the server.</p><ul><li>401 is about missing or invalid credentials</li><li>403 reveals that the resource exists</li><li>404 may hide it, and the RFC allows that</li><li>Be consistent, log the real reason</li></ul></details><details><summary>Which status codes should a client retry automatically?</summary><p>429 and 503, after the <code>Retry-After</code> time if there is one, and 502 and 504 with exponential backoff. The other 4xx codes will fail again until the request changes. Even for a 5xx, retry only when the request is idempotent or carries an idempotency key, because a 504 does not tell you whether the work was done.</p><ul><li>429 and 503 with Retry-After</li><li>502 and 504 with backoff and jitter</li><li>Other 4xx need a different request</li><li>Only if repeating is safe</li></ul></details>
+  </section><section id="error-format" class="guide-concept">
+    <h3>Error responses clients can use</h3>
+    <p class="guide-gist">An error needs a stable code for the program, a sentence for the person and an ID for whoever has to look it up in the logs.</p>
+    <p>Status codes are too coarse to act on. &quot;422&quot; does not say which field, and &quot;409&quot; does not say which conflict. So the body needs structure, and it has to be the <strong>same structure for every error</strong> in the API, including those produced by the gateway.</p>
+    <p>RFC 9457 defines one, called <strong>problem details</strong>, with the media type <code>application/problem+json</code>. <code>type</code> is a URI that identifies the kind of problem, and it is what programs should compare. <code>title</code> is a short summary that stays the same for a type. <code>detail</code> explains this occurrence. <code>status</code> repeats the HTTP code and <code>instance</code> identifies the occurrence.</p>
+    <p>You may add your own members, such as a list of invalid fields. Clients must ignore members they do not know, so you can add more later.</p>
+    <p>Report all field errors in one response, or a user fixes a form one mistake at a time. Never include a stack trace, an SQL error or a host name. Return a request ID and keep the details in your logs.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A validation error</strong><div><span class="pill">http</span> <button type="button" class="copy-btn" data-copy-target="ex-error-format">Copy</button></div></div>
+      <pre><code id="ex-error-format">HTTP/1.1 422 Unprocessable Content
+Content-Type: application/problem+json
+
+{
+  &quot;type&quot;: &quot;https://api.example.com/problems/invalid-booking&quot;,
+  &quot;title&quot;: &quot;The booking is not valid&quot;,
+  &quot;status&quot;: 422,
+  &quot;detail&quot;: &quot;2 fields need attention.&quot;,
+  &quot;instance&quot;: &quot;/requests/01JF3Q9V&quot;,
+  &quot;errors&quot;: [
+    { &quot;pointer&quot;: &quot;/endDate&quot;, &quot;code&quot;: &quot;before_start&quot;, &quot;message&quot;: &quot;Must be after the start&quot; },
+    { &quot;pointer&quot;: &quot;/guests&quot;, &quot;code&quot;: &quot;too_many&quot;, &quot;message&quot;: &quot;At most 4&quot;, &quot;max&quot;: 4 }
+  ]
+}</code></pre>
+      <p>errors is an extension member, not part of the standard. Its codes are stable, so a client can show its own translated text and use max without reading the message.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Letting clients match on the message text because there is no code. The first time someone corrects a typo, an integration breaks. Text is for people and may change at any time.</p>
+    <h4>Interview questions</h4>
+    <details><summary>What do you put in an error response, and what do you leave out?</summary><p>A stable machine-readable type or code, a short message for a person, the fields concerned, and a request ID to find it in the logs. Leave out stack traces, SQL and internal names. Use one format for the whole API, for example problem details from RFC 9457, and the right HTTP status code.</p><ul><li>A stable code that programs can compare</li><li>All invalid fields at once</li><li>A request ID, not internal details</li><li>The same shape everywhere</li></ul></details>
+  </section><section id="put-vs-patch" class="guide-concept">
+    <h3>Replace or change part: PUT and PATCH</h3>
+    <p class="guide-gist">PUT sends the complete new state, so a missing field means &quot;remove it&quot;, and PATCH sends instructions for a change.</p>
+    <p><code>PUT</code> replaces the resource with what you send. It is idempotent because the result does not depend on what was there before. It also works for creation when the client picks the address, such as <code>PUT /users/7/avatar</code>.</p>
+    <p>The danger is an old client. It reads a resource, does not know the field you added last month, drops it, and sends the rest back. A strict <code>PUT</code> then erases that field.</p>
+    <p><code>PATCH</code> describes a change, and the media type says how. With <strong>JSON Merge Patch</strong> (<code>application/merge-patch+json</code>) you send the fields to change, and <code>null</code> removes one. It is easy to read, but it cannot set a value to null and it replaces arrays as a whole. <strong>JSON Patch</strong> (<code>application/json-patch+json</code>) is a list of operations, such as <code>add</code> or <code>remove</code> at a path, for finer changes.</p>
+    <p>A <code>PATCH</code> must be applied completely or not at all. It is not idempotent in general: &quot;append this item&quot; is different the second time. A merge patch that only sets values has the same result when it is repeated.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Merge patch: change, remove, keep</strong><div><span class="pill">http</span> <button type="button" class="copy-btn" data-copy-target="ex-put-vs-patch">Copy</button></div></div>
+      <pre><code id="ex-put-vs-patch">PATCH /users/7 HTTP/1.1
+Content-Type: application/merge-patch+json
+If-Match: &quot;v12&quot;
+
+{
+  &quot;city&quot;: &quot;Oslo&quot;,
+  &quot;phone&quot;: null,
+  &quot;tags&quot;: [&quot;admin&quot;]
+}</code></pre>
+      <p>city changes, phone is removed, and tags becomes exactly [&quot;admin&quot;], whatever it held before. Fields that are not mentioned stay the same.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Reading &quot;field is missing&quot; and &quot;field is null&quot; as the same thing. After most JSON parsers map the body to a class, both look like null, and an update to the city silently deletes the phone number. Keep track of which fields were present.</p>
+    <h4>Interview questions</h4>
+    <details><summary>After you add a <code>timezone</code> field, some users keep losing it. The mobile app updates profiles with PUT. What is going on?</summary><p>The old app does not know the field, so its <code>PUT</code> leaves it out, and a <code>PUT</code> means &quot;this is the whole resource&quot;. The server removes it. Offer <code>PATCH</code> for partial updates. For old versions already in use, treat a missing field as unchanged and document that, or reject the request.</p><ul><li>PUT is a complete replacement</li><li>Old clients drop fields they do not know</li><li>PATCH sends only what changed</li><li>Keep unknown or missing fields for old clients</li></ul></details><details><summary>When is JSON Merge Patch not good enough?</summary><p>When null is a real value in your data, because null means &quot;remove&quot;, and when you need to change one element of an array, because arrays are replaced whole. Two clients that each add a tag overwrite one another. Use JSON Patch, or make the elements resources with their own <code>POST</code> and <code>DELETE</code>.</p><ul><li>null always means remove</li><li>Arrays are replaced, not merged</li><li>JSON Patch or a sub-resource instead</li></ul></details>
+  </section></section><section class="entry-section"><h2>Production</h2><p class="muted">Asked of people who have run it for real users.</p><section id="collections" class="guide-concept">
+    <h3>Lists: pagination, filtering and sorting</h3>
+    <p class="guide-gist">Give every list a limit and an order from the first day, and continue from the last item seen, not from a row number.</p>
+    <p>With <strong>offset</strong> pagination the client asks for rows 101 to 120. The database still has to walk over the first 100, so deep pages get slower. If a row is inserted at the top in the meantime, everything moves down, and the client sees an item twice.</p>
+    <p>With <strong>cursor</strong> pagination the client says &quot;after this item&quot;. The server turns that into a condition on the sort columns, which an index answers directly at any depth. The order has to be unique, so add the ID after a column such as <code>created_at</code>, which can have equal values.</p>
+    <p>Make the cursor <strong>opaque</strong>: encode it, and tell clients not to read or build one. You can then change what is inside. It should fail with a clear 400 if it is used with a different sort or filter. What you lose is jumping to page 37 and a cheap total count, which few interfaces need.</p>
+    <p>Allow filtering and sorting only on named fields that have an index. A general filter language lets any client send you a query that scans the whole table. Set a maximum page size, and say in the documentation that the order of items with equal keys is fixed.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>The query behind a cursor</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-collections">Copy</button></div></div>
+      <pre><code id="ex-collections">-- GET /events?limit=20&amp;cursor=eyJ0IjoiMjAyNi0xMi0wNVQwMDowMFoiLCJpZCI6NTc2MDB9
+CREATE INDEX events_newest ON events (created_at DESC, id DESC);
+
+SELECT id, created_at, name
+FROM events
+WHERE (created_at, id) &lt; ($1, $2)
+ORDER BY created_at DESC, id DESC
+LIMIT 21;</code></pre>
+      <p>It asks for 21 rows to return 20: the extra row says whether there is a next page. In PostgreSQL with 200,000 rows this read 21 index entries, while OFFSET 100000 read 100,021.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Paging by <code>created_at</code> alone. If several items share a timestamp and the page ends between them, <code>&lt;</code> skips the rest and <code>&lt;=</code> repeats some. It appears after a bulk import, when thousands of rows have the same time.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You page through events with <code>WHERE created_at &lt; :last</code>. Users report missing events. Why?</summary><p>Several events have the same timestamp. When a page ends in the middle of them, the condition skips the ones that were not shown. Make the order unique by adding the ID, and compare both: <code>(created_at, id) &lt; (:t, :id)</code>, with an index on the same two columns.</p><ul><li>Timestamps are not unique</li><li>A tie at the page boundary loses rows</li><li>Add the ID as a tie-breaker in order and condition</li><li>The index must match</li></ul></details><details><summary>The product team wants &quot;page 3 of 5,214&quot; on a list with millions of rows. What do you answer?</summary><p>An exact count has to visit every matching row for each request, and it is out of date at once. Ask what people do with the number. Usually &quot;next&quot; and &quot;previous&quot; plus an estimate, or &quot;more than 10,000&quot;, is enough. For real reports, compute the count separately and cache it.</p><ul><li>Counting costs a scan of all matches</li><li>Page numbers force offset pagination</li><li>Offer has-more, an estimate or a capped count</li></ul></details>
+  </section><section id="idempotency-keys" class="guide-concept">
+    <h3>Idempotency keys</h3>
+    <p class="guide-gist">The client sends the same unique key with every attempt of one operation, and the server stores that key together with the result.</p>
+    <p>A timeout on <code>POST /payments</code> leaves the client with two bad choices: give up and maybe lose a payment, or retry and maybe pay twice. An <strong>idempotency key</strong> removes the choice. The client creates a random key per operation, not per attempt, and sends it in an <code>Idempotency-Key</code> header.</p>
+    <p>The server saves the key <strong>in the same transaction as the effect</strong>. If a key is saved first and the work fails, a retry returns nothing useful. If the work is saved first and the server crashes, the retry repeats it. One transaction removes both cases.</p>
+    <p>Decide the edges in advance. The same key with a different body is a bug in the client, so reject it. A second request while the first is still running must not start the work again: wait, or answer 409. Keep keys for longer than any client will retry. Stripe’s v1 API, for example, may remove them after 24 hours.</p>
+    <p>The header is common practice but not yet a standard. An IETF draft describes it, with 400 for a missing key, 422 for a reused key with another body, and 409 for a request still in progress.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Key and effect in one transaction</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-idempotency-keys">Copy</button></div></div>
+      <pre><code id="ex-idempotency-keys">BEGIN;
+
+INSERT INTO idempotency_keys (account_id, key, request_hash)
+VALUES (7, &#39;k1&#39;, &#39;sha256-of-the-body&#39;)
+ON CONFLICT DO NOTHING
+RETURNING key;
+-- No row returned: this is a repeat. Compare request_hash, return the saved response.
+
+INSERT INTO orders (account_id, total) VALUES (7, 4200) RETURNING id;
+
+UPDATE idempotency_keys SET status = 201, body = &#39;{&quot;id&quot;: 1}&#39;
+WHERE account_id = 7 AND key = &#39;k1&#39;;
+
+COMMIT;</code></pre>
+      <p>The primary key is (account_id, key). In PostgreSQL a second request at the same time waits at its INSERT until the first commits, then gets no row and finds the saved response. Only one order exists.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Checking for the key with <code>SELECT</code> and then inserting it. Two attempts that arrive together both find nothing, and both create the order. Let a unique constraint decide who is first.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Your endpoint charges a card through another company’s API. Why is one database transaction not enough for idempotency?</summary><p>The charge is outside the transaction. If the server crashes after charging and before committing, the key is gone and a retry charges again. Commit a record with status &quot;pending&quot; first, call the provider with an idempotency key derived from that record, then store the result. A job checks records that stay pending.</p><ul><li>A database cannot roll back an external call</li><li>Commit the intent before the call</li><li>Pass a stable key to the provider</li><li>Reconcile records stuck in pending</li></ul></details><details><summary>The same idempotency key arrives with a different amount. What should the server do?</summary><p>Reject it, for example with 422, and change nothing. A key stands for one operation, so another body means a bug in the client, such as a constant key. Returning the old response would hide it, and running the request would break the promise. Store a hash of the body with the key so that you can compare.</p><ul><li>One key means one operation</li><li>Compare a stored hash of the request</li><li>Fail loudly, do not replay or execute</li></ul></details>
+  </section><section id="concurrency" class="guide-concept">
+    <h3>Lost updates and ETags</h3>
+    <p class="guide-gist">An ETag names one version of a resource, and <code>If-Match</code> tells the server to apply a change only if that version is still current.</p>
+    <p>Two people open the same product. Anna changes the price and saves. Ben, who still sees the old price, corrects the title and saves. If the server simply takes the last request, Anna’s price is gone and nobody gets an error. This is a <strong>lost update</strong>.</p>
+    <p>With an <strong>ETag</strong> the server labels each version. The client returns the label in <code>If-Match</code>. If the resource has changed since, the server answers <strong>412</strong> and changes nothing. The client reads the new version and decides what to do. This is optimistic locking: nobody holds a lock while a person is typing.</p>
+    <p>The comparison must be atomic with the write. In a database it is one statement: <code>UPDATE products SET ..., version = version + 1 WHERE id = $1 AND version = $2</code>. If no row was updated, return 412. Reading the version first and writing later leaves a gap.</p>
+    <p>The same mechanism has two more uses. <code>If-None-Match: *</code> on a <code>PUT</code> means &quot;create this only if it does not exist&quot;. A server can also refuse writes that have no precondition with <strong>428</strong>, so that a client cannot forget it.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Ben’s save is refused</strong><div><span class="pill">http</span> <button type="button" class="copy-btn" data-copy-target="ex-concurrency">Copy</button></div></div>
+      <pre><code id="ex-concurrency">GET /products/9 HTTP/1.1
+
+HTTP/1.1 200 OK
+ETag: &quot;v7&quot;
+
+PUT /products/9 HTTP/1.1
+If-Match: &quot;v7&quot;
+Content-Type: application/json
+
+{ &quot;title&quot;: &quot;Desk lamp&quot;, &quot;price&quot;: 40 }
+
+HTTP/1.1 412 Precondition Failed
+Content-Type: application/problem+json
+
+{ &quot;title&quot;: &quot;The product has changed since you opened it&quot;, &quot;status&quot;: 412 }</code></pre>
+      <p>Anna’s save made the current version &quot;v8&quot;, so &quot;v7&quot; no longer matches. Ben’s client can fetch v8, show the difference and send the title again.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Retrying automatically after a 412 with the new ETag and the old body. That is the lost update again with one more step. Merge the change into the fresh version, or ask the user.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Two editors overwrite each other’s changes. How do you fix that in the API without locking records?</summary><p>Optimistic concurrency. Return an <code>ETag</code> with each read and require <code>If-Match</code> on writes. The server updates only if the version still matches, in the same SQL statement, and otherwise returns 412. The client reloads and merges. Smaller <code>PATCH</code> requests also reduce conflicts, because changes to different fields do not collide.</p><ul><li>A version travels with the read and comes back with the write</li><li>412 when it no longer matches</li><li>Check and write in one atomic statement</li><li>428 can make the precondition mandatory</li></ul></details><details><summary>When do you return 409 and when 412?</summary><p>412 when a precondition that the client sent, such as <code>If-Match</code>, is false: &quot;your version is old&quot;. 409 when the request itself conflicts with the current state although no precondition was given, such as cancelling a shipped order or using a name that is taken. After both, the client has to look at the current state.</p><ul><li>412 answers a condition in the request headers</li><li>409 is a conflict with business state</li><li>Neither is solved by sending the same request again</li></ul></details>
+  </section><section id="caching" class="guide-concept">
+    <h3>Caching responses safely</h3>
+    <p class="guide-gist"><code>Cache-Control</code> says who may store a response and for how long, and an ETag lets a client check cheaply whether its copy is still good.</p>
+    <p>Two questions decide the header. <strong>Who may store it?</strong> <code>private</code> allows only the user’s browser, <code>public</code> also allows shared caches such as a CDN. <strong>For how long?</strong> <code>max-age</code> in seconds. After that the copy is <strong>stale</strong> and has to be checked with the server.</p>
+    <p>Checking is a <strong>conditional request</strong>. The client sends <code>If-None-Match</code> with its ETag. If nothing changed, the server answers <strong>304</strong> without a body. That saves bandwidth, and it saves work on the server only if you can compute the ETag without building the whole response.</p>
+    <p><code>no-cache</code> does not mean &quot;do not store&quot;. It means &quot;store it, but check before each use&quot;. <code>no-store</code> is the one that forbids storing. Use it for data that must not stay on a disk.</p>
+    <p>A cache finds a stored response by method and URL. If the content also depends on a request header, name that header in <strong><code>Vary</code></strong>, or a French page may be served to an English reader. HTTP forbids shared caches to reuse responses to requests with an <code>Authorization</code> header unless you allow it. There is no such rule for cookies, so mark personal responses <code>private</code> yourself.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Three kinds of response</strong><div><span class="pill">http</span> <button type="button" class="copy-btn" data-copy-target="ex-caching">Copy</button></div></div>
+      <pre><code id="ex-caching"># Same for everyone, may be a minute old
+Cache-Control: public, max-age=60
+ETag: &quot;catalog-318&quot;
+
+# Personal, always check with the server first
+Cache-Control: private, no-cache
+ETag: &quot;profile-7-v12&quot;
+
+# Must not be stored anywhere
+Cache-Control: no-store</code></pre>
+      <p>The second one still saves time: the browser sends If-None-Match and usually receives a 304 with no body.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Leaving out <code>Cache-Control</code> and assuming that nothing is cached. HTTP allows a cache to estimate a lifetime for a 200 response without one, often from <code>Last-Modified</code>. Set the header on every response, including errors.</p>
+    <h4>Interview questions</h4>
+    <details><summary>What is the difference between <code>no-cache</code> and <code>no-store</code>, and which one would you use for an account page?</summary><p><code>no-cache</code> allows storing but requires a check with the server before each use. <code>no-store</code> forbids storing at all. For an ordinary account page use <code>private, no-cache</code> with an ETag: always current, and cheap when nothing changed. For bank statements or medical data use <code>no-store</code>.</p><ul><li>no-cache means revalidate every time</li><li>no-store means keep no copy</li><li>private keeps it out of shared caches</li></ul></details><details><summary>You add ETags to an endpoint, but the database load does not go down. Why?</summary><p>The server probably loads the data, builds the JSON and hashes it, and only then answers 304. You save bandwidth, not work. Derive the ETag from something cheap, such as a version column or a last-changed timestamp, and compare it before the expensive query. Or add <code>max-age</code>, so that some requests never arrive.</p><ul><li>304 avoids the body, not the computation</li><li>Use a version you can read cheaply</li><li>max-age avoids the request entirely</li></ul></details>
+  </section><section id="auth-and-limits" class="guide-concept">
+    <h3>Signalling identity and limits</h3>
+    <p class="guide-gist">Send credentials in the <code>Authorization</code> header, check permission for each object, and tell clients about limits before they reach them.</p>
+    <p>Credentials belong in <code>Authorization: Bearer ...</code>, never in the URL. URLs end up in access logs, browser history and the <code>Referer</code> header. Without valid credentials the answer is 401, and <code>WWW-Authenticate</code> tells the client which scheme to use.</p>
+    <p>The first item on OWASP’s list of API risks (2023) is a missing <strong>object check</strong>. The token is valid, the user is signed in, and <code>GET /invoices/1002</code> returns another customer’s invoice because nobody compared the owner. Do the check in the query itself, for example <code>WHERE id = $1 AND account_id = $2</code>, so that it cannot be forgotten.</p>
+    <p>Rate limits protect the service, and a good limit is one a client can plan for. Return <strong>429</strong> with <code>Retry-After</code>. Many APIs also send the remaining quota with every response. The names differ between providers. An IETF draft defines <code>RateLimit</code> and <code>RateLimit-Policy</code>, but it is not yet a standard.</p>
+    <p>Count per account or key, not per IP address, because a whole office can share one address. Decide what counts: a request that exports a year of data should cost more than reading one record.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A limit the client can work with</strong><div><span class="pill">http</span> <button type="button" class="copy-btn" data-copy-target="ex-auth-and-limits">Copy</button></div></div>
+      <pre><code id="ex-auth-and-limits">HTTP/1.1 429 Too Many Requests
+Retry-After: 20
+Content-Type: application/problem+json
+
+{
+  &quot;type&quot;: &quot;https://api.example.com/problems/rate-limited&quot;,
+  &quot;title&quot;: &quot;Too many requests&quot;,
+  &quot;status&quot;: 429,
+  &quot;detail&quot;: &quot;100 requests per minute are allowed. Try again in 20 seconds.&quot;
+}</code></pre>
+      <p>Retry-After may be a number of seconds or a date. A client that honours it stops guessing, and the wave of early retries does not happen.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using random UUIDs as protection. An ID that is hard to guess still appears in links, logs and support tickets. It is a good second layer, but the permission check has to stand on its own.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Every endpoint requires a valid token, and still one customer could read another’s invoices. What was missing?</summary><p>Authorization per object. The token proves who is calling, not that this invoice is theirs. Every read and write must check ownership or a role for that record, best in the data query by filtering on the account. Test it with two accounts, where each asks for the other’s IDs.</p><ul><li>Authentication is not authorization</li><li>Check each object, not only each endpoint</li><li>Put the tenant filter in the query</li><li>Test with a second account</li></ul></details>
+  </section><section id="long-running-jobs" class="guide-concept">
+    <h3>Work that takes longer than a request</h3>
+    <p class="guide-gist">Accept the job, answer 202 with the address of a job resource, and let the client ask for its state or be told when it is done.</p>
+    <p>If a report takes two minutes, holding the connection open is fragile. A proxy closes it after its idle timeout, the client retries, and you calculate the report twice. The request should only <strong>start</strong> the work.</p>
+    <p>Return <strong>202 Accepted</strong> with a <code>Location</code> that points to a job, for example <code>/exports/17</code>. Create the job in the database before you answer. If it exists only in memory, a restart loses work that you promised to do.</p>
+    <p>A <code>GET</code> on the job returns its status, its progress if you know it, and a link to the result or a structured error at the end. <code>Retry-After</code> tells the client how often to ask. A failed job is still a successful <code>GET</code>: return 200 with <code>&quot;status&quot;: &quot;failed&quot;</code>, because reading the job worked.</p>
+    <p>For clients that are servers, a <strong>webhook</strong> avoids polling. Webhooks can arrive twice, late, out of order or not at all. So sign them, include an event ID to remove duplicates, retry with backoff, and keep the job endpoint so that the receiver can check.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Start, ask, fetch</strong><div><span class="pill">http</span> <button type="button" class="copy-btn" data-copy-target="ex-long-running-jobs">Copy</button></div></div>
+      <pre><code id="ex-long-running-jobs">POST /exports HTTP/1.1
+Idempotency-Key: 6f0c1f0e-6a52-4c0e-9f43-2d3a1f1b7c55
+
+HTTP/1.1 202 Accepted
+Location: /exports/17
+Retry-After: 5
+
+GET /exports/17 HTTP/1.1
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  &quot;id&quot;: 17,
+  &quot;status&quot;: &quot;done&quot;,
+  &quot;result&quot;: &quot;/exports/17/file&quot;,
+  &quot;expiresAt&quot;: &quot;2026-12-22T10:00:00Z&quot;
+}</code></pre>
+      <p>The idempotency key means that a repeated POST returns the same job. The job has its own address, so a page reload or another device can find it again.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Returning 200 as soon as the job is queued. The client believes that the work is done and reads old data. 202 makes no promise about the outcome, and that is exactly what you want to say.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Design the API for an export that can take ten minutes.</summary><p><code>POST /exports</code> stores a job and returns 202 with its URL. An idempotency key prevents duplicates. <code>GET /exports/{id}</code> returns queued, running, done or failed, with <code>Retry-After</code> while it runs and an expiring download link at the end. Offer cancel, and a signed webhook for server clients. A worker takes jobs from the stored queue.</p><ul><li>202 with a job resource</li><li>The job is stored before you answer</li><li>Status, error and result have an address</li><li>Idempotent start, plus polling or webhook</li></ul></details><details><summary>What must the receiver of a webhook be ready for?</summary><p>Duplicates, events out of order, delays and forged calls. Verify the signature over the raw body, store the event ID to skip repeats, answer 2xx quickly and process later. Treat the event as a hint, and read the current state from the API before doing something important.</p><ul><li>Verify the signature on the raw body</li><li>Remove duplicates by event ID</li><li>Do not depend on the order</li><li>Acknowledge fast, work in the background</li></ul></details>
+  </section></section><section class="entry-section"><h2>Staff</h2><p class="muted">Asked for senior and staff roles.</p><section id="bulk" class="guide-concept">
+    <h3>Bulk operations</h3>
+    <p class="guide-gist">A batch endpoint saves round trips, but you have to decide what happens when item 57 of 100 fails.</p>
+    <p>Clients with 5,000 records do not want 5,000 requests. HTTP/2 makes many small requests cheaper, so first check whether plain parallel requests are enough. A batch is worth it when each request has a high fixed cost, or when the items have to succeed together.</p>
+    <p><strong>All or nothing</strong> is easy to understand: one transaction, one status code. It works for small batches of related items. One bad row rejects everything, and a large transaction holds locks for a long time.</p>
+    <p><strong>Partial success</strong> fits imports. Each item gets its own result, so a single status code cannot describe the outcome. Common choices are 200 with a result per item, or 207 Multi-Status, which comes from WebDAV. Whichever you use, clients that look only at the status code must not believe that everything worked, so document it clearly.</p>
+    <p>Give each item an ID chosen by the client. It connects a result to its input, and it makes a repeat of the whole batch safe, because items that were already applied are recognized. Limit the number of items and the size in bytes, and turn a very large batch into a job.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>One result per item</strong><div><span class="pill">json</span> <button type="button" class="copy-btn" data-copy-target="ex-bulk">Copy</button></div></div>
+      <pre><code id="ex-bulk">{
+  &quot;succeeded&quot;: 1,
+  &quot;failed&quot;: 1,
+  &quot;results&quot;: [
+    { &quot;clientId&quot;: &quot;row-1&quot;, &quot;status&quot;: 201, &quot;id&quot;: 8812 },
+    {
+      &quot;clientId&quot;: &quot;row-2&quot;,
+      &quot;status&quot;: 422,
+      &quot;error&quot;: {
+        &quot;type&quot;: &quot;https://api.example.com/problems/invalid-contact&quot;,
+        &quot;title&quot;: &quot;The email address is not valid&quot;
+      }
+    }
+  ]
+}</code></pre>
+      <p>The totals make a partial failure hard to overlook, and clientId lets the caller resend only the rows that failed.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Matching results to inputs by position. If the server skips, splits or reorders items, or the client sorts its list, errors are attached to the wrong rows. Use an ID in each item.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A client sends 100 contacts and three are invalid. What does your API do?</summary><p>That depends on whether the items belong together. For an import, apply the 97 and return a result per item with a client ID and an error, plus totals, so the client can fix and resend three. For items that only make sense together, such as the lines of a journal entry, reject all with 422. Document it, and never report plain success.</p><ul><li>Choose atomic or partial by meaning</li><li>A result for each item, matched by ID</li><li>Totals so that failure is visible</li><li>Resending must be safe</li></ul></details>
+  </section><section id="evolution" class="guide-concept">
+    <h3>Changing an API without breaking clients</h3>
+    <p class="guide-gist">Add, never take away: most changes can be made compatible, and a new version is the expensive exception.</p>
+    <p>You do not control when clients update. A mobile app from two years ago still calls you. So the useful question is not which version scheme to use but <strong>what breaks a client</strong>.</p>
+    <p>Usually safe: a new endpoint, a new optional request field, a new response field. Not safe: removing or renaming a field, changing its type or meaning, making an optional field required, stricter validation, a smaller page size. A new value in a response enum is in between. It breaks clients whose code covers only the known values, so tell clients from the start to handle unknown ones.</p>
+    <p>For a real change, expand and contract. Add the new field beside the old one and fill both. Move clients over and <strong>measure</strong> who still uses the old one, per API key. Remove it only when the number is close to zero. The <code>Deprecation</code> header (RFC 9745) and the <code>Sunset</code> header (RFC 8594) announce this in a form that machines can read.</p>
+    <p>Whether a version is in the path or in a header matters less. The path is easy to see, to route and to test. The real cost is keeping two behaviours alive. Keep one implementation and translate old versions at the edge.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Announcing the end of a field or endpoint</strong><div><span class="pill">http</span> <button type="button" class="copy-btn" data-copy-target="ex-evolution">Copy</button></div></div>
+      <pre><code id="ex-evolution">HTTP/1.1 200 OK
+Deprecation: @1798761600
+Sunset: Thu, 01 Jul 2027 00:00:00 GMT
+Link: &lt;https://api.example.com/docs/migrate-orders&gt;; rel=&quot;deprecation&quot;
+Content-Type: application/json
+
+{ &quot;id&quot;: 42, &quot;total&quot;: 4200, &quot;amount&quot;: { &quot;value&quot;: 4200, &quot;currency&quot;: &quot;EUR&quot; } }</code></pre>
+      <p>Deprecated from 1 January 2027, and gone after 1 July 2027. Until then total and amount are both filled, so old and new clients work with the same response.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Making validation stricter as a &quot;bug fix&quot;. Requests that worked yesterday now fail, for the client exactly the same as removing an endpoint. Log what would be rejected first, contact the callers, then enforce.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You want to add the value &quot;paused&quot; to a <code>status</code> field in responses. Is that a breaking change?</summary><p>It can be. Clients with a fixed enum or an exhaustive switch may crash or treat it as something else. If the documentation has always said that new values may appear, it is acceptable. Otherwise keep the old value, add a new field with the detail, or return the new value only to clients that opt in.</p><ul><li>Typed clients may reject unknown values</li><li>State the rule before the first release</li><li>A new field or opt-in avoids the break</li></ul></details><details><summary>How do you remove an endpoint that partners still use?</summary><p>Measure usage by client, publish the replacement and a migration guide, then announce a date with <code>Deprecation</code> and <code>Sunset</code> headers and direct contact. Watch the numbers fall. Shortly before the date, switch it off for short periods to find those who did not read the message. After it, answer 410 with a link.</p><ul><li>Usage per client decides, not the calendar alone</li><li>Announce in headers, documentation and personally</li><li>Short planned outages find forgotten callers</li><li>410 Gone afterwards</li></ul></details>
+  </section><section id="when-not-rest" class="guide-concept">
+    <h3>When REST is the wrong tool</h3>
+    <p class="guide-gist">REST is strong where resources are read by many unknown clients, and weaker for streams, for commands between your own services and for screens that need ten resources.</p>
+    <p>REST gives you caching, simple tools and clients in every language. It fits public APIs and data that is read more often than it is changed. Its costs show up in other shapes of problem.</p>
+    <p><strong>Many resources per screen.</strong> A mobile screen that needs a user, their orders and the products in them makes several round trips or gets far more than it shows. GraphQL lets the client ask for exactly the fields it needs. In return you handle query cost limits, per-field authorization and caching yourself. A backend for each frontend is a smaller step with much of the gain.</p>
+    <p><strong>Calls between your own services.</strong> gRPC gives you a schema, generated clients, streaming and a compact binary format over HTTP/2. Browsers cannot call it without a proxy such as gRPC-Web, and you cannot read the traffic with simple tools.</p>
+    <p><strong>Data that is pushed.</strong> For live updates use server-sent events or WebSocket. For work that must survive a restart, or has several consumers, use a queue or an event stream, not a chain of HTTP calls that all have to be up at the same time.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="When REST is the wrong tool table"><table><thead><tr><th scope="col">Need</th><th scope="col">Good first choice</th></tr></thead><tbody><tr><th scope="row">Public API, many unknown clients</th><td>REST with OpenAPI</td></tr><tr><th scope="row">Many screens with different data needs</th><td>GraphQL, or a backend per frontend</td></tr><tr><th scope="row">Low-latency calls between your own services</th><td>gRPC</td></tr><tr><th scope="row">Live updates in a browser</th><td>Server-sent events or WebSocket</td></tr><tr><th scope="row">Work that may wait and must not be lost</th><td>A queue or event stream</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Choosing one style for everything. Most mature systems use REST at the edge, something typed between services, and events for work in the background. The question is which boundary you are designing.</p>
+    <h4>Interview questions</h4>
+    <details><summary>REST, GraphQL or gRPC for a new product with a web app, a mobile app and partners?</summary><p>REST for partners, because it is stable, cacheable and usable from any language. For our own apps, start with REST plus a backend for the frontend, and move to GraphQL if many screens need different shapes. gRPC between internal services if latency or typed contracts matter. I would start with one style and add the next when a real problem appears.</p><ul><li>Decide per boundary, not once for all</li><li>Partners need stability and simple tools</li><li>GraphQL moves cost control to the server</li><li>gRPC suits service-to-service calls</li></ul></details><details><summary>Checkout calls inventory, payment, email and analytics over REST, one after another. What worries you?</summary><p>Availability multiplies: if each is up 99.9% of the time, four in a row are up about 99.6%, and latency adds up. Email and analytics should not be able to fail an order. Keep the calls that decide the outcome synchronous, with timeouts, and publish an event for the rest, written in the same transaction as the order.</p><ul><li>Failure and latency add up along the chain</li><li>Separate what decides from what follows</li><li>Publish an event for side effects</li><li>An outbox keeps order and event consistent</li></ul></details>
+  </section></section>
+    <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights"><dt>Design for the request whose answer got lost</dt><dd>Most API reviews discuss names and paths. The expensive bugs come from a timeout after the work was done. Ask of every write endpoint &quot;what if this is sent again?&quot; before it ships, because adding idempotency later means changing every client.</dd><dt>Whatever you return becomes a promise</dt><dd>Clients depend on things you never documented: the order of a list, an error text, a field that was always filled. Return as little as you can defend, because adding a field takes a day and removing one takes a year.</dd><dt>Consistency is worth more than being right</dt><dd>Whether bad input is a 400 or a 422 hardly matters. An API that does both forces every client to handle both. Write the rules down once, check them automatically against the OpenAPI file, and stop discussing them in each review.</dd></dl></section>
+    <nav class="pager" aria-label="Adjacent guides">
+      <span>← <a data-prev-entry href="llms.html">LLMs</a></span>
+      <span><a data-next-entry href="system-design.html">System Design</a> →</span>
+    </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#resources">Resources and representations</a></li><li><a href="#methods">What the methods promise</a></li><li><a href="#status-codes">Status codes that clients act on</a></li><li><a href="#error-format">Error responses clients can use</a></li><li><a href="#put-vs-patch">Replace or change part: PUT and PATCH</a></li><li><a href="#collections">Lists: pagination, filtering and sorting</a></li><li><a href="#idempotency-keys">Idempotency keys</a></li><li><a href="#concurrency">Lost updates and ETags</a></li><li><a href="#caching">Caching responses safely</a></li><li><a href="#auth-and-limits">Signalling identity and limits</a></li><li><a href="#long-running-jobs">Work that takes longer than a request</a></li><li><a href="#bulk">Bulk operations</a></li><li><a href="#evolution">Changing an API without breaking clients</a></li><li><a href="#when-not-rest">When REST is the wrong tool</a></li><li><a href="#insights">What experience teaches</a></li></ul>
+  </aside>
+</div></main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
+  </p></footer>
+</body>
+</html>

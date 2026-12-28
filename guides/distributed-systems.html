@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Distributed Systems interview guide · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="Distributed Systems for interviews: 14 concepts, 28 questions, 22 min read, with answers and common mistakes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/guides/distributed-systems.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/guides/distributed-systems.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="Distributed Systems interview guide · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="Distributed Systems for interviews: 14 concepts, 28 questions, 22 min read, with answers and common mistakes.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Distributed Systems interview guide · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="Distributed Systems for interviews: 14 concepts, 28 questions, 22 min read, with answers and common mistakes.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Distributed Systems interview guide","description":"Distributed Systems for interviews: 14 concepts, 28 questions, 22 min read, with answers and common mistakes.","url":"https://encyclopedia.linearbits.com/guides/distributed-systems.html","dateModified":"2026-12-01","about":{"@type":"DefinedTerm","name":"Distributed Systems","url":"https://encyclopedia.linearbits.com/entries/distributed-systems.html"}}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
+    </div>
+  </div></header>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="index.html">Study guides</a> <span aria-hidden="true">/</span> <span>Distributed Systems</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#4F46E5"><circle cx="6.2" cy="6.2" r="2.3"/><circle cx="17.8" cy="6.2" r="2.3"/><circle cx="6.2" cy="17.8" r="2.3"/><circle cx="17.8" cy="17.8" r="2.3"/><path stroke="currentColor" stroke-width="1.5" d="M8.5 6.2h7M6.2 8.5v7M17.8 8.5v7M8.5 17.8h7M8 8l8 8M16 8l-8 8"/></svg><h1>Distributed Systems interview guide</h1></div>
+    <p class="muted">14 concepts, 28 questions, 22 min read. Networked services and replicated data, assuming nodes fail by stopping and not by lying. Checked December 2026.</p>
+    <p class="lead">A distributed system is several computers that share nothing but messages, and a message can be lost, delayed or repeated. No node can see the present state of another, only the last thing it heard. Every technique here follows from that: counters instead of clocks to order events, majorities to agree, and operations that are safe to repeat, because you will not always know whether the first attempt worked.</p>
+    <p class="cta-row"><a href="https://linearbits.com/learn/tech/distributed-systems">Practice these questions in Learn</a> <a href="../entries/distributed-systems.html">Distributed Systems reference</a></p>
+    <section class="entry-section"><h2>Core</h2><p class="muted">Asked in almost every interview on this topic.</p><section id="partial-failure" class="guide-concept">
+    <h3>Partial failure and timeouts</h3>
+    <p class="guide-gist">A timeout tells you that no answer came in time, not whether the work was done.</p>
+    <p>Inside one program a call returns, or the whole program is gone. Between computers, one side can fail while the other goes on. When no answer comes there are four explanations: the request was lost, the server crashed before doing the work, it did the work but the reply never arrived, or it is only slow. The caller cannot tell them apart.</p>
+    <p>So a timeout leaves you with an unknown. After a read you can simply ask again. After a payment you need a way to ask &quot;did this happen?&quot;, or a way to repeat the request that cannot charge twice.</p>
+    <p>Choose the value from measurements. Decide how many good requests you are willing to cut off, for example 0.1%, and set the timeout near the matching percentile of the server’s latency, here the 99.9th. If it is too long, waiting calls use up your threads when the server stalls. If it is too short, a small slowdown turns into errors and retries.</p>
+    <p>Pass a <strong>deadline</strong> down the chain instead of starting a new timeout at each hop. If the user gives up after 2 seconds, a service three hops down should not start work at 2.5. gRPC sends the remaining time with each call, and in Java and Go its libraries pass it on by default.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Having no timeout at all. Go’s <code>http.Client</code> and Python’s <code>requests</code> wait forever unless you set one. One stalled dependency then collects your threads until you cannot answer anything.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A call to a payment service times out. What do you know now, and what do you do next?</summary><p>Only that no answer came in time. The payment may not have started, may have completed with the reply lost, or may still be running. So I must not report a failure or blindly charge again. I repeat the request with the same idempotency key, or ask for the status of that payment by its ID.</p><ul><li>The outcome is unknown, not failed</li><li>The work may have been done</li><li>Repeat with the same key or query the status</li></ul></details><details><summary>How do you choose the timeout for a call to another service?</summary><p>From its measured latency and from how long my caller will wait. If I accept cutting off 0.1% of good requests, I start at the 99.9th percentile. Then I cap it with the remaining deadline from upstream. Too long ties up threads in an outage, and too short turns a small slowdown into errors and retries.</p><ul><li>Start from a latency percentile</li><li>Never longer than the caller’s remaining deadline</li><li>Too long uses up resources</li><li>Too short causes false failures and retries</li></ul></details>
+  </section><section id="time-and-order" class="guide-concept">
+    <h3>Clocks and ordering</h3>
+    <p class="guide-gist">Clocks on different machines disagree, so systems order events by which could have influenced which.</p>
+    <p>Every machine has its own clock, and clocks drift. Time servers correct them over a network with varying delay, so two machines differ by an amount you do not know, and a correction can move a clock backwards. Measure durations with the <strong>monotonic</strong> clock, which only moves forward, and never compare its values between machines.</p>
+    <p>What you usually need is the order of cause and effect. Event A <strong>happened before</strong> B if both are on one node and A came first, if A sent a message that B received, or through a chain of such steps. If neither happened before the other, they are <strong>concurrent</strong>: neither can have influenced the other, whatever the clocks say.</p>
+    <p>A <strong>Lamport clock</strong> is one counter per node. Add one for each event, send the counter with every message, and on receipt move yours above the larger of the two. If A happened before B, A has the smaller number. The reverse does not hold, so the numbers give one agreed order but cannot reveal that two events were concurrent.</p>
+    <p>A <strong>vector clock</strong> keeps a counter forevery node, and it can tell. If each of two versions is ahead of the other somewhere, they were made without knowledge of each other, and there is a conflict to resolve.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Detecting a conflict with vector clocks</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-time-and-order">Copy</button></div></div>
+      <pre><code id="ex-time-and-order">def compare(a, b):
+    nodes = a.keys() | b.keys()
+    a_behind = any(a.get(n, 0) &lt; b.get(n, 0) for n in nodes)
+    b_behind = any(b.get(n, 0) &lt; a.get(n, 0) for n in nodes)
+    if a_behind and b_behind:
+        return &quot;concurrent&quot;
+    return &quot;a before b&quot; if a_behind else &quot;b before a&quot; if b_behind else &quot;equal&quot;
+
+phone = {&quot;phone&quot;: 2}                  # two edits made offline
+laptop = {&quot;phone&quot;: 1, &quot;laptop&quot;: 1}    # saw the first edit, then made its own
+merged = {&quot;phone&quot;: 2, &quot;laptop&quot;: 2}    # saw both, then saved the merge
+
+print(compare(phone, laptop))
+print(compare(phone, merged))</code></pre>
+      <p>Prints &quot;concurrent&quot;, then &quot;a before b&quot;. The phone and the laptop edited without seeing each other, so somebody has to merge. The merged version has seen both, so it can safely replace either.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Measuring a duration by subtracting two wall-clock readings. If the clock is corrected in between, the result can be negative or far too long. Use <code>performance.now()</code>, <code>time.monotonic()</code> or the equivalent in your language.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Event A has Lamport time 5 on one node and event B has 9 on another. Did A happen before B?</summary><p>You cannot tell. If A happened before B, its number would be smaller, but a smaller number does not prove it: the two may be concurrent. What you can say is that B did not happen before A. To detect concurrency you need a vector clock, which keeps one counter per node.</p><ul><li>Happened-before implies a smaller number, not the reverse</li><li>They may be concurrent</li><li>B before A is ruled out</li><li>Vector clocks can tell</li></ul></details><details><summary>Two offline devices edited the same note. How does the server find out, without trusting the save times?</summary><p>Give each version a vector clock with a counter per device. If one version has seen everything the other has, it replaces it. If each is ahead somewhere, the edits were concurrent, so the server keeps both and merges them or asks the user. Comparing save times would silently drop one edit, chosen by whichever clock runs fast.</p><ul><li>One counter per device travels with each version</li><li>Each ahead somewhere means a conflict</li><li>Merge or ask instead of dropping one</li><li>Timestamps lose data silently</li></ul></details>
+  </section><section id="consistency-models" class="guide-concept">
+    <h3>Consistency models</h3>
+    <p class="guide-gist">A consistency model is a promise about which values a read may return after writes made elsewhere.</p>
+    <p><strong>Linearizable</strong> is the strongest promise for a single object. The system behaves as if there were one copy and each operation took effect at one instant between its call and its reply. Once anybody has read the new value, nobody reads the old one.</p>
+    <p><strong>Causal</strong> consistency only keeps cause and effect in order: whoever sees a reply also sees the message it answers. Two unrelated writes may appear in different orders to different people. <strong>Eventual</strong> consistency promises only that the copies will agree at some point after the writes stop. It does not say when, or what you read until then.</p>
+    <p>In between are promises to one user. <strong>Read your writes</strong> means you see your own changes. <strong>Monotonic reads</strong> means that after seeing a value you never see an older one. Send a user to the leader for a while after a write, or let a replica answer only once it has reached the position of that write. Keeping a user on one replica gives monotonic reads.</p>
+    <p><strong>Serializable</strong> belongs to another family. It is about transactions over many objects: the result equals running them one at a time in some order. That order need not match real time. A database that promises both is called <strong>strict serializable</strong>.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Consistency models table"><table><thead><tr><th scope="col">Model</th><th scope="col">What you may rely on</th><th scope="col">What it costs</th></tr></thead><tbody><tr><th scope="row">Linearizable</th><td>Reads return the latest completed write</td><td>Coordination on every operation</td></tr><tr><th scope="row">Causal</th><td>Effects never appear before their causes</td><td>Tracking what each write depended on</td></tr><tr><th scope="row">Read your writes</th><td>You see your own changes</td><td>Routing or waiting for that user</td></tr><tr><th scope="row">Eventual</th><td>Copies agree some time after writes stop</td><td>Your code handles old values and conflicts</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Hearing &quot;eventually consistent&quot; as &quot;a few milliseconds behind&quot;. Nothing limits the delay. An overloaded replica can be minutes behind, and that is when code that assumed a short delay breaks.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A user posts a comment, reloads, and it is gone. A minute later it is back. Which guarantee was broken, and how do you fix it?</summary><p>Read your writes. The write went to the leader, and the reload read from a replica that had not received it yet. Read from the leader for that user for a short time after a write, or remember the position of the write and use only replicas that have reached it. Making every read linearizable is not necessary.</p><ul><li>Read-your-writes was violated by replica lag</li><li>Read from the leader after a write</li><li>Or wait until the replica reaches the write’s position</li><li>The whole system need not be linearizable</li></ul></details><details><summary>What is the difference between linearizable and serializable?</summary><p>Linearizable is about single objects and real time: once a write has completed, every later read sees it. Serializable is about transactions over several objects: the result equals some one-at-a-time order, which may differ from real time. A serializable database may still answer from an old snapshot. Strict serializable gives both.</p><ul><li>Linearizable: one object, real-time order</li><li>Serializable: transactions, some serial order</li><li>Neither implies the other</li><li>Strict serializable combines them</li></ul></details>
+  </section><section id="cap-and-pacelc" class="guide-concept">
+    <h3>CAP stated correctly, and PACELC</h3>
+    <p class="guide-gist">When the network splits, a node must either answer without knowing the latest write or refuse to answer.</p>
+    <p>CAP describes one situation: nodes on two sides of a network split cannot reach each other, and a request arrives at one side. Either the node answers without knowing what the other side wrote, or it does not answer. The theorem says that when messages can be lost, no system can offer <strong>linearizable</strong> reads and writes and also a response to every request.</p>
+    <p>The terms are narrow. Consistency means linearizable, not the C in ACID. Availability means that every node that has not failed answers every request; it is not a percentage of uptime. Partition tolerance is not a feature you pick. Networks do split, so the choice is what happens then.</p>
+    <p>That is why &quot;available&quot; in CAP and &quot;99.99% available&quot; are different claims. A five-node consensus store refuses requests on the smaller side of a split, so it is not available in the CAP sense. Clients that can still reach the majority may hardly notice.</p>
+    <p><strong>PACELC</strong> adds the rest of the time: if there is a Partition, choose Availability or Consistency; Else, choose Latency or Consistency. With replicas in two regions 80 ms apart, a write that waits for the other region takes at least 80 ms every time, with nothing broken. That choice touches every request, so it often matters more than the rare split.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Labeling a whole database &quot;CP&quot; or &quot;AP&quot;. Many let you choose per request, and a leader with asynchronous replicas may offer neither guarantee in full. Say what happens to a read and to a write on each side of the split instead.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A five-node consensus store is split three and two. Is it available? Answer for CAP and for practice.</summary><p>Not in the CAP sense, because the two nodes on the smaller side work but refuse requests, and CAP wants every working node to answer. In practice the side with three goes on, so clients that can reach it see at most a short pause for an election. CAP availability is not the same as uptime.</p><ul><li>The minority must refuse, so not CAP-available</li><li>The majority side keeps working</li><li>CAP availability is about every node, not uptime</li></ul></details><details><summary>What does CAP leave out that affects every single request?</summary><p>The time without a partition. Even on a healthy network, keeping copies consistent means waiting for them. If the other region is 80 ms away, each synchronous write takes at least 80 ms. PACELC names this: else, choose latency or consistency. For most products that daily choice matters more than the rare split.</p><ul><li>CAP only speaks about partitions</li><li>Consistent replication costs latency all the time</li><li>PACELC: else latency or consistency</li><li>Distance between replicas sets the minimum</li></ul></details>
+  </section><section id="retries-and-idempotency" class="guide-concept">
+    <h3>Retries, backoff and idempotency</h3>
+    <p class="guide-gist">Retries hide short failures and feed long ones, and they are safe only when doing the work twice changes nothing.</p>
+    <p>A service that fails because it is overloaded gets even more requests when its callers retry. The effect multiplies through layers. If three layers each try up to four times, one click can become 4 × 4 × 4 = 64 calls at the bottom.</p>
+    <p>So retry in one layer only, limit the attempts, and limit retries to a small share of all requests, for example 10%. When the whole service is down, that share keeps the extra load near 10%, where three attempts forevery request would triple it.</p>
+    <p>Wait longer after each failure, which is <strong>backoff</strong>, and make the wait random, which is <strong>jitter</strong>. Without jitter, clients that failed together come back together, wave after wave. Do not retry what cannot succeed, such as a validation error.</p>
+    <p>An operation is <strong>idempotent</strong> if doing it twice has the same effect as doing it once. Setting a value is, and adding to one is not. For the rest, the client creates a unique <strong>idempotency key</strong> for each intended action and sends the same key with every attempt.</p>
+    <p>The server saves the key with the result, in the same transaction as the change, and answers a repeat from the saved result. A unique constraint on the key stops two attempts that arrive together. If a known key comes with different parameters, refuse it, because that is a bug in the client.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A retry that respects a deadline</strong><div><span class="pill">javascript</span> <button type="button" class="copy-btn" data-copy-target="ex-retries-and-idempotency">Copy</button></div></div>
+      <pre><code id="ex-retries-and-idempotency">async function withRetry(call, { attempts = 3, baseMs = 100, capMs = 2_000, deadline }) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await call({ timeoutMs: deadline - Date.now() });
+    } catch (error) {
+      const ceiling = Math.min(capMs, baseMs * 2 ** (attempt - 1));
+      const wait = Math.random() * ceiling;
+      const outOfTime = Date.now() + wait &gt;= deadline;
+      if (!error.retryable || attempt === attempts || outOfTime) throw error;
+      await new Promise((resolve) =&gt; setTimeout(resolve, wait));
+    }
+  }
+}</code></pre>
+      <p>The wait is random between zero and a ceiling that doubles each time. Each call gets only the time that is left, and the function gives up early when the next wait would pass the deadline.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Creating the idempotency key inside the retry loop. Every attempt then carries a new key, and the server treats each one as a new payment.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Three services in a chain each make up to four attempts, and the database at the end is failing. What load does it see, and what do you change?</summary><p>Up to 64 calls for one user request, because the attempts multiply: 4 times 4 times 4. That keeps an overloaded database down. Retry in one layer only, cap retries at a small share of traffic, wait with backoff and jitter, and let the other layers pass the error up.</p><ul><li>Attempts multiply to 64</li><li>Retry in a single layer</li><li>Budget retries as a share of traffic</li><li>Backoff with jitter</li></ul></details><details><summary>Design the idempotency key for &quot;create payment&quot;. Who creates it, what is stored, and what if two copies arrive at once?</summary><p>The client creates one random key per intended payment, before the first attempt, and reuses it for retries. The server stores the key with the result in the same transaction as the payment. A unique constraint lets only one of two simultaneous copies through, and the other gets the saved result. The same key with a different amount is an error.</p><ul><li>Created by the client, once per intent</li><li>Key and result commit with the change</li><li>A unique constraint handles simultaneous copies</li><li>Reject a reused key with other parameters</li></ul></details>
+  </section></section><section class="entry-section"><h2>Production</h2><p class="muted">Asked of people who have run it for real users.</p><section id="replication" class="guide-concept">
+    <h3>Replication and failover</h3>
+    <p class="guide-gist">Where writes are accepted decides whether they conflict, and when they are confirmed decides whether they can be lost.</p>
+    <p>Copies keep data safe when a machine dies and bring it closer to readers. With a <strong>single leader</strong>, all writes go to one node, which sends its log to the followers. There is one order of writes, so there are no write conflicts.</p>
+    <p>The question is when the leader says &quot;done&quot;. With <strong>asynchronous</strong> replication it answers at once, so writes are fast, and they are lost if the leader dies before sending them. With <strong>synchronous</strong> replication it waits until a follower has stored the write, so the leader’s death loses nothing it confirmed, but a slow follower slows every write. Waiting for any one of several followers is a common middle way.</p>
+    <p>Failover is where the difference shows. A follower is promoted, and whatever it had not received is gone. If the old leader returns and still believes it leads, both accept writes, which is called <strong>split brain</strong>. The old leader has to be shut out before the new one starts.</p>
+    <p>With <strong>multi-leader</strong> replication several places accept writes, such as one leader per region or a copy on each offline device. Writes are fast everywhere and conflict when two places change the same thing. Give each record a home region to avoid that, or merge with a rule that fits the data.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Replication and failover table"><table><thead><tr><th scope="col"></th><th scope="col">Single leader</th><th scope="col">Multi-leader</th><th scope="col">Leaderless</th></tr></thead><tbody><tr><th scope="row">Writes go to</th><td>One node</td><td>One node per region or device</td><td>Several replicas at once</td></tr><tr><th scope="row">Write conflicts</th><td>No</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">When a node dies</th><td>Failover if it was the leader</td><td>Other leaders continue</td><td>Continues if enough replicas answer</td></tr><tr><th scope="row">Suits</th><td>Most applications</td><td>Distant regions, offline work</td><td>Writes that must be accepted during failures</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Promising &quot;no data loss&quot; with asynchronous followers because the lag is usually close to zero. Lag is largest when the leader is overloaded, and that is also when it is most likely to fail.</p>
+    <h4>Interview questions</h4>
+    <details><summary>The leader crashed, a follower took over, and an order that was confirmed to the customer is missing. How did that happen, and what does preventing it cost?</summary><p>Replication was asynchronous: the leader confirmed the order and died before sending it to a follower. To prevent it, confirm only after at least one follower has stored the write, and promote a follower that has it. The price is a network round trip on each write, and writes stop if no follower can answer.</p><ul><li>Confirmed before it was copied</li><li>Wait for at least one follower</li><li>Promote a follower that has the write</li><li>Costs write latency and some write availability</li></ul></details><details><summary>When is multi-leader replication worth its trouble?</summary><p>When writes must be accepted in several places that cannot wait for each other, such as distant regions or devices that work offline. The trouble is conflicts: two places change the same record and neither knew. I would give each record a home region so conflicts are rare, or choose data with a clear merge rule. Otherwise a single leader is simpler.</p><ul><li>Local writes in distant regions or offline</li><li>Conflicts are the price</li><li>Avoid them with a home region, or merge</li><li>Default to a single leader</li></ul></details>
+  </section><section id="quorums" class="guide-concept">
+    <h3>Leaderless replication and quorums</h3>
+    <p class="guide-gist">If the replicas you write to and the replicas you read from must overlap, a read meets at least one copy of the last write.</p>
+    <p>In a <strong>leaderless</strong> store, a write goes to all N replicas of a key and counts as done when W of them confirm. A read asks the replicas, waits for R answers and keeps the newest version. If W + R is greater than N, any read set shares at least one replica with any write set.</p>
+    <p>With N = 3, W = 2 and R = 2, one replica can be down and both reads and writes still work. W = 3 with R = 1 makes reads cheap, but a single dead replica stops all writes.</p>
+    <p>The overlap promises less than it seems to. While a write is in progress, one reader can meet the new value and a later reader can miss it. A write that reached only one replica is reported as failed but is not undone, and it may show up later. So overlapping quorums alone are not linearizable.</p>
+    <p>Some stores let stand-in nodes take a write when the proper replicas are unreachable, which is a <strong>sloppy quorum</strong>. The stand-ins pass the data on later, which is <strong>hinted handoff</strong>. Writes keep working, and until the handoff a read can miss them, because the overlap is gone.</p>
+    <p>Replicas that missed a write catch up when a read notices the difference, or through a comparison that runs in the background.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Counting the overlap</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-quorums">Copy</button></div></div>
+      <pre><code id="ex-quorums">from itertools import combinations
+
+def overlap(n, w, r):
+    &quot;&quot;&quot;Smallest number of replicas shared by any write set and any read set.&quot;&quot;&quot;
+    return min(
+        len(set(ws) &amp; set(rs))
+        for ws in combinations(range(n), w)
+        for rs in combinations(range(n), r)
+    )
+
+for n, w, r in [(3, 2, 2), (3, 1, 1), (3, 3, 1), (5, 3, 3), (5, 2, 3)]:
+    print(f&quot;N={n} W={w} R={r}: shared replicas &gt;= {overlap(n, w, r)}&quot;)</code></pre>
+      <p>The first, third and fourth print 1, and the others print 0. In each case that is W + R − N, or zero. A result of 0 means that a read can miss the last write completely.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Choosing W = 1 and R = 1 for speed and still expecting to read your own writes. With three replicas, the read can go to one of the two that do not have the write yet.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You have five replicas and want to survive two failures without losing the overlap. Which W and R do you choose?</summary><p>W = 3 and R = 3. Their sum is 6, which is more than 5, so every read shares a replica with the last write, and three replicas are left when two fail. W = 4 with R = 2 also overlaps, but writes stop as soon as two replicas are down.</p><ul><li>W + R must be greater than 5</li><li>W and R must be at most 3 to survive two failures</li><li>So 3 and 3</li></ul></details><details><summary>N is 3, W is 2 and R is 2. Is this store linearizable?</summary><p>Not by that alone. While a write is spreading, one reader can see the new value and a later reader can ask two replicas that do not have it yet. A write that failed on most replicas can also reappear. Overlap means a read meets the last completed write, not that all readers agree on one order.</p><ul><li>Reads during a write can go new, then old</li><li>Failed writes are not rolled back</li><li>Sloppy quorums break the overlap</li><li>Linearizable needs extra coordination or consensus</li></ul></details>
+  </section><section id="consistent-hashing" class="guide-concept">
+    <h3>Consistent hashing</h3>
+    <p class="guide-gist">Place nodes and keys on one ring of hash values, and a new node takes over only a small share of the keys.</p>
+    <p>Something has to decide which node owns a key. <code>hash(key) % N</code> spreads keys evenly until N changes. Then almost every key gets a new owner. Going from 10 to 11 nodes moves about 91% of them. For a cache that means a wave of misses, and for a database it means copying nearly everything.</p>
+    <p><strong>Consistent hashing</strong> puts nodes and keys on the same ring of hash values. A key belongs to the first node after it on the ring. A new node takes only the stretch just before its own position, so about one key in N moves, and always to the new node.</p>
+    <p>With a single point per node, the stretches are very uneven, and when a node dies its whole share lands on one neighbor. So each node gets many points, called <strong>virtual nodes</strong>. The shares even out, a dead node’s load spreads over all the others, and a bigger machine can have more points.</p>
+    <p>Many systems use a fixed number of partitions instead, far more than there are nodes, and a table of which node holds which. Redis Cluster has 16,384 slots. Adding a node moves whole slots, and with a table you can also move a busy slot on purpose.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Adding an eleventh node</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-consistent-hashing">Copy</button></div></div>
+      <pre><code id="ex-consistent-hashing">import bisect, hashlib
+
+def h(s):
+    return int.from_bytes(hashlib.sha256(s.encode()).digest()[:8], &quot;big&quot;)
+
+def ring(nodes, points):
+    return sorted((h(f&quot;{n}#{i}&quot;), n) for n in nodes for i in range(points))
+
+def owner(ring, key):
+    i = bisect.bisect(ring, (h(key),)) % len(ring)
+    return ring[i][1]
+
+keys = [f&quot;user:{i}&quot; for i in range(100_000)]
+old, new = [f&quot;n{i}&quot; for i in range(10)], [f&quot;n{i}&quot; for i in range(11)]
+
+moved = sum(h(k) % 10 != h(k) % 11 for k in keys)
+print(f&quot;hash % N: {moved / len(keys):.0%} of keys move&quot;)
+
+a, b = ring(old, 200), ring(new, 200)
+moved = sum(owner(a, k) != owner(b, k) for k in keys)
+print(f&quot;ring:     {moved / len(keys):.0%} of keys move&quot;)</code></pre>
+      <p>Prints 91% and 10%. The ideal for an eleventh node is 1/11, about 9%. With 1 point per node instead of 200, the busiest of the ten nodes held almost twice its fair share of these keys.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Expecting consistent hashing to fix a hot key. It spreads keys, not requests. The most popular key still lives on one node and its replicas.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Your cache picks a server with <code>hash(key) % N</code>. You go from 10 to 11 servers and the database falls over. Why?</summary><p>Changing N gives almost every key a new server, about 91% here. All those keys miss at once and the reads go to the database. With consistent hashing or a fixed set of slots only about one key in eleven moves. Without them, add servers slowly or warm the new layout first.</p><ul><li>Modulo reassigns nearly all keys</li><li>A mass of misses hits the database</li><li>A ring or fixed slots move about 1/N</li></ul></details><details><summary>What do virtual nodes add to consistent hashing?</summary><p>With one point per node, some nodes own much longer stretches of the ring than others, and a dead node’s whole share goes to its neighbor. With hundreds of points per node the shares even out, the load of a dead node spreads over all the rest, and a stronger machine can be given more points.</p><ul><li>Evens out the shares</li><li>Spreads the load of a failed node</li><li>Allows different machine sizes</li></ul></details>
+  </section><section id="exactly-once" class="guide-concept">
+    <h3>Exactly-once effects and the outbox</h3>
+    <p class="guide-gist">Delivery can be at most once or at least once, and an effect that happens once comes from recording what you have handled.</p>
+    <p>A consumer does the work and then confirms the message. If it crashes in between, the broker sends the message again. If it confirms first and then crashes, the work is lost. So you choose <strong>at least once</strong> or <strong>at most once</strong>, and no order of the two steps removes the gap.</p>
+    <p>What you can have is an effect that happens once. Save the message ID in the same transaction as the change. A repeat finds the ID there and does nothing. If the effect is in someone else’s system, send them an idempotency key.</p>
+    <p>&quot;Exactly once&quot; in a product has a boundary. Kafka’s transactions cover reading from its topics, processing, and writing to its topics. An email or a payment sent by the same code is outside, and can happen again.</p>
+    <p>The sender has the mirror problem. Saving an order and publishing &quot;order placed&quot; touch two systems, and a crash between them leaves one without the other. The <strong>outbox</strong> pattern writes the event to a table in the same transaction as the order. A separate process reads the table, or the database’s change log, and publishes. After a crash it may publish twice, so consumers still have to recognize repeats.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Outbox on one side, message IDs on the other</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-exactly-once">Copy</button></div></div>
+      <pre><code id="ex-exactly-once">-- Producer: the order and its event commit together or not at all.
+BEGIN;
+INSERT INTO orders (id, total) VALUES (&#39;ord_81&#39;, 50);
+INSERT INTO outbox (id, topic, payload)
+VALUES (&#39;evt_3c&#39;, &#39;order.placed&#39;, &#39;{&quot;orderId&quot;: &quot;ord_81&quot;, &quot;total&quot;: 50}&#39;);
+COMMIT;
+
+-- Consumer: the message ID and its effect commit together.
+BEGIN;
+INSERT INTO processed (message_id) VALUES (&#39;evt_3c&#39;) ON CONFLICT DO NOTHING;
+-- Go on only if that inserted a row. Otherwise the message is a repeat.
+UPDATE balances SET amount = amount + 50 WHERE account_id = 7;
+COMMIT;</code></pre>
+      <p>If the consumer crashes before its commit, neither the ID nor the balance is saved, and the repeat does the work. If it crashes after the commit, the repeat inserts nothing and stops.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Publishing to the broker from inside the database transaction. If the commit then fails, the event is already out and describes an order that does not exist.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A consumer charges a card and crashes before it confirms the message. What happens next, and how do you prevent a double charge?</summary><p>The broker delivers the message again and the card is charged twice. Confirming first would only turn that into a lost charge. Send the payment provider an idempotency key derived from the message ID, so the repeat returns the first result. For effects in my own database, I save the message ID in the same transaction.</p><ul><li>The message is delivered again</li><li>Confirming first loses work instead</li><li>Idempotency key for outside effects</li><li>Message ID in the same transaction for my own data</li></ul></details><details><summary>You save an order and then publish an event. Sometimes the event is missing. Why, and what is the fix?</summary><p>These are two systems without a shared transaction. A crash or broker error between the two steps leaves an order without an event. Write the event into an outbox table in the same transaction as the order, and let a separate process publish it. It can publish twice, so consumers skip IDs they have already handled.</p><ul><li>Two writes, no common transaction</li><li>Outbox row commits with the order</li><li>A relay or change log publishes it</li><li>Consumers must still handle repeats</li></ul></details>
+  </section><section id="overload-protection" class="guide-concept">
+    <h3>Circuit breakers, bulkheads and load shedding</h3>
+    <p class="guide-gist">Stop a slow dependency from using up your resources, and stop your callers from using up yours.</p>
+    <p>A slow dependency is more dangerous than a dead one. A dead one fails at once. A slow one holds your threads, connections and memory while you wait, until you cannot serve requests that have nothing to do with it. Then your own callers start to wait for you.</p>
+    <p>A <strong>circuit breaker</strong> watches the calls to one dependency. When too many fail it opens, and calls fail at once without being sent. After a pause it lets a few through and closes if they succeed. It frees the caller and gives the other side time to recover.</p>
+    <p>A <strong>bulkhead</strong> gives each dependency a limited share, such as at most 20 calls to recommendations at a time. If they all hang, you lose 20 slots and not the whole pool.</p>
+    <p><strong>Load shedding</strong> is the server’s side. Near its limit it rejects extra requests at once with a <code>503</code> or <code>429</code> and finishes the ones it accepted. Without it, every request waits, clients give up, and the server spends its time on answers nobody is waiting for. Reject background work first and payments last.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Circuit breakers, bulkheads and load shedding table"><table><thead><tr><th scope="col">Tool</th><th scope="col">Runs in</th><th scope="col">Limits</th><th scope="col">Acts when</th></tr></thead><tbody><tr><th scope="row">Timeout</th><td>The caller</td><td>How long one call can hurt</td><td>The call takes too long</td></tr><tr><th scope="row">Bulkhead</th><td>The caller</td><td>How much one dependency can take</td><td>Its share is used up</td></tr><tr><th scope="row">Circuit breaker</th><td>The caller</td><td>How long you keep trying</td><td>Too many recent calls failed</td></tr><tr><th scope="row">Load shedding</th><td>The server</td><td>How much work is accepted</td><td>The server nears its own limit</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Adding a circuit breaker without deciding what happens when it is open. The user then gets a fast error instead of a slow one. Choose for each call: a saved value, a default, or a clear message.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why is a dependency that answers in 30 seconds worse than one that is down?</summary><p>A dead one fails at once and I move on. A slow one keeps a thread, a connection and memory busy for each waiting request. Soon the pool is full and requests that never needed that dependency fail too, and then my callers get stuck in the same way. Short timeouts and a separate limit per dependency keep it contained.</p><ul><li>Waiting holds threads, connections and memory</li><li>Unrelated requests fail when the pool is empty</li><li>The problem spreads upstream</li><li>Timeout plus bulkhead</li></ul></details><details><summary>Your own service is flooded by its callers. Which helps: circuit breaker, bulkhead or load shedding?</summary><p>Load shedding, because the limit has to be on my side. Near capacity I reject extra requests at once with a 503 or 429, starting with the least important, and finish the ones I accepted. Breakers and bulkheads run in callers and protect them from me. Good callers have them, but I cannot rely on that.</p><ul><li>Shedding is the server’s own protection</li><li>Reject early and cheaply, by importance</li><li>Breakers and bulkheads protect callers</li></ul></details>
+  </section></section><section class="entry-section"><h2>Staff</h2><p class="muted">Asked for senior and staff roles.</p><section id="consensus-and-raft" class="guide-concept">
+    <h3>Consensus and what Raft guarantees</h3>
+    <p class="guide-gist">Consensus lets a group agree on one sequence of entries and never go back on it, as long as a majority is alive.</p>
+    <p>If several nodes agree on a log and each applies it in the same order, they hold identical copies. <strong>Consensus</strong> is the agreement: once an entry is decided, no crash changes it.</p>
+    <p>Raft elects a leader for a numbered <strong>term</strong>. Each node has one vote per term and a candidate needs a majority, so a term has at most one leader, because any two majorities share a node. An entry from the leader’s own term is <strong>committed</strong> once a majority has stored it. A node refuses its vote to a candidate whose log is behind its own, so every new leader already has all committed entries.</p>
+    <p>Raft needs timing to make progress, not to be correct. With very slow messages you may get election after election and no leader, but never two different committed entries at one position. A known result, FLP, says that no deterministic algorithm can always finish if messages may take any amount of time and even one node may crash.</p>
+    <p>A group of 2f + 1 nodes survives f failures: three survive one, five survive two. Four also survive only one, because their majority is three. More nodes do not make writes faster, since the leader sends every entry to all of them.</p>
+    <p>A leader can be replaced without knowing it, so reading from its own memory can return old data. Before it answers a linearizable read, it checks with a majority that it still leads. The alternative is a time-based lease, which makes correctness depend on clocks.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Stretching one consensus group over distant regions and then wondering about write latency. Each commit waits for a majority, so with one node each in America, Europe and Asia, every write waits for a trip between continents.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why do consensus clusters have three or five nodes, and not four?</summary><p>A majority must be alive. Three nodes need two and survive one failure. Four need three, so they also survive only one, with one more machine that can fail and one more copy to send. Five need three and survive two. An even number adds cost and no safety.</p><ul><li>2f + 1 nodes survive f failures</li><li>Four has a majority of three and survives one</li><li>More nodes add replication work</li></ul></details><details><summary>A Raft leader is cut off from the other four nodes, but some clients still reach it. What happens to their writes and reads?</summary><p>Writes are never committed, because it cannot reach a majority, so clients get no confirmation. The other four elect a new leader in a higher term. Reads are the danger: the old leader could answer with old data, unless it first confirms with a majority. When the network heals it sees the higher term, steps down and drops its uncommitted entries.</p><ul><li>No majority, so no commits</li><li>The others elect a leader in a higher term</li><li>Unchecked reads can be stale</li><li>It steps down and its uncommitted entries are replaced</li></ul></details>
+  </section><section id="leases-and-fencing" class="guide-concept">
+    <h3>Leader election, leases and fencing</h3>
+    <p class="guide-gist">A lock holder can lose its lock without noticing, so the resource itself has to reject the old holder.</p>
+    <p>Jobs such as nightly billing need one worker at a time. The holder of a plain lock can crash and keep it forever, so distributed locks are <strong>leases</strong>: they expire unless the holder renews them.</p>
+    <p>Expiry creates the next problem. A worker takes a 30-second lease and then freezes for 40, because of garbage collection, a paused virtual machine or a slow disk. The lease runs out and another worker starts. The first one wakes in the middle of its code, does not know that time has passed, and writes. Checking the lease just before writing does not help, because the pause can come between the check and the write.</p>
+    <p>So the resource has to say no. With every grant, the lock service hands out a higher number, the <strong>fencing token</strong>. The worker sends it with each write, and the storage rejects any token lower than the highest it has seen.</p>
+    <p>Ask what the lock is for. If two workers at once only waste some effort, a simple lock in Redis is fine. If they would damage data, you need fencing or an operation that is safe to run twice, and a lock service built on consensus, such as etcd or ZooKeeper, to keep the numbers rising through failures.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A lease and a token in one database</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-leases-and-fencing">Copy</button></div></div>
+      <pre><code id="ex-leases-and-fencing">-- Take the lease if it has expired. The token rises with each new holder.
+UPDATE leases
+SET holder = &#39;worker-b&#39;,
+    token = token + 1,
+    expires_at = now() + interval &#39;30 seconds&#39;
+WHERE name = &#39;billing&#39; AND expires_at &lt; now()
+RETURNING token;              -- 34, or no row if someone holds the lease
+
+-- Every write carries the token. An older one changes nothing.
+UPDATE invoice_runs
+SET status = &#39;sent&#39;, last_token = 34
+WHERE id = 12 AND last_token &lt;= 34;</code></pre>
+      <p>Worker A comes back with token 33 after B has written. Its update matches no row, because <code>last_token</code> is already 34. A learns that it lost the lease from the row count, not from its own clock.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Making the lease longer to avoid the problem. A longer lease makes the overlap rarer and recovery after a crash slower. It does not make the overlap impossible.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A worker holds a 30-second lock and pauses for 40 seconds. What goes wrong, and why doesn’t checking the lock before writing help?</summary><p>The lock expires and a second worker starts. When the first wakes up it carries on and writes, so both have changed the data. A check does not help, because the pause can fall between the check and the write. Give each holder a rising fencing token and let the storage reject any token older than the newest it has seen.</p><ul><li>The holder cannot notice its own pause</li><li>Check and write are not one step</li><li>A fencing token rises with each grant</li><li>The storage enforces it</li></ul></details><details><summary>Is a lock in Redis with an expiry good enough?</summary><p>It depends on what happens when two workers hold it at once, because that will happen sometimes. If the result is duplicate work, such as rebuilding a report twice, it is fine. If the result is damaged data or two payments, use fencing tokens or make the operation safe to repeat, and take the lock from a consensus-based service.</p><ul><li>Assume two holders will sometimes overlap</li><li>Fine for saving effort</li><li>Not enough for correctness alone</li><li>Then add fencing or idempotency</li></ul></details>
+  </section><section id="two-phase-commit-and-sagas" class="guide-concept">
+    <h3>Transactions across services</h3>
+    <p class="guide-gist">Two-phase commit keeps atomicity and may block; a saga never blocks and shows its unfinished state to others.</p>
+    <p><strong>Two-phase commit</strong> makes several databases commit together. A coordinator asks each participant to prepare. A yes is a promise: the participant has saved everything it needs and must be able to commit later, so it keeps its locks. If all say yes, the coordinator records the decision and tells them.</p>
+    <p>The weak point is the coordinator. If it dies after the participants said yes and before they hear the result, they can neither commit nor abort. They keep their locks, and other transactions line up behind those rows. In PostgreSQL such a prepared transaction also keeps <code>VACUUM</code> from cleaning up old rows.</p>
+    <p>A <strong>saga</strong> gives up isolation instead. It is a series of local transactions, each with a <strong>compensation</strong> that makes up for it: refund the payment, release the seat. Each step commits at once, so no locks are held between services. Others can see the states in between, so give those a name, such as &quot;pending&quot;, and decide what is allowed in them.</p>
+    <p>Put the step that is hardest to undo last. A compensation must be safe to repeat, and it is retried until it succeeds. Some will need a person, so the state of each saga has to be stored where you can look at it.</p>
+    <p>First ask whether the data could live in one database. One local transaction is simpler than either.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Transactions across services table"><table><thead><tr><th scope="col"></th><th scope="col">Two-phase commit</th><th scope="col">Saga</th></tr></thead><tbody><tr><th scope="row">Unfinished state visible to others</th><td>No</td><td>Yes</td></tr><tr><th scope="row">Locks held across services</th><td>Yes, until the decision arrives</td><td>No</td></tr><tr><th scope="row">If the coordinator dies</th><td>Prepared participants wait</td><td>It resumes from the stored state</td></tr><tr><th scope="row">Undo</th><td>Rollback</td><td>A new action you have to write</td></tr><tr><th scope="row">Suits</th><td>Databases you control, short transactions</td><td>Long steps and other companies’ APIs</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Thinking of a compensation as a rollback. The customer has seen the charge and the email has gone out. Compensation adds a refund and an apology; it does not turn back time.</p>
+    <h4>Interview questions</h4>
+    <details><summary>In two-phase commit, the coordinator dies after everyone voted yes. What can the participants do?</summary><p>Nothing on their own. Each promised to commit if told to, so it cannot abort, and it does not know whether the others were told to commit. They wait with their locks held until the coordinator returns or somebody decides by hand. Everything that needs those rows waits as well. This is why the protocol is called blocking.</p><ul><li>After voting yes they cannot decide alone</li><li>Locks stay held</li><li>Other transactions queue behind them</li><li>The coordinator must recover its decision log</li></ul></details><details><summary>What can other users see while a saga is running, and how do you design for it?</summary><p>They see every step as soon as it commits, for example a reserved seat without a payment. Model that openly with a state such as &quot;pending&quot; and decide what is allowed in it. Reserve instead of selling, give the reservation an expiry, and put the step that is hardest to undo at the end.</p><ul><li>No isolation between steps</li><li>Explicit pending states</li><li>Reservations that expire</li><li>Hard-to-undo steps last</li></ul></details>
+  </section><section id="failure-detection" class="guide-concept">
+    <h3>Detecting failure</h3>
+    <p class="guide-gist">A silent node may be dead, slow or cut off, so detection is a guess and the system has to survive guessing wrong.</p>
+    <p>A crashed node, a cut cable, an overloaded node and one paused by garbage collection look the same from outside. No timeout is both quick and always right. A short one replaces healthy nodes, and a long one leaves users waiting.</p>
+    <p>Better detectors use more evidence. A <strong>phi accrual</strong> detector learns the usual time between heartbeats and reports a level of suspicion that rises with the silence, so each action can have its own threshold. <strong>SWIM</strong> asks a few other members to try before it suspects a node, which rules out a bad link between just two machines. It then announces &quot;suspected&quot; before &quot;failed&quot;, so a live node can object.</p>
+    <p>Declaring a live node dead must not damage anything, which is why terms and fencing tokens exist. Reacting also has a price. Copying a large node’s data because of a 20-second pause can overload the nodes that are left. Limit how many replacements may happen at once.</p>
+    <p>The hardest case is <strong>gray failure</strong>: the health check passes while real requests fail or crawl, because the check takes a different path. Judge a node by what its clients see, and compare its errors and latency with those of its peers.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Shortening the heartbeat timeout after one slow failover. At the next peak the heartbeats arrive late, healthy leaders are replaced, writes stop during each election, and the peak turns into an outage.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why can’t a node know for certain that another node has crashed?</summary><p>It only sees that messages stopped, and a crash, a cut link, an overload and a long pause all look like that. Waiting longer lowers the chance of a mistake and delays the reaction, so a timeout is a trade-off, not an answer. The system therefore has to stay correct when the &quot;dead&quot; node comes back, using terms or fencing tokens.</p><ul><li>Silence has several causes</li><li>Shorter timeouts mean more false alarms</li><li>Longer ones mean slower recovery</li><li>Correctness must not depend on the guess</li></ul></details><details><summary>All health checks are green and customers report errors. How is that possible, and what do you change?</summary><p>The check tests something other than what customers do. A node can answer a small ping while its disk is slow or its link to one dependency drops packets. Measure from the client’s side: error rate and latency of real requests for each node, compared with its peers, and take out the one that stands out.</p><ul><li>The check uses a different path from real traffic</li><li>Partial failures pass simple checks</li><li>Use client-side errors and latency per node</li><li>Compare a node with its peers</li></ul></details>
+  </section></section>
+    <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights"><dt>Rare events are daily events at scale</dt><dd>Something that happens once in a million requests happens about every 100 seconds at 10,000 requests a second. &quot;That will never happen&quot; is an estimate, so do the division before you say it.</dd><dt>Most teams should use consensus and not write it</dt><dd>Keep leader election and small pieces of critical state in etcd, ZooKeeper or your database, and keep the bulk of the data out of it. In an interview, saying where you would rely on a proven system is a strength.</dd><dt>Ask what the system does when it does not know</dt><dd>Strong answers in this area name the unknown: the call timed out, the node is silent, the message may be a repeat. Say what the code does in that state, and most follow-up questions are already answered.</dd></dl></section>
+    <nav class="pager" aria-label="Adjacent guides">
+      <span>← <a data-prev-entry href="css.html">CSS</a></span>
+      <span><a data-next-entry href="http-networking.html">HTTP, DNS &amp; TCP/IP</a> →</span>
+    </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#partial-failure">Partial failure and timeouts</a></li><li><a href="#time-and-order">Clocks and ordering</a></li><li><a href="#consistency-models">Consistency models</a></li><li><a href="#cap-and-pacelc">CAP stated correctly, and PACELC</a></li><li><a href="#retries-and-idempotency">Retries, backoff and idempotency</a></li><li><a href="#replication">Replication and failover</a></li><li><a href="#quorums">Leaderless replication and quorums</a></li><li><a href="#consistent-hashing">Consistent hashing</a></li><li><a href="#exactly-once">Exactly-once effects and the outbox</a></li><li><a href="#overload-protection">Circuit breakers, bulkheads and load shedding</a></li><li><a href="#consensus-and-raft">Consensus and what Raft guarantees</a></li><li><a href="#leases-and-fencing">Leader election, leases and fencing</a></li><li><a href="#two-phase-commit-and-sagas">Transactions across services</a></li><li><a href="#failure-detection">Detecting failure</a></li><li><a href="#insights">What experience teaches</a></li></ul>
+  </aside>
+</div></main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
+  </p></footer>
+</body>
+</html>

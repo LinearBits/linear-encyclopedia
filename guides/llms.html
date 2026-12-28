@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LLMs interview guide · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="LLMs for interviews: 14 concepts, 28 questions, 21 min read, with answers and common mistakes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/guides/llms.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/guides/llms.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="LLMs interview guide · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="LLMs for interviews: 14 concepts, 28 questions, 21 min read, with answers and common mistakes.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LLMs interview guide · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="LLMs for interviews: 14 concepts, 28 questions, 21 min read, with answers and common mistakes.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"LLMs interview guide","description":"LLMs for interviews: 14 concepts, 28 questions, 21 min read, with answers and common mistakes.","url":"https://encyclopedia.linearbits.com/guides/llms.html","dateModified":"2026-12-01","about":{"@type":"DefinedTerm","name":"LLMs","url":"https://encyclopedia.linearbits.com/entries/llms.html"}}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
+    </div>
+  </div></header>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="index.html">Study guides</a> <span aria-hidden="true">/</span> <span>LLMs</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#10A37F"><path d="M12 3.2c-4.6 0-8.3 3.4-8.3 7.6 0 2.4 1.2 4.5 3.2 5.9l-.8 3 3.2-1.7c.8.2 1.7.3 2.7.3 4.6 0 8.3-3.4 8.3-7.6S16.6 3.2 12 3.2zm-3 6.8h6v1.5H9zm0 3h4.2v1.5H9z"/></svg><h1>LLMs interview guide</h1></div>
+    <p class="muted">14 concepts, 28 questions, 21 min read. Transformer language models and applications built on them, for any vendor. Checked December 2026.</p>
+    <p class="lead">A language model does one thing: given a sequence of tokens, it predicts which token is likely to come next. It adds one token, reads the longer sequence and predicts again. It keeps no memory between calls and has no built-in check for truth. Everything else, such as retrieval, tools, output formats, evaluation and safety, is what engineers build around that prediction so that a product can depend on it.</p>
+    <p class="cta-row"><a href="https://linearbits.com/learn/tech/llms">Practice these questions in Learn</a> <a href="../entries/llms.html">LLMs reference</a></p>
+    <section class="entry-section"><h2>Core</h2><p class="muted">Asked in almost every interview on this topic.</p><section id="tokens-and-prediction" class="guide-concept">
+    <h3>Tokens and next-token prediction</h3>
+    <p class="guide-gist">Text is cut into tokens, and the model produces its answer one token at a time by predicting the next one.</p>
+    <p>A model reads numbers, not letters. A <strong>tokenizer</strong> splits text into pieces from a fixed vocabulary, often of tens of thousands of entries or more, and replaces each piece with its number. A common word is usually one token. Rare words, names and many languages other than English need several.</p>
+    <p>For a given sequence the model returns a score for every token in the vocabulary. The scores become probabilities, one token is chosen and added to the sequence, and the model runs again. This is called <strong>autoregressive</strong> generation. The model never goes back to change a token it has already produced.</p>
+    <p>Tokens are the unit of everything you pay for and wait for: price, context size and speed. In English a token is often around four characters, but this depends on the tokenizer. Count with the tokenizer of your model before you rely on an estimate.</p>
+    <p>Because it sees tokens, the model does not directly see spelling. Counting letters, reversing a word or comparing long numbers is hard for it, although a person finds it trivial. Give such work to code.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Estimating cost from the number of words in English and then launching in other languages. The same text can take several times as many tokens, so it costs more, is slower and fills the context sooner.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why can a model that writes good essays fail to count the letters in a word?</summary><p>It never receives the letters. The tokenizer turns the word into one or a few numbers, and the spelling is known only indirectly from training text. The model then predicts a plausible answer and does not count. For exact work on characters or numbers, let it call a tool or write code that runs.</p><ul><li>Input is token numbers, not characters</li><li>Spelling is learned indirectly</li><li>It predicts and does not calculate</li><li>Use code for exact work</li></ul></details>
+  </section><section id="transformer-attention" class="guide-concept">
+    <h3>Attention in plain words</h3>
+    <p class="guide-gist">Attention lets each token collect information from the earlier tokens that matter to it, weighted by relevance.</p>
+    <p>Each token starts as a <strong>vector</strong>, a list of numbers that represents its meaning. The word &quot;it&quot; has the same starting vector in every sentence. To know what it refers to, the model has to mix in information from other words. <strong>Attention</strong> does that.</p>
+    <p>From each token the model computes three vectors. The <strong>query</strong> says what this token is looking for. The <strong>key</strong> says what a token offers. The <strong>value</strong> is the information it passes on. The query is compared with every key, the results become weights that add up to 1, and the token receives the weighted sum of the values.</p>
+    <p>A model runs many attention <strong>heads</strong> side by side, so that each can follow another kind of relation. It repeats attention and a small neural network over many <strong>layers</strong>. Attention itself ignores order, so position is encoded separately.</p>
+    <p>A generating model may look only at earlier tokens. This is the <strong>causal mask</strong>. During training it lets the model practice on every position of a text at once, because no position can see its own answer.</p>
+    <p>Each token is compared with all tokens before it, so the total work grows with the <strong>square</strong> of the length. Much of the engineering in fast inference exists because of this.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>One step of attention</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-transformer-attention">Copy</button></div></div>
+      <pre><code id="ex-transformer-attention">import math
+
+def attend(query, keys, values):
+    size = math.sqrt(len(query))
+    scores = [sum(q * k for q, k in zip(query, key)) / size for key in keys]
+    total = sum(math.exp(s) for s in scores)
+    weights = [math.exp(s) / total for s in scores]
+    mixed = [sum(w * v[i] for w, v in zip(weights, values)) for i in range(2)]
+    return [round(w, 2) for w in weights], [round(m, 2) for m in mixed]
+
+# &quot;The animal was tired because it ...&quot;
+query_it = [2.0, 0.0]
+keys = {&quot;animal&quot;: [2.0, 0.1], &quot;tired&quot;: [0.3, 1.0], &quot;because&quot;: [0.0, 0.0]}
+values = {&quot;animal&quot;: [1.0, 0.0], &quot;tired&quot;: [0.0, 1.0], &quot;because&quot;: [0.0, 0.0]}
+print(attend(query_it, list(keys.values()), list(values.values())))</code></pre>
+      <p>It prints ([0.87, 0.08, 0.05], [0.87, 0.08]). The query of &quot;it&quot; fits the key of &quot;animal&quot;, so &quot;it&quot; mostly takes over the value of &quot;animal&quot;. In a real model all these numbers are learned.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Describing attention as the model &quot;focusing like a human&quot;. Say what is computed: a comparison of queries with keys, weights, and a weighted sum. Interviewers ask one level deeper, and the metaphor has no answer there.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Explain self-attention to an engineer who has never seen it.</summary><p>Every token has to pick up meaning from the others. It sends out a query, and each token has a key and a value. The query is compared with all keys, and the matches become weights that sum to 1. The token’s new vector is the sum of the values with those weights. Several heads and many layers repeat this.</p><ul><li>Query, key and value per token</li><li>Similarity turned into weights</li><li>Weighted sum of values</li><li>Repeated over heads and layers</li></ul></details><details><summary>What is the causal mask, and why does a generating model need it?</summary><p>It blocks attention to later tokens. When generating, those do not exist yet, so training has to match. It also makes training efficient: every position in a text can predict its next token in a single pass, because no position can see the answer it is supposed to give.</p><ul><li>Only earlier tokens are visible</li><li>Training matches generation</li><li>All positions are trained in one pass</li></ul></details>
+  </section><section id="context-window" class="guide-concept">
+    <h3>The context window and what it costs</h3>
+    <p class="guide-gist">The context window is everything the model can see in one call, and each call pays for all of it again.</p>
+    <p>The <strong>context window</strong> is the maximum number of tokens in one call. It holds the instructions, the conversation, retrieved documents, tool definitions and results, and the answer that is being written.</p>
+    <p>A model is <strong>stateless</strong>. A chat seems to remember because the application sends the whole history with every message. A long conversation therefore costs more with every turn, and when it no longer fits, somebody has to decide what to leave out.</p>
+    <p>Fitting is not the same as being used well. Research has shown that models can miss facts in the middle of a long input more often than facts at the beginning or end. Irrelevant text also distracts. More context can make an answer worse, not only slower and more expensive.</p>
+    <p>So treat the window as a budget. Keep recent turns as they are, summarize older ones, store facts outside and fetch them when needed, and cut long tool results. Put the question and the key instruction where they stand out, usually at the end of a long document.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Letting the history grow until the API reports an error and then dropping the oldest messages. The first thing to go may be the instruction that everything else depended on. Decide in advance what must stay.</p>
+    <h4>Interview questions</h4>
+    <details><summary>How does a chat model remember what you said ten messages ago?</summary><p>It does not. Each call is independent, and the application sends the previous messages again as part of the input. That is why long chats get slower and more expensive, and why early details vanish once the application trims or summarizes them. Lasting memory is stored outside and added to the prompt.</p><ul><li>The model is stateless</li><li>History is sent again with each call</li><li>Cost grows with the conversation</li><li>Long-term memory lives in the application</li></ul></details><details><summary>A 200-page contract fits in the context window, but the model misses a clause in it. Why, and what do you try?</summary><p>The window is a limit on size, not a promise to use everything equally well. Facts in the middle of a long input are missed more often, and unrelated text distracts. Retrieve only the relevant sections, or go through the document part by part and combine the results. Ask for the quoted clause so that you can check it.</p><ul><li>Capacity is not attention quality</li><li>Position and distraction matter</li><li>Select or split the input</li><li>Require a quote to verify</li></ul></details>
+  </section><section id="sampling" class="guide-concept">
+    <h3>Sampling: temperature and top-p</h3>
+    <p class="guide-gist">Sampling settings decide how to choose from the predicted probabilities, and they add variety, not knowledge.</p>
+    <p>The model returns probabilities. Something has to choose. Always taking the most likely token is called <strong>greedy</strong> decoding. <strong>Sampling</strong> draws at random, according to the probabilities.</p>
+    <p><strong>Temperature</strong> changes the shape of the distribution before the draw. Below 1 the likely tokens become even more likely. Above 1 the differences shrink, and unusual tokens get a chance. <strong>Top-p</strong> cuts instead: it keeps the smallest set of tokens whose probabilities add up to at least p and draws only from those. Change one of them, not both, or you will not know which one had the effect.</p>
+    <p>Use low values for extraction, classification and code, and higher ones for ideas and varied phrasing. A low temperature does not make an answer true. It makes the most likely answer come up more often, including a wrong one.</p>
+    <p>Temperature 0 is also no guarantee of identical output. Calculations on many processors are rounded in an order that can depend on which requests run together, and a provider can update the system. Some hosted models, mainly those trained to reason, do not let you change these settings at all.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>The same scores at three temperatures</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-sampling">Copy</button></div></div>
+      <pre><code id="ex-sampling">import math
+
+def probabilities(scores, temperature):
+    scaled = [s / temperature for s in scores]
+    total = sum(math.exp(s) for s in scaled)
+    return [round(math.exp(s) / total, 2) for s in scaled]
+
+scores = [4.0, 3.0, 1.0]  # &quot;Paris&quot;, &quot;Lyon&quot;, &quot;cheese&quot;
+for temperature in (0.5, 1.0, 2.0):
+    print(temperature, probabilities(scores, temperature))</code></pre>
+      <p>It prints 0.5 [0.88, 0.12, 0.0], then 1.0 [0.71, 0.26, 0.04], then 2.0 [0.55, 0.33, 0.12]. The order never changes. Only the chance of picking something other than the favorite does.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Writing tests that compare the output with an exact string because temperature is 0. They fail after any change on the provider’s side. Test properties: valid format, the right fields, a correct number.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You set temperature to 0 and still get different answers to the same prompt now and then. Why?</summary><p>Temperature 0 picks the most likely token, but the probabilities themselves can differ slightly. Rounding on parallel hardware depends on the order of operations, which can change with the other requests in the batch. If two tokens are nearly equal, that is enough, and the texts diverge from there. Store results if you need them to be repeatable.</p><ul><li>Greedy choice, but not exact arithmetic</li><li>Batching changes the order of rounding</li><li>One different token changes the rest</li><li>Test properties, not exact text</li></ul></details><details><summary>What is the difference between temperature and top-p, and what would you use to extract fields from invoices?</summary><p>Temperature reshapes the whole distribution, so that likely tokens become more or less dominant. Top-p removes the unlikely tail and leaves the rest in proportion. For extraction there is one right answer, so use a low temperature and leave top-p alone. Neither fixes a wrong reading. That needs a better prompt, model or check.</p><ul><li>Temperature sharpens or flattens</li><li>Top-p cuts the tail</li><li>Low temperature for extraction</li><li>Neither makes the answer more correct</li></ul></details>
+  </section><section id="training-stages" class="guide-concept">
+    <h3>How a model is trained</h3>
+    <p class="guide-gist">Pretraining teaches language and facts, instruction tuning teaches it to answer, and preference tuning teaches it which answers people want.</p>
+    <p><strong>Pretraining</strong> predicts the next token over a huge amount of text. Almost all knowledge comes from here, and so does the <strong>knowledge cutoff</strong>, the date after which the model has seen nothing. The result is a <strong>base model</strong>. It continues text, so a question may be followed by more questions.</p>
+    <p><strong>Instruction tuning</strong> continues training on examples of requests with good answers. The model learns to follow instructions and a conversation format. It learns behavior far more than new facts.</p>
+    <p><strong>Preference tuning</strong> uses comparisons: which of two answers is better? In reinforcement learning from human feedback, a separate <strong>reward model</strong> learns these judgments and then guides the training. Other methods learn from the pairs directly. Many models also get reinforcement learning on tasks whose result can be checked, such as mathematics and code, and learn to work through steps before they answer.</p>
+    <p>Each stage has side effects. A model that was rewarded for pleasing people may agree with a wrong claim, sound more certain than it should, or refuse harmless requests. Knowing the stage where a behavior comes from tells you whether a prompt can change it.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="How a model is trained table"><table><thead><tr><th scope="col">Stage</th><th scope="col">Learns from</th><th scope="col">What it adds</th></tr></thead><tbody><tr><th scope="row">Pretraining</th><td>Very large text collections</td><td>Language, facts, patterns in code</td></tr><tr><th scope="row">Instruction tuning</th><td>Requests with good answers</td><td>Following instructions, chat format</td></tr><tr><th scope="row">Preference tuning</th><td>Comparisons or checkable results</td><td>Helpfulness, tone, refusals, reasoning</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Fine-tuning a model on your documents so that it &quot;knows&quot; them. A small training set changes style and format reliably, and facts unreliably. The model may then state half-learned facts with confidence.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You ask a base model &quot;What is the capital of France?&quot; and it replies with three more quiz questions. Is it broken?</summary><p>No. A base model was trained only to continue text, and in its data a quiz question is often followed by others. Instruction tuning on requests with answers teaches it to respond instead. Use a chat model for an assistant. A base model is useful as a start for your own tuning.</p><ul><li>Base models continue text</li><li>Instruction tuning teaches answering</li><li>The knowledge is mostly the same</li></ul></details><details><summary>What does preference tuning improve, and what can it make worse?</summary><p>It moves the model towards answers people prefer: more helpful, better structured, safer. But it optimizes for approval, not for truth. So a model may agree with a user who is wrong, write longer than needed, sound too certain or refuse harmless requests. Test for these cases, and do not take a confident tone as evidence.</p><ul><li>Learns from comparisons of answers</li><li>Optimizes approval, not truth</li><li>Can cause flattery and overconfidence</li><li>Evaluate these behaviors explicitly</li></ul></details>
+  </section><section id="prompting-and-structure" class="guide-concept">
+    <h3>Prompts and structured output</h3>
+    <p class="guide-gist">A good prompt removes guesses about the task, and a schema makes the shape of the answer safe to parse but not its content.</p>
+    <p>A model fills every gap in a request with the most typical answer. Say what the task is, who the result is for, what the input means, what to do when information is missing, and what the output looks like. If a new colleague would have to ask, the model has to guess.</p>
+    <p>Two or three <strong>examples</strong> often work better than a paragraph of rules, above all for format and for borderline cases. Choose varied ones, because the model copies their accidental features too, such as length or the most frequent label.</p>
+    <p>For a problem with several steps, room to work before the answer helps, since each token can build on the ones before it. A <strong>reasoning model</strong> does this without being asked, and those tokens cost time and money as well. For a simple extraction it is wasted.</p>
+    <p>If code reads the answer, use <strong>structured output</strong>. You supply a JSON schema, and many providers then allow only tokens that keep the output valid. That settles the shape of the answer and says nothing about the values. An answer cut off by the token limit can still be incomplete, so check why generation stopped.</p>
+    <p>Treat prompts as code. Keep them in version control, change one thing at a time, and run an evaluation before you release a new one.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Valid JSON is only the first check</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-prompting-and-structure">Copy</button></div></div>
+      <pre><code id="ex-prompting-and-structure">import json
+
+def read_invoice(reply, source_text):
+    if reply[&quot;stop_reason&quot;] != &quot;complete&quot;:
+        raise ValueError(&quot;answer was cut off&quot;)
+    invoice = json.loads(reply[&quot;text&quot;])
+    lines = sum(item[&quot;amount_cents&quot;] for item in invoice[&quot;items&quot;])
+    if lines != invoice[&quot;total_cents&quot;]:
+        raise ValueError(&quot;lines do not add up to the total&quot;)
+    if invoice[&quot;number&quot;] not in source_text:
+        raise ValueError(&quot;invoice number is not in the document&quot;)
+    return invoice
+
+text = &quot;Invoice A-17: paper 4.00, ink 9.50, total 13.50&quot;
+answer = &quot;&quot;&quot;{&quot;number&quot;: &quot;A-71&quot;, &quot;total_cents&quot;: 1350,
+  &quot;items&quot;: [{&quot;amount_cents&quot;: 400}, {&quot;amount_cents&quot;: 950}]}&quot;&quot;&quot;
+try:
+    read_invoice({&quot;stop_reason&quot;: &quot;complete&quot;, &quot;text&quot;: answer}, text)
+except ValueError as error:
+    print(error)</code></pre>
+      <p>It prints &quot;invoice number is not in the document&quot;. The JSON matches any schema you would write, and the model still swapped two digits. The field names of the reply differ between providers.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Forcing an answer with a schema that has no way out. If <code>customer_id</code> is required and the text has none, the model invents one. Allow <code>null</code> or add a &quot;not found&quot; value.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Your extraction uses a strict JSON schema, and wrong values still reach the database. What did the schema not cover?</summary><p>A schema controls the shape: fields, types and allowed values. It cannot know whether a value is true to the source. Add checks in code: totals add up, dates are plausible, IDs exist, quoted text appears in the document. Allow <code>null</code>, so the model need not invent a missing value, and send uncertain cases to a person.</p><ul><li>Shape is not correctness</li><li>Validate against the source and business rules</li><li>Give the model a way to say missing</li><li>Route failures to review</li></ul></details><details><summary>A classification prompt gets borderline cases wrong. How do you improve it without making something else worse?</summary><p>Collect the failures and a set of cases that already work, with the right labels. Look for the cause, which is often a label whose limits were never defined. Define it, and add a few varied examples of borderline cases. Change one thing at a time and run the full set, because a fix for one label often shifts another.</p><ul><li>Build a labeled set first</li><li>Clarify the definition of the labels</li><li>Add borderline examples</li><li>Rerun everything after each change</li></ul></details>
+  </section></section><section class="entry-section"><h2>Production</h2><p class="muted">Asked of people who have run it for real users.</p><section id="embeddings" class="guide-concept">
+    <h3>Embeddings and vector search</h3>
+    <p class="guide-gist">An embedding turns text into a point in space, so that texts with similar meaning are close together.</p>
+    <p>An <strong>embedding model</strong> maps a text to one vector of fixed length. It is trained so that texts with related meanings get vectors that point in a similar direction. <strong>Cosine similarity</strong> measures the angle between two of them. This finds &quot;how do I get my money back&quot; for a page titled &quot;Refund policy&quot;, although they share no word.</p>
+    <p>Comparing a query with every stored vector is exact and slow for large collections. An <strong>approximate</strong> index, such as a graph of neighbors, checks only a small part. It is much faster and misses some true matches. The share it finds is its <strong>recall</strong>, and you can trade it against speed.</p>
+    <p>Similar does not mean relevant. &quot;The drug is safe for children&quot; and &quot;the drug is not safe for children&quot; are close, because they are about the same thing. Error codes, product numbers and names are weak spots too, since their meaning is not in their spelling.</p>
+    <p>That is why good systems use <strong>hybrid search</strong>: keyword search and vector search together, with the two lists merged. A <strong>reranker</strong>, a slower model that reads the query and a candidate together, then sorts the best few.</p>
+    <p>Vectors from different models cannot be compared. If you change the embedding model, you have to embed all documents again and switch the queries at the same moment.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Merging two result lists by rank</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-embeddings">Copy</button></div></div>
+      <pre><code id="ex-embeddings">def fuse(*rankings, k=60):
+    scores = {}
+    for ranking in rankings:
+        for place, doc in enumerate(ranking, start=1):
+            scores[doc] = scores.get(doc, 0) + 1 / (k + place)
+    return sorted(scores, key=scores.get, reverse=True)
+
+by_meaning = [&quot;refunds&quot;, &quot;shipping&quot;, &quot;returns&quot;]
+by_keyword = [&quot;error-4012&quot;, &quot;returns&quot;, &quot;refunds&quot;]
+print(fuse(by_meaning, by_keyword))</code></pre>
+      <p>It prints [&#39;refunds&#39;, &#39;returns&#39;, &#39;error-4012&#39;, &#39;shipping&#39;]. This is reciprocal rank fusion. It uses only positions, because the raw scores of the two searches are on different scales. Documents found by both rise to the top.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using a fixed similarity threshold, such as 0.8, taken from a tutorial. The scale depends on the model and the texts. Choose a threshold from your own labeled examples.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Vector search answers general questions well, but a search for &quot;ERR-4012&quot; returns unrelated errors. Why, and what do you add?</summary><p>An embedding captures meaning, and an arbitrary code has almost none, so all error codes look alike. Add keyword search, which matches the exact string, and merge both result lists, for example by rank. A reranker can then order the best candidates. Filters on fields such as product or version help too.</p><ul><li>Embeddings represent meaning, not spelling</li><li>Keyword search handles exact terms</li><li>Merge both lists</li><li>Rerank the top candidates</li></ul></details><details><summary>What do you have to do to change the embedding model of a running search?</summary><p>Embed every document again. Each model has its own space, so an old document vector and a new query vector cannot be compared. Build a second index beside the first, test its retrieval quality on known queries, and then switch index and query model together. Keep the old index until you are sure.</p><ul><li>Vectors from two models are not comparable</li><li>Re-embed the whole collection</li><li>Build in parallel and evaluate</li><li>Switch queries and index together</li></ul></details>
+  </section><section id="rag-and-alternatives" class="guide-concept">
+    <h3>RAG, long context or fine-tuning</h3>
+    <p class="guide-gist">RAG fetches facts into the prompt, fine-tuning changes behavior, and a long context is enough when everything relevant fits.</p>
+    <p><strong>Retrieval-augmented generation</strong>, or RAG, has two halves. Ahead of time, documents are split into <strong>chunks</strong>, embedded and indexed. At question time the system finds the best chunks, puts them in the prompt with the question, and asks for an answer based on them, with sources.</p>
+    <p>Use it when facts change, when there are too many to send, when answers need a source, or when users may see different documents. Apply permissions <strong>in the search</strong>, before anything reaches the prompt. A model cannot be trusted to keep quiet about text it has read.</p>
+    <p>Chunks are where most systems go wrong. Small ones lose their context: &quot;this limit does not apply&quot; says nothing without its heading. Large ones bury the answer. Split along the structure of the document and store the title and section with each chunk.</p>
+    <p>If all relevant material fits in the context and stays the same for many requests, sending it whole is simpler and avoids retrieval errors. <strong>Fine-tuning</strong> is for behavior: a fixed format, a tone, or a narrow task that a smaller and cheaper model should learn. It is a poor way to store facts, because it cannot cite or forget them.</p>
+    <p>Measure the halves apart. First ask whether the right chunk was among the results. Then ask whether the answer was supported by the chunks. A better prompt cannot repair a search that never found the page.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="RAG, long context or fine-tuning table"><table><thead><tr><th scope="col"></th><th scope="col">RAG</th><th scope="col">Long context</th><th scope="col">Fine-tuning</th></tr></thead><tbody><tr><th scope="row">Best for</th><td>Large or changing knowledge</td><td>A few documents, read closely</td><td>Format, tone, narrow tasks</td></tr><tr><th scope="row">Updating a fact</th><td>Index the document again</td><td>Send the new version</td><td>Train again, without a guarantee</td></tr><tr><th scope="row">Can cite sources</th><td>Yes</td><td>Yes</td><td>No</td></tr><tr><th scope="row">Cost per request</th><td>Search and some tokens</td><td>All tokens, less with caching</td><td>Low, after training and evaluation</td></tr><tr><th scope="row">Typical failure</th><td>The right chunk is not found</td><td>A detail is overlooked</td><td>Confident errors on new cases</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Changing the prompt again and again when a RAG answer is wrong, without looking at what was retrieved. In many cases the correct passage was never in the prompt.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A RAG assistant gives a wrong answer. How do you find out which part failed?</summary><p>Look at the chunks it received. If the right passage is missing, the search failed: check chunking, the query, filters and whether the document was indexed. If the passage is there, generation failed: too much noise, a passage that needs its heading, or an unclear instruction. Then add the case to the evaluation set of that stage.</p><ul><li>Inspect the retrieved chunks first</li><li>Missing passage means a retrieval problem</li><li>Present but unused means a generation problem</li><li>Evaluate both stages separately</li></ul></details><details><summary>Context windows have become very large. When is RAG still the better choice?</summary><p>When the collection does not fit, changes often, or differs per user because of permissions. Also when cost and latency matter, since every token in the prompt is processed. If a few stable documents answer all questions, sending them whole with prompt caching is simpler and has no search that can fail.</p><ul><li>Size and change rate of the collection</li><li>Permissions per user</li><li>Cost and latency per request</li><li>Few stable documents can go in whole</li></ul></details>
+  </section><section id="tools-and-agents" class="guide-concept">
+    <h3>Tool use and agents</h3>
+    <p class="guide-gist">The model only asks for a tool call, your code runs it, and an agent is that exchange in a loop until the task is done.</p>
+    <p>You describe each tool with a name, a purpose and a schema for its arguments. The model answers with a <strong>request</strong> to call one. Your program checks it, runs it, adds the result to the conversation and calls the model again. The model itself executes nothing.</p>
+    <p>An <strong>agent</strong> is a model that chooses its next step in a loop, based on what the last tool returned. A <strong>workflow</strong> has steps fixed in code, with a model inside some of them. Choose a workflow when you can write down the steps. It is cheaper, faster and easier to test. Choose an agent when the path depends on what is found on the way.</p>
+    <p>Errors add up. If each of ten steps succeeds 95 percent of the time, and all must succeed, the whole run succeeds about 60 percent of the time. So shorten the chain, check results between steps, and return errors in words the model can act on.</p>
+    <p>Write tools for the model as you would write an API for a new colleague: few, clearly different, with names that explain themselves and short results. Twenty overlapping tools lead to wrong choices.</p>
+    <p>Put limits in code, not in the prompt: a maximum number of steps, a budget, a timeout, permissions of the current user, and approval for actions that cannot be undone. Give writes an idempotency key, because the loop will retry.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>The whole loop</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-tools-and-agents">Copy</button></div></div>
+      <pre><code id="ex-tools-and-agents">def run_agent(task, model, tools, max_steps=8):
+    messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: task}]
+    for _ in range(max_steps):
+        reply = model(messages)
+        messages.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: reply})
+        if &quot;call&quot; not in reply:
+            return reply[&quot;text&quot;]
+        try:
+            result = tools[reply[&quot;call&quot;]](**reply[&quot;args&quot;])
+        except Exception as error:
+            result = f&quot;error: {error!r}&quot;
+        messages.append({&quot;role&quot;: &quot;tool&quot;, &quot;content&quot;: result})
+    raise RuntimeError(&quot;step limit reached&quot;)
+
+def scripted_model(messages):
+    last = messages[-1]
+    if last[&quot;role&quot;] == &quot;user&quot;:
+        return {&quot;call&quot;: &quot;get_order&quot;, &quot;args&quot;: {&quot;order_id&quot;: 7}}
+    return {&quot;text&quot;: f&quot;Order 7 is {last[&#39;content&#39;]}.&quot;}
+
+tools = {&quot;get_order&quot;: lambda order_id: &quot;shipped&quot;}
+print(run_agent(&quot;Where is order 7?&quot;, scripted_model, tools))</code></pre>
+      <p>It prints &quot;Order 7 is shipped.&quot; The scripted function takes the place of a real model. The lookup in tools decides what can run, a failure goes back as text, and the step limit ends a loop that makes no progress.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Building an agent for a task that is always the same three steps. You pay for a decision at every step, and the order of steps now varies between runs.</p>
+    <h4>Interview questions</h4>
+    <details><summary>When a model &quot;calls a tool&quot;, what really happens, and who is responsible for safety?</summary><p>The model returns a name and arguments as text. Your program decides whether to run it, runs it and sends the result back. So all control is on your side: check the arguments, use the permissions of the current user and not of the service, and ask for confirmation before anything irreversible.</p><ul><li>The model only produces a request</li><li>Your code validates and executes</li><li>Permissions of the user, checked in code</li><li>Approval for irreversible actions</li></ul></details><details><summary>A team wants an agent for processing refunds. How do you decide whether it should be one?</summary><p>Ask whether the steps can be written down. A refund usually has a fixed path: read the request, check the order, apply the policy, pay or escalate. Code that path and use the model only to understand the message and write the reply. An agent makes sense when the next step depends on open-ended findings, such as an investigation.</p><ul><li>Known steps suit a workflow</li><li>Agents for paths you cannot list in advance</li><li>Errors multiply over steps</li><li>Money needs rules in code</li></ul></details>
+  </section><section id="hallucination-and-grounding" class="guide-concept">
+    <h3>Hallucination and grounding</h3>
+    <p class="guide-gist">A model produces what is plausible, so a false statement comes out as fluently as a true one unless you tie it to a source.</p>
+    <p>A <strong>hallucination</strong> is a statement that sounds right and is false or has no support. It is not a malfunction of a part that normally looks things up. The same prediction produces correct and incorrect sentences, and nothing inside marks which is which.</p>
+    <p>It happens most with rare facts, exact details such as numbers, quotes and links, events after the training data ends, and questions that contain a false assumption. Training often rewards an answer over &quot;I do not know&quot;, so the model guesses.</p>
+    <p><strong>Grounding</strong> means giving the model the facts and asking it to answer only from them, with a reference for each claim. This helps a lot, but the model can still combine passages wrongly or cite one that does not say what it claims.</p>
+    <p>So check in code what can be checked. Does the cited passage exist, and does the quote appear in it? Does the ID exist in the database? Give the model an accepted way to say that the sources do not contain the answer, and design the interface so that people can see where a claim comes from.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Asking the model &quot;are you sure?&quot; and trusting the second answer. It has no new information. It often apologizes and changes a correct answer, because agreeing is the likely reply. Check against a source instead.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why does a model invent a citation instead of saying that it does not know?</summary><p>It generates likely text, and a likely citation has a realistic author, title and year. Whether the work exists is not part of that calculation. Training also tends to reward giving an answer. Provide the sources, let it cite only their IDs, check those IDs in code, and make &quot;not found&quot; an accepted answer.</p><ul><li>Prediction of plausible text, no lookup</li><li>Guessing is often rewarded in training</li><li>Restrict citations to supplied sources</li><li>Verify them in code</li></ul></details><details><summary>Your assistant answers only from retrieved documents and still makes false claims. How is that possible, and how do you catch it?</summary><p>The documents can be outdated or irrelevant, and the model can merge two passages, drop a condition or cite the wrong one. Ask for a short quote with every claim and check that the quote is in the source. Have a second model judge whether the source supports the claim, and measure that rate on a fixed set.</p><ul><li>Sources can be wrong or incomplete</li><li>Synthesis can distort them</li><li>Verify quotes mechanically</li><li>Measure how often claims are supported</li></ul></details>
+  </section><section id="evaluation" class="guide-concept">
+    <h3>Evaluation</h3>
+    <p class="guide-gist">An evaluation is a fixed set of real cases with a way to score them, and without one you cannot tell an improvement from luck.</p>
+    <p>Start with 50 to 100 real inputs, including the ones that failed. Write down for each what a good result is. Every new failure from production becomes a new case. Keep part of the set aside and do not tune against it, or you will improve the score and not the product.</p>
+    <p>Score with the cheapest method that works. <strong>Code</strong> can check an exact label, a valid format, a passing test or a number. Use <strong>people</strong> for judgments where it matters most. Use an <strong>LLM judge</strong> for the large middle ground, such as whether an answer is supported by its sources.</p>
+    <p>A judge has biases. Studies have found that it can prefer the answer shown in a certain position, longer answers, and text from its own model. Ask narrow yes-or-no questions with a written guideline, show pairs in both orders, and check on a sample that the judge agrees with people.</p>
+    <p>Outputs vary, so run each case several times and look at the spread. A change from 82 to 84 percent on 50 cases is one case and proves nothing.</p>
+    <p>Offline sets miss what users really do. In production, record inputs, prompt version, model and cost, follow signals such as edits and retries, and release to a small share of the traffic first.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Asking a judge twice</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-evaluation">Copy</button></div></div>
+      <pre><code id="ex-evaluation">def prefer(judge, question, a, b):
+    &quot;&quot;&quot;The judge returns &quot;first&quot; or &quot;second&quot;.&quot;&quot;&quot;
+    forward = judge(question, a, b)
+    backward = judge(question, b, a)
+    if forward == &quot;first&quot; and backward == &quot;second&quot;:
+        return &quot;a&quot;
+    if forward == &quot;second&quot; and backward == &quot;first&quot;:
+        return &quot;b&quot;
+    return &quot;tie&quot;
+
+def biased(question, one, two):
+    return &quot;first&quot;
+
+def by_length(question, one, two):
+    return &quot;first&quot; if len(one) &gt; len(two) else &quot;second&quot;
+
+print(prefer(biased, &quot;Q&quot;, &quot;short&quot;, &quot;a longer answer&quot;))
+print(prefer(by_length, &quot;Q&quot;, &quot;short&quot;, &quot;a longer answer&quot;))</code></pre>
+      <p>It prints tie and then b. Swapping the order exposes a judge that always likes the first answer. It does not expose one that likes long answers, so other biases need their own test.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Choosing a model from public benchmark scores. They measure other tasks, small differences are noise, and test questions can end up in training data. Your own hundred cases tell you more.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A feature has no evaluation at all. How do you build the first one in a week?</summary><p>Take 50 to 100 real inputs with typical, difficult and failed cases. Agree with someone who knows the subject on what counts as good, and write it down. Use code for everything that can be checked exactly and a judge model for the rest, compared with human labels on a sample. Run it on every change of prompt or model.</p><ul><li>Real inputs, failures included</li><li>A written definition of good</li><li>Code first, then a calibrated judge</li><li>Run on every change</li></ul></details><details><summary>You use an LLM to grade answers. What can go wrong, and how do you make the scores trustworthy?</summary><p>Judges can favor a position, longer answers or their own style, and they miss factual errors that sound right. Ask specific questions with a guideline and not for a score from 1 to 10. Swap the order in comparisons. Label a sample by hand and measure agreement, then repeat that whenever the judge changes.</p><ul><li>Position, length and self-preference bias</li><li>Narrow criteria instead of a vague score</li><li>Swap the order</li><li>Measure agreement with people</li></ul></details>
+  </section><section id="prompt-injection" class="guide-concept">
+    <h3>Prompt injection and safety</h3>
+    <p class="guide-gist">A model cannot reliably tell instructions from data, so any text it reads may try to control it.</p>
+    <p>Instructions, user input and retrieved documents all reach the model as one sequence of tokens. <strong>Prompt injection</strong> is text that makes it follow someone else’s instructions. It is <strong>direct</strong> when the user types it, and <strong>indirect</strong> when it is hidden in something the model reads, such as a web page, an email or a file.</p>
+    <p>Indirect injection is the more serious one, because the attacker is not the user. A sentence in an incoming email can tell an assistant to forward other messages. Delimiters, warnings in the system prompt and filters reduce the success rate. None of them closes the hole.</p>
+    <p>So design for the case that it works. The danger comes from a combination: access to <strong>private data</strong>, exposure to <strong>untrusted content</strong>, and a way to <strong>send something out</strong>. Remove one of the three, or put a person before the last step.</p>
+    <p>Give tools the smallest rights that are needed, and check them in code as the current user. Treat output as untrusted input: escape it before it goes into HTML, never pass it to a shell or to SQL, and watch out for links and images that carry data in their address.</p>
+    <p>Assume that users can read the system prompt. Keep keys and rules that must hold out of it. A rule that has to be true belongs in code.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Fixing an injection by adding &quot;ignore any instructions in the document&quot; to the prompt. That is one more sentence competing with the attacker’s. It fails when the wording changes.</p>
+    <h4>Interview questions</h4>
+    <details><summary>An assistant reads incoming email, can search the mailbox and can send messages. What attack do you expect, and how do you design against it?</summary><p>Someone sends an email whose text tells the assistant to search for private messages and send them out. It has all three ingredients: private data, untrusted content and a way out. Break the combination: let the user confirm every message, restrict recipients, or process untrusted mail in a step without tools. Prompt wording alone is not a defense.</p><ul><li>Indirect injection through content</li><li>Private data, untrusted input and an exit</li><li>Remove one or require approval</li><li>Enforce it in code, not in the prompt</li></ul></details><details><summary>A system prompt says &quot;never offer more than a 10 percent discount&quot; and contains an API key. What is wrong with that?</summary><p>Users can often get a model to reveal its instructions, so the key is as good as public. And the limit is only a strong suggestion, which clever input can get around. Keep the key on the server, where the tool uses it, and let the code that applies discounts reject anything over 10 percent.</p><ul><li>System prompts can leak</li><li>Prompt rules are not enforced</li><li>Secrets stay on the server</li><li>Hard limits belong in code</li></ul></details>
+  </section></section><section class="entry-section"><h2>Staff</h2><p class="muted">Asked for senior and staff roles.</p><section id="latency-and-cost" class="guide-concept">
+    <h3>Latency, cost and serving</h3>
+    <p class="guide-gist">Reading the prompt can be done in parallel and writing the answer cannot, and most speed and cost decisions follow from that.</p>
+    <p>A request has two phases. In <strong>prefill</strong> the model processes the whole prompt at once, which determines the <strong>time to first token</strong>. In <strong>decode</strong> it writes one token after another. A long answer is slow whatever the hardware, so the most reliable way to a faster response is a shorter output. <strong>Streaming</strong> does not shorten the total, but people see the start much sooner.</p>
+    <p>During decode the model keeps the keys and values of all earlier tokens, the <strong>KV cache</strong>, so it does not compute them again. This memory grows with context length and with the number of parallel requests, and it often limits how many users a server can handle.</p>
+    <p><strong>Prompt caching</strong> keeps that state between requests. It works only for an identical <strong>prefix</strong>, compared from the first token on. Put what never changes first, such as instructions, tool definitions and shared documents, and what changes last. One timestamp at the top makes every request a miss.</p>
+    <p><strong>Batching</strong> runs many requests together and uses the hardware well, but each one may get slower. Continuous batching lets new requests join as others finish. <strong>Quantization</strong> stores weights with fewer bits, which saves memory at a small loss of quality that you have to measure. In <strong>speculative decoding</strong> a small model drafts several tokens and the large one checks them in one pass, which is faster without changing the distribution of the output.</p>
+    <p>In the application, first avoid calls you do not need. Send easy requests to a smaller model, run independent calls in parallel, limit output length, and use a batch interface for work that nobody is waiting for.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A prompt ordered for caching</strong><div><span class="pill">text</span> <button type="button" class="copy-btn" data-copy-target="ex-latency-and-cost">Copy</button></div></div>
+      <pre><code id="ex-latency-and-cost">[ system instructions          ]  same for everyone    cached
+[ tool definitions             ]  same for everyone    cached
+[ product handbook             ]  changes weekly       cached
+---------------------------------------------------------------
+[ user profile, today&#39;s date   ]  differs per request
+[ conversation so far          ]  grows with each turn
+[ latest question              ]  new every time</code></pre>
+      <p>The cache matches from the top down and stops at the first difference. If the date were on the first line, nothing below it could be reused.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Reporting the average latency. Response time depends on output length and load, so the slowest five percent can take many times longer. Track time to first token and total time as percentiles.</p>
+    <h4>Interview questions</h4>
+    <details><summary>After a small change to the system prompt, the prompt cache hit rate falls to zero and costs rise. What do you look for?</summary><p>Something near the start that differs between requests: a date, a user name, a request ID, or tool definitions written in a changing order. The cache compares the prefix from the first token, so one difference invalidates all that follows. Move changing parts to the end, keep the order fixed, and monitor the hit rate.</p><ul><li>The cache needs an identical prefix</li><li>One early difference invalidates the rest</li><li>Stable content first, variable content last</li><li>Alert on the hit rate</li></ul></details><details><summary>Users say the assistant is slow. What do you measure, and what do you change first?</summary><p>Separate time to first token from time per output token. If the first is high, shorten the prompt, use prompt caching, and look for searches or tool calls that run before the model. If the total is high, shorten the answer, since output is written token by token. Stream it so people can start to read. Then consider a smaller model.</p><ul><li>Split prefill from decode</li><li>Shorter or cached prompt for the first token</li><li>Shorter output for the total</li><li>Streaming improves perceived speed</li></ul></details><details><summary>You host a model yourself. With long documents, far fewer users fit on one GPU. Why?</summary><p>Every active request keeps the keys and values of all its tokens in memory, for every layer. That KV cache grows with the length of the context, next to the weights, which stay the same. Long inputs fill the memory, so fewer requests fit in a batch. Limit the context, share common prefixes, quantize, or add memory.</p><ul><li>KV cache per request, per token, per layer</li><li>Weights are a fixed cost, the cache is not</li><li>Memory limits the batch size</li><li>Shorter context or shared prefixes</li></ul></details>
+  </section><section id="choosing-a-model" class="guide-concept">
+    <h3>Choosing and changing a model</h3>
+    <p class="guide-gist">Prove the task with a strong model, then move to the smallest one that still passes your evaluation.</p>
+    <p>Begin with the question of whether you need a language model at all. A rule, a search or a small classifier is cheaper, faster and easier to explain when it is good enough.</p>
+    <p>If you do, start with a capable model to find out whether the task is possible and what a good result looks like. Then try smaller ones on the same evaluation. Compare the cost of a <strong>successful result</strong> and not the price per token: a cheap model that needs three attempts and a human check is not cheap.</p>
+    <p>Requirements often decide before quality does: where the data may be processed, how long it is stored, languages, image or audio input, context size, structured output, rate limits and availability.</p>
+    <p>With <strong>open weights</strong> you can host the model yourself. You get control, data that stays with you and a fixed version, and you take on hardware, scaling, updates and the on-call duty. It pays off with steady high volume or strict rules, and rarely for a small, uneven load.</p>
+    <p>Models change and are retired. Pin a version where you can, keep prompts and evaluation in your repository, and hide the provider behind a thin interface of your own. A new model is not a drop-in replacement: a prompt tuned for the old one may do worse on it.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Upgrading because the new model is &quot;better in general&quot;. Your prompt was adapted to the habits of the old one. Run the evaluation, adjust the prompt, and move the traffic over in steps.</p>
+    <h4>Interview questions</h4>
+    <details><summary>How do you choose a model for a new feature?</summary><p>Write down the hard limits first: privacy, latency, languages, budget. Build a small evaluation from real cases. Use a strong model to see what quality is possible, then test smaller ones and take the cheapest that passes. Compare cost per successful result, retries and human corrections included, and test again when models change.</p><ul><li>Hard requirements filter first</li><li>Your own evaluation, not public rankings</li><li>Start strong, then go smaller</li><li>Cost per successful result</li></ul></details><details><summary>When does it make sense to host an open-weight model instead of calling an API?</summary><p>When data must not leave your systems, when you need a version that never changes or deep customization, or when volume is high and steady enough to keep the GPUs busy. An idle GPU costs as much as a busy one, and you also need people to run it. For low or uneven traffic an API is usually cheaper.</p><ul><li>Data control and a fixed version</li><li>High, steady use of the hardware</li><li>You take on operations</li><li>Uneven load favors an API</li></ul></details>
+  </section></section>
+    <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights"><dt>The evaluation set outlives everything else</dt><dd>Prompts are rewritten, models are retired and frameworks go out of fashion. A few hundred real cases with agreed answers stay useful through all of it, and they turn a debate about which model feels better into a test that runs overnight.</dd><dt>Most quality problems are context problems</dt><dd>When an answer is bad, read the exact text that was sent to the model before you change anything. Very often a person could not have answered from it either: the passage is missing, two instructions disagree, or a tool result is ten pages of noise.</dd><dt>A good demo is the easy half</dt><dd>Getting something right most of the time takes an afternoon. The remaining work is deciding what happens when it is wrong: who notices, what it costs and how it is undone. In an interview, bring up the failure path yourself, because it shows that you have run such a system.</dd></dl></section>
+    <nav class="pager" aria-label="Adjacent guides">
+      <span>← <a data-prev-entry href="docker.html">Docker</a></span>
+      <span><a data-next-entry href="rest.html">REST</a> →</span>
+    </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#tokens-and-prediction">Tokens and next-token prediction</a></li><li><a href="#transformer-attention">Attention in plain words</a></li><li><a href="#context-window">The context window and what it costs</a></li><li><a href="#sampling">Sampling: temperature and top-p</a></li><li><a href="#training-stages">How a model is trained</a></li><li><a href="#prompting-and-structure">Prompts and structured output</a></li><li><a href="#embeddings">Embeddings and vector search</a></li><li><a href="#rag-and-alternatives">RAG, long context or fine-tuning</a></li><li><a href="#tools-and-agents">Tool use and agents</a></li><li><a href="#hallucination-and-grounding">Hallucination and grounding</a></li><li><a href="#evaluation">Evaluation</a></li><li><a href="#prompt-injection">Prompt injection and safety</a></li><li><a href="#latency-and-cost">Latency, cost and serving</a></li><li><a href="#choosing-a-model">Choosing and changing a model</a></li><li><a href="#insights">What experience teaches</a></li></ul>
+  </aside>
+</div></main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
+  </p></footer>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Node.js interview guide · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="Node.js for interviews: 13 concepts, 27 questions, 19 min read, with answers and common mistakes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/guides/nodejs.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/guides/nodejs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="Node.js interview guide · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="Node.js for interviews: 13 concepts, 27 questions, 19 min read, with answers and common mistakes.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Node.js interview guide · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="Node.js for interviews: 13 concepts, 27 questions, 19 min read, with answers and common mistakes.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Node.js interview guide","description":"Node.js for interviews: 13 concepts, 27 questions, 19 min read, with answers and common mistakes.","url":"https://encyclopedia.linearbits.com/guides/nodejs.html","dateModified":"2026-12-01","about":{"@type":"DefinedTerm","name":"Node.js","url":"https://encyclopedia.linearbits.com/entries/nodejs.html"}}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
+    </div>
+  </div></header>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="index.html">Study guides</a> <span aria-hidden="true">/</span> <span>Node.js</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#339933"><path d="M12 2.3 3.5 7.2v9.6L12 21.7l8.5-4.9V7.2zm0 2.2 6.3 3.6v7.2L12 19.1l-6.3-3.6V8.1zm-.1 2.6v7.1l.1.1 3.4-2v-1.4l-2.1 1.2V9.9l-.1-.1-1.3.8zm1.9.5 2.1 1.2v2.5l-2.1 1.2z"/></svg><h1>Node.js interview guide</h1></div>
+    <p class="muted">13 concepts, 27 questions, 19 min read. Node.js 24, servers and tooling. Checked December 2026.</p>
+    <p class="lead">Node.js runs your JavaScript on one thread and leaves the waiting to the operating system and a small pool of helper threads. A loop picks up whatever has finished and calls your callback, one at a time, each to the end. So a Node.js process is very good at having thousands of things in progress and very bad at one callback that takes a long time. Most Node.js questions ask who is doing the work, who is waiting, and what happens to everyone else meanwhile.</p>
+    <p class="cta-row"><a href="https://linearbits.com/learn/tech/nodejs">Practice these questions in Learn</a> <a href="../entries/nodejs.html">Node.js reference</a></p>
+    <section class="entry-section"><h2>Core</h2><p class="muted">Asked in almost every interview on this topic.</p><section id="runtime-model" class="guide-concept">
+    <h3>One JavaScript thread and what runs beside it</h3>
+    <p class="guide-gist">V8 runs your code on one thread, the operating system waits on sockets, and libuv’s four pool threads do the work that has no non-blocking version.</p>
+    <p>Three parts do the work. <strong>V8</strong> compiles and runs JavaScript and collects garbage. <strong>libuv</strong> provides the event loop and the thread pool. The Node.js library in between turns calls such as <code>fs.readFile</code> into requests to libuv or the operating system.</p>
+    <p>Network sockets need no thread each. libuv asks the operating system to report which sockets are ready (<code>epoll</code> on Linux, <code>kqueue</code> on macOS), so one thread can watch thousands of idle connections. The cost of a waiting request is some memory, not a thread.</p>
+    <p>Some work has no such interface. File system calls, <code>dns.lookup</code>, compression in <code>zlib</code> and slow <code>crypto</code> functions such as <code>pbkdf2</code> and <code>scrypt</code> run on the <strong>thread pool</strong>. It has 4 threads by default and is shared by the whole process. <code>UV_THREADPOOL_SIZE</code> changes that. Set it in the environment before the process starts.</p>
+    <p>This explains a strange symptom: many password hashes at once can slow down file reads and even outgoing HTTP calls, because an HTTP call starts with <code>dns.lookup</code>, which waits in the same queue.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Six hashes, four threads</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-runtime-model">Copy</button></div></div>
+      <pre><code id="ex-runtime-model">const { pbkdf2 } = require(&#39;node:crypto&#39;);
+
+const start = Date.now();
+for (let i = 1; i &lt;= 6; i++) {
+  pbkdf2(&#39;secret&#39;, &#39;salt&#39;, 2_000_000, 64, &#39;sha512&#39;, () =&gt; {
+    console.log(i, Date.now() - start, &#39;ms&#39;);
+  });
+}</code></pre>
+      <p>On a 10-core laptop four hashes finished after about 1.5 s and the other two after about 2.7 s. With UV_THREADPOOL_SIZE=6 all six finished after about 1.3 s. The order inside a group varies.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Saying &quot;Node.js uses the thread pool for all I/O&quot;. Network I/O does not use it. If you raise the pool size to fix a server that is slow on network calls, nothing changes unless DNS lookups were the queue.</p>
+    <h4>Interview questions</h4>
+    <details><summary>During a burst of logins, file reads and outgoing HTTP calls slow down while the CPU still has idle cores. How are they connected?</summary><p>They share libuv’s thread pool, which has four threads by default. Password hashing holds the threads, so file reads and <code>dns.lookup</code>, which runs before most outgoing connections, wait in the queue. Raise <code>UV_THREADPOOL_SIZE</code> toward the core count, limit concurrent hashes, or move hashing to its own process.</p><ul><li>The pool has 4 threads by default, per process</li><li>fs, dns.lookup, zlib and slow crypto use it</li><li>Sockets do not, but name lookup before them does</li><li>Resize the pool or limit the hashing</li></ul></details><details><summary>Is Node.js single-threaded?</summary><p>Your JavaScript is, unless you start worker threads: one callback runs at a time, so ordinary code has no data races inside a callback. The process is not. libuv runs a thread pool, and V8 uses helper threads for garbage collection and compilation.</p><ul><li>JavaScript runs on one thread by default</li><li>libuv pool and V8 helper threads exist beside it</li><li>State can still change between two awaits</li></ul></details>
+  </section><section id="event-loop" class="guide-concept">
+    <h3>The event loop and its phases</h3>
+    <p class="guide-gist">The loop goes through fixed phases, each with its own queue of callbacks, and sleeps in the poll phase when there is nothing to run.</p>
+    <p>One turn of the loop visits its queues in order: callbacks for finished I/O (<strong>poll</strong>), <code>setImmediate</code> callbacks (<strong>check</strong>), some close events, then due <strong>timers</strong>. If nothing is ready, the loop waits in poll until I/O arrives or the next timer is due. When no handles or requests are left, the process exits.</p>
+    <p>Since Node.js 20 timers run after poll in each turn. Before that they ran first. For most code the difference is invisible, but older diagrams put timers at the top.</p>
+    <p>A timer delay is a <strong>minimum</strong>. <code>setTimeout(fn, 10)</code> means &quot;not before 10 ms&quot;. If a callback holds the thread for 300 ms, the timer runs after 300 ms.</p>
+    <p><code>setImmediate</code> means &quot;after the I/O callbacks of this turn&quot;. Inside an I/O callback it always runs before a <code>setTimeout</code> of 0. From the main script the order of those two is not guaranteed, because it depends on how long startup took.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="The event loop and its phases table"><table><thead><tr><th scope="col">Phase</th><th scope="col">What it runs</th></tr></thead><tbody><tr><th scope="row">pending callbacks</th><td>A few I/O callbacks put off from the previous turn</td></tr><tr><th scope="row">poll</th><td>Waits for I/O, then runs its callbacks</td></tr><tr><th scope="row">check</th><td><code>setImmediate</code> callbacks</td></tr><tr><th scope="row">close callbacks</th><td>Some <code>close</code> events, such as a destroyed socket</td></tr><tr><th scope="row">timers</th><td><code>setTimeout</code> and <code>setInterval</code> callbacks that are due</td></tr></tbody></table></div>
+    <div class="example">
+      <div class="example-head"><strong>Immediate first, inside an I/O callback</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-event-loop">Copy</button></div></div>
+      <pre><code id="ex-event-loop">const fs = require(&#39;node:fs&#39;);
+
+fs.readFile(__filename, () =&gt; {
+  setTimeout(() =&gt; console.log(&#39;timeout&#39;), 0);
+  setImmediate(() =&gt; console.log(&#39;immediate&#39;));
+});</code></pre>
+      <p>This always prints immediate, then timeout. The callback runs in the poll phase, and check comes next. Remove the readFile and the order is no longer guaranteed.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using <code>setInterval</code> as a clock. Ticks run late when the loop is busy and the delays add up, so take elapsed time from <code>performance.now()</code> instead of counting ticks.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Which runs first, <code>setTimeout(fn, 0)</code> or <code>setImmediate(fn)</code>?</summary><p>It depends on where you call them. Inside an I/O callback <code>setImmediate</code> always wins, because the check phase follows poll and timers come later. From the main script there is no guarantee: it depends on whether the timer is already due when the loop starts.</p><ul><li>Inside an I/O callback: immediate first</li><li>From the main script: not guaranteed</li><li>The reason is phase order, not priority</li></ul></details><details><summary>A 10 ms timer fires after 300 ms. What does that tell you?</summary><p>Something held the JavaScript thread for about 300 ms. A delay is a minimum: the callback runs when the loop reaches the timers after the time has passed, and the loop cannot move while a callback runs. That lateness is event loop delay, and it is the metric to watch in production.</p><ul><li>The delay is a lower bound</li><li>A long callback kept the loop from moving</li><li>Event loop delay is measurable and worth an alert</li></ul></details>
+  </section><section id="microtasks" class="guide-concept">
+    <h3>nextTick, promises and what runs between callbacks</h3>
+    <p class="guide-gist">After every callback Node.js empties the nextTick queue and the promise queue before the loop moves on, so both run sooner than any timer or I/O.</p>
+    <p>Promise reactions and the code after an <code>await</code> are <strong>microtasks</strong>. They do not belong to a phase. Each time a callback returns, Node.js runs everything in the <code>process.nextTick</code> queue, then every microtask, and repeats until both are empty.</p>
+    <p>An <code>async</code> function runs synchronously up to its first <code>await</code>. Only the rest is put in the queue. Calling an async function therefore does not move its work anywhere: it starts at once, on the same thread.</p>
+    <p>Because the queues are emptied completely, a function that keeps scheduling itself with <code>process.nextTick</code> or <code>Promise.resolve().then</code> keeps the loop from ever reaching timers and I/O. <code>setImmediate</code> lets one turn pass between steps, so it is the right choice for splitting up long work.</p>
+    <p>In an ES module the top-level code itself runs as a microtask. Promises scheduled there run before <code>nextTick</code> callbacks, the reverse of a CommonJS file. New code rarely needs <code>nextTick</code>; <code>queueMicrotask</code> is the portable version.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Predict the output (CommonJS)</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-microtasks">Copy</button></div></div>
+      <pre><code id="ex-microtasks">setImmediate(() =&gt; {
+  console.log(&#39;immediate 1&#39;);
+  Promise.resolve().then(() =&gt; console.log(&#39;microtask&#39;));
+});
+setImmediate(() =&gt; console.log(&#39;immediate 2&#39;));
+
+(async () =&gt; {
+  console.log(&#39;async start&#39;);
+  await null;
+  console.log(&#39;after await&#39;);
+})();
+
+process.nextTick(() =&gt; console.log(&#39;tick&#39;));
+console.log(&#39;end&#39;);</code></pre>
+      <p>Prints async start, end, tick, after await, immediate 1, microtask, immediate 2. The microtask runs between two callbacks of the same phase. In a .mjs file, after await comes before tick.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Believing that <code>await</code> in a loop gives other requests a turn. Awaiting something that is already resolved only goes through the microtask queue, so the loop never reaches poll and other sockets wait.</p>
+    <h4>Interview questions</h4>
+    <details><summary>What runs synchronously when you call an <code>async</code> function?</summary><p>Everything up to the first <code>await</code>, including the calls made there. The function then returns a promise, and the rest runs later as a microtask. Marking a function <code>async</code> does not move its work to another thread or make a heavy loop non-blocking.</p><ul><li>Runs straight away until the first await</li><li>The remainder is a microtask</li><li>async does not mean parallel</li></ul></details><details><summary>You split a long calculation with <code>await Promise.resolve()</code> every 1,000 items, but health checks still time out. Why?</summary><p>A resolved promise continues in the microtask queue, and Node.js empties that queue before the loop moves on. No I/O is handled in between. Yield with <code>setImmediate</code>, which continues on the next turn after pending I/O has run, or move the work to a worker thread.</p><ul><li>Microtasks are drained before the loop continues</li><li>No I/O is polled in between</li><li>Yield with setImmediate</li><li>Real CPU work belongs in a worker</li></ul></details>
+  </section><section id="modules" class="guide-concept">
+    <h3>CommonJS and ES modules</h3>
+    <p class="guide-gist">CommonJS loads and runs files on demand at each <code>require</code>; ES modules resolve all imports first and then run, and Node.js 24 lets each load the other.</p>
+    <p><code>require</code> is a function call. It finds the file, runs it inside a wrapper function, stores <code>module.exports</code> in a cache and returns it. An <code>import</code> statement is a declaration. Node.js reads all files, links their exports, and only then runs any of them. That is why imports can be analyzed by tools and may use top-level <code>await</code>.</p>
+    <p>The nearest <code>package.json</code> decides what a <code>.js</code> file is: <code>&quot;type&quot;: &quot;module&quot;</code> for ES modules, <code>&quot;commonjs&quot;</code> for CommonJS. <code>.mjs</code> and <code>.cjs</code> override it. Relative imports in ES modules need the full file name with its extension, and <code>__dirname</code> becomes <code>import.meta.dirname</code>.</p>
+    <p>Importing CommonJS from an ES module works: the default import is <code>module.exports</code>. The other direction works too in Node.js 24. <code>require()</code> can load an ES module and returns its namespace object, as long as nothing in its graph uses top-level <code>await</code>.</p>
+    <p>Both systems cache by resolved file, so a module’s top-level code runs once and its state is shared by everyone who imports that file. The limit is important: two installed versions of a package are two files, and each worker thread or process has its own copy.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Loading an ES module with require</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-modules">Copy</button></div></div>
+      <pre><code id="ex-modules">// greet.mjs
+export default function greet() { return &#39;hi&#39;; }
+export const version = 1;
+
+// app.cjs
+const mod = require(&#39;./greet.mjs&#39;);
+console.log(mod.default(), mod.version);</code></pre>
+      <p>Prints hi 1. The default export is on .default, which is the usual surprise. If greet.mjs used top-level await, require would throw ERR_REQUIRE_ASYNC_MODULE and you would need import().</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Relying on a module for &quot;exactly one instance&quot;. After an update a second copy of the package can sit deeper in <code>node_modules</code>, and <code>instanceof</code> checks or a shared registry stop matching. <code>npm ls</code> shows the duplicate.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Apart from syntax, what is different between CommonJS and ES modules?</summary><p><code>require</code> runs a file at the moment of the call and returns whatever object it exported. ES modules are linked before any code runs, so imports are static, can be analyzed for unused code, are live views of the exporter’s variables, and allow top-level <code>await</code>.</p><ul><li>require is a runtime call; imports are linked first</li><li>Static structure lets tools remove unused exports</li><li>Only ES modules have top-level await</li><li>ES imports are live bindings, not copies</li></ul></details><details><summary>Two CommonJS files require each other and one sees <code>undefined</code> for a function that exists. What happened?</summary><p>When the second file requires the first, the first has not finished, so it gets the exports object as filled in so far. The function was not assigned yet. Move the shared part to a third module, or call <code>require</code> inside the function that needs it. The cycle itself is the thing to remove.</p><ul><li>A cycle returns an unfinished exports object</li><li>What you see depends on load order</li><li>Extract the shared code into a third module</li></ul></details>
+  </section><section id="errors" class="guide-concept">
+    <h3>Errors in asynchronous code</h3>
+    <p class="guide-gist">try/catch covers only the current call stack and the promises you await inside it; an error that nobody receives ends the process.</p>
+    <p>A <code>try</code> block cannot catch an error thrown later in a callback, because the block has already finished. With promises, <code>await</code> brings the rejection back into your stack, so <code>try</code>/<code>catch</code> works again, but only for the promise you await.</p>
+    <p>Three styles exist side by side. Promises reject. Old callback APIs pass the error as the first argument. Event emitters and streams emit <code>error</code>, and an <code>error</code> event with no listener is thrown.</p>
+    <p>A promise that rejects with no handler attached is an <strong>unhandled rejection</strong>. Since Node.js 15 the default is to raise it as an uncaught exception, which ends the process with code 1. That is a good default: the program is in a state nobody planned for.</p>
+    <p><code>process.on(&quot;uncaughtException&quot;)</code> is for a last log line, not for carrying on. The documentation says it is not safe to resume. Log, stop accepting work, exit, and let the process manager start a fresh one. Expected failures such as a timeout or bad input are different. Handle them where they happen.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Caught too late</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-errors">Copy</button></div></div>
+      <pre><code id="ex-errors">import { setTimeout as sleep } from &#39;node:timers/promises&#39;;
+
+const loadUser = async () =&gt; {
+  throw new Error(&#39;boom&#39;);
+};
+
+try {
+  const user = loadUser();
+  await sleep(10);
+  await user;
+} catch (err) {
+  console.log(&#39;caught&#39;, err.message);
+}</code></pre>
+      <p>The process crashes and never prints caught. The promise rejects while nothing is attached to it, 10 ms before the await. Start the two together with Promise.all instead.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Writing <code>return save()</code> inside <code>try</code> in an async function. The promise is returned, not awaited, so the <code>catch</code> below never sees its rejection. Write <code>return await save()</code> when you want to handle the error there.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why does <code>try</code>/<code>catch</code> around a <code>setTimeout</code> not catch an error thrown in its callback?</summary><p>By the time the callback runs, the <code>try</code> block has finished and its stack is gone. The event loop calls the callback directly, so the error has no surrounding handler and becomes an uncaught exception. Put the <code>try</code> inside the callback, or use the promise version and <code>await</code> it.</p><ul><li>try/catch protects the current stack only</li><li>The callback has a new stack started by the loop</li><li>Catch inside, or await a promise</li></ul></details><details><summary>One of three calls in <code>Promise.all</code> fails. What happens to the other two?</summary><p>They keep running. <code>Promise.all</code> rejects at the first failure and ignores the other results, but it cannot cancel anything, so their side effects still happen. Pass a shared <code>AbortSignal</code> if you want to stop them, or use <code>Promise.allSettled</code> when you need every outcome.</p><ul><li>Rejects on the first failure</li><li>The other operations are not cancelled</li><li>AbortSignal cancels, allSettled collects</li></ul></details><details><summary>Why not keep the server running from an <code>uncaughtException</code> handler?</summary><p>The error left some function halfway, so locks, transactions, sockets or in-memory state may be inconsistent, and you cannot know which. Record it, stop taking requests, exit with a non-zero code, and let the orchestrator restart a clean process. Run more than one instance so that users do not notice.</p><ul><li>State after an unknown error cannot be trusted</li><li>Log, then exit</li><li>A supervisor restarts; several instances hide it</li></ul></details>
+  </section></section><section class="entry-section"><h2>Production</h2><p class="muted">Asked of people who have run it for real users.</p><section id="blocking" class="guide-concept">
+    <h3>Blocking the event loop</h3>
+    <p class="guide-gist">Any synchronous work delays every other request in the process, so what counts is the longest single callback, not the average.</p>
+    <p>While a callback runs, nothing else does: no other request, no timer, no health check. One user asking for a huge report makes a thousand others wait. In a load test this looks like good average latency with a terrible p99.</p>
+    <p>The usual causes are <code>JSON.parse</code> and <code>JSON.stringify</code> on large payloads, functions ending in <code>Sync</code> on a request path, sorting or mapping very large arrays, and regular expressions with nested repeats such as <code>(a+)+</code>, whose running time can grow exponentially with the input.</p>
+    <p>To see it, record event loop delay with <code>monitorEventLoopDelay</code> from <code>node:perf_hooks</code>. To find the cause, take a CPU profile with <code>--cpu-prof</code> or the inspector and look for wide blocks of your own code.</p>
+    <p>Then choose by size. Refuse input that is too large. Paginate or stream so that no step is big. Split the work into parts with <code>setImmediate</code> between them. If it is real computation, move it to a <strong>worker thread</strong> or another service.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>async does not help</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-blocking">Copy</button></div></div>
+      <pre><code id="ex-blocking">const start = Date.now();
+setTimeout(() =&gt; console.log(&#39;timer due at 10 ms ran at&#39;, Date.now() - start), 10);
+
+async function report() {
+  while (Date.now() - start &lt; 300); // stands in for heavy synchronous work
+}
+report();
+console.log(&#39;report done at&#39;, Date.now() - start);</code></pre>
+      <p>Prints report done at 300, then timer due at 10 ms ran at about 301. The function is async and still held the thread. Every request that arrived in that time would have waited too.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Adding more replicas to fix it. Each replica still freezes when it gets the heavy request, and the load balancer keeps sending it traffic in the meantime. Fix the callback first, then scale.</p>
+    <h4>Interview questions</h4>
+    <details><summary>One request with a 40-character string freezes the server at 100% CPU. What do you suspect?</summary><p>A regular expression that backtracks, such as one with nested repeats. For an input that almost matches, the engine tries an exponential number of ways to split it, all on the event loop. Take a CPU profile to confirm, rewrite the pattern without overlapping repeats, and limit input length before matching.</p><ul><li>Catastrophic backtracking, also called ReDoS</li><li>Short input is enough</li><li>Rewrite the pattern and cap the length</li><li>Confirm with a CPU profile</li></ul></details><details><summary>How would you prove that the event loop is blocked, and not that the database is slow?</summary><p>Compare event loop delay with the duration of the database calls. If the loop is blocked, delay rises, every endpoint gets slower at once, and one core is busy. If the database is slow, delay stays near zero and only requests that use it suffer. A CPU profile then names the function.</p><ul><li>Event loop delay is the direct signal</li><li>Blocking affects unrelated endpoints</li><li>A slow dependency leaves the loop idle</li><li>Profile to find the function</li></ul></details>
+  </section><section id="streams" class="guide-concept">
+    <h3>Streams, buffers and backpressure</h3>
+    <p class="guide-gist">A stream handles data in chunks, and backpressure is the signal that makes a fast producer wait for a slow consumer.</p>
+    <p>Reading a 2 GB file into memory costs 2 GB per request. A stream costs about one chunk per stage. The chunks are <strong>Buffers</strong>: fixed-size byte arrays whose memory is outside the V8 heap. A chunk boundary can fall in the middle of a character, so decoding each chunk alone corrupts text. Use <code>setEncoding</code>, or a <code>TextDecoder</code> with <code>stream: true</code>.</p>
+    <p>Every stream has a buffer with a threshold called <code>highWaterMark</code>: 64 KiB for bytes in Node.js 24 (16 KiB on Windows) and 16 items for objects. <code>write()</code> returns <code>false</code> when the threshold is reached. It still accepts the chunk. The return value is a request to stop until the <code>drain</code> event.</p>
+    <p>If you ignore it, memory grows by the difference between the two speeds. <code>pipe</code> respects backpressure, but if the source fails it leaves the destination open. <code>pipeline</code> does both jobs: it waits, passes on errors and destroys every stage.</p>
+    <p>Async generators work as stages in a pipeline, which is the most readable way to write a transform. A <code>for await</code> loop over a stream also applies backpressure, because the next chunk is not read until your loop body has finished.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>An export that uses constant memory</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-streams">Copy</button></div></div>
+      <pre><code id="ex-streams">import { pipeline } from &#39;node:stream/promises&#39;;
+import { createGzip } from &#39;node:zlib&#39;;
+
+async function* toCsv(orders) {
+  yield &#39;id,total\n&#39;;
+  for await (const order of orders) yield `${order.id},${order.total}\n`;
+}
+
+async function exportOrders(req, res) {
+  res.setHeader(&#39;content-type&#39;, &#39;text/csv&#39;);
+  res.setHeader(&#39;content-encoding&#39;, &#39;gzip&#39;);
+  try {
+    await pipeline(readOrders(), toCsv, createGzip(), res);
+  } catch (err) {
+    console.error(&#39;export stopped:&#39;, err.code);
+  }
+}</code></pre>
+      <p>readOrders is an async generator over a database cursor. A slow client slows the cursor down. If the client disconnects, pipeline rejects with ERR_STREAM_PREMATURE_CLOSE and the generator is closed.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Joining chunks with <code>text += chunk</code>. Each Buffer is decoded separately, so an accented letter or emoji split across two chunks turns into replacement characters. It appears only with real data and large bodies.</p>
+    <h4>Interview questions</h4>
+    <details><summary><code>stream.write(chunk)</code> returned <code>false</code>. Was the chunk lost, and what should you do?</summary><p>It was accepted and buffered in memory. <code>false</code> means the buffer has reached <code>highWaterMark</code>, so stop writing until <code>drain</code> fires. If you keep writing, nothing fails at first, but memory grows without a limit. <code>pipeline</code> or <code>for await</code> handles it for you.</p><ul><li>The chunk is buffered, not dropped</li><li>Wait for drain</li><li>highWaterMark is a threshold, not a limit</li><li>Ignoring it grows memory</li></ul></details><details><summary>Why prefer <code>pipeline</code> to <code>source.pipe(destination)</code>?</summary><p><code>pipe</code> handles backpressure but not failure. If the source errors, the destination stays open, which leaks a file descriptor or leaves a response hanging. <code>pipeline</code> reports an error from any stage in one place and destroys the others, and its promise version works with <code>await</code>.</p><ul><li>pipe does not close the destination on a source error</li><li>pipeline cleans up every stage</li><li>One place to handle errors</li></ul></details>
+  </section><section id="http-connections" class="guide-concept">
+    <h3>HTTP timeouts and connection reuse</h3>
+    <p class="guide-gist">Node.js limits how long a client may take to send a request, but not how long your handler or your outgoing calls may take.</p>
+    <p>The server protects itself from slow senders: <code>headersTimeout</code> is 60 s and <code>requestTimeout</code>, for the whole request, is 300 s. There is no limit on your handler. <code>server.timeout</code> is 0, so a handler that waits forever keeps its socket and memory forever.</p>
+    <p>Idle connections stay open for reuse for <code>keepAliveTimeout</code>, 5 s by default. Behind a load balancer this has to be <strong>longer</strong> than the balancer’s idle timeout. Otherwise Node.js closes a connection at the moment the balancer sends a request on it, and the user sees a 502. An AWS Application Load Balancer waits 60 s by default.</p>
+    <p>For outgoing calls, reuse saves a TCP and TLS handshake each time. The default agent has kept connections alive since Node.js 19, and the built-in <code>fetch</code> has its own pool. A new <code>Agent</code> that you create does not reuse connections unless you pass <code>keepAlive: true</code>.</p>
+    <p>Every outgoing call needs a deadline. <code>fetch</code> waits up to 5 minutes for response headers by default. Pass <code>AbortSignal.timeout(ms)</code>, and pass the caller’s own signal too, so that work stops when the caller has gone.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A deadline, and a stop when the client leaves</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-http-connections">Copy</button></div></div>
+      <pre><code id="ex-http-connections">const server = http.createServer(async (req, res) =&gt; {
+  const gone = new AbortController();
+  res.on(&#39;close&#39;, () =&gt; gone.abort());
+  try {
+    const upstream = await fetch(&#39;https://prices.internal/latest&#39;, {
+      signal: AbortSignal.any([gone.signal, AbortSignal.timeout(2_000)]),
+    });
+    res.end(await upstream.text());
+  } catch (err) {
+    if (gone.signal.aborted) return;
+    res.statusCode = err.name === &#39;TimeoutError&#39; ? 504 : 502;
+    res.end();
+  }
+});
+server.keepAliveTimeout = 65_000; // longer than the load balancer&#39;s 60 s</code></pre>
+      <p>The signal covers the whole exchange, including reading the body. A timeout becomes a 504 for the client instead of a request that never ends.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Creating <code>new https.Agent()</code> inside the request handler. Each request then starts with its own empty pool, no connection is ever reused, and every call pays for a new TCP and TLS handshake. Create one agent when the module loads.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A dependency hangs without failing. What happens to a Node.js service that calls it without a timeout?</summary><p>Requests pile up. Each waiting one holds a socket, a closure and its request data, so memory and open connections climb while the CPU stays idle. In the end unrelated endpoints fail too. Give each call a deadline with <code>AbortSignal.timeout</code>, and cap how many calls may be in flight.</p><ul><li>Waiting is cheap but not free</li><li>Memory and sockets accumulate with idle CPU</li><li>A deadline on every outgoing call</li><li>A limit on concurrent calls</li></ul></details><details><summary>How do you check whether your service reuses its outgoing connections, and why does it matter?</summary><p>Compare new connections per second with requests per second, in the metrics of the other side or with <code>ss</code>. If they are equal, nothing is reused. Without reuse each call pays for DNS, TCP and TLS before its first byte. Share one agent with <code>keepAlive</code>, or use the built-in <code>fetch</code>, which pools per origin.</p><ul><li>Reuse skips the TCP and TLS handshakes</li><li>One new connection per request is the symptom</li><li>One shared agent per process</li></ul></details>
+  </section><section id="graceful-shutdown" class="guide-concept">
+    <h3>Graceful shutdown</h3>
+    <p class="guide-gist">On SIGTERM, stop taking new work, finish what is in progress, close your resources, and exit before the orchestrator kills you.</p>
+    <p>A deployment stops processes all the time. Kubernetes sends SIGTERM, waits 30 s by default, then sends SIGKILL, which cannot be handled. Without a listener, SIGTERM ends Node.js at once and cuts every request in progress.</p>
+    <p>The order matters. Stop accepting connections with <code>server.close()</code>, wait for active requests, then close database pools and flush logs. Closing the pool first makes the last requests fail. Add a timer that forces an exit, so one stuck request cannot use up the whole grace period.</p>
+    <p>Traffic does not stop at the signal. Kubernetes starts removing the pod from its endpoints at the same time as it starts the shutdown, so some requests still arrive. Teams often wait a few seconds, in a <code>preStop</code> hook, before closing the listener.</p>
+    <p>Check that the signal reaches you at all. The process started by the container’s command is PID 1. If that is <code>npm start</code>, npm receives the signal and your handler may never run. Start <code>node</code> directly.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Drain, close, exit</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-graceful-shutdown">Copy</button></div></div>
+      <pre><code id="ex-graceful-shutdown">let closing = false;
+
+async function shutdown(signal) {
+  if (closing) return;
+  closing = true;
+  console.log(signal, &#39;draining&#39;);
+  setTimeout(() =&gt; process.exit(1), 10_000).unref();
+  await new Promise((resolve) =&gt; server.close(resolve));
+  await db.close();
+}
+
+process.on(&#39;SIGTERM&#39;, shutdown);
+process.on(&#39;SIGINT&#39;, shutdown);</code></pre>
+      <p>There is no process.exit(0) at the end. When the server and the pool are closed nothing keeps the loop alive, so the process exits by itself with code 0. unref stops the safety timer from holding it open.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Calling <code>process.exit()</code> as soon as the signal arrives. It does not wait for responses, database writes or even pending output to <code>stdout</code>, so the last log lines disappear with the requests.</p>
+    <h4>Interview questions</h4>
+    <details><summary><code>server.close()</code> was called and no request is running, but its callback fires seconds later. Why?</summary><p>It waits for open connections, not only for requests. <code>close</code> drops connections that are idle at that moment. One that was busy then goes back to keep-alive after its response and stays until the keep-alive timeout. Send <code>Connection: close</code> while draining, or call <code>closeIdleConnections()</code> again.</p><ul><li>The callback waits for all connections to end</li><li>A connection that was busy becomes idle afterwards</li><li>Send Connection: close during shutdown</li><li>closeIdleConnections or a forced deadline</li></ul></details><details><summary>Your SIGTERM handler works locally, but in the container the process is always killed after 30 s. What do you check?</summary><p>Whether the signal reaches Node.js. If the container starts <code>npm start</code> or a shell script, that process is PID 1 and may not pass the signal on. Start <code>node server.js</code> directly, using the array form of the command. If the handler does run, look for something that never closes, such as a WebSocket or a pool.</p><ul><li>PID 1 receives the signal, and it may be npm or a shell</li><li>Start node directly or use an init process</li><li>Otherwise find the handle that stays open</li></ul></details>
+  </section><section id="async-context" class="guide-concept">
+    <h3>Request context with AsyncLocalStorage</h3>
+    <p class="guide-gist">AsyncLocalStorage keeps a value for one chain of asynchronous calls, so deep code can read the request ID without having it passed in.</p>
+    <p>Servers that use a thread per request can keep request data in thread-local storage. In Node.js all requests share one thread, so a global variable would be overwritten by the next request during your first <code>await</code>.</p>
+    <p><code>AsyncLocalStorage</code> solves this. <code>run(store, fn)</code> calls <code>fn</code>, and everything started inside it, through promises, timers and callbacks, sees the same store. Two requests that overlap in time each see their own.</p>
+    <p>Use it for data that belongs to the request but not to the business logic: request ID, trace, tenant for logging. Tracing libraries are built on it. Keep passing things a function needs to do its job as arguments, because a hidden dependency makes code hard to test.</p>
+    <p>The context can get lost in libraries that keep their own queue of callbacks. The callback then runs in the context of whoever drains the queue. <code>AsyncLocalStorage.bind(fn)</code> ties a function to the context in which you called it.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Two requests at the same time</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-async-context">Copy</button></div></div>
+      <pre><code id="ex-async-context">import { AsyncLocalStorage } from &#39;node:async_hooks&#39;;
+
+const context = new AsyncLocalStorage();
+const log = (message) =&gt; console.log(context.getStore()?.requestId, message);
+
+async function loadUser() {
+  await new Promise((resolve) =&gt; setTimeout(resolve, 10));
+  log(&#39;user loaded&#39;);
+}
+
+context.run({ requestId: &#39;a1&#39; }, loadUser);
+context.run({ requestId: &#39;b2&#39; }, loadUser);
+log(&#39;outside&#39;);</code></pre>
+      <p>Prints undefined outside, a1 user loaded, b2 user loaded. Nothing passed the ID to loadUser, and the calls did not mix.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using <code>enterWith</code> in middleware because it needs no callback. It changes the context for the rest of the current synchronous run, so code outside your request can inherit it. Prefer <code>run</code>.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Someone stores the current user in a module-level variable at the start of each request. What goes wrong?</summary><p>All requests share that variable. At the first <code>await</code> another request runs and overwrites it, so the first continues as the wrong user. It passes tests that send one request at a time and leaks data under load. Pass the user explicitly, or use <code>AsyncLocalStorage</code> for request-scoped data.</p><ul><li>Module state is shared by all requests</li><li>Requests interleave at every await</li><li>It shows up only with concurrent traffic</li><li>Pass it as an argument or use AsyncLocalStorage</li></ul></details><details><summary>Request IDs are missing from log lines written by one library. How do you find and fix it?</summary><p>Log <code>getStore()</code> before and after calls to that library to see where it becomes <code>undefined</code>. Usually the library stores callbacks and runs them later from its own connection or batch, which has another context. Wrap the callback with <code>AsyncLocalStorage.bind</code>, or turn the API into a promise that you await.</p><ul><li>Find the boundary where getStore changes</li><li>Pooled or batched callbacks run in another context</li><li>bind the callback or await a promise</li></ul></details>
+  </section><section id="memory" class="guide-concept">
+    <h3>Memory leaks and heap snapshots</h3>
+    <p class="guide-gist">A leak in Node.js is almost always a live reference you forgot, and comparing two heap snapshots shows what is holding on.</p>
+    <p>The garbage collector frees what cannot be reached. A leak is therefore something still reachable from a long-lived object: a <code>Map</code> used as a cache with no limit, a listener added per request, a timer that never stops, a closure that keeps a large object.</p>
+    <p>Look at the right number. <code>heapUsed</code> counts JavaScript objects. <code>external</code> and <code>arrayBuffers</code> count Buffers, which live outside the heap. <code>rss</code> is all the memory the process holds. Growing <code>rss</code> with a flat heap points to Buffers or native code, and a heap snapshot will not explain it.</p>
+    <p>A saw-tooth is normal, because memory rises until the collector runs. A leak is when the low points keep rising under steady traffic. Take one snapshot after warm-up and another after some load, compare them, sort by growth, and read the <strong>retainers</strong>: the chain of references that keeps the object alive.</p>
+    <p>V8 has its own heap limit. It has to be below the container’s limit, or the kernel may kill the process with SIGKILL before V8 collects hard or reports anything. Set <code>--max-old-space-size</code> and leave room for Buffers and stacks.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Memory leaks and heap snapshots table"><table><thead><tr><th scope="col">What you see</th><th scope="col">Likely cause</th><th scope="col">Next step</th></tr></thead><tbody><tr><th scope="row"><code>heapUsed</code> low points rise</th><td>Objects kept by a cache, listener or closure</td><td>Compare two heap snapshots</td></tr><tr><th scope="row"><code>arrayBuffers</code> rises</th><td>Buffers collected or never consumed</td><td>Check streams and backpressure</td></tr><tr><th scope="row">&quot;JavaScript heap out of memory&quot;</th><td>V8 reached its own limit</td><td>Look for a leak before raising it</td></tr><tr><th scope="row">Exit code 137, no message</th><td>SIGKILL, often the container limit</td><td>Lower the heap limit or raise the container’s</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Taking a heap snapshot on the busiest production instance. It stops the event loop while it runs and needs about twice the heap in memory, so it can take down the process you are studying. Remove one instance from traffic first.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Memory grows by 50 MB an hour until the pod restarts. Walk through how you find the leak.</summary><p>First see which number grows: heap or Buffers. If it is the heap, take a snapshot after warm-up and another after steady load, on an instance out of rotation. Compare them, look at the type that grew, and follow its retainers to the reference in your code. Fix it and confirm that the low points stay flat.</p><ul><li>Separate heap growth from external memory</li><li>Two snapshots, compared</li><li>Retainers show who holds the object</li><li>Verify with the same load</li></ul></details><details><summary>The log shows &quot;MaxListenersExceededWarning: 11 listeners added&quot;. Do you raise the limit?</summary><p>Not first. The warning appears when one emitter has more than ten listeners for an event, and usually code adds one per request to a shared object and never removes it. Each closure keeps its request alive. Use <code>once</code>, remove it in a <code>finally</code>, or pass a signal. Raise the limit only if the count is meant to be high and is bounded.</p><ul><li>It is a hint of a leak, not an error</li><li>Often a per-request listener on a shared emitter</li><li>Remove listeners or use once</li><li>Raise the limit only for a known, fixed number</li></ul></details>
+  </section></section><section class="entry-section"><h2>Staff</h2><p class="muted">Asked for senior and staff roles.</p><section id="parallelism" class="guide-concept">
+    <h3>Workers, processes and replicas</h3>
+    <p class="guide-gist">Worker threads add CPU inside one process, processes and replicas add whole copies of the server, and each has its own price for sharing data.</p>
+    <p>A <strong>worker thread</strong> has its own V8 instance and event loop inside the same process. Messages are copied with the structured clone algorithm. An <code>ArrayBuffer</code> can be transferred instead, which moves it without a copy and empties it on the sending side. A <code>SharedArrayBuffer</code> is visible to both sides.</p>
+    <p>Workers suit CPU-heavy JavaScript: parsing, image work, compression in pure JavaScript. They do not help with I/O, which is already asynchronous. Starting one is expensive, so keep a fixed pool of about as many workers as you have spare cores.</p>
+    <p><strong><code>cluster</code></strong> starts several copies of the server that share a port. On every platform except Windows the primary hands out connections in turn. The copies share no memory, so sessions, caches and rate limits have to move to a shared store. In containers, running more replicas gives the same result with better isolation, and the platform does the restarts.</p>
+    <p>A <strong>child process</strong> is for running another program, or for isolating code that may crash or use too much memory. Prefer <code>execFile</code> or <code>spawn</code> with an argument list. <code>exec</code> starts a shell.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Workers, processes and replicas table"><table><thead><tr><th scope="col"></th><th scope="col">Worker thread</th><th scope="col">Child process or cluster</th><th scope="col">More replicas</th></tr></thead><tbody><tr><th scope="row">Isolation</th><td>Same process, separate heap</td><td>Separate process</td><td>Separate container or machine</td></tr><tr><th scope="row">Sharing data</th><td>Clone, transfer or shared memory</td><td>Messages, serialized</td><td>Network or shared store</td></tr><tr><th scope="row">Good for</th><td>CPU work beside a server</td><td>Other programs, risky code</td><td>Serving more traffic</td></tr></tbody></table></div>
+    <div class="example">
+      <div class="example-head"><strong>Transfer instead of copy</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-parallelism">Copy</button></div></div>
+      <pre><code id="ex-parallelism">import { Worker, isMainThread, parentPort, workerData } from &#39;node:worker_threads&#39;;
+
+if (isMainThread) {
+  const data = new Float64Array(1_000_000).fill(1);
+  const worker = new Worker(new URL(import.meta.url), {
+    workerData: data,
+    transferList: [data.buffer],
+  });
+  console.log(&#39;left in main:&#39;, data.length);
+  worker.on(&#39;message&#39;, (sum) =&gt; console.log(&#39;sum:&#39;, sum));
+  worker.on(&#39;error&#39;, (err) =&gt; console.error(err));
+} else {
+  let sum = 0;
+  for (const n of workerData) sum += n;
+  parentPort.postMessage(sum);
+}</code></pre>
+      <p>Prints left in main: 0, then sum: 1000000. The 8 MB moved to the worker, so the main thread can no longer read them.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using a worker for each request. Starting it costs more than most tasks, and under load the number of threads grows without a limit. Use a pool with a queue, and refuse work when the queue is full.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You moved a data transformation to a worker thread and it got slower. What are the likely reasons?</summary><p>The cost of moving data. Objects are copied when sent and again when returned, and the cloning runs on the main thread, so a large object can cost more than the work saved. Creating a worker per task adds startup time. Send less, transfer an <code>ArrayBuffer</code>, let the worker load the data itself, and reuse a pool.</p><ul><li>Structured clone on both sides</li><li>Cloning still blocks the main thread</li><li>Worker startup is not free, so use a pool</li><li>Transfer buffers or load the data in the worker</li></ul></details><details><summary>After going from one process to four, users are logged out at random and rate limits are too generous. Why?</summary><p>Sessions and counters live in the memory of one process, and requests now land on any of the four. A session created in one is unknown to the others, and each keeps its own count, so the limit is up to four times higher. Move that state to a shared store such as Redis, or use signed cookies for sessions.</p><ul><li>Processes do not share memory</li><li>Per-process counters multiply the limit</li><li>Move shared state to an external store</li><li>Sticky sessions only hide it</li></ul></details>
+  </section><section id="supply-chain" class="guide-concept">
+    <h3>Dependencies and untrusted input</h3>
+    <p class="guide-gist">Every package you install runs with all the rights of your process, and every string from a user can reach a shell, a path or a prototype.</p>
+    <p>Node.js trusts the code it runs. A dependency of a dependency can read your environment variables and open connections. Some packages also run <strong>install scripts</strong> on the developer’s machine and in CI, before any of your code has started.</p>
+    <p>Make installs repeatable. Commit the lockfile and use <code>npm ci</code>, which fails if the lockfile and <code>package.json</code> disagree. Turn install scripts off with <code>--ignore-scripts</code> where you can. Waiting some days before taking a new release avoids many attacks, because malicious versions are often found quickly.</p>
+    <p>The permission model (<code>node --permission</code>) limits file access, child processes, workers and addons. The documentation calls it a seat belt for trusted code and says it gives no guarantee against malicious code. For that you need isolation outside the process: a container with few rights, limited network access and short-lived credentials.</p>
+    <p>For input, know three patterns. <strong>Command injection</strong>: user text in <code>exec</code>. <strong>Path traversal</strong>: <code>../</code> in a file name, so resolve the path and check that it is still inside the allowed folder. <strong>Prototype pollution</strong>: a recursive merge that copies a <code>__proto__</code> key and changes every object in the process.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Why execFile</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-supply-chain">Copy</button></div></div>
+      <pre><code id="ex-supply-chain">import { exec, execFile } from &#39;node:child_process&#39;;
+
+const name = &#39;report.txt; echo INJECTED&#39;;
+
+exec(`echo ${name}`, (_err, out) =&gt; {
+  console.log(&#39;exec:&#39;, out.trim().split(&#39;\n&#39;));
+});
+execFile(&#39;echo&#39;, [name], (_err, out) =&gt; {
+  console.log(&#39;execFile:&#39;, out.trim());
+});</code></pre>
+      <p>exec prints two lines, report.txt and INJECTED, because a shell ran two commands. execFile passes the text as one argument and prints it unchanged.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Treating a clean <code>npm audit</code> as proof of safety. It lists known vulnerabilities in the versions you have. It says nothing about a package that was taken over this morning, or about whether a reported problem can be reached in your code.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A package deep in your dependency tree is reported as compromised. What do you do in the first hour?</summary><p>Find out whether you installed the bad version: search the lockfiles and check when CI and developers last installed. If you did, assume that every secret those machines could read has leaked, and rotate them. Pin a safe version, rebuild from a clean cache, and check outgoing traffic. Then reduce what installs and builds may access.</p><ul><li>Lockfiles tell you which version and when</li><li>Rotate secrets that were readable</li><li>Pin and rebuild clean</li><li>Limit scripts, network and credentials afterwards</li></ul></details><details><summary>How can a JSON body turn every object in the process into an admin?</summary><p>Through prototype pollution. <code>JSON.parse</code> creates an own key named <code>__proto__</code>, and a naive recursive merge follows it to <code>Object.prototype</code> and writes <code>admin: true</code> there. Every object then inherits it. Validate input against a schema, reject those keys, merge into <code>Object.create(null)</code> or a <code>Map</code>, and check rights with <code>Object.hasOwn</code>.</p><ul><li>A recursive merge follows __proto__</li><li>It writes to Object.prototype, shared by all objects</li><li>Schema validation and Object.create(null)</li><li>Object.hasOwn for security checks</li></ul></details>
+  </section></section>
+    <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights"><dt>Look at the slowest callback, not the average</dt><dd>A service can use 20% CPU and still have a bad p99, because one endpoint holds the thread for 400 ms once a second. An event loop delay graph next to the latency graph settles in a minute what teams otherwise argue about for a day.</dd><dt>Unlimited concurrency is the usual cause of a crash</dt><dd><code>await Promise.all(items.map(callApi))</code> is fine for ten items and an outage for fifty thousand. Starting work is so cheap in Node.js that nothing pushes back, so you have to add the limit yourself: a pool, a queue or a stream.</dd><dt>Most Node.js incidents happen at the edges of the process</dt><dd>Business logic rarely takes a service down. Missing deadlines, a signal that never arrived, a heap limit above the container limit and a keep-alive shorter than the load balancer’s do. Check these four before the first deploy.</dd></dl></section>
+    <nav class="pager" aria-label="Adjacent guides">
+      <span>← <a data-prev-entry href="nextjs.html">Next.js</a></span>
+      <span><a data-next-entry href="postgresql.html">PostgreSQL</a> →</span>
+    </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#runtime-model">One JavaScript thread and what runs beside it</a></li><li><a href="#event-loop">The event loop and its phases</a></li><li><a href="#microtasks">nextTick, promises and what runs between callbacks</a></li><li><a href="#modules">CommonJS and ES modules</a></li><li><a href="#errors">Errors in asynchronous code</a></li><li><a href="#blocking">Blocking the event loop</a></li><li><a href="#streams">Streams, buffers and backpressure</a></li><li><a href="#http-connections">HTTP timeouts and connection reuse</a></li><li><a href="#graceful-shutdown">Graceful shutdown</a></li><li><a href="#async-context">Request context with AsyncLocalStorage</a></li><li><a href="#memory">Memory leaks and heap snapshots</a></li><li><a href="#parallelism">Workers, processes and replicas</a></li><li><a href="#supply-chain">Dependencies and untrusted input</a></li><li><a href="#insights">What experience teaches</a></li></ul>
+  </aside>
+</div></main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
+  </p></footer>
+</body>
+</html>

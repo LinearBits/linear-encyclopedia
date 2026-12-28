@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Auth &amp; OAuth interview guide · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="Auth &amp; OAuth for interviews: 14 concepts, 28 questions, 22 min read, with answers and common mistakes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/guides/auth-oauth.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/guides/auth-oauth.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="Auth &amp; OAuth interview guide · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="Auth &amp; OAuth for interviews: 14 concepts, 28 questions, 22 min read, with answers and common mistakes.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Auth &amp; OAuth interview guide · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="Auth &amp; OAuth for interviews: 14 concepts, 28 questions, 22 min read, with answers and common mistakes.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Auth & OAuth interview guide","description":"Auth & OAuth for interviews: 14 concepts, 28 questions, 22 min read, with answers and common mistakes.","url":"https://encyclopedia.linearbits.com/guides/auth-oauth.html","dateModified":"2026-12-01","about":{"@type":"DefinedTerm","name":"Auth & OAuth","url":"https://encyclopedia.linearbits.com/entries/auth-oauth.html"}}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
+    </div>
+  </div></header>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="index.html">Study guides</a> <span aria-hidden="true">/</span> <span>Auth &amp; OAuth</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#6366F1"><path d="M12 2.8a4.2 4.2 0 00-4.2 4.2c0 1.5.8 2.9 2 3.6v1.2h4.4V10.6a4.2 4.2 0 002-3.6A4.2 4.2 0 0012 2.8zm0 2a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4zM8.5 13.2v7.5h7V13.2zm2.2 2.2h2.6v3.1h-2.6z"/></svg><h1>Auth &amp; OAuth interview guide</h1></div>
+    <p class="muted">14 concepts, 28 questions, 22 min read. Web sign-in, OAuth 2.0 with RFC 9700, OpenID Connect and passkeys. Checked December 2026.</p>
+    <p class="lead">Every request has to answer two questions: who is this, and may they do this. Signing in answers the first once and hands out a credential, such as a session cookie or a token, that stands for the answer. From then on, whoever holds the credential is treated as that user. So most of this topic is about credentials: how they are issued to the right party, what exactly they allow, where they are kept, how long they live, and how you take them back.</p>
+    <p class="cta-row"><a href="https://linearbits.com/learn/tech/auth-oauth">Practice these questions in Learn</a> <a href="../entries/auth-oauth.html">Auth &amp; OAuth reference</a></p>
+    <section class="entry-section"><h2>Core</h2><p class="muted">Asked in almost every interview on this topic.</p><section id="authn-vs-authz" class="guide-concept">
+    <h3>Authentication and authorization</h3>
+    <p class="guide-gist">Authentication establishes who is calling; authorization decides, for each action and each object, whether that caller may do it.</p>
+    <p><strong>Authentication</strong> happens rarely, at sign-in or when a token is checked. Its result is an identity. <strong>Authorization</strong> happens on every request, and its input is that identity, the action, and the object. A correct answer to the first question says nothing about the second.</p>
+    <p>In HTTP, 401 means that authentication is missing or failed, and 403 means that the identity is known and the answer is no.</p>
+    <p>Authentication rests on <strong>factors</strong>: something you know, something you have, something you are. Two passwords are still one factor. What matters most today is whether a method resists <strong>phishing</strong>. A code from an app can be typed into a fake page and passed on within seconds. A passkey cannot.</p>
+    <p>Identity can also come from another party. With <strong>single sign-on</strong> an identity provider checks the user and gives your application a signed statement. You no longer store passwords, but you still decide what the user may do in your product.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Checking permission only in the interface. Hiding the &quot;Delete&quot; button does not protect the endpoint behind it. Every rule has to be enforced on the server. The interface only avoids offering things that would fail.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Give an example of a bug where authentication is correct and authorization is wrong.</summary><p>A signed-in user changes the ID in <code>/api/invoices/1001</code> to 1002 and sees another company’s invoice. The token is genuine, but nobody checked that this invoice belongs to the caller. The check has to be made per object on the server, best as part of the query, and be tested with two accounts.</p><ul><li>Identity was verified correctly</li><li>Nobody asked whether this object is theirs</li><li>Enforce it on the server, per object</li></ul></details><details><summary>Your users have two-factor codes and still get phished. How?</summary><p>The fake page asks for the password and the code and passes both to the real site at once, or it proxies the whole sign-in and steals the session cookie. Codes prove that you have a device, not that you are on the right site. Passkeys and security keys sign for one specific domain, so a fake domain gets nothing useful.</p><ul><li>One-time codes can be relayed in real time</li><li>A proxy can also steal the finished session</li><li>WebAuthn binds the proof to the domain</li></ul></details>
+  </section><section id="password-storage" class="guide-concept">
+    <h3>Storing passwords</h3>
+    <p class="guide-gist">Store a slow, salted hash made for passwords, so that a stolen database does not give the attacker the passwords at once.</p>
+    <p>Plan for the day the table leaks. The attacker then guesses offline, as fast as the hardware allows. SHA-256 is built to be fast: one laptop core computes millions per second, and graphics cards far more. A <strong>password hash</strong> is slow on purpose and uses a lot of memory, which makes each guess expensive.</p>
+    <p>A <strong>salt</strong> is a random value stored beside each hash. Equal passwords then have different hashes, so work spent on one account does not help with the next. It is not a secret. A <strong>pepper</strong> is a secret key kept outside the database, as an extra layer.</p>
+    <p>OWASP recommends <strong>Argon2id</strong> with at least 19 MiB of memory, 2 iterations and 1 lane. scrypt is the alternative. bcrypt is for existing systems, and most versions of it ignore everything after 72 bytes. Store the parameters with the hash, so that you can raise them and hash again at the next sign-in.</p>
+    <p>The rules for users have changed. NIST now asks for length (15 characters when the password is the only factor), a check against known leaked passwords, and at least 64 characters allowed. It forbids composition rules such as &quot;one digit, one symbol&quot;, and regular forced changes.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Hash and verify with scrypt in Node.js</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-password-storage">Copy</button></div></div>
+      <pre><code id="ex-password-storage">const derive = promisify(scrypt);
+const cost = { N: 2 ** 17, r: 8, p: 1, maxmem: 256 * 1024 * 1024 };
+
+async function hashPassword(password) {
+  const salt = randomBytes(16);
+  const key = await derive(password, salt, 32, cost);
+  return `scrypt$17$8$1$${salt.toString(&#39;base64&#39;)}$${key.toString(&#39;base64&#39;)}`;
+}
+
+async function verifyPassword(password, stored) {
+  const [, , , , salt, key] = stored.split(&#39;$&#39;);
+  const expected = Buffer.from(key, &#39;base64&#39;);
+  const actual = await derive(password, Buffer.from(salt, &#39;base64&#39;), expected.length, cost);
+  return timingSafeEqual(actual, expected);
+}</code></pre>
+      <p>One hash took about 160 ms on a laptop, while the same machine computed two million SHA-256 hashes per second. The algorithm and cost are stored in the string, so they can be changed later.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Encrypting passwords instead of hashing them. Encryption can be reversed, and the key is usually on the server that was broken into. You never need the password back, only the answer to &quot;is it the same?&quot;.</p>
+    <h4>Interview questions</h4>
+    <details><summary>If the salt is stored next to the hash, what is it good for?</summary><p>It does not have to be secret. It makes every hash unique, so equal passwords look different, tables computed in advance are useless, and each account has to be attacked by itself. It does not slow down an attack on a single account. That is the job of the slow hash function.</p><ul><li>Unique per user, not secret</li><li>Defeats precomputed tables and shared work</li><li>The slow function protects a single hash</li></ul></details><details><summary>You inherit a table of unsalted MD5 password hashes. How do you move to Argon2id?</summary><p>You cannot recover the passwords, so wrap them: compute Argon2id over the existing MD5 value for every row now and delete the MD5. When a user signs in, verify through both steps, then store Argon2id of the real password. Mark the format in each row. After some months, reset the accounts that never came back.</p><ul><li>Protect all rows immediately by wrapping</li><li>Replace with a direct hash at the next sign-in</li><li>Store the algorithm with the hash</li><li>Force a reset for inactive accounts</li></ul></details>
+  </section><section id="sessions" class="guide-concept">
+    <h3>Sessions, cookies and forged requests</h3>
+    <p class="guide-gist">A session is a random ID in a cookie that points to a record on your server, which makes it easy to end and possible to misuse from another site.</p>
+    <p>After sign-in the server stores a record (user, time, device) under a long random ID and sends the ID in a cookie. The ID means nothing by itself. Deleting the record ends the session at once, and that is the great advantage over a token that carries its own proof.</p>
+    <p>Protect the ID. Create it with a cryptographic random generator. Send it <code>HttpOnly</code>, <code>Secure</code> and with <code>SameSite</code>. Create a <strong>new ID at sign-in</strong> and whenever rights increase. Set two limits on the server: one for inactivity and one for the total age.</p>
+    <p>The browser attaches cookies by itself, and so another site can make it send a request in the user’s name. This is <strong>cross-site request forgery</strong> (CSRF). The attacker cannot read the answer but does not need to: the transfer has been made. Tokens in an <code>Authorization</code> header do not have this problem, because the browser never adds them itself.</p>
+    <p>Use several defences. <code>SameSite=Lax</code> stops cross-site <code>POST</code> requests. Never change state on <code>GET</code>, because <code>Lax</code> cookies are sent with links. Then check <code>Sec-Fetch-Site</code> or <code>Origin</code>, or use a CSRF token. Remember that other subdomains count as the same site.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Refusing writes from other sites</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-sessions">Copy</button></div></div>
+      <pre><code id="ex-sessions">const SAFE = new Set([&#39;GET&#39;, &#39;HEAD&#39;, &#39;OPTIONS&#39;]);
+const APP_ORIGIN = &#39;https://app.example.com&#39;;
+
+function isForgedWrite(method, headers) {
+  if (SAFE.has(method)) return false;
+  const site = headers[&#39;sec-fetch-site&#39;];
+  if (site) return site !== &#39;same-origin&#39; &amp;&amp; site !== &#39;none&#39;;
+  return headers.origin !== undefined &amp;&amp; headers.origin !== APP_ORIGIN;
+}
+
+isForgedWrite(&#39;POST&#39;, { &#39;sec-fetch-site&#39;: &#39;cross-site&#39; });
+isForgedWrite(&#39;POST&#39;, { &#39;sec-fetch-site&#39;: &#39;same-site&#39; });
+isForgedWrite(&#39;POST&#39;, { &#39;sec-fetch-site&#39;: &#39;same-origin&#39; });</code></pre>
+      <p>Returns true, true, false. The browser sets Sec-Fetch-Site and scripts cannot change it. Refusing same-site too protects you from a taken-over subdomain. Origin is the fallback for old browsers.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Keeping the same session ID through sign-in. An attacker who can plant an ID in the victim’s browser waits until the victim signs in and then uses the same ID. This is session fixation, and a new ID at sign-in ends it.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Does an API that uses <code>Authorization: Bearer</code> need CSRF protection?</summary><p>Not if that header is the only way to authenticate. CSRF works because the browser adds cookies by itself, and it never adds a bearer token. If the same API also accepts a session cookie, it is exposed again. The price is that JavaScript holds the token, so cross-site scripting is the bigger danger.</p><ul><li>CSRF depends on credentials sent automatically</li><li>Bearer headers are added by code</li><li>Accepting cookies too brings the risk back</li><li>The risk moves to XSS</li></ul></details><details><summary>Why should the session ID change at the moment of sign-in?</summary><p>Because the ID used before sign-in may be known to someone else, for example planted through a subdomain or a link. If it stays the same, it becomes a signed-in session for both. Create a new ID, copy what you need, and delete the old record. Do the same when a user gains rights.</p><ul><li>An anonymous ID may be known to an attacker</li><li>Sign-in raises its value</li><li>Issue a new ID and invalidate the old one</li></ul></details>
+  </section><section id="oauth-roles" class="guide-concept">
+    <h3>What OAuth is for</h3>
+    <p class="guide-gist">OAuth lets a user give one application limited access to their data in another, without giving it their password.</p>
+    <p>Before OAuth, a printing service that wanted your photos asked for your password. It could then do everything, forever, and the only way to stop it was to change the password. OAuth replaces the password with an <strong>access token</strong> that is limited in rights and time and can be withdrawn.</p>
+    <p>There are four roles. The <strong>resource owner</strong> is the user. The <strong>client</strong> is the application that wants access. The <strong>authorization server</strong> signs the user in, asks for consent and issues tokens. The <strong>resource server</strong> is the API that accepts them.</p>
+    <p>The words are used from the point of view of OAuth: your backend can be the client. A client that can keep a secret, such as a server, is <strong>confidential</strong>. A mobile app or a page in the browser is <strong>public</strong>, because anyone can take the program apart and read a secret in it.</p>
+    <p>The way a client gets a token is called a <strong>grant</strong>. Today there are three to know: <strong>authorization code</strong> when a user is present, <strong>client credentials</strong> for one service calling another, and <strong>refresh token</strong> to get a new access token. The implicit grant and the password grant are obsolete. RFC 9700 says that the password grant must not be used.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="What OAuth is for table"><table><thead><tr><th scope="col">Role</th><th scope="col">In &quot;Sign in to PrintShop with your PhotoBox account&quot;</th></tr></thead><tbody><tr><th scope="row">Resource owner</th><td>You</td></tr><tr><th scope="row">Client</th><td>PrintShop</td></tr><tr><th scope="row">Authorization server</th><td>PhotoBox’s login and consent page</td></tr><tr><th scope="row">Resource server</th><td>PhotoBox’s photo API</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Putting a client secret into a mobile app or a single-page app. Everyone who downloads it has the secret, so it proves nothing. Register the app as a public client and use PKCE.</p>
+    <h4>Interview questions</h4>
+    <details><summary>What do you gain with OAuth compared with giving an app your password?</summary><p>The app gets a token with chosen rights, not your whole account. It expires, can be withdrawn for this app only, and never reveals the password. You sign in only on the provider’s own page, so extra factors and passkeys still work, and the provider can see which app did what.</p><ul><li>Limited scope and lifetime</li><li>Revoked per app, without a password change</li><li>The app never sees the password</li><li>MFA stays with the provider</li></ul></details><details><summary>Is a server-rendered web app a public or a confidential client? And a React app without a backend?</summary><p>The server-rendered app is confidential: its secret stays on the server, and it can authenticate at the token endpoint. The React app is public, because all its code is delivered to the user. A public client has only PKCE to protect the code exchange, so its tokens should be weaker: short-lived, with rotating refresh tokens.</p><ul><li>The test is whether it can keep a secret</li><li>Anything shipped to a device is public</li><li>PKCE for both, client authentication where possible</li></ul></details>
+  </section><section id="code-flow-pkce" class="guide-concept">
+    <h3>Authorization code with PKCE, step by step</h3>
+    <p class="guide-gist">The browser carries only a one-time code; the tokens come from a direct call that proves it was made by the same client that started.</p>
+    <p><strong>1.</strong> The client creates a random <code>code_verifier</code>, keeps it, and sends the browser to the authorization server with the SHA-256 hash of it, the <code>code_challenge</code>. <strong>2.</strong> The user signs in there and agrees. <strong>3.</strong> The browser comes back to the <code>redirect_uri</code> with a short-lived <strong>code</strong>. <strong>4.</strong> The client sends the code and the <code>code_verifier</code> in a direct <code>POST</code> to the token endpoint. <strong>5.</strong> The server hashes the verifier, compares it with the challenge, and returns the tokens.</p>
+    <p>Why the detour through a code? What passes through the browser can end up in the history, in logs, in a <code>Referer</code> header or in another app that registered the same link scheme. A code found there is useless without the verifier. It also works only once and expires quickly. The RFC recommends at most ten minutes.</p>
+    <p>The <code>redirect_uri</code> decides who receives the code. The server has to compare it <strong>exactly</strong> with the registered ones. A wildcard or prefix match, together with an open redirect on your site, sends the code to an attacker.</p>
+    <p>RFC 9700 requires PKCE for public clients and recommends it for confidential ones. A secret proves which application is calling. PKCE proves that it is the same attempt that began in this browser. Use <code>S256</code>, not <code>plain</code>.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>The three messages that matter</strong><div><span class="pill">http</span> <button type="button" class="copy-btn" data-copy-target="ex-code-flow-pkce">Copy</button></div></div>
+      <pre><code id="ex-code-flow-pkce">GET /authorize?response_type=code&amp;client_id=printshop
+  &amp;redirect_uri=https%3A%2F%2Fprint.example%2Fcallback&amp;scope=photos.read
+  &amp;state=Zk3v9Q&amp;code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM
+  &amp;code_challenge_method=S256 HTTP/1.1
+Host: login.photobox.example
+
+HTTP/1.1 302 Found
+Location: https://print.example/callback?code=c0de7Hq&amp;state=Zk3v9Q
+
+POST /token HTTP/1.1
+Host: login.photobox.example
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=authorization_code&amp;code=c0de7Hq&amp;client_id=printshop
+&amp;redirect_uri=https%3A%2F%2Fprint.example%2Fcallback
+&amp;code_verifier=dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk</code></pre>
+      <p>Lines are wrapped for reading. The verifier and challenge are the test values from RFC 7636: BASE64URL(SHA256(verifier)) gives the challenge. The verifier never passed through the browser’s address bar.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Allowing <code>https://*.example.com/*</code> as redirect address because preview deployments need it. Any page on any subdomain that forwards visitors then becomes a way to steal codes. Register each address, or use a separate test client.</p>
+    <h4>Interview questions</h4>
+    <details><summary>An attacker reads an authorization code from a proxy log. What can they do with it?</summary><p>With PKCE, nothing: the token endpoint asks for the <code>code_verifier</code>, which never left the client, and a confidential client also has to authenticate. Without these the attacker could exchange it, if it has not been used or expired. If a code is used twice, the server must refuse it and should revoke the tokens issued for it.</p><ul><li>The verifier is missing, so the exchange fails</li><li>Codes are single-use and short-lived</li><li>Reuse is a sign of an attack</li><li>Client authentication is a second barrier</li></ul></details><details><summary>Why does the authorization server not simply return the access token in the redirect?</summary><p>That was the implicit flow. A token in a URL ends up in history, logs and scripts on the page, and whoever finds it can use it at once. It also cannot be bound to the client that asked. The code is worthless alone, and the token travels in a direct response to a client that proves itself.</p><ul><li>URLs leak</li><li>A bearer token works for anyone who has it</li><li>The code needs a verifier or a secret</li><li>RFC 9700 advises against the implicit grant</li></ul></details>
+  </section></section><section class="entry-section"><h2>Production</h2><p class="muted">Asked of people who have run it for real users.</p><section id="state-and-nonce" class="guide-concept">
+    <h3>state, nonce and binding the callback</h3>
+    <p class="guide-gist">The callback is a public URL that anyone can open, so the client has to check that the response belongs to a sign-in that this browser started.</p>
+    <p>Imagine that the attacker starts a sign-in with <strong>their own</strong> account, stops before the callback, and sends the finished callback link to you. If your browser completes it, you are signed in as the attacker. A card or document that you then add goes into their account. This is <strong>login CSRF</strong>.</p>
+    <p><code>state</code> prevents it. The client creates a random value, stores it in the browser’s session, sends it along, and compares it when the user returns. A link from another browser does not match. <code>state</code> can also refer to the page the user wanted, but store that address on your side and never redirect to an address from the URL.</p>
+    <p><code>nonce</code> belongs to OpenID Connect. The client sends it, and the provider puts it into the signed ID token. The client compares it, so an ID token from another sign-in cannot be inserted.</p>
+    <p>PKCE covers part of the same ground, because a foreign code does not match your verifier. RFC 9700 lets clients rely on it when the server supports it. If your client works with <strong>several</strong> providers, also check the <code>iss</code> parameter in the response (RFC 9207), or a malicious provider can make you send it a code from an honest one.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="state, nonce and binding the callback table"><table><thead><tr><th scope="col">Value</th><th scope="col">Kept by</th><th scope="col">Checked by</th><th scope="col">Protects against</th></tr></thead><tbody><tr><th scope="row"><code>state</code></th><td>Client, in the browser’s session</td><td>Client, at the callback</td><td>A callback this browser did not start</td></tr><tr><th scope="row"><code>nonce</code></th><td>Client, in the browser’s session</td><td>Client, in the ID token</td><td>A replayed or inserted ID token</td></tr><tr><th scope="row"><code>code_verifier</code></th><td>Client</td><td>Authorization server</td><td>A stolen or inserted code</td></tr><tr><th scope="row"><code>iss</code></th><td>Client, per provider</td><td>Client, at the callback</td><td>Mix-up between providers</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Using a constant <code>state</code>, or creating one and never comparing it. Everything works in every test, because a missing check never makes a sign-in fail. Write a test that expects a wrong <code>state</code> to be rejected.</p>
+    <h4>Interview questions</h4>
+    <details><summary>What can an attacker gain by signing you in to the attacker’s account?</summary><p>You do not notice, and what you do lands in their account: a payment card, uploaded documents, your search history. Worse, if your app links accounts at the callback, their external identity may be attached to your profile, and they can sign in as you later. Checking <code>state</code> against the browser’s session stops it.</p><ul><li>The victim’s data goes to the attacker’s account</li><li>Account linking can give access to the victim’s account</li><li>state must be tied to this browser</li></ul></details><details><summary>If you use PKCE, do you still need <code>state</code> and <code>nonce</code>?</summary><p>For CSRF, RFC 9700 allows relying on PKCE if you know that the server supports it, since a foreign code fails at the token endpoint. Many teams keep <code>state</code> because it stops earlier, does not depend on the server, and carries the return page. <code>nonce</code> still protects the ID token, and libraries send all three at almost no cost.</p><ul><li>PKCE also blocks an inserted code</li><li>Only if the server really enforces it</li><li>state fails earlier and carries app state</li><li>nonce is about the ID token</li></ul></details>
+  </section><section id="openid-connect" class="guide-concept">
+    <h3>OpenID Connect: ID token and access token</h3>
+    <p class="guide-gist">OAuth gives a client access to an API; OpenID Connect adds an ID token that tells the client who signed in, and the two tokens have different readers.</p>
+    <p>OAuth alone does not say who the user is. <strong>OpenID Connect</strong> (OIDC) is a thin layer on top. If the request contains the scope <code>openid</code>, the token response also has an <strong>ID token</strong>: a signed JWT with the issuer (<code>iss</code>), the user’s ID (<code>sub</code>), the client it was made for (<code>aud</code>), and times.</p>
+    <p>Think about who reads each one. The <strong>ID token</strong> is for the client. Its <code>aud</code> is the client’s ID, and the client reads it once to start its own session. The <strong>access token</strong> is for the API. The client should treat it as an opaque string, even if it looks like a JWT.</p>
+    <p>Mixing them opens a hole. If your backend accepts any valid access token from a provider as proof of identity, a malicious app can take a token that a user gave <strong>to it</strong> and use it to sign in to you. An ID token prevents this, because its audience names one client.</p>
+    <p>Identify users by <strong><code>iss</code> plus <code>sub</code></strong>. This pair is the only identifier the specification guarantees. Email addresses change, can be given to another person, and may not be verified. If you link accounts by email, accept it only when <code>email_verified</code> is true and you trust that provider for that domain.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="OpenID Connect: ID token and access token table"><table><thead><tr><th scope="col"></th><th scope="col">ID token</th><th scope="col">Access token</th></tr></thead><tbody><tr><th scope="row">Answers</th><td>Who signed in, when and how</td><td>What the holder may do</td></tr><tr><th scope="row">Read by</th><td>The client</td><td>The API</td></tr><tr><th scope="row"><code>aud</code></th><td>The client’s ID</td><td>The API</td></tr><tr><th scope="row">Format</th><td>Always a JWT</td><td>JWT or opaque</td></tr><tr><th scope="row">Sent to APIs</th><td>No</td><td>Yes</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Sending the ID token to your API as a bearer token because it &quot;is a JWT with the user in it&quot;. Its audience is the client, it carries no permissions, and an API that accepts it must have skipped the audience check.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A mobile app sends your backend a provider’s access token, and the backend calls the provider’s profile endpoint to sign the user in. What is wrong?</summary><p>The token proves that someone allowed some app to read a profile, not that they are signing in to you. Another app with a token for the same user could send it to your backend and be let in. Use an ID token and check issuer, audience, signature and nonce, or run the code flow on the backend.</p><ul><li>A profile response does not say who the token was for</li><li>Token substitution by another app</li><li>The audience of an ID token closes the gap</li></ul></details><details><summary>Why is email a poor key for matching users from an identity provider?</summary><p>It can change, it can be given to someone else, and some providers let users enter one that was never verified. An attacker could register your customer’s address there and be matched to the account. Store <code>iss</code> and <code>sub</code>, treat email as an attribute, and link accounts only after the user has proved control of both.</p><ul><li>iss and sub are the stable pair</li><li>Emails are changed and reassigned</li><li>Unverified addresses allow account takeover</li><li>Link only with proof of both accounts</li></ul></details>
+  </section><section id="jwt-validation" class="guide-concept">
+    <h3>Reading and validating a JWT</h3>
+    <p class="guide-gist">A JWT is signed, not hidden: anyone can read it, and it means nothing until you have checked signature, issuer, audience and expiry.</p>
+    <p>A signed JWT has three parts in base64url: a header (algorithm, key ID, type), the claims, and a signature over both. Paste one into a decoder and you can read everything. So <strong>never put secrets in it</strong>.</p>
+    <p>Validation is a list, and each step stops a known attack. Allow only the <strong>algorithm you expect</strong>, never the one the token names. Choose the key by <code>kid</code>, but only from the issuer’s published key set. Verify the signature. Then compare <code>iss</code>, <code>aud</code> and <code>exp</code>, with a small allowance for clocks. Check the type, so that an ID token cannot serve as an access token.</p>
+    <p>Two old attacks are still asked about. With <strong><code>alg: none</code></strong> the token claims to need no signature, and a careless library agrees. With <strong>algorithm confusion</strong> the server expects RS256, and the attacker signs with HS256, using the public key as the shared secret. Fixing the algorithm in your code stops both.</p>
+    <p>Use a maintained library and write tests that must fail: wrong audience, expired, changed payload, <code>none</code>. Fetch signing keys from the issuer’s JWKS address, cache them, and load them again when an unknown <code>kid</code> appears, but not more often than every few minutes.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>What a library does for you</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-jwt-validation">Copy</button></div></div>
+      <pre><code id="ex-jwt-validation">function verifyAccessToken(token, { issuer, audience, now = Date.now() / 1000 }) {
+  const [head, body, signature] = token.split(&#39;.&#39;);
+  const { alg, typ, kid } = JSON.parse(Buffer.from(head, &#39;base64url&#39;));
+  if (alg !== &#39;EdDSA&#39; || typ !== &#39;at+jwt&#39;) throw new Error(&#39;unexpected token type&#39;);
+
+  const key = keys.get(kid); // from the issuer&#39;s key set
+  const signed = Buffer.from(`${head}.${body}`);
+  if (!key || !verify(null, signed, key, Buffer.from(signature, &#39;base64url&#39;))) {
+    throw new Error(&#39;bad signature&#39;);
+  }
+
+  const claims = JSON.parse(Buffer.from(body, &#39;base64url&#39;));
+  if (claims.iss !== issuer) throw new Error(&#39;wrong issuer&#39;);
+  if (![claims.aud].flat().includes(audience)) throw new Error(&#39;wrong audience&#39;);
+  if (!(claims.exp &gt; now)) throw new Error(&#39;expired&#39;);
+  return claims;
+}</code></pre>
+      <p>For learning, not for production. aud may be a string or a list. The last check is written so that a token without exp is refused too, because undefined &gt; now is false.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Calling <code>decode</code> where you meant <code>verify</code>. Most libraries offer both, both return the claims, and with honest tokens both work. Anyone can then write <code>&quot;role&quot;: &quot;admin&quot;</code> into the payload.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Two of your APIs use the same identity provider. Service A does not check <code>aud</code>. What can go wrong?</summary><p>A token issued for service B is accepted by A, because the signature and issuer are right. So a leaked token, or a partner with access to the less important B, also opens A. Each API needs its own audience value and has to refuse every other. Narrow scopes limit the damage further.</p><ul><li>A valid signature does not mean &quot;for me&quot;</li><li>A token for one API works on another</li><li>One audience per API</li></ul></details><details><summary>The identity provider rotated its signing keys and your API rejected all tokens for an hour. What should have happened?</summary><p>The new token names an unknown <code>kid</code>. The API should then load the key set again and try once more, with a limit so that made-up IDs cannot flood the provider. The provider should publish the new key before using it and keep the old one until its last token has expired. An hour points to a fixed cache time.</p><ul><li>Refresh the key set on an unknown kid</li><li>Limit how often you refresh</li><li>Publish new keys before use, keep old ones</li></ul></details>
+  </section><section id="refresh-tokens" class="guide-concept">
+    <h3>Short access tokens and refresh rotation</h3>
+    <p class="guide-gist">A short access token limits the damage of a leak, and a refresh token gets the next one from a place where the server can still say no.</p>
+    <p>An API that checks a JWT by itself cannot know that the user was blocked a minute ago. So access tokens live only for minutes. The client uses a <strong>refresh token</strong>, sent only to the authorization server, to get a new one. Each refresh is a chance to check whether the user is still active.</p>
+    <p>A refresh token is therefore the valuable one. For public clients RFC 9700 requires that it is either bound to a key of the client or <strong>rotated</strong>: every use returns a new refresh token and makes the old one invalid.</p>
+    <p>Rotation also shows theft. If an old token appears again, two parties have a copy: the user and a thief. The server cannot tell which is which, so it revokes the <strong>whole family</strong> of tokens, and the user has to sign in again.</p>
+    <p>The practical problem is concurrency. Two tabs, or a retry after a lost response, may use the same refresh token within a second and look like a theft. Let only one refresh run at a time per client, and allow a few seconds in which the old token is still accepted.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>One refresh at a time</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-refresh-tokens">Copy</button></div></div>
+      <pre><code id="ex-refresh-tokens">let refreshing = null;
+
+function refreshOnce() {
+  refreshing ??= requestNewTokens().finally(() =&gt; {
+    refreshing = null;
+  });
+  return refreshing;
+}
+
+async function callApi(url, retried = false) {
+  const res = await fetch(url, { headers: { Authorization: `Bearer ${tokens.access}` } });
+  if (res.status !== 401 || retried) return res;
+  tokens = await refreshOnce();
+  return callApi(url, true);
+}</code></pre>
+      <p>Ten calls that fail together share one refresh. retried stops an endless loop when the new token is refused as well. Several tabs need a shared lock too, for example navigator.locks.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Making the access token valid for 24 hours so that you need no refresh. A stolen token then works for a day, and blocking a user takes effect tomorrow. If refreshing is too much trouble, a server session is the simpler design.</p>
+    <h4>Interview questions</h4>
+    <details><summary>After you turn on refresh token rotation, users with several tabs open are signed out at random. Why?</summary><p>Two tabs notice the expiry together and both use the same refresh token. The second use looks like theft, so the server revokes the whole family. Coordinate the tabs with a lock so that one refreshes and the others wait, and accept the previous token for a few seconds. A backend that holds the tokens removes the problem.</p><ul><li>Concurrent refresh looks like reuse</li><li>Reuse detection revokes the family</li><li>One refresh at a time, across tabs</li><li>A short grace period</li></ul></details><details><summary>How does refresh token rotation detect a stolen token?</summary><p>Each token works once. If a thief uses it first, the real client later presents the used token. If the client is first, the thief does. In both cases the server sees an old token again, knows that two copies exist, and revokes all tokens from that sign-in. It does not prevent the theft, but it limits how long it is useful.</p><ul><li>Every refresh token is single-use</li><li>A repeat proves that there are two holders</li><li>Revoke the whole family, not one token</li><li>It detects, it does not prevent</li></ul></details>
+  </section><section id="tokens-in-browsers" class="guide-concept">
+    <h3>Where a browser app keeps its tokens</h3>
+    <p class="guide-gist">JavaScript cannot hide a token from other JavaScript on the page, so the strongest design keeps tokens on a server and gives the browser only a cookie.</p>
+    <p>The threat is <strong>cross-site scripting</strong> (XSS): foreign code that runs in your page, perhaps through a dependency. It can read <code>localStorage</code>, <code>sessionStorage</code> and variables it can reach. The places differ in how long a token lies there, not in whether hostile code can get it.</p>
+    <p>With a <strong>backend for frontend</strong> (BFF), a small server of yours is the OAuth client. It keeps the tokens and gives the browser an <code>HttpOnly</code> session cookie. The page calls the BFF, which adds the access token and passes the request on. RFC 10017, the current best practice for browser apps, strongly recommends this for business and sensitive applications.</p>
+    <p>Be exact about what this achieves. Injected code can still send requests through the BFF while the page is open. What it cannot do is <strong>take the token away</strong> and use it for hours from elsewhere. Because cookies are back, the BFF needs CSRF protection. A required custom header is enough if CORS is strict.</p>
+    <p>If there is no backend, keep the access token in memory, keep it short-lived, and rotate refresh tokens. A strict Content Security Policy and few third-party scripts matter more than the storage place.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Where a browser app keeps its tokens table"><table><thead><tr><th scope="col">Place</th><th scope="col">After a reload</th><th scope="col">Can injected script take the token?</th></tr></thead><tbody><tr><th scope="row"><code>localStorage</code></th><td>Still there, in all tabs</td><td>Yes, at any time</td></tr><tr><th scope="row"><code>sessionStorage</code></th><td>Still there, in this tab</td><td>Yes, while the tab is open</td></tr><tr><th scope="row">Variable in memory</th><td>Gone</td><td>Often, and it can start a new sign-in flow</td></tr><tr><th scope="row">BFF with <code>HttpOnly</code> cookie</th><td>Session continues</td><td>No, but it can send requests as the user</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Believing that an <code>HttpOnly</code> cookie solves XSS. The script does not need to read the cookie. It calls your API from inside the page and the browser adds the cookie. It limits theft. Preventing the injection is still the main job.</p>
+    <h4>Interview questions</h4>
+    <details><summary>XSS can call the BFF just as the page does. So what does a BFF improve?</summary><p>The attacker cannot take the credentials away. With tokens in the browser, one injected line sends the refresh token to another machine, and access goes on for days. With a BFF the attack ends when the page closes, all requests pass through your server, where you can limit and log them, and you can end the session at once.</p><ul><li>Tokens never reach the browser</li><li>The attack lasts only as long as the page</li><li>Central place to revoke, limit and log</li><li>It needs CSRF protection because of cookies</li></ul></details><details><summary>A colleague says: &quot;Tokens in memory are safe, localStorage is not.&quot; Do you agree?</summary><p>Only in part. Memory leaves less behind: nothing survives a reload, and other tabs do not share it. But code running in the page can intercept <code>fetch</code>, or start a silent sign-in to get its own tokens. So memory is better, not safe. For sensitive apps keep tokens on the server and work on preventing XSS.</p><ul><li>Memory shortens the exposure</li><li>Injected code can still hook calls or get new tokens</li><li>The real boundary is the server</li></ul></details>
+  </section><section id="machine-clients" class="guide-concept">
+    <h3>Services calling services</h3>
+    <p class="guide-gist">With client credentials a service gets a token for itself, which is simple and also means that the user is no longer in the picture.</p>
+    <p>In the <strong>client credentials</strong> grant there is no browser and no user. The service authenticates at the token endpoint and receives an access token with its own rights. There is no refresh token, because it can simply ask again. Cache the token until shortly before it expires, or the authorization server gets one request for every call you make.</p>
+    <p>How the service proves itself matters more than the flow. A shared secret can leak from a repository or a log. Signing a short JWT with a private key (<code>private_key_jwt</code>) or mutual TLS sends no secret, and RFC 9700 recommends such asymmetric methods. Platforms such as Kubernetes and the large clouds can give each workload an identity, so that nobody has to store a secret.</p>
+    <p>When service A calls B because of a user’s request, B sees only A. If A may read all orders, a mistake in A lets any user read any order. A powerful service that is tricked into acting for someone without that right is called a <strong>confused deputy</strong>.</p>
+    <p>So pass the user along. Token exchange (RFC 8693) turns the user’s token into one for B that names both the user and A. B can then check what the user may do and also which service is asking. Forwarding the original token is easier but gives every service a token that works everywhere.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A cached service token</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-machine-clients">Copy</button></div></div>
+      <pre><code id="ex-machine-clients">let cached = { token: null, expiresAt: 0 };
+
+async function serviceToken() {
+  if (Date.now() &lt; cached.expiresAt - 30_000) return cached.token;
+  const res = await fetch(&#39;https://login.example.com/token&#39;, {
+    method: &#39;POST&#39;,
+    headers: { Authorization: `Basic ${btoa(`${CLIENT_ID}:${CLIENT_SECRET}`)}` },
+    body: new URLSearchParams({ grant_type: &#39;client_credentials&#39;, scope: &#39;orders.read&#39; }),
+  });
+  if (!res.ok) throw new Error(`token endpoint answered ${res.status}`);
+  const { access_token, expires_in } = await res.json();
+  cached = { token: access_token, expiresAt: Date.now() + expires_in * 1000 };
+  return access_token;
+}</code></pre>
+      <p>The token is renewed 30 s early, so it does not expire while a request is on its way. fetch sets the form content type because the body is URLSearchParams.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> One client ID for all services because it was easier to set up. The logs then cannot tell them apart, every service has the sum of all rights, and rotating a leaked secret stops everything at once.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Your reporting service has a token that may read every tenant’s data. A user changes a tenant ID in the request and gets someone else’s report. What failed?</summary><p>The service acted with its own wide rights for a user who has narrow ones, a confused deputy. The data API saw only the service and could not object. Pass the user’s identity along, for example with token exchange, and check it at the data. The tenant must come from the verified token, never from a parameter.</p><ul><li>Service rights replaced user rights</li><li>Downstream could not see the user</li><li>Propagate the user in the token</li><li>Take the tenant from the token, not from input</li></ul></details><details><summary>What is better about <code>private_key_jwt</code> or mutual TLS than a client secret?</summary><p>A shared secret is sent with every token request, and both sides store it, so it can leak in several places. With a key pair the private key never leaves the service, and the server knows only the public key. Rotation is simple, because two public keys can be valid at once. A platform-issued workload identity is better still: nothing to store.</p><ul><li>The secret itself is never transmitted</li><li>The server cannot leak what it does not have</li><li>Overlapping keys allow rotation without downtime</li><li>Workload identity avoids stored secrets</li></ul></details>
+  </section><section id="passkeys" class="guide-concept">
+    <h3>Passkeys and WebAuthn</h3>
+    <p class="guide-gist">A passkey is a key pair per site: the device signs a random challenge, and the site stores only a public key that is worth nothing to a thief.</p>
+    <p>At <strong>registration</strong> the device creates a new key pair for this site and sends the public key. At <strong>sign-in</strong> the server sends a random challenge. The user unlocks the device with a fingerprint, a face or a PIN, and the device signs the challenge together with the site’s origin. The server checks the signature with the stored public key.</p>
+    <p>It resists phishing because the <strong>browser</strong>, not the user, decides which site is asking. A passkey for <code>bank.example</code> is not even offered on <code>bank-login.example</code>. And a leaked database holds only public keys, so there is nothing to crack and nothing to reuse elsewhere.</p>
+    <p>The fingerprint never leaves the device. It only unlocks the key, so one gesture covers two factors: having the device and being the person who can unlock it.</p>
+    <p><strong>Synced</strong> passkeys are copied to a user’s other devices by a platform account or password manager, which solves the lost phone. <strong>Device-bound</strong> ones stay on a single authenticator, such as a security key. NIST does not allow synced passkeys at its highest assurance level. For most products synced is the right choice.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Signing in with a passkey</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-passkeys">Copy</button></div></div>
+      <pre><code id="ex-passkeys">const { challenge } = await postJson(&#39;/passkeys/options&#39;);
+
+const credential = await navigator.credentials.get({
+  publicKey: {
+    challenge: Uint8Array.fromBase64(challenge, { alphabet: &#39;base64url&#39; }),
+    rpId: &#39;example.com&#39;,
+    userVerification: &#39;required&#39;,
+  },
+});
+
+await postJson(&#39;/passkeys/verify&#39;, credential.toJSON());</code></pre>
+      <p>No user name is sent: without allowCredentials the browser shows the accounts it has for this site. The server must check the challenge, the origin, the rpId hash, the signature and the user-verified flag, and accept each challenge only once.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Adding passkeys and leaving &quot;reset by email&quot; as it was. The attacker takes the weakest door. If an email link is enough to register a new passkey, the account is as safe as the mailbox. Recovery needs the same care as sign-in.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why can a passkey not be phished, when a one-time code can?</summary><p>A code is something the user can read and type anywhere. A passkey is bound to the site’s domain, and the browser checks that. On a fake domain it finds no matching key, and the signed data contains the real origin and a fresh challenge. So there is nothing to pass on, even if the user is completely fooled.</p><ul><li>The browser enforces the domain, not the user</li><li>The signature covers origin and challenge</li><li>No secret that the user could reveal</li></ul></details><details><summary>How would you introduce passkeys in a product that has only passwords?</summary><p>Offer one right after a successful sign-in, as an addition. Use the browser’s autofill so that users with a passkey see it in the normal form. Encourage two, or a synced one, and design recovery before you remove anything. Measure sign-in success. Only then let users delete the password, because until that point it is still the weak way in.</p><ul><li>Add after sign-in, do not force</li><li>Autofill keeps one form for all</li><li>Recovery and a second passkey first</li><li>The gain comes when the password is gone</li></ul></details>
+  </section></section><section class="entry-section"><h2>Staff</h2><p class="muted">Asked for senior and staff roles.</p><section id="authorization-models" class="guide-concept">
+    <h3>Scopes, roles and policies</h3>
+    <p class="guide-gist">A scope limits what an application may do for a user, a role or policy says what the user may do, and an action is allowed only if both agree.</p>
+    <p>A <strong>scope</strong> such as <code>orders.read</code> is part of the agreement between user, client and authorization server. It never gives a user new rights. If a normal user approves <code>users.delete</code> for an app, that app still may not delete users. The effective right is the <strong>overlap</strong> of the scope and the user’s own permissions.</p>
+    <p><strong>RBAC</strong> gives permissions to roles and roles to users. It is easy to explain and to audit, and it is right for most products. Check <strong>permissions</strong> in code (<code>can(&quot;invoice.approve&quot;)</code>), not role names, or each new role means a search through the code.</p>
+    <p><strong>ABAC</strong> decides from attributes: the department, the amount, the time, the owner. It can say &quot;managers approve invoices up to 10,000 in their own region&quot;. <strong>ReBAC</strong> follows relationships, such as &quot;can edit because she is in a team that owns the folder&quot;. Google Docs-style sharing needs that.</p>
+    <p>Architecture matters more than the letters. Decide in <strong>one place</strong> in the code, deny by default, and take the tenant from the session. Do not put long lists of permissions in tokens: they become large and are out of date until the token expires. Store who allowed what, because you will be asked.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Scopes, roles and policies table"><table><thead><tr><th scope="col">Model</th><th scope="col">Decides by</th><th scope="col">Good for</th><th scope="col">Becomes difficult when</th></tr></thead><tbody><tr><th scope="row">RBAC</th><td>Role of the user</td><td>Admin, editor, viewer</td><td>Every exception becomes a new role</td></tr><tr><th scope="row">ABAC</th><td>Attributes of user, object and situation</td><td>Limits, regions, time</td><td>Nobody can say who has access to what</td></tr><tr><th scope="row">ReBAC</th><td>Path from user to object</td><td>Shared folders, nested teams</td><td>You need it for only one feature</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Putting roles into the access token and checking only them. A removed admin stays admin until the token expires, and a role is usually valid per tenant, not everywhere. Use the token for identity and look up sensitive rights when you need them.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A token has the scope <code>documents.write</code>. May the caller edit document 17?</summary><p>Not decided yet. The scope says that the application may write documents for this user. Now the API must check whether the user may edit document 17, by role, ownership or sharing. Both must be true. An API that checks only scopes lets every user with that app edit every document.</p><ul><li>Scope limits the client</li><li>The user’s right on the object is separate</li><li>The result is the overlap of both</li></ul></details><details><summary>A B2B product has grown to 140 roles. What went wrong, and what do you do?</summary><p>Exceptions were built as roles: one per region, customer and limit. Separate the three things. Roles stay few and mean a job. Attributes such as region or amount become conditions in a policy. Sharing becomes a relationship. Check permissions in code, let customers combine their own roles from them, and log decisions to migrate safely.</p><ul><li>Roles encoded attributes and exceptions</li><li>Code should check permissions, not role names</li><li>Conditions belong in policies</li><li>Compare old and new decisions before switching</li></ul></details>
+  </section><section id="logout-and-revocation" class="guide-concept">
+    <h3>Logout, revocation and blocked users</h3>
+    <p class="guide-gist">Logout has several layers, and a token that proves itself stays valid until it expires unless you keep some state that says otherwise.</p>
+    <p>With single sign-on there are at least three sessions: yours, the one at the identity provider, and those of other applications. If you end only yours, the next click on &quot;Sign in&quot; brings the user back without a password. On a shared computer that is a real problem.</p>
+    <p>OpenID Connect has a way to send the user to the provider to end that session too. For the other direction there is <strong>back-channel logout</strong>: the provider sends each application a signed logout token, server to server, and the application deletes its session. It works even if the user’s browser is closed.</p>
+    <p>A self-contained access token cannot be recalled. You have three choices. Keep it short and accept a delay of some minutes. Keep a small list of revoked session IDs that the APIs check. Or use opaque tokens and ask the authorization server about each one (<strong>introspection</strong>, RFC 7662), which is current but adds a call that you will want to cache.</p>
+    <p>Say the requirement as a number: &quot;a blocked employee loses access within five minutes&quot;. That sets the token lifetime and tells you which systems need events. Do not forget what lives longer than a session: API keys, personal tokens, open WebSockets and approved OAuth apps.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Logout, revocation and blocked users table"><table><thead><tr><th scope="col">Approach</th><th scope="col">Takes effect</th><th scope="col">Cost</th></tr></thead><tbody><tr><th scope="row">Short-lived JWT</th><td>When it expires</td><td>More refreshes</td></tr><tr><th scope="row">JWT plus a list of revoked sessions</th><td>As fast as the list spreads</td><td>A lookup per request, a small shared store</td></tr><tr><th scope="row">Introspection of opaque tokens</th><td>At once, or after the cache time</td><td>A call to the authorization server</td></tr><tr><th scope="row">Server session</th><td>At once</td><td>A session lookup per request</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Treating &quot;delete the token in the browser&quot; as logout. Whoever copied it can go on using it. Logout must also do something on the server: end the session and revoke the refresh token.</p>
+    <h4>Interview questions</h4>
+    <details><summary>An employee is dismissed at 10:00. At 10:20 they still download files. Trace the possible reasons.</summary><p>Disabling the account at the identity provider stops new sign-ins. Your app may have its own session, an access token may still be valid, a refresh may not check the user’s status, and there may be API keys or OAuth apps. Shorten tokens, check status at refresh, receive logout or deprovisioning events, and list every kind of long-lived credential.</p><ul><li>Blocking sign-in does not end sessions</li><li>Self-contained tokens live until expiry</li><li>Refresh must check the user again</li><li>API keys and connected apps count too</li></ul></details><details><summary>Users click &quot;Log out&quot;, then &quot;Sign in&quot;, and are in again without a password. Bug or feature?</summary><p>It is how single sign-on works: your session ended, the provider’s did not. For a normal office app it may be fine. On shared devices or for sensitive data, also end the session at the provider, or ask for a fresh sign-in with <code>prompt=login</code> or <code>max_age</code> and check <code>auth_time</code>. Say in the interface what was ended.</p><ul><li>Two sessions, only one was ended</li><li>Provider logout ends the second</li><li>max_age and auth_time force a fresh sign-in</li><li>Depends on the risk of the product</li></ul></details>
+  </section></section>
+    <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights"><dt>Ask what happens after the credential leaks</dt><dd>Every design keeps honest users out of trouble. They differ in what a thief gets: for how long, for which API, from which machine, and whether anyone notices. Compare session, JWT and BFF by that question and the choice is usually clear.</dd><dt>Security checks fail silently</dt><dd>If you forget to compare the state or the audience, every sign-in still works and every test is green. The only tests with value here are the ones that must be refused: a wrong audience, an old code, another user’s ID. Write those first.</dd><dt>The recovery flow is the real sign-in</dt><dd>Attackers do not break Argon2id or passkeys. They ask the support desk, take over a phone number or use the reset link. Review &quot;I lost my device&quot; with the same care as the sign-in page, because it gives the same access.</dd></dl></section>
+    <nav class="pager" aria-label="Adjacent guides">
+      <span>← <a data-prev-entry href="caching.html">Caching</a></span>
+      <span><a data-next-entry href="css.html">CSS</a> →</span>
+    </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#authn-vs-authz">Authentication and authorization</a></li><li><a href="#password-storage">Storing passwords</a></li><li><a href="#sessions">Sessions, cookies and forged requests</a></li><li><a href="#oauth-roles">What OAuth is for</a></li><li><a href="#code-flow-pkce">Authorization code with PKCE, step by step</a></li><li><a href="#state-and-nonce">state, nonce and binding the callback</a></li><li><a href="#openid-connect">OpenID Connect: ID token and access token</a></li><li><a href="#jwt-validation">Reading and validating a JWT</a></li><li><a href="#refresh-tokens">Short access tokens and refresh rotation</a></li><li><a href="#tokens-in-browsers">Where a browser app keeps its tokens</a></li><li><a href="#machine-clients">Services calling services</a></li><li><a href="#passkeys">Passkeys and WebAuthn</a></li><li><a href="#authorization-models">Scopes, roles and policies</a></li><li><a href="#logout-and-revocation">Logout, revocation and blocked users</a></li><li><a href="#insights">What experience teaches</a></li></ul>
+  </aside>
+</div></main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
+  </p></footer>
+</body>
+</html>

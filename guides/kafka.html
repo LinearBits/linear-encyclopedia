@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kafka interview guide · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="Kafka for interviews: 14 concepts, 28 questions, 20 min read, with answers and common mistakes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/guides/kafka.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/guides/kafka.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="Kafka interview guide · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="Kafka for interviews: 14 concepts, 28 questions, 20 min read, with answers and common mistakes.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kafka interview guide · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="Kafka for interviews: 14 concepts, 28 questions, 20 min read, with answers and common mistakes.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Kafka interview guide","description":"Kafka for interviews: 14 concepts, 28 questions, 20 min read, with answers and common mistakes.","url":"https://encyclopedia.linearbits.com/guides/kafka.html","dateModified":"2026-12-01","about":{"@type":"DefinedTerm","name":"Kafka","url":"https://encyclopedia.linearbits.com/entries/kafka.html"}}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
+    </div>
+  </div></header>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="index.html">Study guides</a> <span aria-hidden="true">/</span> <span>Kafka</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#231F20"><circle cx="6.5" cy="12" r="3"/><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="17.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M9.5 12h5M9.2 10.5l5.5-4M9.2 13.5l5.5 4"/></svg><h1>Kafka interview guide</h1></div>
+    <p class="muted">14 concepts, 28 questions, 20 min read. Apache Kafka 4 (defaults as of 4.4), which runs without ZooKeeper. Checked December 2026.</p>
+    <p class="lead">Kafka is a set of logs. Producers append records to the end of a log, and each group of consumers remembers how far it has read. Reading removes nothing, so many teams can read the same data at their own speed and read it again. A topic is split into partitions, and the partition is the unit of almost everything: order, parallelism, replication and failure. Most Kafka questions become easy once you ask which partition a record is in and who has moved past it.</p>
+    <p class="cta-row"><a href="https://linearbits.com/learn/tech/kafka">Practice these questions in Learn</a> <a href="../entries/kafka.html">Kafka reference</a></p>
+    <section class="entry-section"><h2>Core</h2><p class="muted">Asked in almost every interview on this topic.</p><section id="log-and-partitions" class="guide-concept">
+    <h3>Topics, partitions and offsets</h3>
+    <p class="guide-gist">A topic is split into partitions, each an append-only log, and an offset is a record’s fixed position in one of them.</p>
+    <p>A <strong>partition</strong> is an ordered log on a broker. New records go at the end and get the next number, the <strong>offset</strong>. A record never changes its offset, and nothing is inserted in the middle. A topic is a name for a set of partitions spread over the brokers.</p>
+    <p>A record has a key, a value, headers and a timestamp. Kafka does not look inside the key or value. To the broker they are bytes, and the client serializes them.</p>
+    <p>Reading does not delete. A consumer asks for records from an offset onward, and the group stores the offset it has reached. That is the difference from a classic queue, and it explains what Kafka is good at: <strong>several independent readers</strong>, and <strong>replay</strong> by moving the offset back.</p>
+    <p>It also explains the speed. Writes are appended in order, producers and consumers work in batches, and the broker does not track which record each consumer has handled. It stores one number per group and partition.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Topics, partitions and offsets table"><table><thead><tr><th scope="col">Term</th><th scope="col">What it is</th><th scope="col">What it decides</th></tr></thead><tbody><tr><th scope="row">Topic</th><td>A named set of partitions</td><td>Who can find the data, how long it is kept</td></tr><tr><th scope="row">Partition</th><td>One ordered log</td><td>Order, parallelism, which broker does the work</td></tr><tr><th scope="row">Offset</th><td>Position in one partition</td><td>Where a reader continues</td></tr><tr><th scope="row">Consumer group</th><td>Readers that share the work</td><td>Who has read how far</td></tr><tr><th scope="row">Broker</th><td>A server that stores partitions</td><td>Capacity and failure</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Comparing offsets between partitions. Offset 500 in partition 0 may be older or newer than offset 20 in partition 1. Offsets have meaning only within one partition.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A consumer has processed a record. When does the record leave Kafka?</summary><p>Not because it was read. The topic’s retention decides: by time, seven days by default, by size, or by compaction per key. A group only stores its offset. So billing and analytics can read the same topic as two groups, each at its own speed, and either can go back and read again while the data is retained.</p><ul><li>Reading only moves an offset</li><li>Retention removes records</li><li>Other groups are unaffected</li><li>Replay is possible within retention</li></ul></details>
+  </section><section id="ordering-and-keys" class="guide-concept">
+    <h3>Ordering and keys</h3>
+    <p class="guide-gist">Kafka keeps order within a partition only, so records that must stay in order need the same key.</p>
+    <p>The producer picks the partition. With a key, it hashes the key and takes the remainder by the number of partitions, so <strong>the same key always lands in the same partition</strong>. Without a key, it fills a batch for one partition and then moves to another.</p>
+    <p>So the key is a design decision. Ask which records must be handled in order. Usually it is everything about one entity: all events of one order, one account or one device. There is no order between different keys, and most systems do not need one.</p>
+    <p>The key also decides <strong>balance</strong>. If one customer produces half of the events, the partition of that customer gets half of the load, and more partitions do not help. Choose a finer key, such as the order instead of the customer, if the order is all that has to be in sequence.</p>
+    <p>The mapping depends on the number of partitions. When you add partitions, most keys move. Old records stay where they are, so for a while the records of one key sit in two partitions and can be processed out of order.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>What happens to keys when you add partitions</strong><div><span class="pill">text</span> <button type="button" class="copy-btn" data-copy-target="ex-ordering-and-keys">Copy</button></div></div>
+      <pre><code id="ex-ordering-and-keys">key        6 partitions   8 partitions   12 partitions
+order-1    4              6              10
+order-2    3              3              3
+order-3    3              7              3
+order-4    2              2              2
+order-5    2              6              2
+order-6    3              1              9
+order-7    1              1              1
+
+100,000 keys that change partition:
+6 -&gt; 8     75%
+6 -&gt; 12    50%</code></pre>
+      <p>Computed with the hash that the Java client uses for keys, murmur2. A client in another language may use a different default hash, so check that when two producers share a topic.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Promising &quot;Kafka guarantees order&quot; for a topic with many partitions. It guarantees the order of one partition, and your own code can break even that by handing records to a thread pool.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A stakeholder wants all events in strict global order. What do you say?</summary><p>That needs one partition, which means one active consumer per group and the throughput of one broker. Ask what must really be in order. It is almost always events of one entity, and then a key per entity gives the needed order with full parallelism. If a report needs a global order, sort by timestamp there.</p><ul><li>Order exists only within a partition</li><li>Global order means one partition</li><li>Usually order per entity is enough</li><li>Key by that entity</li></ul></details><details><summary>How do you choose the key for an event topic?</summary><p>Start from what must stay in order, and pick the narrowest entity that covers it, such as the order ID. Check that the values are many and evenly used, so that no partition gets most of the load. If the topic is compacted, the key also defines which records replace each other. Leave it empty if nothing needs order.</p><ul><li>Order requirement comes first</li><li>Many, evenly used values</li><li>Compaction works per key</li><li>No key if no order is needed</li></ul></details>
+  </section><section id="producers" class="guide-concept">
+    <h3>Producers: acks, batches and idempotence</h3>
+    <p class="guide-gist">A send is asynchronous, so the settings decide who must confirm it and your code decides what happens when it fails.</p>
+    <p><code>send()</code> puts the record in a buffer and returns at once. A background thread collects records into batches for each partition. <code>linger.ms</code>, 5 by default since version 4.0, is how long it may wait to fill a batch, and <code>batch.size</code> is the upper limit. Bigger batches and compression raise throughput for a small delay.</p>
+    <p><code>acks</code> sets what counts as success. With <code>0</code> the producer does not wait. With <code>1</code> the partition leader has written the record, and it is lost if the leader fails before a follower has it. With <code>all</code>, the default, every <strong>in-sync</strong> replica has it.</p>
+    <p>If a reply gets lost, the producer sends the batch again, which could store it twice. The <strong>idempotent producer</strong>, on by default, prevents that: the broker knows the producer’s ID and a sequence number per partition and drops the repeat. It also keeps the order when several requests are in flight.</p>
+    <p>That protects only the producer’s <strong>own retries</strong>. If your code catches an error and calls <code>send()</code> again, or the process restarts and repeats its work, those are new records. After <code>delivery.timeout.ms</code>, two minutes by default, the producer gives up, and the callback or future is the only place where you learn that.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Settings and the callback that matters</strong><div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-producers">Copy</button></div></div>
+      <pre><code id="ex-producers">Properties p = new Properties();
+p.put(&quot;bootstrap.servers&quot;, &quot;kafka:9092&quot;);
+p.put(&quot;acks&quot;, &quot;all&quot;);                 // the default, stated on purpose
+p.put(&quot;enable.idempotence&quot;, &quot;true&quot;);  // the default as well
+p.put(&quot;linger.ms&quot;, &quot;20&quot;);             // wait longer to build bigger batches
+p.put(&quot;compression.type&quot;, &quot;zstd&quot;);    // the default is none
+
+var record = new ProducerRecord&lt;&gt;(&quot;orders&quot;, orderId, payload);
+producer.send(record, (metadata, error) -&gt; {
+  if (error != null) {
+    log.error(&quot;order event not stored: {}&quot;, orderId, error);
+    failedSends.increment();
+  }
+});
+
+// On shutdown: wait for everything that is still in the buffer.
+producer.close();</code></pre>
+      <p>Without the callback, a failed send leaves no trace. Without close or flush, records that are still in the buffer are lost when the process exits.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Calling <code>send().get()</code> for each record to be safe. It waits for a full round trip each time and sends batches of one. Send many, keep the futures, and check them together.</p>
+    <h4>Interview questions</h4>
+    <details><summary>What does <code>acks=all</code> guarantee, and what does it not?</summary><p>The leader replies once all replicas that are currently in sync have the record. If the others have dropped out, &quot;all&quot; can mean the leader alone, so set <code>min.insync.replicas</code> to 2 with three replicas. It also does not mean the data was flushed to disk. Kafka relies on having copies on several brokers.</p><ul><li>All in-sync replicas, not all replicas</li><li>Combine it with min.insync.replicas</li><li>Replication, not a disk flush per write</li></ul></details><details><summary>The producer is idempotent, yet a topic contains the same business event twice. How?</summary><p>Idempotence removes duplicates caused by the producer’s internal retries, using its ID and sequence numbers. If the application calls <code>send()</code> twice, because of its own retry, a repeated HTTP request or a restart, Kafka sees two records. Put a stable event ID in the record and let consumers ignore repeats.</p><ul><li>Covers internal retries only</li><li>An application retry is a new record</li><li>Use a stable event ID</li><li>Deduplicate at the consumer</li></ul></details>
+  </section><section id="consumer-groups" class="guide-concept">
+    <h3>Consumer groups and rebalancing</h3>
+    <p class="guide-gist">Each partition is read by one member of a group at a time, and a rebalance hands partitions over when members come and go.</p>
+    <p>Within a group, a partition belongs to exactly one consumer, and one consumer can have several partitions. So the number of partitions is the <strong>maximum useful number of consumers</strong>. With 6 partitions and 8 consumers, two are idle.</p>
+    <p>When a member joins, leaves or is considered dead, the group <strong>rebalances</strong>. A member is dead if its heartbeats stop, 45 seconds by default, or if it does not call <code>poll()</code> within <code>max.poll.interval.ms</code>, 5 minutes by default. The second case is the usual surprise. A slow batch makes the member lose its partitions while it is still working, and another member processes the same records.</p>
+    <p>The older, &quot;eager&quot; way of rebalancing stops every consumer until partitions are assigned again. Cooperative assignment moves only the partitions that change owner. Version 4.0 added a new <strong>consumer protocol</strong> in which the broker computes the assignment and members change step by step. You turn it on with <code>group.protocol=consumer</code>. The default is still <code>classic</code> in 4.4.</p>
+    <p>To reduce rebalances during deploys, give each instance a fixed <code>group.instance.id</code>. A member that comes back within the session timeout gets its partitions back without a rebalance.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Scaling a slow consumer group beyond the number of partitions. The extra instances do nothing. Make the handler faster, process keys in parallel inside the consumer, or add partitions with their effect on keys in mind.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A group rebalances every few minutes, and records are processed again and again. What is your first suspicion?</summary><p>Processing a batch takes longer than <code>max.poll.interval.ms</code>. The member is removed, its commit fails, another member starts from the old offset and is too slow as well. Lower <code>max.poll.records</code>, make the handler faster, for example with batched writes and timeouts on calls, or raise the interval. Heartbeats alone do not prevent this.</p><ul><li>poll() not called in time</li><li>The commit fails after the partitions are lost</li><li>Fewer records per poll or faster work</li><li>Heartbeats come from another thread</li></ul></details><details><summary>A topic has 6 partitions. You go from 6 to 12 consumers in the group. What changes?</summary><p>Nothing gets faster. Each partition goes to one member, so six are idle and only serve as standby. To gain parallelism, add partitions, which changes where keys go, or let each consumer process different keys in parallel. For independent tasks without order, a share group allows more consumers than partitions.</p><ul><li>One owner per partition within a group</li><li>The extra members are idle</li><li>Add partitions or parallelize by key</li><li>Share groups lift the limit without ordering</li></ul></details>
+  </section><section id="delivery-semantics" class="guide-concept">
+    <h3>Commits and delivery semantics</h3>
+    <p class="guide-gist">The order of processing and committing decides whether a crash loses records or repeats them.</p>
+    <p>A committed offset means &quot;the group is done with everything before this&quot;. Commit <strong>before</strong> processing, and a crash in between loses the record: at most once. Commit <strong>after</strong>, and a crash in between repeats it: <strong>at least once</strong>. For most systems the second is right, together with a handler that can be repeated safely.</p>
+    <p>By default the client commits automatically every five seconds as part of <code>poll()</code>. It commits what earlier polls returned. If you handle all records before you poll again, that is at least once. If you pass records to other threads and poll on, offsets can be committed for work that has not been done, and a crash loses it.</p>
+    <p>Make the handler <strong>idempotent</strong>. The best way is a write that has the same result the second time, such as an upsert with a version. The general way is a table of processed event IDs, written in the same database transaction as the effect.</p>
+    <p><code>auto.offset.reset</code> applies only when the group has no valid offset. The default <code>latest</code> starts at the end, so a new group ignores existing records. An offset can also be missing because the group was empty for more than seven days, the default for <code>offsets.retention.minutes</code>.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Process each event once in effect</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-delivery-semantics">Copy</button></div></div>
+      <pre><code id="ex-delivery-semantics">BEGIN;
+
+INSERT INTO processed_events (consumer, event_id)
+VALUES (&#39;billing&#39;, &#39;019b3f00-0000-7000-8000-000000000001&#39;)
+ON CONFLICT DO NOTHING;
+-- INSERT 0 1  the first time: go on
+-- INSERT 0 0  a repeat: skip the next statement
+
+UPDATE accounts SET balance = balance - 80 WHERE id = 1;
+
+COMMIT;
+-- Commit the Kafka offset only after this point.</code></pre>
+      <p>The marker and the effect commit together. If the process dies before the offset commit, the record arrives again and the insert reports 0 rows. For an external call, send the event ID as an idempotency key.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Catching an exception in the handler, logging it and continuing. The next commit moves past the failed record, and it is lost without anyone deciding so.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A consumer wrote to the database and crashed before it committed the offset. What happens next?</summary><p>Another member gets the partition and starts from the last committed offset, so it reads those records again and writes a second time. That is at-least-once delivery working as designed. The write must therefore be repeatable: an upsert, or an event ID stored in the same transaction as the effect.</p><ul><li>The group resumes from the last commit</li><li>Records are delivered again</li><li>The effect must be idempotent</li><li>Store the event ID with the effect</li></ul></details><details><summary>You deploy a new consumer group on a topic full of data, and it receives nothing. Why?</summary><p>A group with no committed offset follows <code>auto.offset.reset</code>, which is <code>latest</code> by default, so it waits for new records. Set <code>earliest</code> if it should start with what is there. The same can happen to an old group that was stopped for longer than the offset retention, and then records are skipped without an error.</p><ul><li>No committed offset for the group</li><li>latest starts at the end</li><li>earliest reads what is retained</li><li>Offsets of empty groups expire</li></ul></details>
+  </section></section><section class="entry-section"><h2>Production</h2><p class="muted">Asked of people who have run it for real users.</p><section id="replication" class="guide-concept">
+    <h3>Replication, ISR and the controller</h3>
+    <p class="guide-gist">A record is safe once all in-sync replicas have it, and min.insync.replicas sets how few of them you accept.</p>
+    <p>Each partition has a <strong>leader</strong> that takes all writes and <strong>followers</strong> that copy it. The followers that keep up are the in-sync replicas, the ISR. One that does not catch up within 30 seconds by default is removed from the set. Consumers only see <strong>committed</strong> records, those that every in-sync replica has.</p>
+    <p>The common setup is three replicas, <code>min.insync.replicas=2</code> and <code>acks=all</code>. With one broker down, writes continue. With two down, the producer gets an error instead of a success that rests on a single copy. The setting is checked only for <code>acks=all</code>. The defaults are weaker: one replica and a minimum of 1.</p>
+    <p>If all in-sync replicas are gone, you can wait for one to return, or let an outdated replica take over and <strong>lose</strong> the records it lacks. The second is unclean leader election, and it is off by default.</p>
+    <p>Cluster metadata, such as which broker leads which partition, is kept by <strong>controllers</strong> that use the KRaft protocol. Version 4.0 removed ZooKeeper completely. A cluster that still uses it has to migrate to KRaft on a 3.x release first, and 3.9 is the recommended step. Run three or five controllers. A majority must be alive, so three tolerate one failure and five tolerate two.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Replication, ISR and the controller table"><table><thead><tr><th scope="col">Replicas / minimum, <code>acks=all</code></th><th scope="col">One replica down</th><th scope="col">Two replicas down</th></tr></thead><tbody><tr><th scope="row">3 / 1</th><td>Writes continue</td><td>Writes continue on one copy, loss is possible</td></tr><tr><th scope="row">3 / 2</th><td>Writes continue</td><td>Writes fail, stored data is kept</td></tr><tr><th scope="row">3 / 3</th><td>Writes fail</td><td>Writes fail</td></tr><tr><th scope="row">2 / 2</th><td>Writes fail</td><td>The partition is offline</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Setting <code>min.insync.replicas</code> equal to the replication factor for &quot;maximum safety&quot;. Then a normal rolling restart of one broker stops all writes.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why three replicas with <code>min.insync.replicas=2</code> and not 1 or 3?</summary><p>With 1, <code>acks=all</code> succeeds when only the leader is left, and losing it loses confirmed data. With 3, one broker being restarted blocks writes. With 2, one broker may fail while writes go on, and every confirmed record is on at least two brokers. Below that, producers get an error and can retry.</p><ul><li>1 allows a single copy</li><li>3 blocks writes on any restart</li><li>2 tolerates one failure safely</li><li>Applies only with acks=all</li></ul></details><details><summary>What is unclean leader election, and when would you allow it?</summary><p>Making a replica that was not in sync the leader because no in-sync one is available. The partition is writable again, but records the replica had not copied are lost, and consumers may have read them already. Allow it only where being available matters more than being complete, such as metrics. It is off by default.</p><ul><li>An out-of-date replica becomes leader</li><li>Confirmed records can be lost</li><li>Availability over consistency</li><li>Off by default</li></ul></details><details><summary>What replaced ZooKeeper in Kafka, and what does that change for you?</summary><p>KRaft: a small group of controllers keeps the cluster metadata in a replicated log of its own. Since 4.0 it is the only mode. You run and secure one system instead of two, and plan for a majority of three or five controllers. A cluster on ZooKeeper must migrate on a 3.x release, normally 3.9, before it can move to 4.</p><ul><li>Metadata lives in a Raft-based log</li><li>ZooKeeper support was removed in 4.0</li><li>Three or five controllers with a majority</li><li>Migrate to KRaft before upgrading to 4</li></ul></details>
+  </section><section id="retention-and-compaction" class="guide-concept">
+    <h3>Retention and compaction</h3>
+    <p class="guide-gist">Deletion keeps recent records, and compaction keeps the latest record of each key.</p>
+    <p>With <code>cleanup.policy=delete</code>, the default, Kafka removes old data by age (<code>retention.ms</code>, seven days) or by size (<code>retention.bytes</code>, no limit by default and counted <strong>per partition</strong>). It deletes whole <strong>segments</strong>, the files a partition consists of, so records can stay somewhat longer than the limit. A segment is closed at 1 GiB or after seven days by default, which matters on quiet topics.</p>
+    <p>With <code>cleanup.policy=compact</code>, a background job removes records that have a newer record with the <strong>same key</strong>. At least the latest value of each key stays. A new consumer can read the topic from the start and rebuild the current state, for example a cache or a lookup table. Kafka stores consumer offsets in a compacted topic too.</p>
+    <p>To delete a key, write a record with that key and a null value, a <strong>tombstone</strong>. It stays for 24 hours by default so that consumers can see it, and then disappears as well.</p>
+    <p>Compaction never touches the active segment and runs only when enough of the log is outdated. So a compacted topic can hold several values per key at any time. A consumer has to handle that: the last one wins. The two policies can be combined.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A compacted topic for current state</strong><div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-retention-and-compaction">Copy</button></div></div>
+      <pre><code id="ex-retention-and-compaction">kafka-topics.sh --bootstrap-server kafka:9092 --create \
+  --topic customer-profile \
+  --partitions 12 --replication-factor 3 \
+  --config min.insync.replicas=2 \
+  --config cleanup.policy=compact
+
+# Written over time:            After compaction:
+# offset 0  c1  {&quot;plan&quot;:&quot;free&quot;}
+# offset 1  c2  {&quot;plan&quot;:&quot;pro&quot;}   offset 1  c2  {&quot;plan&quot;:&quot;pro&quot;}
+# offset 2  c1  {&quot;plan&quot;:&quot;pro&quot;}   offset 2  c1  {&quot;plan&quot;:&quot;pro&quot;}
+# offset 3  c3  {&quot;plan&quot;:&quot;free&quot;}
+# offset 4  c3  null             offset 4  c3  null (removed later)</code></pre>
+      <p>Offsets do not change, so there are gaps. A consumer that starts from the beginning gets the current plan of every customer without the full history.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using compaction on a topic of events, such as &quot;item added&quot; and &quot;item removed&quot; keyed by cart. Compaction keeps only the last event, and the state can no longer be rebuilt. Compact topics where each record holds the <strong>full</strong> current value.</p>
+    <h4>Interview questions</h4>
+    <details><summary>When do you use a compacted topic, and what must be true of the records?</summary><p>When consumers need the current value per key and not the history: profiles, configuration, change data from a table. Every record needs a key and must carry the full state, because older ones disappear. Deletes are written as tombstones. Consumers still see several values per key, and the last one wins.</p><ul><li>Latest value per key</li><li>Records carry full state, not changes</li><li>Tombstones delete</li><li>Older values may still be seen</li></ul></details><details><summary>You set <code>retention.ms</code> to one hour, but day-old records are still in the topic. Why?</summary><p>Kafka deletes whole segments, and only once the <strong>newest</strong> record in the segment is past the limit. A quiet topic that gets a few records an hour keeps adding to the same segment, which closes at 1 GiB or after seven days by default. So old records stay with the new ones. Set <code>segment.ms</code> lower as well, and treat retention as a minimum.</p><ul><li>Deletion works per segment</li><li>The newest record in it decides</li><li>Lower segment.ms on quiet topics</li><li>Not a precise deletion tool</li></ul></details>
+  </section><section id="consumer-lag" class="guide-concept">
+    <h3>Consumer lag</h3>
+    <p class="guide-gist">Lag is the distance between the end of a partition and the group’s offset, and its shape tells you the cause.</p>
+    <p>Lag counts records, but users feel <strong>time</strong>. A lag of 100,000 is nothing at 50,000 records per second and a disaster at 10. Alert on how old the oldest unprocessed record is, or on lag that keeps growing, not on a fixed number.</p>
+    <p>Always look <strong>per partition</strong>. If lag grows on all of them, the group is too slow or too small, or a dependency such as the database is slow. If it grows on one, suspect a hot key, a record that fails and is retried forever, or one sick consumer. If lag jumps in a saw-tooth pattern with restarts in the logs, the group is rebalancing.</p>
+    <p>Then compare rates. If records arrive at 5,000 per second and the group handles 4,000, it never catches up. After an outage you need spare capacity: at 6,000 per second, a backlog of one hour takes five hours to clear.</p>
+    <p>Most slow consumers wait for I/O, one record at a time. Writing a whole batch in one database statement usually helps more than adding instances.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Lag per partition</strong><div><span class="pill">bash</span> <button type="button" class="copy-btn" data-copy-target="ex-consumer-lag">Copy</button></div></div>
+      <pre><code id="ex-consumer-lag">kafka-consumer-groups.sh --bootstrap-server kafka:9092 \
+  --describe --group billing
+
+# Shortened, numbers are illustrative:
+# TOPIC   PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG     CONSUMER-ID
+# orders  0          881204          881210          6       billing-0
+# orders  1          879915          879921          6       billing-0
+# orders  2          412030          880455          468425  billing-1
+# orders  3          880102          880109          7       billing-1</code></pre>
+      <p>Partition 2 is stuck while its consumer keeps up on partition 3. That rules out a slow machine and points to the records in partition 2: a hot key, or one record that always fails.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Moving the group’s offset to the end to make the alert go away. Those records are skipped for good, and no one has a list of them. If you have to do it, write down the offset range first so that it can be replayed.</p>
+    <h4>Interview questions</h4>
+    <details><summary>What does it tell you if lag grows on every partition compared with only one?</summary><p>On every partition, the group as a whole is too slow: traffic rose, a deploy made the handler slower, or a shared dependency is struggling. On one, the cause is tied to its records or its consumer: a hot key, a record that keeps failing, or a stuck instance. Adding consumers can help only in the first case.</p><ul><li>All: capacity or a shared dependency</li><li>One: hot key, poison record or a stuck member</li><li>Scaling helps only the first</li></ul></details><details><summary>Traffic is 5,000 records per second, your group can do 6,000, and it was down for an hour. When is it current again?</summary><p>The backlog is 18 million records. Only the spare 1,000 per second reduces it, so it takes 18,000 seconds, or five hours. If that is too slow, add consumers up to the partition count, write in larger batches, or skip less important work. Check that retention is longer than outage plus catch-up time.</p><ul><li>Backlog divided by spare capacity</li><li>18,000,000 / 1,000 = 5 hours</li><li>Consumers are capped by partitions</li><li>Retention must cover the gap</li></ul></details>
+  </section><section id="poison-messages" class="guide-concept">
+    <h3>Poison messages and dead-letter topics</h3>
+    <p class="guide-gist">A record that always fails blocks its partition, so decide in advance how often to try and where to put it.</p>
+    <p>A consumer reads a partition in order. If one record cannot be processed and you do not move on, everything behind it waits. If you skip it, it is lost. A <strong>dead-letter topic</strong> (DLQ) is the way out: write the record there with the reason, commit, and continue.</p>
+    <p>First tell two kinds of failure apart. A <strong>permanent</strong> one, such as invalid data, fails every time, so send it to the DLQ at once. A <strong>temporary</strong> one, such as a database that is down, affects every record. Sending those to the DLQ empties the whole topic into it. Pause and retry with growing delays instead.</p>
+    <p>Retrying in place blocks the partition. For long waits, copy the record to a <strong>retry topic</strong> that is consumed later. That gives up order: newer records with the same key overtake it. If order matters, keep the key blocked, or have the handler compare versions and ignore older updates.</p>
+    <p>A DLQ without an owner is a slow way to lose data. Keep the original topic, partition, offset, key and error in the headers, alert when something arrives, and have a tested way to replay. Kafka does not do this for normal consumer groups. Kafka Connect has it for sink connectors, and version 4.4 adds it for share groups.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>What to do with a failed record</strong><div><span class="pill">text</span> <button type="button" class="copy-btn" data-copy-target="ex-poison-messages">Copy</button></div></div>
+      <pre><code id="ex-poison-messages">failure
+|
++- the record can never succeed (bad schema, unknown type, broken rule)
+|    -&gt; dead-letter topic with error and origin, then commit
+|
++- a dependency is down (timeout, connection refused, 503)
+|    -&gt; do not commit, pause the partition, retry with backoff
+|       alert on the age of the oldest record
+|
++- unclear, or only this record fails again and again
+     -&gt; a few attempts with backoff
+        order needed for this key?
+          no   -&gt; retry topic, later the dead-letter topic
+          yes  -&gt; hold back this key, or dead-letter it
+                  and every later record of the same key</code></pre>
+      <p>While you wait, pause the partition and keep calling poll. Sleeping in the handler for longer than max.poll.interval.ms gets the consumer removed from the group.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Leaving deserialization out of the error handling. If the client fails while decoding inside <code>poll()</code>, your handler never sees the record, and the consumer fails at the same offset after every restart. Read bytes and decode in your own code, or use an error-handling deserializer.</p>
+    <h4>Interview questions</h4>
+    <details><summary>The payment provider has been down for ten minutes. Should the affected records go to the dead-letter topic?</summary><p>No. The records are fine, and the dependency is not. Every record would fail, and the whole stream would end up in the DLQ. Stop consuming by pausing the partitions, keep polling so that the group stays stable, and retry with backoff until the provider is back. Lag grows, which is what the log is there for.</p><ul><li>Temporary failure, not a bad record</li><li>Pause and back off</li><li>Keep calling poll</li><li>Kafka holds the backlog</li></ul></details><details><summary>What do you lose when you move failed records to a retry topic?</summary><p>Order for that key. While the record waits, later ones for the same entity are processed, and then the retry applies an older change on top. Either hold back all records of that key, or put a version in each event and ignore anything older than the stored state. If each record stands alone, there is no problem.</p><ul><li>Later records of the same key overtake it</li><li>An old update may overwrite a new one</li><li>Version check in the handler</li><li>Fine for independent records</li></ul></details>
+  </section><section id="schema-evolution" class="guide-concept">
+    <h3>Schema evolution</h3>
+    <p class="guide-gist">Old records stay in the log and old consumers keep running, so each schema change must work for a reader or writer you do not control.</p>
+    <p>Brokers do not check the content of records. If a producer renames a field, every consumer that needs it breaks, and the bad records remain in the topic for as long as they are retained. A <strong>schema registry</strong> moves that failure to the build or the producer: a new schema that breaks the agreed rule is rejected.</p>
+    <p>The rules are about who reads what. <strong>Backward</strong> compatible means that the new schema can read data written with the previous one, so upgrade <strong>consumers first</strong>. <strong>Forward</strong> compatible means that the previous schema can read data written with the new one, so upgrade <strong>producers first</strong>. <strong>Full</strong> is both, and then the order does not matter.</p>
+    <p>Backward is the default in Confluent’s registry. It compares with the previous version only, while the <code>_TRANSITIVE</code> variants compare with all of them. Use those if consumers replay old data.</p>
+    <p>In practice: add optional fields with a default, never reuse or change the meaning of a field, and remove a field only when nobody reads it. For a change that cannot be compatible, create a new topic, write to both for a time, move the consumers and retire the old one.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Schema evolution table"><table><thead><tr><th scope="col">Mode</th><th scope="col">Allowed (Avro)</th><th scope="col">Upgrade first</th></tr></thead><tbody><tr><th scope="row"><code>BACKWARD</code></th><td>Delete fields, add fields with a default</td><td>Consumers</td></tr><tr><th scope="row"><code>FORWARD</code></th><td>Add fields, delete fields that have a default</td><td>Producers</td></tr><tr><th scope="row"><code>FULL</code></th><td>Add or delete only fields with a default</td><td>Any order</td></tr><tr><th scope="row"><code>NONE</code></th><td>Anything</td><td>Everything at the same moment</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Publishing your database rows as events. Every internal column becomes a promise to other teams, and renaming one breaks them. Define an event with only the fields that others need.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Backward or forward compatibility: what is the difference, and who deploys first?</summary><p>Backward: a consumer with the new schema can read old records, so consumers are upgraded first. Forward: a consumer with the old schema can read new records, so producers go first. With many consuming teams you do not control, forward or full fits better, since you cannot wait for all of them.</p><ul><li>Backward: new reader, old data</li><li>Forward: old reader, new data</li><li>Consumers first or producers first</li><li>Full when you control neither</li></ul></details><details><summary>You need to rename <code>amount</code> to <code>amount_cents</code> and change its unit. How do you do it safely?</summary><p>Do not change the field in place. Add <code>amount_cents</code> as an optional field and fill both. Move each consumer to the new field and confirm that they have switched. Then stop writing <code>amount</code> once nobody reads it. Old records in the topic still have only <code>amount</code>, so anything that replays has to handle both.</p><ul><li>Add, write both, move readers, remove</li><li>Never change the meaning in place</li><li>Replays still see old records</li><li>Otherwise a new topic</li></ul></details>
+  </section></section><section class="entry-section"><h2>Staff</h2><p class="muted">Asked for senior and staff roles.</p><section id="partition-count" class="guide-concept">
+    <h3>Choosing the number of partitions</h3>
+    <p class="guide-gist">Pick enough partitions for the consumers you will need at peak, because adding more later moves keys and removing them is impossible.</p>
+    <p>Work from the slower side, which is almost always the consumer. If one consumer handles 500 records per second and the peak is 4,000, you need 8, and more for growth and for catching up after an outage. Then choose a number that divides well among instances, such as 12 or 24.</p>
+    <p>You <strong>cannot reduce</strong> the number afterwards. You can add partitions, but then keys map differently, old records stay where they were, and the order per key is broken during the change. For topics with keys, starting a little too high is cheaper than growing later.</p>
+    <p>More is not free. Each partition is a set of open files on every replica, a leader that must be moved when a broker fails, and a separate batch in the producer. The same traffic over more partitions means smaller batches and worse compression.</p>
+    <p>If a keyed topic has to grow, the clean way is a <strong>new topic</strong> with the new count. Copy or replay the data, let consumers finish the old one, then switch. Records without a key, or that need no order, can simply get more partitions.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Relying on automatic topic creation. The broker defaults are one partition and one replica, so the first send to a mistyped or forgotten topic creates something with no parallelism and no second copy. Create topics on purpose and turn <code>auto.create.topics.enable</code> off.</p>
+    <h4>Interview questions</h4>
+    <details><summary>How do you decide how many partitions a new topic gets?</summary><p>Measure what one consumer can process, divide the expected peak by it, and add room for growth and catch-up. Check the number against producer throughput and against how many different keys exist, since fewer keys than partitions leaves some empty. Prefer a little too many for keyed topics, because changing it later breaks the mapping.</p><ul><li>Peak rate divided by rate per consumer</li><li>Room for growth and catch-up</li><li>Enough different keys</li><li>Hard to change for keyed topics</li></ul></details><details><summary>A keyed topic needs to go from 6 to 24 partitions. What breaks, and how do you migrate?</summary><p>Most keys hash to another partition, while their older records stay where they are. For a time two consumers handle the same key, so order is lost, and state held per partition is wrong. Safer: create a new topic with 24, switch the producers, let consumers finish the old topic, then start on the new one.</p><ul><li>Keys move, old records do not</li><li>Order and local state break</li><li>New topic, drain the old, switch</li><li>No issue if order does not matter</li></ul></details>
+  </section><section id="transactions" class="guide-concept">
+    <h3>Transactions and what exactly-once covers</h3>
+    <p class="guide-gist">A Kafka transaction makes output records and input offsets commit together, but only inside Kafka.</p>
+    <p>Consider a service that reads a topic, computes and writes to another topic. A crash after writing and before committing the offset repeats the output. A <strong>transaction</strong> joins the two: the output records and the consumed offsets become visible together or not at all.</p>
+    <p>Three settings are needed. The producer has a stable <code>transactional.id</code>. The offsets are sent through the producer, with auto-commit off. And everyone who reads the output uses <code>isolation.level=read_committed</code>, because the default, <code>read_uncommitted</code>, also returns records of aborted transactions.</p>
+    <p>The <code>transactional.id</code> also <strong>fences</strong> old instances. When a new producer starts with the same ID, the old one can no longer commit, which covers a process that was only paused and wakes up again.</p>
+    <p>The guarantee ends at Kafka’s border. A database write, an email or an HTTP call inside the loop is not part of the transaction and can happen twice. There you need an idempotent write, or you store the offset in the same database transaction as the result. The price of transactions is latency: <code>read_committed</code> consumers wait for the end of the transaction, and one that hangs holds them up until its timeout, 60 seconds by default.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Consume, transform, produce</strong><div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-transactions">Copy</button></div></div>
+      <pre><code id="ex-transactions">// producer: transactional.id=enricher-0
+// consumer: enable.auto.commit=false, isolation.level=read_committed
+producer.initTransactions();
+
+while (running) {
+  var records = consumer.poll(Duration.ofMillis(200));
+  if (records.isEmpty()) continue;
+
+  producer.beginTransaction();
+  try {
+    for (var r : records) {
+      producer.send(new ProducerRecord&lt;&gt;(&quot;orders-enriched&quot;, r.key(), enrich(r)));
+    }
+    producer.sendOffsetsToTransaction(records.nextOffsets(), consumer.groupMetadata());
+    producer.commitTransaction();
+  } catch (ProducerFencedException e) {
+    throw e;                      // another instance took over: stop
+  } catch (KafkaException e) {
+    producer.abortTransaction();
+    throw e;                      // restart from the last committed offsets
+  }
+}</code></pre>
+      <p>After an abort the consumer’s position is already past these records, so the simplest correct reaction is to recreate both clients. Kafka Streams does all of this with processing.guarantee=exactly_once_v2.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Saying &quot;we use exactly-once, so we do not need idempotency&quot; when the consumer writes to PostgreSQL. The Kafka transaction does not include PostgreSQL.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Is exactly-once delivery real? Explain what Kafka offers.</summary><p>Within Kafka, yes in effect: read from topics, write to topics, and commit offsets in one transaction, read with <code>read_committed</code>. A step may run twice internally, but only one result becomes visible. As soon as the effect is outside, such as a database or an email, it is at least once, and the receiver has to remove duplicates.</p><ul><li>Output and offsets commit together</li><li>Consumers need read_committed</li><li>Work may repeat, the result does not</li><li>External effects need idempotency</li></ul></details><details><summary>After you turned on transactions, downstream consumers see higher latency. Why?</summary><p>With <code>read_committed</code>, a consumer reads only up to the first transaction that is still open. Records become visible when the producer commits, so the time between commits is added, and one hanging transaction blocks everything behind it in that partition. Commit more often, and lower <code>transaction.timeout.ms</code>, at the price of more overhead.</p><ul><li>Reads stop at the first open transaction</li><li>The commit interval adds latency</li><li>A hanging transaction blocks the partition</li><li>Shorter transactions cost more overhead</li></ul></details>
+  </section><section id="outbox-and-cdc" class="guide-concept">
+    <h3>Outbox and change data capture</h3>
+    <p class="guide-gist">A database and Kafka cannot commit together, so write the event into the database first and copy it to Kafka afterwards.</p>
+    <p>Saving an order and then sending an event is a <strong>dual write</strong>. If the process dies in between, the order exists and nobody hears of it. The other way round, an event announces an order that was rolled back. Retrying does not help, because the process that would retry is gone.</p>
+    <p>With the <strong>outbox</strong> pattern, the event is a row in an <code>outbox</code> table, written in the same transaction as the order. A separate relay publishes the rows. If it crashes after sending and before remembering that, it sends again. So delivery is at least once, and consumers need the event ID to ignore repeats.</p>
+    <p>The relay can <strong>poll</strong> the table or read the database’s log. <strong>Change data capture</strong> (CDC) tools such as Debezium do the second: they follow the write-ahead log, so they see every commit in commit order and add no queries to the table. In return you run another system, and in PostgreSQL its replication slot keeps the log on disk while the tool is down.</p>
+    <p>You can also apply CDC directly to business tables, which needs no code in the service. But then the table layout is your public interface. The outbox lets you publish an event that you designed.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>The polling mistake that loses events</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-outbox-and-cdc">Copy</button></div></div>
+      <pre><code id="ex-outbox-and-cdc">-- The order and its event, in one transaction.
+BEGIN;
+INSERT INTO orders (id, customer_id, total) VALUES (42, 7, 99.00);
+INSERT INTO outbox (aggregate_id, type, payload)
+VALUES (&#39;42&#39;, &#39;OrderPlaced&#39;, &#39;{&quot;orderId&quot;: 42, &quot;total&quot;: 99.00}&#39;);
+COMMIT;
+
+-- WRONG relay: remembers the highest ID it has seen.
+SELECT * FROM outbox WHERE id &gt; 1 ORDER BY id;
+
+-- Transaction A takes id 1 and is slow. B takes id 2 and commits.
+-- The relay sees only id 2 and remembers 2. Then A commits id 1.
+-- &quot;id &gt; 2&quot; never finds it.
+
+-- Better: one relay process that deletes what it has sent.
+SELECT * FROM outbox ORDER BY id LIMIT 100;
+-- send all, wait for the acks, then:
+DELETE FROM outbox WHERE id = ANY ($1);</code></pre>
+      <p>IDs are assigned at insert, but rows appear at commit. Deleting sent rows does not depend on that order. Use aggregate_id as the record key, so that events of one order stay in sequence.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Sending to Kafka inside the database transaction and calling it atomic. If the commit then fails, the event is already out. And while Kafka is slow, the transaction stays open and holds its locks.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why not save to the database and then call <code>send()</code>, with a retry if it fails?</summary><p>The process can die between the two, and then no code is left to retry. The order is stored and the event is lost, with no error anywhere. Sending first has the opposite problem. The outbox makes both a single database transaction, and a relay that can restart delivers the event at least once.</p><ul><li>A crash between the writes loses the event</li><li>Reversing the order announces false events</li><li>The outbox row commits with the data</li><li>The relay gives at-least-once</li></ul></details><details><summary>Outbox table or CDC on the business tables: which do you prefer?</summary><p>For events other teams use, an outbox: you define a stable event with business meaning, separate from the table layout. CDC on tables suits copying data to search or a warehouse, where the rows themselves are wanted and no service code should change. They combine well, with CDC reading the outbox table as the relay.</p><ul><li>Outbox: a designed event contract</li><li>Table CDC exposes the layout</li><li>CDC suits replication of data</li><li>CDC can serve as the outbox relay</li></ul></details>
+  </section><section id="when-not-kafka" class="guide-concept">
+    <h3>When not to use Kafka</h3>
+    <p class="guide-gist">Kafka pays off with high volume, several readers or replay, and is a heavy way to run background jobs.</p>
+    <p>Ask what you need. If one service hands <strong>tasks</strong> to workers, you want each task acknowledged, retried and delayed on its own. Classic consumer groups do not work that way, because an offset covers everything before it and one slow task holds up its partition. A queue such as SQS or RabbitMQ, or a table in the database you already have, does this with less effort.</p>
+    <p>Kafka earns its cost when <strong>several teams</strong> read the same stream, when you need to <strong>replay</strong> history, when order per key matters at high volume, or when a stream processor builds on it. A request that needs an answer belongs in an HTTP or RPC call.</p>
+    <p>The gap to queues has become smaller. <strong>Share groups</strong>, ready for production since version 4.2, let several consumers read one partition, acknowledge records one by one and count delivery attempts, 5 by default. They give up order. They make sense if you already run Kafka, and are not a reason to introduce it.</p>
+    <p>Count the running cost honestly: brokers and controllers, upgrades, schemas, monitoring of lag, and people who understand rebalancing. A managed service removes part of that, but not the design work on keys, partitions and idempotency.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="When not to use Kafka table"><table><thead><tr><th scope="col">You need</th><th scope="col">Good fit</th></tr></thead><tbody><tr><th scope="row">Background jobs for one application</th><td>Database table with <code>SKIP LOCKED</code>, or a queue</td></tr><tr><th scope="row">Delays, priorities or retries per task</th><td>SQS or RabbitMQ</td></tr><tr><th scope="row">One event read by many teams, with replay</th><td>Kafka</td></tr><tr><th scope="row">Ordered events per entity at high volume</th><td>Kafka</td></tr><tr><th scope="row">An answer now</th><td>HTTP or RPC</td></tr><tr><th scope="row">Queue-style work on an existing Kafka</th><td>Share groups</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Introducing Kafka to &quot;decouple&quot; two services that one team owns and deploys together. You get asynchronous failures and a cluster to run, and the services still depend on each other’s data.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A team wants Kafka for sending 20,000 emails a day. What do you advise?</summary><p>Not Kafka. That is about one email every four seconds, with a single consumer, and each task needs its own retry and delay. A job table in their database, filled in the same transaction as the data, or a managed queue does it with nothing new to operate. Revisit if other teams need the same events or replay.</p><ul><li>Very low volume and one reader</li><li>Tasks need individual retries</li><li>A job table or managed queue is enough</li><li>Name what would change the answer</li></ul></details><details><summary>What do share groups add, and what do you give up compared with a consumer group?</summary><p>Several consumers can take records from the same partition, so you can have more consumers than partitions. Each record is locked for a time, then acknowledged, released or rejected, and delivery attempts are counted. You give up order within the partition. Use them for independent tasks, and a consumer group when order per key matters.</p><ul><li>More consumers than partitions</li><li>Acknowledgement per record</li><li>Delivery attempts are counted</li><li>No ordering</li></ul></details>
+  </section></section>
+    <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights"><dt>Answer with the partition, not with the topic</dt><dd>Order, lag, hot spots, scaling limits and data loss are all properties of a partition. Candidates who say &quot;this partition&quot; when they describe a problem sound as if they have run Kafka, and they usually find the cause sooner.</dd><dt>Assume that everything arrives twice</dt><dd>Retries, rebalances, outbox relays and replays all produce repeats. A stable event ID and a handler that ignores repeats solve most of them at once, and cost far less than trying to prevent each one.</dd><dt>The defaults are safe for producers, not for topics</dt><dd>Since the 3.x releases a producer waits for all in-sync replicas and is idempotent by default. But a topic created with broker defaults still has one replica and a minimum of one. Check both sides before you say that no data can be lost.</dd></dl></section>
+    <nav class="pager" aria-label="Adjacent guides">
+      <span>← <a data-prev-entry href="redis.html">Redis</a></span>
+      <span><a data-next-entry href="kubernetes.html">Kubernetes</a> →</span>
+    </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#log-and-partitions">Topics, partitions and offsets</a></li><li><a href="#ordering-and-keys">Ordering and keys</a></li><li><a href="#producers">Producers: acks, batches and idempotence</a></li><li><a href="#consumer-groups">Consumer groups and rebalancing</a></li><li><a href="#delivery-semantics">Commits and delivery semantics</a></li><li><a href="#replication">Replication, ISR and the controller</a></li><li><a href="#retention-and-compaction">Retention and compaction</a></li><li><a href="#consumer-lag">Consumer lag</a></li><li><a href="#poison-messages">Poison messages and dead-letter topics</a></li><li><a href="#schema-evolution">Schema evolution</a></li><li><a href="#partition-count">Choosing the number of partitions</a></li><li><a href="#transactions">Transactions and what exactly-once covers</a></li><li><a href="#outbox-and-cdc">Outbox and change data capture</a></li><li><a href="#when-not-kafka">When not to use Kafka</a></li><li><a href="#insights">What experience teaches</a></li></ul>
+  </aside>
+</div></main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
+  </p></footer>
+</body>
+</html>

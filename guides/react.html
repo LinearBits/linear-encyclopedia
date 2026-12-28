@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>React interview guide · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="React for interviews: 14 concepts, 26 questions, 16 min read, with answers and common mistakes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/guides/react.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/guides/react.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="React interview guide · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="React for interviews: 14 concepts, 26 questions, 16 min read, with answers and common mistakes.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="React interview guide · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="React for interviews: 14 concepts, 26 questions, 16 min read, with answers and common mistakes.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"React interview guide","description":"React for interviews: 14 concepts, 26 questions, 16 min read, with answers and common mistakes.","url":"https://encyclopedia.linearbits.com/guides/react.html","dateModified":"2026-12-01","about":{"@type":"DefinedTerm","name":"React","url":"https://encyclopedia.linearbits.com/entries/react.html"}}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
+    </div>
+  </div></header>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="index.html">Study guides</a> <span aria-hidden="true">/</span> <span>React</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#61DAFB"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="10" ry="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="12" cy="12" rx="10" ry="3.8" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="3.8" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(120 12 12)"/></svg><h1>React interview guide</h1></div>
+    <p class="muted">14 concepts, 26 questions, 16 min read. React 19, function components. Checked December 2026.</p>
+    <p class="lead">A React component is a function from props and state to a description of UI. When state changes, React calls the function again, compares the new description with the last one, and changes only the DOM nodes that differ. Almost every React question is about one of three things: what makes a component render again, what survives between renders, and what happens after the screen updates.</p>
+    <p class="cta-row"><a href="https://linearbits.com/learn/tech/react">Practice these questions in Learn</a> <a href="../entries/react.html">React reference</a></p>
+    <section class="entry-section"><h2>Core</h2><p class="muted">Asked in almost every interview on this topic.</p><section id="render-and-commit" class="guide-concept">
+    <h3>Render and commit</h3>
+    <p class="guide-gist">Rendering is React calling your component; committing is React changing the DOM, and a render often commits nothing.</p>
+    <p>An update has three steps. Something <strong>triggers</strong> it: the first mount or a state update. React <strong>renders</strong> by calling the component whose state changed, then the components it returns, all the way down. React <strong>commits</strong> by applying the differences to the DOM.</p>
+    <p>A component renders again when its own state changes, when its parent renders, or when a context it reads changes. New props do not trigger a render on their own: the parent rendering is what does it, and by default the child renders even if its props are identical.</p>
+    <p>Because React may call a component more than once, or start a render and throw it away, rendering has to be <strong>pure</strong>. Given the same props, state and context it returns the same JSX, and it does not change anything that existed before the call. Side effects belong in event handlers and effects.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A render that commits nothing</strong><div><span class="pill">tsx</span> <button type="button" class="copy-btn" data-copy-target="ex-render-and-commit">Copy</button></div></div>
+      <pre><code id="ex-render-and-commit">function Clock({ time }: { time: string }) {
+  return (
+    &lt;&gt;
+      &lt;h1&gt;{time}&lt;/h1&gt;
+      &lt;input /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+      <p>The parent re-renders this every second. Only the text inside the h1 changes in the DOM, so whatever you typed in the input stays there.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Saying &quot;React re-renders the DOM&quot;. A re-render is a function call. If the output matches, the DOM is not touched, which is why many re-renders cost very little.</p>
+    <h4>Interview questions</h4>
+    <details><summary>What makes a React component render again? Does a change in props cause it?</summary><p>Its own state changing, its parent rendering, or a context it reads changing. Props are not a trigger by themselves: they change because the parent rendered, and the child would render even if they were the same, unless it is memoized.</p><ul><li>Own state update</li><li>Parent rendered, even with identical props</li><li>A context value it reads changed</li><li>memo or the React Compiler can skip the parent-caused render</li></ul></details><details><summary>What is the difference between the render phase and the commit phase?</summary><p>In the render phase React calls components and works out what changed. It has no visible effect and can be repeated or discarded, so it must be pure. In the commit phase React applies the changes to the DOM, attaches refs and runs layout effects, all in one synchronous step.</p><ul><li>Render calls components and compares output</li><li>Render can be interrupted, repeated or discarded</li><li>Commit mutates the DOM and is not interrupted</li><li>Side effects do not belong in render</li></ul></details>
+  </section><section id="state-snapshot" class="guide-concept">
+    <h3>State is a snapshot</h3>
+    <p class="guide-gist">Each render sees its own fixed copy of state, and setting state asks for another render instead of changing the variable.</p>
+    <p>Calling <code>setCount(count + 1)</code> does not change <code>count</code>. It queues an update and asks React to render again. Until then, every function created in this render keeps reading the value from this render. That includes a timer that fires ten seconds later.</p>
+    <p>React <strong>batches</strong> updates. It waits until the event handler finishes, processes the queue and renders once. Since React 18 this also applies in promises, timeouts and native event handlers.</p>
+    <p>When the next value depends on the previous one, pass a function: <code>setCount(c =&gt; c + 1)</code>. React runs queued functions in order, each receiving the result of the one before.</p>
+    <p>React compares old and new state with <code>Object.is</code>. If you mutate an object and set the same reference, React sees no change and can skip the render. Create a new object or array instead.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Three calls, one increment</strong><div><span class="pill">tsx</span> <button type="button" class="copy-btn" data-copy-target="ex-state-snapshot">Copy</button></div></div>
+      <pre><code id="ex-state-snapshot">function handleClick() {
+  setCount(count + 1);
+  setCount(count + 1);
+  setCount(count + 1);
+  console.log(count);
+}</code></pre>
+      <p>If count is 0, all three calls ask for 1 and the log prints 0. With setCount(c =&gt; c + 1) three times, the next render shows 3.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Reading state right after setting it and concluding that &quot;setState is asynchronous&quot;. Waiting would not help: the variable belongs to this render and never changes. Compute the next value in a local variable if you need it now.</p>
+    <h4>Interview questions</h4>
+    <details><summary><code>count</code> is 0 and a click handler calls <code>setCount(count + 1)</code> three times. What is shown next, and how do you make it 3?</summary><p>It shows 1. All three calls read <code>count</code> from the same render, so each one asks for 1. Use the updater form, <code>setCount(c =&gt; c + 1)</code>: React applies the queued functions in order and the next render shows 3.</p><ul><li>Shows 1</li><li>All three closures read the same snapshot</li><li>Updater functions run in sequence on the pending value</li></ul></details><details><summary>You push to an array in state and call the setter with it. Why might nothing change on screen?</summary><p>React compares with <code>Object.is</code>, and the array is the same reference as before, so React can skip the render. Pass a new array, such as <code>[...items, item]</code>. Mutation also breaks memoized children and anything holding the previous value.</p><ul><li>Comparison is by reference with Object.is</li><li>Same reference means React may bail out</li><li>Copy, then set</li></ul></details>
+  </section><section id="identity-and-keys" class="guide-concept">
+    <h3>Identity, reconciliation and keys</h3>
+    <p class="guide-gist">React keeps a component’s state for as long as the same type stays at the same position, and a key replaces position as the identity.</p>
+    <p>State does not live inside your function. React holds it, attached to a place in the tree. When two renders put the <strong>same component type in the same place</strong>, React treats it as the same instance and keeps its state. A different type in that place unmounts the old subtree, with all its state, and mounts a new one.</p>
+    <p>Comparing two arbitrary trees exactly is expensive, so React uses two rules that make it linear: different types produce different trees, and keys identify children among their siblings.</p>
+    <p>In a list, position is a bad identity because items move. A <strong>key</strong> says which item is which. It has to be stable between renders and unique among siblings, so use an ID from your data. An index is fine only for a list that never reorders, filters or inserts.</p>
+    <p>Keys work outside lists too. Changing a key on purpose resets a component: <code>&lt;Profile key={userId} /&gt;</code> starts fresh for each user without an effect that clears state.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>What an index key does</strong><div><span class="pill">tsx</span> <button type="button" class="copy-btn" data-copy-target="ex-identity-and-keys">Copy</button></div></div>
+      <pre><code id="ex-identity-and-keys">{todos.map((todo, i) =&gt; (
+  &lt;li key={i}&gt;
+    {todo.title} &lt;input /&gt;
+  &lt;/li&gt;
+))}</code></pre>
+      <p>Delete the first todo and the second one now has key 0. React keeps the first row’s input and changes its label, so text typed for one item shows up beside another.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using <code>key={Math.random()}</code> to silence the warning. Every render then creates a new identity, so every row unmounts, loses focus and state, and is rebuilt.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why does using the array index as a key cause bugs, and when is it acceptable?</summary><p>The key is the item’s identity. After an insert, delete or sort, an index points to a different item, so React hands one row’s state and DOM to another. It is acceptable for a static list whose items have no state and never change order.</p><ul><li>Key means identity among siblings</li><li>State and DOM follow the key, not the data</li><li>Fails on insert, delete, sort or filter</li><li>Fine for static lists</li></ul></details><details><summary>A profile form keeps the previous user’s draft when you switch users. What is the cleanest fix?</summary><p>Give the form <code>key={userId}</code>. A new key is a new identity, so React unmounts the old form and mounts a fresh one with initial state. Resetting fields in an effect renders once with stale data first and breaks each time someone adds a field.</p><ul><li>Same type and position keeps state</li><li>A new key forces a fresh mount</li><li>Better than resetting state in an effect</li></ul></details>
+  </section><section id="rules-of-hooks" class="guide-concept">
+    <h3>How hooks work and why order matters</h3>
+    <p class="guide-gist">React matches hooks to their stored values by call order, so every render must call the same hooks in the same order.</p>
+    <p>A hook call has no name React can see. For each component instance React keeps a list of hook records, and on every render it walks the list in step with your calls: first <code>useState</code> gets the first record, and so on.</p>
+    <p>If a hook sits behind a condition, a loop or an early return, a later render can make a different number of calls and every hook after it reads the wrong record. So hooks go at the top level of a component or of another hook.</p>
+    <p>A <strong>custom hook</strong> is a function whose name starts with <code>use</code> and that calls other hooks. It shares logic, not state: two components calling <code>useOnline()</code> each get their own state.</p>
+    <p>The one exception is <code>use</code>, added in React 19. It reads a promise or a context, and it may be called inside conditions and loops because it does not rely on a stored slot.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Expecting a custom hook to share state between components. Each call creates its own. To share, lift the state up, put it in context or use an external store.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why can’t you call a hook inside an <code>if</code>?</summary><p>React identifies hooks only by the order they are called in. If a condition skips one, the hooks after it line up with the wrong stored values. Put the condition inside the hook, or split the component.</p><ul><li>State is stored in a per-instance list</li><li>Matched by call order, not by name</li><li>Skipping one shifts all later hooks</li></ul></details><details><summary>Two components call the same custom hook. Do they share state?</summary><p>No. A custom hook reuses the logic, and each call gets its own state, as if you had pasted the code into both components. Sharing needs lifted state, context or an external store.</p><ul><li>Reuses logic, not state</li><li>Each call is independent</li><li>Name a way to share</li></ul></details>
+  </section><section id="effects" class="guide-concept">
+    <h3>Effects synchronize with the outside world</h3>
+    <p class="guide-gist">An effect keeps something outside React, such as a connection or a subscription, in step with the current props and state.</p>
+    <p>React runs an effect after the commit. When a dependency changes, it runs the cleanup from the previous render and then the new effect. It runs the last cleanup on unmount. Read it as &quot;start synchronizing&quot; and &quot;stop synchronizing&quot;, not as mount and update events.</p>
+    <p>The dependency array is not a schedule you choose. It lists every reactive value the effect reads: props, state and anything computed from them. Leaving one out gives the effect a <strong>stale closure</strong>, a function that still sees an old render’s values.</p>
+    <p>In development, Strict Mode mounts, unmounts and mounts each component again. If that breaks something, the cleanup is missing or incomplete.</p>
+    <p><code>useLayoutEffect</code> runs after the DOM changes but before the browser paints, and it blocks the paint. Use it to measure layout and correct it without a flicker. Use <code>useEffect</code> for the rest.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Fetching without a race</strong><div><span class="pill">tsx</span> <button type="button" class="copy-btn" data-copy-target="ex-effects">Copy</button></div></div>
+      <pre><code id="ex-effects">useEffect(() =&gt; {
+  const controller = new AbortController();
+  fetch(`/api/search?q=${encodeURIComponent(query)}`, {
+    signal: controller.signal,
+  })
+    .then((res) =&gt; res.json())
+    .then(setResults)
+    .catch((err) =&gt; {
+      if (err.name !== &#39;AbortError&#39;) setError(err);
+    });
+  return () =&gt; controller.abort();
+}, [query]);</code></pre>
+      <p>Responses can arrive out of order. The cleanup cancels the request for the old query, so a slow early response cannot overwrite a newer one.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Silencing the dependency lint rule. The effect keeps running with old values and fails only in some orders of events. Move the function into the effect, use an updater function, or use <code>useEffectEvent</code> for logic that should read the latest value without re-running the effect.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A search box sometimes shows results for an earlier query. What is happening and how do you fix it?</summary><p>Requests finish out of order, and an older response sets state after a newer one. Cancel or ignore the old request in the effect’s cleanup, with an <code>AbortController</code> or an <code>ignore</code> flag. Debouncing sends fewer requests but does not remove the race.</p><ul><li>Responses arrive out of order</li><li>Cleanup aborts or ignores the previous request</li><li>Debounce alone does not fix it</li><li>A data library handles this for you</li></ul></details><details><summary>Why do effects run twice in development, and what should you do about it?</summary><p>Strict Mode mounts each component, unmounts it and mounts it again to show missing cleanup. Do not block the second run with a ref. Return a cleanup that undoes the effect, so that running it twice looks the same as once. Production runs it once.</p><ul><li>Development only</li><li>Stress-tests cleanup</li><li>Fix the cleanup, do not suppress it</li></ul></details><details><summary>When do you need <code>useLayoutEffect</code> instead of <code>useEffect</code>?</summary><p>When you have to read layout and change it before the user sees the frame, such as positioning a tooltip from its measured height. It runs after the DOM changes and before paint, and it delays the paint, so keep it short.</p><ul><li>Runs before paint</li><li>Measure, then correct</li><li>It blocks painting</li></ul></details>
+  </section><section id="state-design" class="guide-concept">
+    <h3>Designing state</h3>
+    <p class="guide-gist">Store the least you can, compute the rest during render, and keep each piece in the closest component that needs it.</p>
+    <p>If a value can be calculated from props or other state, it is not state. Calculate it during render. Copying it into state with an effect renders twice and can show the old value in between.</p>
+    <p>Prefer one value that rules out nonsense. <code>status: &quot;idle&quot; | &quot;loading&quot; | &quot;error&quot; | &quot;done&quot;</code> cannot be loading and failed at once, but <code>isLoading</code> and <code>isError</code> can.</p>
+    <p>When two components need the same value, move it to their closest common parent and pass it down. The parent is then the <strong>single source of truth</strong>. An input whose value comes from state is <strong>controlled</strong>. One that keeps its own value in the DOM, which you read when needed, is <strong>uncontrolled</strong>.</p>
+    <p>Reach for <code>useReducer</code> when several updates touch the same state or the next state depends on what happened. It puts the transitions in one function you can test without a component.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Derived, not stored</strong><div><span class="pill">tsx</span> <button type="button" class="copy-btn" data-copy-target="ex-state-design">Copy</button></div></div>
+      <pre><code id="ex-state-design">function Todos({ todos, filter }: Props) {
+  const visible = todos.filter((t) =&gt; matches(t, filter));
+  return &lt;List items={visible} /&gt;;
+}</code></pre>
+      <p>There is no visible state and no effect, so the list can never be out of step with todos or filter.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Copying a prop into state with <code>useState(props.value)</code> and expecting it to follow the prop. The argument is used only on the first render. Use the prop directly, or give the component a key.</p>
+    <h4>Interview questions</h4>
+    <details><summary>When do you not need an effect?</summary><p>When you are computing something from props or state: do it during render. And when something happens because the user did something: do it in the event handler. Effects are for synchronizing with a system outside React because the component is on screen.</p><ul><li>Derived data belongs in render</li><li>User actions belong in event handlers</li><li>Effects are for external systems</li></ul></details><details><summary>Controlled or uncontrolled inputs: what is the difference and how do you choose?</summary><p>A controlled input takes its value from state and reports changes, so you can validate, format or disable as the user types. An uncontrolled input keeps its value in the DOM and you read it on submit, which is less code and renders less. Choose controlled when the UI has to react to each keystroke.</p><ul><li>Who owns the value: React state or the DOM</li><li>Controlled for live validation and dependent UI</li><li>Uncontrolled for simple forms and FormData</li></ul></details>
+  </section><section id="refs" class="guide-concept">
+    <h3>Refs and leaving React</h3>
+    <p class="guide-gist">A ref holds a value that survives renders without causing one, most often a DOM node.</p>
+    <p><code>useRef</code> returns the same object on every render, and changing <code>ref.current</code> does not schedule a render. Use it for things the output does not depend on: a timer ID, a DOM node, an instance of a non-React widget.</p>
+    <p>If the screen should change when the value changes, it is state. Do not read or write <code>ref.current</code> while rendering, because React does not track it and the output stops being predictable.</p>
+    <p>Since React 19 a function component receives <code>ref</code> as an ordinary prop, so new code does not need <code>forwardRef</code>. A ref callback may also return a cleanup function. <code>useImperativeHandle</code> limits what a parent can do to a few named methods, such as <code>focus</code>.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Refs and leaving React table"><table><thead><tr><th scope="col"></th><th scope="col">State</th><th scope="col">Ref</th></tr></thead><tbody><tr><th scope="row">Changing it renders</th><td>Yes</td><td>No</td></tr><tr><th scope="row">Value inside one render</th><td>Fixed snapshot</td><td>Latest, mutable</td></tr><tr><th scope="row">Read during render</th><td>Yes</td><td>No</td></tr><tr><th scope="row">Typical use</th><td>Anything shown on screen</td><td>DOM nodes, timers, widgets</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Keeping something visible in a ref to avoid a render. The screen shows the old value until something unrelated renders the component.</p>
+    <h4>Interview questions</h4>
+    <details><summary>How do you decide between <code>useRef</code> and <code>useState</code>?</summary><p>Ask whether the output depends on it. If it does, use state, so a change renders. If it only has to be remembered, like a timer ID or a DOM node, use a ref: it persists, changes immediately and does not render.</p><ul><li>Both persist between renders</li><li>Only state triggers a render</li><li>Do not read refs while rendering</li></ul></details>
+  </section></section><section class="entry-section"><h2>Production</h2><p class="muted">Asked of people who have run it for real users.</p><section id="context-and-stores" class="guide-concept">
+    <h3>Context and external stores</h3>
+    <p class="guide-gist">Context passes a value down without props, and every component that reads it renders when the value changes.</p>
+    <p>Context solves passing, not state management. It has no way to subscribe to part of a value. If a provider holds <code>{ user, theme, cart }</code>, a change to the cart renders components that only read the theme.</p>
+    <p><code>memo</code> does not stop this, because a context change reaches consumers directly. The usual fixes are to split contexts by how often they change, to separate state from its setters, and to keep the provider’s value stable so that it does not become a new object each time the parent renders.</p>
+    <p>It suits values that change rarely and are read widely: theme, locale, the signed-in user. For values that change often, use a store whose hook takes a selector, such as Zustand or Redux. A component then renders only when its selected slice changes.</p>
+    <p>Libraries connect a store with <code>useSyncExternalStore</code>. It subscribes and guarantees that one render never shows two different versions of the store, which is called <strong>tearing</strong>.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Split by how often it changes</strong><div><span class="pill">tsx</span> <button type="button" class="copy-btn" data-copy-target="ex-context-and-stores">Copy</button></div></div>
+      <pre><code id="ex-context-and-stores">const CartContext = createContext&lt;Cart | null&gt;(null);
+const CartDispatchContext = createContext&lt;Dispatch&lt;CartAction&gt; | null&gt;(null);
+
+function CartProvider({ children }: { children: ReactNode }) {
+  const [cart, dispatch] = useReducer(cartReducer, emptyCart);
+  return (
+    &lt;CartDispatchContext value={dispatch}&gt;
+      &lt;CartContext value={cart}&gt;{children}&lt;/CartContext&gt;
+    &lt;/CartDispatchContext&gt;
+  );
+}</code></pre>
+      <p>dispatch never changes, so an &quot;Add to cart&quot; button that reads only the dispatch context does not render when the cart does.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Passing <code>value={{ user, logout }}</code> inline. Each render of the provider makes a new object, and every consumer renders with it even though nothing changed.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A context update makes the whole app render. Why, and what are your options?</summary><p>Every component that reads a context renders when its value changes, and <code>memo</code> cannot prevent it. Split the context by update frequency, separate state from dispatch, keep the value stable, or move fast-changing state to a store with selectors.</p><ul><li>All consumers render on a new value</li><li>memo does not block context</li><li>Split contexts and stabilize the value</li><li>Selector-based store for hot state</li></ul></details><details><summary>When is context enough, and when do you want a state library?</summary><p>Context is enough for values that change rarely and are read in many places, like theme or the current user. Choose a library when state changes often, when components need only slices of it, or when you want tooling for history and debugging. Data from the server is a third case: use a query cache.</p><ul><li>Context passes values; it does not select</li><li>Update frequency and slices decide</li><li>Server data belongs in a query cache</li></ul></details>
+  </section><section id="performance" class="guide-concept">
+    <h3>Making slow renders fast</h3>
+    <p class="guide-gist">Measure first, then change the structure so that less renders, and memoize only what is still slow.</p>
+    <p>Start with the React DevTools Profiler, on a production build with a slowed-down CPU. It shows which components rendered, why, and how long they took. If the time is going into layout or paint, React is not the problem.</p>
+    <p>Structural fixes cost nothing to maintain. <strong>Move state down</strong> so that a keystroke renders one input and not the page. <strong>Pass the expensive part as <code>children</code></strong>: those elements were created by a parent that did not render, so React skips them. For long lists, render only the visible rows.</p>
+    <p><code>memo</code> skips a component when its props are shallowly equal. One inline object, array or function breaks it, which is why <code>useMemo</code> and <code>useCallback</code> exist: they keep references stable. On their own they do not stop anything from rendering.</p>
+    <p>The <strong>React Compiler</strong> adds this memoization at build time for code that follows the rules of React, so new code needs far fewer manual calls. It does not fix a slow algorithm, a 10,000-row table or state kept too high.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Composition instead of memo</strong><div><span class="pill">tsx</span> <button type="button" class="copy-btn" data-copy-target="ex-performance">Copy</button></div></div>
+      <pre><code id="ex-performance">function ColorPicker({ children }: { children: ReactNode }) {
+  const [color, setColor] = useState(&#39;red&#39;);
+  return (
+    &lt;div style={{ color }}&gt;
+      &lt;input value={color} onChange={(e) =&gt; setColor(e.target.value)} /&gt;
+      {children}
+    &lt;/div&gt;
+  );
+}
+
+&lt;ColorPicker&gt;
+  &lt;SlowChart /&gt;
+&lt;/ColorPicker&gt;</code></pre>
+      <p>Typing renders ColorPicker, but children is the same element as last time, so SlowChart is skipped without memo.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Wrapping everything in <code>useCallback</code>. If the child is not memoized, the stable reference has no effect and you have added a dependency array to maintain.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Typing in a filter box on a large dashboard feels slow. How do you investigate and fix it?</summary><p>Record it with the Profiler to see what renders per keystroke and whether the time is in React or in layout. Then move the input’s state down, pass heavy parts as children, and virtualize long lists. If filtering is still slow, defer it with <code>useDeferredValue</code>. Measure again on a throttled CPU.</p><ul><li>Measure before changing</li><li>Colocate state or use children</li><li>Virtualize long lists</li><li>Defer the expensive update</li><li>Verify with a second measurement</li></ul></details><details><summary>What do <code>memo</code>, <code>useMemo</code> and <code>useCallback</code> each do, and when are they useless?</summary><p><code>memo</code> skips a component whose props are shallowly equal. <code>useMemo</code> caches a value and <code>useCallback</code> caches a function, so their references stay the same. They are useless when nothing depends on the reference: no memoized child, no dependency array and no costly calculation.</p><ul><li>memo is for components, by shallow props</li><li>useMemo is for values, useCallback for functions</li><li>They only help when a reference matters</li><li>The React Compiler automates most of it</li></ul></details>
+  </section><section id="concurrent-rendering" class="guide-concept">
+    <h3>Transitions, deferred values and Suspense</h3>
+    <p class="guide-gist">React can prepare an update in the background and drop it if something more urgent arrives, so typing stays responsive.</p>
+    <p>Not every update is equally urgent. The character you typed should appear at once. The 5,000 filtered rows can follow. Wrapping an update in <code>startTransition</code> marks it as <strong>non-urgent</strong>: React renders it in small slices, keeps showing the current screen, and abandons the work if a newer update makes it obsolete.</p>
+    <p><code>useDeferredValue</code> does the same when you have a value but not its setter. It returns the old value first and renders again with the new one in the background. The slow component must be memoized, or it renders both times anyway.</p>
+    <p><strong>Suspense</strong> shows a fallback while something inside it is not ready: lazy code, a promise read with <code>use</code>, or data from a framework that supports it. An effect that fetches does not trigger it. Inside a transition, React keeps content that is already on screen visible instead of replacing it with the fallback.</p>
+    <p>This is not the same as debouncing. A debounce waits a fixed time and then blocks the main thread. A deferred render starts right away and gives way to input.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Keep the input responsive</strong><div><span class="pill">tsx</span> <button type="button" class="copy-btn" data-copy-target="ex-concurrent-rendering">Copy</button></div></div>
+      <pre><code id="ex-concurrent-rendering">const [query, setQuery] = useState(&#39;&#39;);
+const deferredQuery = useDeferredValue(query);
+const isStale = query !== deferredQuery;
+
+return (
+  &lt;&gt;
+    &lt;input value={query} onChange={(e) =&gt; setQuery(e.target.value)} /&gt;
+    &lt;div style={{ opacity: isStale ? 0.6 : 1 }}&gt;
+      &lt;SlowResults query={deferredQuery} /&gt;
+    &lt;/div&gt;
+  &lt;/&gt;
+);</code></pre>
+      <p>SlowResults must be wrapped in memo. It then skips the urgent render, where deferredQuery has not changed yet.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Putting the input’s own state update in a transition. The text field then lags behind the keyboard, because you marked the urgent update as the one that can wait.</p>
+    <h4>Interview questions</h4>
+    <details><summary>How is <code>useDeferredValue</code> different from debouncing?</summary><p>A debounce waits for a pause of fixed length, then runs one blocking update. A deferred value starts rendering at once in the background, can be interrupted by the next keystroke, and adapts to the device’s speed. To send fewer network requests you still need a debounce.</p><ul><li>No fixed delay</li><li>Interruptible background render</li><li>Helps rendering, not network traffic</li><li>The child has to be memoized</li></ul></details><details><summary>What makes a Suspense boundary show its fallback?</summary><p>A component inside it that suspends while rendering: code loaded with <code>lazy</code>, a pending promise read with <code>use</code>, or a data library or framework built for Suspense. Fetching in an effect does not, because the component has already rendered.</p><ul><li>lazy, use, or a Suspense-aware data source</li><li>Effects do not suspend</li><li>The nearest boundary above shows the fallback</li></ul></details>
+  </section><section id="server-components" class="guide-concept">
+    <h3>Server components and hydration</h3>
+    <p class="guide-gist">Server components run only on the server and send their output, and client components are the parts that ship JavaScript and hydrate.</p>
+    <p>A <strong>server component</strong> can read a database or a secret directly, and none of its code reaches the browser. It has no state, effects or event handlers. A framework such as Next.js makes it the default.</p>
+    <p><code>&quot;use client&quot;</code> marks a boundary. That file and everything it imports go into the client bundle. The name misleads people: client components are also rendered to HTML on the server for the first load. They then <strong>hydrate</strong>, which means React attaches to the existing HTML and makes it interactive.</p>
+    <p>Props that cross from server to client must be serializable, so you cannot pass an ordinary function. You can pass server-rendered elements as <code>children</code>, which lets a client component wrap server content.</p>
+    <p>Hydration expects the first client render to match the server HTML. Reading <code>window</code>, the current time, a random number or the user’s locale during render breaks that.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Server components and hydration table"><table><thead><tr><th scope="col"></th><th scope="col">Server component</th><th scope="col">Client component</th></tr></thead><tbody><tr><th scope="row">Runs</th><td>On the server only</td><td>On the server for first HTML, then in the browser</td></tr><tr><th scope="row">Adds JavaScript</th><td>No</td><td>Yes</td></tr><tr><th scope="row">State, effects, events</th><td>No</td><td>Yes</td></tr><tr><th scope="row">Direct database access</th><td>Yes</td><td>No</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Adding <code>&quot;use client&quot;</code> at the top of a layout because one button needs a click handler. Everything it imports joins the bundle. Move the boundary down to the button.</p>
+    <h4>Interview questions</h4>
+    <details><summary>How do server components differ from server-side rendering?</summary><p>Server-side rendering turns components into HTML for the first load, and then the same components ship to the browser and hydrate. Server components never ship: only their output is sent, and they do not hydrate. Frameworks use both together.</p><ul><li>SSR produces HTML; code still ships and hydrates</li><li>Server component code stays on the server</li><li>They are complementary</li></ul></details><details><summary>What causes a hydration mismatch, and how do you fix one?</summary><p>The first client render differs from the server’s HTML, usually because render reads <code>window</code>, the time, a random value or the locale. Render the same thing on both sides, then update in an effect, or pass the value down from the server. <code>useId</code> covers generated IDs.</p><ul><li>The first client render must match the HTML</li><li>Common causes: window, dates, random, locale</li><li>Render a stable value, then update after mount</li></ul></details>
+  </section><section id="actions-and-forms" class="guide-concept">
+    <h3>Actions, forms and optimistic updates</h3>
+    <p class="guide-gist">React 19 can run an async function for you and track its pending state, its result and its errors.</p>
+    <p>An <strong>action</strong> is an async function that runs in a transition. Pass one to <code>&lt;form action={save}&gt;</code> and React calls it with the <code>FormData</code>, then resets the uncontrolled fields when it succeeds.</p>
+    <p><code>useActionState</code> wraps an action and returns its latest result, a function to give the form, and whether it is pending. <code>useFormStatus</code> tells a child, such as a submit button, that its parent form is submitting.</p>
+    <p><code>useOptimistic</code> shows the expected result straight away. When the action ends, React shows the real state again, so a failure rolls back without extra code. You still have to tell the user it failed.</p>
+    <p>With a server function, marked <code>&quot;use server&quot;</code>, the same form can submit before the JavaScript has loaded. Treat every server function as a public endpoint: check permission and validate input inside it.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A form with errors and a pending state</strong><div><span class="pill">tsx</span> <button type="button" class="copy-btn" data-copy-target="ex-actions-and-forms">Copy</button></div></div>
+      <pre><code id="ex-actions-and-forms">const [error, submit, isPending] = useActionState(
+  async (_previous: string | null, form: FormData) =&gt; {
+    const result = await renameUser(String(form.get(&#39;name&#39;)));
+    return result.ok ? null : result.message;
+  },
+  null,
+);
+
+return (
+  &lt;form action={submit}&gt;
+    &lt;input name=&quot;name&quot; required /&gt;
+    &lt;button disabled={isPending}&gt;Save&lt;/button&gt;
+    {error &amp;&amp; &lt;p role=&quot;alert&quot;&gt;{error}&lt;/p&gt;}
+  &lt;/form&gt;
+);</code></pre>
+      <p>There is no loading flag, no preventDefault and no controlled input. The returned value is the next error.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Trusting a server function because only your own form calls it. It is an HTTP endpoint, and anyone can send it any arguments.</p>
+    <h4>Interview questions</h4>
+    <details><summary>How do you build an optimistic &quot;like&quot; button, and what happens when the request fails?</summary><p>Show the new state immediately with <code>useOptimistic</code> inside the action, then await the request and update the real state. If it fails, the optimistic value is dropped when the action ends and the real state shows again. Tell the user, and make the request safe to retry.</p><ul><li>Show the expected state at once</li><li>The real state wins when the action finishes</li><li>Report the failure</li><li>Repeated clicks and retries must be safe</li></ul></details>
+  </section><section id="errors" class="guide-concept">
+    <h3>Error boundaries</h3>
+    <p class="guide-gist">An error boundary catches errors thrown while rendering below it and shows a fallback instead of an empty page.</p>
+    <p>If a component throws while rendering and nothing catches it, React removes the whole tree. An <strong>error boundary</strong> limits the damage to one part of the page. It is still a class component, with <code>getDerivedStateFromError</code> for the fallback and <code>componentDidCatch</code> for logging, so most teams use the <code>react-error-boundary</code> package.</p>
+    <p>It catches errors in rendering, in lifecycle methods and effects, and in actions run in a transition. It does <strong>not</strong> catch errors in event handlers, in timers or promises you started yourself, or in the boundary itself. Handle those with <code>try</code>/<code>catch</code> and state.</p>
+    <p>Place boundaries where the page can keep working without the piece that failed: around a route, a widget or a chat panel. Give the user a way to retry, and reset the boundary when they navigate, for example with a key.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Putting one boundary around the whole app and calling it done. One broken chart then replaces the entire product with an error page.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Which errors does an error boundary not catch?</summary><p>Errors in event handlers, in asynchronous code outside a transition such as a <code>setTimeout</code> callback, and in the boundary itself. It catches what is thrown while rendering, in effects and in transition actions below it. Handle the rest with <code>try</code>/<code>catch</code> and show it from state.</p><ul><li>Not event handlers</li><li>Not timers or your own promises</li><li>Not its own errors</li><li>Handle those with try/catch and state</li></ul></details>
+  </section></section><section class="entry-section"><h2>Staff</h2><p class="muted">Asked for senior and staff roles.</p><section id="server-state" class="guide-concept">
+    <h3>Data from the server is a cache</h3>
+    <p class="guide-gist">Server data is a copy of something you do not own, so it needs caching, invalidation and a policy for being out of date.</p>
+    <p>State such as &quot;is the menu open&quot; belongs to the browser. A list of orders belongs to the server and can change without you. Keeping it in a global store means writing your own caching, deduplication, retries and refetching.</p>
+    <p>A query library such as TanStack Query treats each request as a cache entry with a key. Two components that ask for the same key share one request. Data has a time after which it counts as <strong>stale</strong>, and stale data is shown while a fresh copy loads.</p>
+    <p>After a mutation you either <strong>invalidate</strong> the affected keys, which is simple and always correct, or write the response into the cache, which is faster but means you must know every list the item appears in.</p>
+    <p>Fetch as high as you can. When a child starts its request only after its parent’s has finished, you have a <strong>waterfall</strong>. Route loaders and server components start them together.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Copying query results into <code>useState</code> so that you can edit them. You now have two sources of truth, and refetches stop reaching the screen. Keep only the user’s edits in state.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why shouldn’t you keep API data in a global client store?</summary><p>You do not own it: it can change on the server, so it is a cache. A store makes you write staleness, deduplication, retries and invalidation yourself. A query library provides them, and what remains as real client state is usually small.</p><ul><li>Server data is a cache of remote state</li><li>Needs staleness, deduplication and invalidation</li><li>Client state is what is left</li></ul></details><details><summary>What is a request waterfall in a React app, and how do you remove it?</summary><p>Requests that wait for each other without needing to, typically because a child fetches only after its parent has loaded and rendered it. Start them together: fetch in a route loader or server component, use <code>Promise.all</code>, or prefetch on hover. Keep a sequence only when one request needs the other’s result.</p><ul><li>Fetching on render makes children wait</li><li>Hoist fetches to the route or server</li><li>Run independent requests in parallel</li></ul></details>
+  </section></section>
+    <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights"><dt>Most effects are a sign of misplaced logic</dt><dd>When you review React code, look at the effects first. If one only sets state, that value can usually be computed during render or set in the event handler, and removing it often removes a bug nobody had traced yet.</dd><dt>Where state lives decides how fast the app is</dt><dd>Two apps with identical components can feel completely different because one keeps the search text in the page and the other in the search box. Moving state is usually a smaller change than memoizing and lasts longer.</dd><dt>Interviewers listen for the reason, not the rule</dt><dd>&quot;Don’t use the index as a key&quot; is a rule. &quot;The key is the identity React attaches state to&quot; is a reason, and it lets you answer the follow-up you have not heard before.</dd></dl></section>
+    <nav class="pager" aria-label="Adjacent guides">
+      <span>← <a data-prev-entry href="sql.html">SQL</a></span>
+      <span><a data-next-entry href="nextjs.html">Next.js</a> →</span>
+    </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#render-and-commit">Render and commit</a></li><li><a href="#state-snapshot">State is a snapshot</a></li><li><a href="#identity-and-keys">Identity, reconciliation and keys</a></li><li><a href="#rules-of-hooks">How hooks work and why order matters</a></li><li><a href="#effects">Effects synchronize with the outside world</a></li><li><a href="#state-design">Designing state</a></li><li><a href="#refs">Refs and leaving React</a></li><li><a href="#context-and-stores">Context and external stores</a></li><li><a href="#performance">Making slow renders fast</a></li><li><a href="#concurrent-rendering">Transitions, deferred values and Suspense</a></li><li><a href="#server-components">Server components and hydration</a></li><li><a href="#actions-and-forms">Actions, forms and optimistic updates</a></li><li><a href="#errors">Error boundaries</a></li><li><a href="#server-state">Data from the server is a cache</a></li><li><a href="#insights">What experience teaches</a></li></ul>
+  </aside>
+</div></main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
+  </p></footer>
+</body>
+</html>

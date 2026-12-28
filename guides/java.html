@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Java interview guide · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="Java for interviews: 14 concepts, 28 questions, 20 min read, with answers and common mistakes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/guides/java.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/guides/java.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="Java interview guide · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="Java for interviews: 14 concepts, 28 questions, 20 min read, with answers and common mistakes.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Java interview guide · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="Java for interviews: 14 concepts, 28 questions, 20 min read, with answers and common mistakes.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Java interview guide","description":"Java for interviews: 14 concepts, 28 questions, 20 min read, with answers and common mistakes.","url":"https://encyclopedia.linearbits.com/guides/java.html","dateModified":"2026-12-01","about":{"@type":"DefinedTerm","name":"Java","url":"https://encyclopedia.linearbits.com/entries/java.html"}}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
+    </div>
+  </div></header>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="index.html">Study guides</a> <span aria-hidden="true">/</span> <span>Java</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#ED8B00"><path d="M9.3 16.6c0 .5 1.6.9 3.5.9s3.5-.4 3.5-.9-1.6-.9-3.5-.9-3.5.4-3.5.9zm7.4-1.1c-.4.3-2.2.6-4.2.6s-3.8-.3-4.2-.6c0 0 .1.4.1.5 0 .7 1.8 1.2 4.1 1.2s4.1-.5 4.1-1.2c0-.1.1-.5.1-.5zm-4.2-9.3c-.9 0-1.7.3-1.7.8 0 .4.5.6 1.2.8l.6.2c1.1.3 1.8.7 1.8 1.5 0 1-1.1 1.7-2.8 1.7-1.3 0-2.3-.4-3-.9l.6-1.1c.5.4 1.4.8 2.3.8.7 0 1.2-.2 1.2-.6 0-.4-.5-.6-1.3-.8l-.6-.2c-1-.3-1.7-.8-1.7-1.6 0-1 1-1.7 2.6-1.7 1.1 0 2 .3 2.6.7l-.6 1.1c-.5-.3-1.2-.5-2-.5zm-3.3 12.4c0 .4 1.7.8 3.8.8s3.8-.3 3.8-.8-1.7-.8-3.8-.8-3.8.4-3.8.8z"/><path d="M12.5 2.2s-.4 1.4 1.1 3c1.6 1.6 2.3 2.9 2.3 4.2 0 1.7-1.1 2.9-1.1 2.9s2.1-1.1 2.1-3.7c0-2.4-2.1-4.4-4.4-6.4z"/><path d="M11.5 3.5S9.8 5.6 9.8 7.8c0 1.9 1.1 3.2 1.1 3.2S9.2 9.8 9.2 7.7c0-2.1 2.3-4.2 2.3-4.2z"/></svg><h1>Java interview guide</h1></div>
+    <p class="muted">14 concepts, 28 questions, 20 min read. Java 21 and 25 (LTS), with notes on changes up to Java 27. Checked December 2026.</p>
+    <p class="lead">Java source becomes bytecode, and the JVM interprets it, compiles the busy parts to machine code and cleans up memory while the program runs. Variables hold either a primitive value or a reference to an object on the heap. Most Java questions ask one of three things: are you comparing references or contents, what can the compiler prove that the running program no longer knows, and what is one thread allowed to see of another thread’s writes.</p>
+    <p class="cta-row"><a href="https://linearbits.com/learn/tech/java">Practice these questions in Learn</a> <a href="../entries/java.html">Java reference</a></p>
+    <section class="entry-section"><h2>Core</h2><p class="muted">Asked in almost every interview on this topic.</p><section id="jvm-and-jit" class="guide-concept">
+    <h3>Bytecode, the JVM and the JIT</h3>
+    <p class="guide-gist">The JVM starts by interpreting bytecode and compiles the methods that run often, using what it has seen them do.</p>
+    <p><code>javac</code> turns source into <strong>bytecode</strong>, the same for every platform. The JVM loads each class when it is first needed, checks it and starts interpreting. It counts how often methods and loops run, and hands the busy ones to the <strong>JIT compiler</strong>.</p>
+    <p>HotSpot has two compilers. C1 compiles quickly and gives decent code. C2 takes longer and optimizes harder, using a profile of the running program: which branch is taken, which class really arrives at a call. If a guess turns out to be wrong, the JVM drops the compiled code and goes back to interpreting. This is <strong>deoptimization</strong>.</p>
+    <p>So a Java service is slowest just after it starts. A new instance that gets full traffic at once can show high latency until its main paths are compiled. Send some warm-up requests before it reports ready, or raise its traffic step by step.</p>
+    <p>Objects live on the <strong>heap</strong>, which all threads share. Each thread has its own <strong>stack</strong> for local variables and calls. Class information is stored outside the heap, in Metaspace. Endless recursion gives a <code>StackOverflowError</code>, and a full heap gives an <code>OutOfMemoryError</code>.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Timing code with <code>System.nanoTime()</code> around a loop. You measure the interpreter, then compilation, and the JIT may remove work whose result is unused. Use JMH, which handles warm-up and dead code.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Is Java compiled or interpreted?</summary><p>Both. <code>javac</code> compiles source to bytecode. The JVM interprets that at first and compiles frequently used methods to machine code while the program runs. Because it knows which branches and types really occur, it can optimize for them, and it undoes the optimization when an assumption no longer holds.</p><ul><li>Source to bytecode ahead of time</li><li>Interpreted first, busy methods compiled</li><li>The JIT uses run-time profiles</li><li>Deoptimization when a guess fails</li></ul></details><details><summary>After each deployment a Java service has high latency for a minute and then recovers. What is the likely reason, and what helps?</summary><p>A cold JVM. Classes are loaded on first use, and the main methods run interpreted until the JIT has compiled them. Connection pools and caches are empty too. Send representative warm-up requests before the readiness check passes, and shift traffic to new instances gradually.</p><ul><li>Class loading and interpretation at the start</li><li>The JIT compiles only after enough calls</li><li>Warm up before readiness</li><li>Increase traffic gradually</li></ul></details>
+  </section><section id="primitives-and-boxing" class="guide-concept">
+    <h3>Primitives, wrappers and boxing</h3>
+    <p class="guide-gist">An <code>int</code> is a value and an <code>Integer</code> is an object, and the compiler converts between them where you may not notice.</p>
+    <p>The eight primitive types hold their value directly. They cannot be <code>null</code>, and <code>==</code> compares the values. Each has a wrapper class, such as <code>Integer</code>. Collections and generics work only with objects, so a <code>List&lt;Integer&gt;</code> stores references to <code>Integer</code> objects.</p>
+    <p>The compiler inserts the conversion, called <strong>boxing</strong> and <strong>unboxing</strong>. Unboxing calls a method on the wrapper, so a <code>null</code> wrapper throws a <code>NullPointerException</code> on a line where no method call is visible.</p>
+    <p><code>==</code> on two wrappers compares references. Boxing goes through <code>Integer.valueOf</code>, which always returns cached objects for -128 to 127, so the comparison is true for small numbers. Outside that range you normally get different objects. Use <code>equals</code>.</p>
+    <p>Boxing in a hot loop creates many short-lived objects. Use <code>int[]</code> or <code>IntStream</code> there. And do not use <code>double</code> for money: it cannot store 0.1 exactly. Use <code>BigDecimal</code> created from a string, or whole cents in a <code>long</code>.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>True for 127, false for 128</strong><div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-primitives-and-boxing">Copy</button></div></div>
+      <pre><code id="ex-primitives-and-boxing">Integer a = 127, b = 127;
+Integer c = 128, d = 128;
+System.out.println(a == b);
+System.out.println(c == d);
+System.out.println(c.equals(d));</code></pre>
+      <p>With default settings it prints true, false, true. The first pair is one cached object. A test with small IDs passes, and the bug appears once real IDs pass 127.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Mixing a wrapper and a primitive in a conditional, as in <code>Integer n = ok ? 0 : count;</code> where <code>count</code> is an <code>Integer</code>. The whole expression has type <code>int</code>, so a <code>null</code> in <code>count</code> is unboxed and throws, although the target could hold <code>null</code>.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Comparing two <code>Integer</code> IDs with <code>==</code> passes all tests and fails in production. Explain.</summary><p><code>==</code> compares references. Java caches the wrappers for -128 to 127, so small test IDs are the same object and the check is true. Larger IDs are boxed into separate objects, and the check is false. Use <code>equals</code>, or keep the IDs as <code>long</code> primitives.</p><ul><li>== compares references on wrappers</li><li>Values from -128 to 127 are cached</li><li>Use equals or primitives</li></ul></details><details><summary><code>int total = prices.get(id);</code> throws a <code>NullPointerException</code>, and <code>prices</code> is not null. Why?</summary><p>The map returns an <code>Integer</code>, and for a missing key it returns <code>null</code>. Assigning it to an <code>int</code> makes the compiler insert an unboxing call, and calling it on <code>null</code> throws. Use <code>getOrDefault</code>, or keep the value as an <code>Integer</code> and handle the missing case.</p><ul><li>get returns null for a missing key</li><li>Unboxing null throws</li><li>getOrDefault or an explicit check</li></ul></details>
+  </section><section id="equals-hashcode-hashmap" class="guide-concept">
+    <h3>equals, hashCode and how HashMap works</h3>
+    <p class="guide-gist">A <code>HashMap</code> uses <code>hashCode</code> to choose a bucket and <code>equals</code> to find the key in it, so the two methods must agree.</p>
+    <p>If you do not override them, <code>equals</code> compares references and <code>hashCode</code> is based on identity. If two objects are equal, their hash codes <strong>must</strong> be the same. The opposite is not required: different objects may share a hash code, which is a <strong>collision</strong>.</p>
+    <p>A <code>HashMap</code> is an array of buckets. <code>put</code> takes the hash code, mixes its upper bits into the lower ones, and uses the result to pick a bucket. It then compares the keys in that bucket, first by hash and then with <code>equals</code>. A match is replaced, otherwise the entry is added.</p>
+    <p>The table starts with 16 buckets and doubles when it is more than 75 percent full, and the entries are then spread over the larger table. If you know the size, <code>HashMap.newHashMap(n)</code> avoids the repeated growth.</p>
+    <p>With good hash codes a lookup takes constant time on average. When a bucket collects more than eight entries and the table has at least 64 buckets, OpenJDK turns its list into a balanced tree. If the keys are also <code>Comparable</code>, even a badly hashed bucket then takes logarithmic and not linear time.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>equals without hashCode</strong><div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-equals-hashcode-hashmap">Copy</button></div></div>
+      <pre><code id="ex-equals-hashcode-hashmap">class Point {
+    final int x, y;
+
+    Point(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof Point p &amp;&amp; p.x == x &amp;&amp; p.y == y;
+    }
+}
+
+Set&lt;Point&gt; seen = new HashSet&lt;&gt;();
+seen.add(new Point(1, 2));
+System.out.println(seen.contains(new Point(1, 2)));</code></pre>
+      <p>It almost always prints false. The points are equal, but their identity hash codes differ, so equals is never called. A record would generate both methods from x and y.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using a mutable field in <code>hashCode</code>, or a JPA entity’s generated ID that is null until it is saved. The hash changes while the object is in a set, and the set can no longer find it.</p>
+    <h4>Interview questions</h4>
+    <details><summary>What happens inside a <code>HashMap</code> when you call <code>get(key)</code>?</summary><p>It takes <code>key.hashCode()</code>, mixes the upper bits into the lower ones and picks a bucket from the result. In that bucket it compares the stored hash first and then the key, by reference or with <code>equals</code>. A match returns the value. The bucket is a short list, or a tree when many keys collided.</p><ul><li>The hash code selects the bucket</li><li>Hash is compared first, then equals</li><li>List, or a tree after many collisions</li><li>Constant time on average</li></ul></details><details><summary>A class returns 1 from <code>hashCode</code>. Does a <code>HashMap</code> with such keys still work?</summary><p>Yes, but slowly. It breaks no rule, since equal objects do have equal hashes. Every key lands in one bucket, so each lookup searches among all of them. OpenJDK turns a large bucket into a tree, which gives logarithmic lookups if the keys are <code>Comparable</code>. Otherwise the search can stay linear.</p><ul><li>Correct, because the contract holds</li><li>All keys share a bucket</li><li>The tree helps only when keys can be ordered</li></ul></details>
+  </section><section id="strings-and-immutability" class="guide-concept">
+    <h3>Strings and immutability</h3>
+    <p class="guide-gist">A <code>String</code> never changes, so it can be shared, cached and used as a key without anyone copying it.</p>
+    <p>Every method that seems to change a string returns a new one. Because no one can change it, a string is safe to share between threads, keeps its hash code after computing it once, and cannot be altered after a security check has approved it.</p>
+    <p>String literals are stored in the <strong>string pool</strong>, so equal literals are one object. An expression made only of constants is computed by the compiler and pooled as well. A string built at run time is a separate object. This is why <code>==</code> sometimes seems to work on strings. Use <code>equals</code>.</p>
+    <p>Using <code>+=</code> in a loop copies all the text so far on every pass, so the work grows with the square of the length. Use a <code>StringBuilder</code>. A single expression with several <code>+</code> is fine.</p>
+    <p><code>final</code> on a field means that the reference cannot be replaced. The object behind it can still change. An <strong>immutable class</strong> has only final fields, no method that changes state, and copies of mutable input: <code>this.items = List.copyOf(items)</code>. <code>Collections.unmodifiableList</code> is only a view, and changes to the original list show through.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Which strings are the same object?</strong><div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-strings-and-immutability">Copy</button></div></div>
+      <pre><code id="ex-strings-and-immutability">String a = &quot;java&quot;;
+String b = &quot;ja&quot; + &quot;va&quot;;
+String part = &quot;ja&quot;;
+String c = part + &quot;va&quot;;
+System.out.println(a == b);
+System.out.println(a == c);
+System.out.println(a.equals(c));</code></pre>
+      <p>It prints true, false, true. The compiler joins &quot;ja&quot; + &quot;va&quot; into the pooled literal. The variable part is not a constant, so c is built at run time. If part were final, the second line would print true.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Believing that <code>private final List&lt;Item&gt; items</code> makes a class immutable. A caller who passed the list in, or who gets it from a getter, can still add to it. Copy it on the way in.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why is <code>String</code> immutable in Java, and what does that give you?</summary><p>Because a string cannot change, literals can be pooled and shared, threads can read it without locks, and it is a safe map key whose hash code can be cached. It also cannot be altered between a check and its use, such as a file path. The price is a new object for every modification.</p><ul><li>Pooling and sharing</li><li>Thread-safe without locks</li><li>Stable, cached hash code</li><li>Safe after validation</li></ul></details><details><summary>A class has only <code>private final</code> fields, one of them a <code>List</code>. Is it immutable?</summary><p>Not yet. <code>final</code> fixes the reference, not the contents. Whoever passed the list in can still change it, and so can anyone who gets it from a getter. Copy it in the constructor with <code>List.copyOf</code>, which also rejects changes later. The elements have to be immutable too.</p><ul><li>final applies to the reference</li><li>Copy mutable input</li><li>unmodifiableList is a view, copyOf is a copy</li><li>Elements must be immutable as well</li></ul></details>
+  </section><section id="generics" class="guide-concept">
+    <h3>Generics, erasure and wildcards</h3>
+    <p class="guide-gist">Generic types are checked by the compiler and then removed, so the running program sees only <code>List</code>.</p>
+    <p>The compiler checks type arguments, inserts the casts and then drops them. This is <strong>type erasure</strong>. At run time a <code>List&lt;String&gt;</code> and a <code>List&lt;Integer&gt;</code> have the same class. So you cannot write <code>new T()</code>, create a <code>T[]</code>, or overload two methods that differ only in the type argument.</p>
+    <p>A <code>List&lt;Integer&gt;</code> is <strong>not</strong> a <code>List&lt;Number&gt;</code>. If it were, code holding it as <code>List&lt;Number&gt;</code> could add a <code>Double</code>. Generics are <strong>invariant</strong> for that reason. Arrays are not: an <code>Integer[]</code> can be used as a <code>Number[]</code>, and storing a <code>Double</code> in it fails at run time with an <code>ArrayStoreException</code>.</p>
+    <p>Wildcards bring the flexibility back. <code>List&lt;? extends Number&gt;</code> is a list of some type of number: you can read numbers from it, but you cannot add any. <code>List&lt;? super Integer&gt;</code> accepts integers, but reading gives only <code>Object</code>. The usual phrase is <strong>producer extends, consumer super</strong>.</p>
+    <p>A <strong>raw type</strong> such as plain <code>List</code> turns the checks off. The wrong element goes in without an error, and a <code>ClassCastException</code> appears later, where someone reads it.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Read from extends, write to super</strong><div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-generics">Copy</button></div></div>
+      <pre><code id="ex-generics">static double sum(Collection&lt;? extends Number&gt; source) {
+    double total = 0;
+    for (Number n : source) total += n.doubleValue();
+    return total;
+}
+
+static void addDefaults(Collection&lt;? super Integer&gt; target) {
+    target.add(1);
+    target.add(2);
+}
+
+List&lt;Number&gt; numbers = new ArrayList&lt;&gt;(List.of(0.5));
+addDefaults(numbers);
+System.out.println(sum(numbers));</code></pre>
+      <p>It prints 3.5. sum also accepts a list of integers or doubles. addDefaults also accepts a collection of Object. With plain Number or Integer, both would reject those.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using a wildcard as a return type, as in <code>List&lt;? extends Animal&gt; find()</code>. Every caller now has to carry the wildcard and cannot add to the list. Wildcards belong in parameters.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why can’t you pass a <code>List&lt;Integer&gt;</code> to a method that takes a <code>List&lt;Number&gt;</code>?</summary><p>Because the method could add a <code>Double</code>, and the caller’s list of integers would then contain one. Generics are invariant to prevent that. If the method only reads, declare <code>List&lt;? extends Number&gt;</code>, which accepts lists of any number type and forbids adding.</p><ul><li>Generics are invariant</li><li>The method could insert the wrong type</li><li>Use ? extends for reading</li></ul></details><details><summary>What is type erasure, and where does it limit you?</summary><p>The compiler checks type arguments and then removes them, so at run time every <code>List</code> has the same class. You cannot call <code>new T()</code>, create a generic array, or overload on <code>List&lt;String&gt;</code> and <code>List&lt;Integer&gt;</code>. Libraries such as JSON mappers therefore need a <code>Class</code> object or a type token to know the element type.</p><ul><li>Checked at compile time, gone at run time</li><li>No new T() and no generic arrays</li><li>Overloads would clash</li><li>Pass a Class or a type token</li></ul></details>
+  </section><section id="collections" class="guide-concept">
+    <h3>Choosing a collection</h3>
+    <p class="guide-gist">Start with <code>ArrayList</code>, <code>HashMap</code> and <code>ArrayDeque</code>, and choose another type when you need order, sorting or several threads.</p>
+    <p>An <code>ArrayList</code> is an array that grows. Reading by index is immediate, and the elements’ references lie side by side, which suits the CPU cache. <code>LinkedList</code> allocates a node per element and has to walk to any position, so it is slower in practice even for most inserts. For a queue or a stack use <code>ArrayDeque</code>.</p>
+    <p>For maps, ask about order. <code>HashMap</code> has none. <code>LinkedHashMap</code> keeps insertion order. <code>TreeMap</code> keeps keys sorted and can answer &quot;the next key after this one&quot;.</p>
+    <p>Changing a collection while a for-each loop runs over it usually throws a <code>ConcurrentModificationException</code>, even with one thread. The iterator notices that the collection changed behind its back. Use <code>removeIf</code> or the iterator’s own <code>remove</code>. The check is best effort, so do not rely on it.</p>
+    <p><code>List.of</code> and <code>Map.of</code> create unmodifiable collections that reject <code>null</code>. The old wrappers <code>Collections.synchronizedMap</code> and <code>Hashtable</code> lock the whole map for each call. <code>ConcurrentHashMap</code> lets readers proceed without blocking and has atomic operations for several steps at once.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Choosing a collection table"><table><thead><tr><th scope="col">Type</th><th scope="col">Order</th><th scope="col">Lookup or access</th><th scope="col">Use it for</th></tr></thead><tbody><tr><th scope="row"><code>ArrayList</code></th><td>By index</td><td>Constant by index, linear by value</td><td>The default list</td></tr><tr><th scope="row"><code>ArrayDeque</code></th><td>By insertion</td><td>Constant at both ends</td><td>Queues and stacks</td></tr><tr><th scope="row"><code>HashMap</code></th><td>None</td><td>Constant on average</td><td>The default map</td></tr><tr><th scope="row"><code>LinkedHashMap</code></th><td>Insertion or access</td><td>Constant on average</td><td>Stable output, small LRU caches</td></tr><tr><th scope="row"><code>TreeMap</code></th><td>Sorted by key</td><td>Logarithmic</td><td>Ranges and nearest keys</td></tr><tr><th scope="row"><code>ConcurrentHashMap</code></th><td>None</td><td>Constant on average</td><td>Maps shared between threads</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Choosing <code>LinkedList</code> because &quot;inserting is constant time&quot;. It is, once you hold the node. Finding the position is linear, and following pointers through memory is much slower than shifting an array.</p>
+    <h4>Interview questions</h4>
+    <details><summary>When would you use a <code>LinkedList</code> instead of an <code>ArrayList</code>?</summary><p>Almost never. <code>ArrayList</code> reads by index at once and keeps its references together in memory. <code>LinkedList</code> has to walk to a position before it can insert there, and allocates a node for every element. If you add and remove at the ends, <code>ArrayDeque</code> does it without the nodes.</p><ul><li>ArrayList is contiguous and fast to scan</li><li>LinkedList pays to reach the position</li><li>Extra object per element</li><li>ArrayDeque for queues and stacks</li></ul></details><details><summary>A single-threaded loop throws <code>ConcurrentModificationException</code>. How is that possible, and how do you fix it?</summary><p>The for-each loop uses an iterator. Calling <code>list.remove</code> inside the loop changes the list without the iterator knowing, and the next step detects it and throws. &quot;Concurrent&quot; here means during iteration, not from another thread. Use <code>list.removeIf(...)</code>, or remove through the iterator.</p><ul><li>for-each uses an iterator</li><li>The list changed behind the iterator</li><li>No second thread is needed</li><li>removeIf or iterator.remove</li></ul></details>
+  </section><section id="exceptions" class="guide-concept">
+    <h3>Exceptions and resources</h3>
+    <p class="guide-gist">Checked exceptions are part of a method’s signature, unchecked ones usually mean a bug, and try-with-resources closes what you opened.</p>
+    <p>The compiler makes callers handle or declare a <strong>checked</strong> exception, such as <code>IOException</code>. An <strong>unchecked</strong> one, a subclass of <code>RuntimeException</code>, needs no declaration. Use a checked exception when the caller can reasonably do something about it, and an unchecked one for programming mistakes. Many teams use only unchecked exceptions, because checked ones do not fit into lambdas and spread through signatures.</p>
+    <p><strong>try-with-resources</strong> closes everything that implements <code>AutoCloseable</code>, in reverse order, however the block ends. If the block throws and <code>close</code> throws too, the first exception is the one you get, and the second is attached to it as <strong>suppressed</strong>. With a manual <code>finally</code>, the exception from <code>close</code> would replace the real one.</p>
+    <p>When you wrap an exception, pass the original as the cause: <code>new OrderException(&quot;save failed&quot;, e)</code>. Without it the stack trace that explains the problem is lost.</p>
+    <p>A blocking method throws <code>InterruptedException</code> when another thread asks this one to stop, and clears the interrupt flag. If you cannot pass it on, call <code>Thread.currentThread().interrupt()</code> to set the flag again. Otherwise the thread pool cannot shut down properly.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Which exception survives</strong><div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-exceptions">Copy</button></div></div>
+      <pre><code id="ex-exceptions">record Conn(String name) implements AutoCloseable {
+    public void close() {
+        System.out.println(&quot;close &quot; + name);
+        throw new IllegalStateException(&quot;close failed: &quot; + name);
+    }
+}
+
+try (var a = new Conn(&quot;a&quot;); var b = new Conn(&quot;b&quot;)) {
+    throw new RuntimeException(&quot;query failed&quot;);
+} catch (RuntimeException e) {
+    System.out.println(e.getMessage() + &quot;, suppressed &quot; + e.getSuppressed().length);
+}</code></pre>
+      <p>It prints close b, close a, and then &quot;query failed, suppressed 2&quot;. The resources close in reverse order, and the failures while closing do not hide the first error.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Catching an exception, logging it and returning <code>null</code>. The caller fails later with a <code>NullPointerException</code> in a place that has nothing to do with the cause. Let it go up, or return a type that says the result can be missing.</p>
+    <h4>Interview questions</h4>
+    <details><summary>How do you decide between a checked and an unchecked exception?</summary><p>Ask whether the direct caller can do something useful. If so, a checked exception makes the case visible in the signature. For a violated precondition or a bug, use an unchecked one. In practice many code bases use unchecked exceptions throughout and handle them in one place, because checked ones clash with lambdas and leak details through every layer.</p><ul><li>Checked when the caller can recover</li><li>Unchecked for programming errors</li><li>Checked exceptions do not fit standard lambdas</li><li>Handle centrally at the edge</li></ul></details><details><summary>What is wrong with an empty <code>catch (InterruptedException e) {}</code> inside a worker loop?</summary><p>The interrupt is the request to stop, and the exception has already cleared the flag. Swallowing it means that the loop never finds out, so the thread keeps working and the pool does not shut down. Leave the loop, rethrow it, or set the flag again with <code>Thread.currentThread().interrupt()</code>.</p><ul><li>An interrupt is a polite request to stop</li><li>Throwing clears the flag</li><li>Restore it or leave the loop</li><li>Otherwise shutdown hangs</li></ul></details>
+  </section><section id="modern-types" class="guide-concept">
+    <h3>Interfaces, records, sealed types and patterns</h3>
+    <p class="guide-gist">Records describe data, sealed types list all variants, and pattern matching lets the compiler check that you handled each one.</p>
+    <p>A class can implement many <strong>interfaces</strong> and extend one class. Interfaces can have <code>default</code> methods, which allows adding a method without breaking existing implementations, but they hold no instance fields. Use an <strong>abstract class</strong> when subclasses share state or a fixed sequence of steps.</p>
+    <p>A <strong>record</strong> declares its components once and gets a constructor, accessors, <code>equals</code>, <code>hashCode</code> and <code>toString</code>. Its fields are final, and it cannot extend another class. Check arguments in a compact constructor. If a component is a mutable list, the record is only as immutable as that list.</p>
+    <p>A <strong>sealed</strong> interface names the types that may implement it. The compiler then knows the complete set. A <code>switch</code> over it with <strong>pattern matching</strong> needs no <code>default</code>, and when someone adds a variant, every such switch stops compiling until it handles the new case.</p>
+    <p>Record patterns take a value apart in the same step: <code>case Circle(double r)</code>. Records and pattern matching for <code>instanceof</code> are final since Java 16, sealed types since 17, and patterns in <code>switch</code> since 21. Patterns on primitive types are still a preview in Java 27.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>The compiler knows every case</strong><div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-modern-types">Copy</button></div></div>
+      <pre><code id="ex-modern-types">sealed interface Payment permits Card, Transfer, Cash {}
+record Card(String last4) implements Payment {}
+record Transfer(String iban) implements Payment {}
+record Cash() implements Payment {}
+
+static String label(Payment payment) {
+    return switch (payment) {
+        case Card(String last4) -&gt; &quot;card ending &quot; + last4;
+        case Transfer t -&gt; &quot;transfer from &quot; + t.iban();
+        case Cash c -&gt; &quot;cash&quot;;
+    };
+}</code></pre>
+      <p>There is no default branch. Add a Voucher to the permits list, and label stops compiling until it covers the new type.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Adding a <code>default</code> branch to a switch over a sealed type. It compiles, and it switches off the check you sealed the type for: a new variant ends up in <code>default</code> without any warning.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Interfaces can have default methods now. When do you still need an abstract class?</summary><p>When the subclasses share state or a constructor that sets it up, because an interface has no instance fields. It also fits a template: a fixed algorithm with a few protected steps to fill in. Otherwise prefer an interface, since a class can implement several but extend only one.</p><ul><li>Interfaces hold no instance state</li><li>Constructors and protected members need a class</li><li>Single inheritance of classes</li><li>Default methods are for evolving an interface</li></ul></details><details><summary>What do you gain by making an interface sealed?</summary><p>The set of implementations is closed and known. A pattern <code>switch</code> over it is checked for completeness without a <code>default</code>, so adding a variant gives a compile error in every place that must handle it. It suits a fixed set of variants such as payment types or parse results, not an extension point for others.</p><ul><li>A closed list of subtypes</li><li>Exhaustive switch without default</li><li>New variants cause compile errors where needed</li><li>Not for plugins</li></ul></details>
+  </section><section id="streams" class="guide-concept">
+    <h3>Streams and Optional</h3>
+    <p class="guide-gist">A stream describes a pipeline that does nothing until a final operation asks for a result, and it can be used once.</p>
+    <p><strong>Intermediate</strong> operations such as <code>filter</code> and <code>map</code> only record what to do. A <strong>terminal</strong> operation such as <code>toList</code>, <code>count</code> or <code>findFirst</code> starts the work. The elements then go through the whole pipeline one at a time, so a short-circuiting operation can stop early.</p>
+    <p>A stream can be consumed only once. A second terminal operation throws an <code>IllegalStateException</code>. Functions in the pipeline should not change shared state. Collect a result instead of adding to a list from <code>forEach</code>.</p>
+    <p><code>Collectors.groupingBy</code> with a second collector replaces most hand-written loops over a map of lists. <code>Collectors.toMap</code> throws when two elements have the same key, unless you pass a merge function.</p>
+    <p><code>parallelStream</code> splits the work over the common pool that the whole JVM shares. It can help for a large in-memory data set with real calculation per element. It hurts for small inputs, and a blocking call inside it takes threads away from everything else that uses the pool.</p>
+    <p><code>Optional</code> is meant as a <strong>return type</strong> that says a result may be missing. Use <code>map</code>, <code>orElseGet</code> and <code>orElseThrow</code>. Calling <code>get</code> without a check is a <code>NullPointerException</code> under another name.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>One element at a time</strong><div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-streams">Copy</button></div></div>
+      <pre><code id="ex-streams">var first = Stream.of(&quot;ada&quot;, &quot;bob&quot;, &quot;cleo&quot;)
+    .peek(n -&gt; System.out.println(&quot;look &quot; + n))
+    .map(String::toUpperCase)
+    .filter(n -&gt; n.startsWith(&quot;B&quot;))
+    .findFirst();
+System.out.println(first.orElse(&quot;none&quot;));</code></pre>
+      <p>It prints &quot;look ada&quot;, &quot;look bob&quot; and &quot;BOB&quot;. findFirst stops the pipeline at the first match, so &quot;cleo&quot; is never looked at.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Writing <code>orElse(loadDefault())</code>. The argument is evaluated even when a value is present, so the expensive call runs every time. Use <code>orElseGet(() -&gt; loadDefault())</code>.</p>
+    <h4>Interview questions</h4>
+    <details><summary><code>orders.stream().filter(this::audit);</code> never calls <code>audit</code>. Why?</summary><p><code>filter</code> is an intermediate operation. It only adds a step to the pipeline, and nothing runs until a terminal operation asks for a result. Here there is none. If you want the side effect, use a plain loop. Side effects in a pipeline are fragile, because the stream may skip elements it does not need.</p><ul><li>Intermediate operations are lazy</li><li>A terminal operation starts the work</li><li>Do not rely on side effects in a pipeline</li></ul></details><details><summary>A colleague changes <code>stream()</code> to <code>parallelStream()</code> around a remote call to make it faster. What do you say?</summary><p>Parallel streams use the common pool of the JVM, which has about as many threads as there are cores. Blocking calls occupy them, and unrelated code that uses the pool slows down as well. For I/O use an executor of your own or virtual threads. Parallel streams suit calculations over large data in memory.</p><ul><li>Shared common pool</li><li>Blocking starves other users of the pool</li><li>Good for CPU work on large data</li><li>Use an executor or virtual threads for I/O</li></ul></details>
+  </section></section><section class="entry-section"><h2>Production</h2><p class="muted">Asked of people who have run it for real users.</p><section id="locks-and-atomics" class="guide-concept">
+    <h3>Shared state: synchronized, volatile and atomics</h3>
+    <p class="guide-gist"><code>synchronized</code> gives one thread at a time and visibility, <code>volatile</code> gives only visibility, and atomics give one indivisible update.</p>
+    <p>Two things can go wrong when threads share data. Their steps can mix, and one thread may not see what another has written. <code>synchronized</code> solves both. Only one thread holds the lock of an object at a time, and what it wrote before releasing is visible to the next one that takes the <strong>same</strong> lock.</p>
+    <p><code>volatile</code> solves only the second. Every read sees the latest write. It suits a stop flag or a reference that is replaced as a whole. It does not make <code>count++</code> safe, because that is a read, an addition and a write.</p>
+    <p>For a counter use <code>AtomicLong</code>, or <code>LongAdder</code> when many threads update it. For a map use the atomic methods of <code>ConcurrentHashMap</code>: <code>merge</code>, <code>compute</code> and <code>computeIfAbsent</code>. Calling <code>containsKey</code> and then <code>put</code> is a race, even though each call alone is safe.</p>
+    <p>A <strong>deadlock</strong> needs two threads that take the same locks in a different order. Always take them in one fixed order, for example by account ID. <code>ReentrantLock</code> adds <code>tryLock</code> with a timeout and a choice of waiting that can be interrupted. A thread dump, <code>jcmd &lt;pid&gt; Thread.print</code>, names the threads and locks of a deadlock.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Safe calls, unsafe sequence</strong><div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-locks-and-atomics">Copy</button></div></div>
+      <pre><code id="ex-locks-and-atomics">// Two threads can both see null, and one count is lost.
+Integer old = counts.get(word);
+counts.put(word, old == null ? 1 : old + 1);
+
+// One atomic step per key.
+counts.merge(word, 1, Integer::sum);</code></pre>
+      <p>counts is a ConcurrentHashMap in both versions. The collection protects each call, not what you do between two calls.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Synchronizing the method that writes and leaving the getter plain. The reader takes no lock, so nothing guarantees that it ever sees the new value. Both sides must use the same lock.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Several threads increment a <code>volatile int</code>. Is the final count right?</summary><p>Not reliably. <code>volatile</code> makes each read and write visible, but <code>count++</code> is three steps. Two threads can read 5 and both write 6, and one increment is lost. Use <code>AtomicInteger.incrementAndGet</code>, a <code>LongAdder</code> under heavy contention, or a lock if other fields have to change with it.</p><ul><li>volatile gives visibility, not atomicity</li><li>count++ is read, add, write</li><li>Atomic class, LongAdder or a lock</li></ul></details><details><summary><code>transfer(from, to)</code> locks both accounts and sometimes hangs. What is happening, and how do you prevent it?</summary><p>A deadlock. One thread transfers A to B while another transfers B to A, and each holds the lock the other needs. Take the locks in an order that does not depend on the direction, such as the lower account ID first. <code>tryLock</code> with a timeout is the alternative. A thread dump shows the cycle.</p><ul><li>Two locks taken in opposite order</li><li>Use one global order</li><li>tryLock with a timeout as a fallback</li><li>Confirm with a thread dump</li></ul></details>
+  </section><section id="executors-and-futures" class="guide-concept">
+    <h3>Thread pools and CompletableFuture</h3>
+    <p class="guide-gist">An executor separates what to run from which thread runs it, and its queue decides what happens under overload.</p>
+    <p>A platform thread is an operating system thread and costs memory and time to create, so programs reuse them in a <strong>pool</strong>. A pool for calculations should be about as large as the number of cores. A pool for blocking calls can be larger, up to what the system behind it can handle.</p>
+    <p>A <code>ThreadPoolExecutor</code> first starts threads up to the <strong>core</strong> size. Then it puts tasks in the <strong>queue</strong>. It goes beyond the core size only when the queue is <strong>full</strong>. With an unbounded queue, which <code>Executors.newFixedThreadPool</code> uses, that never happens. Under overload the queue grows until latency or memory gives out.</p>
+    <p>Use a bounded queue and decide what to do when it is full. <code>CallerRunsPolicy</code> makes the submitting thread do the work, which slows the input down. The default policy throws a <code>RejectedExecutionException</code>.</p>
+    <p><code>CompletableFuture</code> connects steps without blocking a thread. <code>thenApply</code> transforms a result, <code>thenCompose</code> chains a step that itself returns a future, and <code>thenCombine</code> joins two. Async methods run in the common pool unless you pass an executor, so pass one for blocking work.</p>
+    <p>Cancelling a <code>CompletableFuture</code>, or a timeout from <code>orTimeout</code>, only completes the future. The task behind it keeps running. Set timeouts on the client that does the work as well.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Two calls side by side, with a limit</strong><div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-executors-and-futures">Copy</button></div></div>
+      <pre><code id="ex-executors-and-futures">var user = CompletableFuture.supplyAsync(() -&gt; loadUser(id), ioPool);
+var orders = CompletableFuture.supplyAsync(() -&gt; loadOrders(id), ioPool);
+
+Page page = user
+    .thenCombine(orders, Page::new)
+    .orTimeout(2, TimeUnit.SECONDS)
+    .exceptionally(error -&gt; Page.unavailable())
+    .join();</code></pre>
+      <p>Both calls start before anything waits, so the total is about the time of the slower one. Calling join on user before creating orders would make them run one after the other.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Submitting a task to a pool and then waiting for it from another task in the same pool. When all threads wait for tasks that are still in the queue, nothing can run. Use separate pools, or compose the futures.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A <code>ThreadPoolExecutor</code> has core size 10, maximum 100 and a <code>LinkedBlockingQueue</code> without a limit. Under load it stays at 10 threads. Why?</summary><p>The pool adds threads beyond the core size only when the queue refuses a task. An unbounded queue never refuses, so the maximum has no effect, and tasks wait while memory grows. Give the queue a limit and choose a rejection policy, such as <code>CallerRunsPolicy</code>, to slow the producer down.</p><ul><li>Order is core threads, queue, then extra threads</li><li>An unbounded queue is never full</li><li>Bound the queue</li><li>Choose a rejection policy</li></ul></details><details><summary>What is the difference between <code>thenApply</code> and <code>thenCompose</code>?</summary><p><code>thenApply</code> takes a function that returns a plain value, like <code>map</code> on a stream. <code>thenCompose</code> takes a function that returns another <code>CompletableFuture</code> and flattens it, like <code>flatMap</code>. If you use <code>thenApply</code> with an async call, you get a future inside a future, and the outer one completes before the inner work is done.</p><ul><li>thenApply maps a value</li><li>thenCompose chains an async step</li><li>Otherwise you get a nested future</li></ul></details>
+  </section><section id="virtual-threads" class="guide-concept">
+    <h3>Virtual threads</h3>
+    <p class="guide-gist">A virtual thread gives up its operating system thread while it waits, so simple blocking code can serve very many requests.</p>
+    <p>Virtual threads are final since Java 21. The JVM runs them on a small set of platform threads, called <strong>carriers</strong>. When a virtual thread blocks on the network, a lock or a sleep, it is taken off its carrier, and the carrier runs another one. Millions can exist, because each one is only an object with a small stack that grows.</p>
+    <p>They make waiting cheap, not computing. Throughput grows when requests spend their time in I/O. CPU-bound work gains nothing, because the number of cores is the same.</p>
+    <p>A virtual thread is <strong>pinned</strong> when it cannot leave its carrier. In Java 21 to 23, blocking inside a <code>synchronized</code> block did that, and enough of them could stall the application. Since <strong>Java 24</strong> it no longer does. Waiting inside a native call still pins, and so do some cases of class loading. The flight recorder event <code>jdk.VirtualThreadPinned</code> shows where it happens.</p>
+    <p>Do not pool them. Create one per task with <code>Executors.newVirtualThreadPerTaskExecutor()</code>. A fixed pool used to limit the load on the database as a side effect, and that limit is now gone, so add a <code>Semaphore</code> or rely on the connection pool.</p>
+    <p>A <code>ThreadLocal</code> that caches an expensive object no longer helps, since each task has a new thread. To pass request data down the call chain, Java 25 has <code>ScopedValue</code>. Structured concurrency, which ties subtasks to the block that started them, is still a preview in Java 27.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>One thread per task, with an explicit limit</strong><div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-virtual-threads">Copy</button></div></div>
+      <pre><code id="ex-virtual-threads">var limit = new Semaphore(20);
+
+try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+    for (String url : urls) {
+        executor.submit(() -&gt; {
+            limit.acquire();
+            try {
+                return fetch(url);
+            } finally {
+                limit.release();
+            }
+        });
+    }
+}</code></pre>
+      <p>Every URL gets its own thread, and at most 20 call fetch at the same time. The others wait in acquire without holding a platform thread. Closing the executor waits for all tasks.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Switching a service to virtual threads and expecting each request to be faster. One request takes as long as before. What changes is how many can wait at once, and that moves the pressure to the database.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A team is replacing every <code>synchronized</code> with <code>ReentrantLock</code> because of virtual threads. Is that still necessary?</summary><p>Not from Java 24 on. In Java 21 to 23, blocking inside <code>synchronized</code> pinned the virtual thread to its carrier. Java 24 removed that limit, so the thread is taken off as with any other wait. On Java 21 it still matters for locks held during I/O. Native calls can still pin, so check <code>jdk.VirtualThreadPinned</code> events.</p><ul><li>Pinned in Java 21 to 23</li><li>Fixed in Java 24</li><li>Native calls still pin</li><li>Measure with flight recorder events</li></ul></details><details><summary>Someone configures a fixed pool of 200 virtual threads. What is wrong with that?</summary><p>A pool exists to reuse something expensive, and virtual threads are cheap. A cap of 200 brings back the limit they were meant to remove. Create one per task. If the goal was to protect a database, say so in the code: a <code>Semaphore</code> or the connection pool limits exactly that resource.</p><ul><li>Pools are for expensive resources</li><li>One virtual thread per task</li><li>Limit the scarce resource, not the threads</li></ul></details>
+  </section></section><section class="entry-section"><h2>Staff</h2><p class="muted">Asked for senior and staff roles.</p><section id="memory-model" class="guide-concept">
+    <h3>The Java memory model</h3>
+    <p class="guide-gist">A write is guaranteed to be visible to another thread only if a happens-before relation connects the write to the read.</p>
+    <p>The compiler and the CPU may reorder reads and writes and keep values in registers, as long as <strong>one</strong> thread cannot tell the difference. Another thread can. It may see writes in a different order, or not see one at all.</p>
+    <p>The memory model says when it must see them. If one action <strong>happens before</strong> another, its effects are visible to the second. The important rules: releasing a lock happens before the next time the same lock is taken. Writing a <code>volatile</code> field happens before each later read of it. <code>Thread.start()</code> happens before everything in the new thread, and everything in a thread happens before <code>join()</code> on it returns.</p>
+    <p>The relation is transitive, so one volatile write also publishes the ordinary writes that came before it. Two accesses to the same variable, at least one of them a write, with no such relation between them are a <strong>data race</strong>.</p>
+    <p>Handing an object to another thread is called <strong>publication</strong>. Without happens-before, the other thread can see the reference before it sees the fields. <code>final</code> fields are the exception: once the constructor has finished, every thread sees them correctly, provided that <code>this</code> did not escape from the constructor. That is a practical reason to prefer immutable objects.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Lazy initialization, twice</strong><div><span class="pill">java</span> <button type="button" class="copy-btn" data-copy-target="ex-memory-model">Copy</button></div></div>
+      <pre><code id="ex-memory-model">class Registry {
+    private static volatile Registry instance;
+
+    static Registry get() {
+        if (instance == null) {
+            synchronized (Registry.class) {
+                if (instance == null) {
+                    instance = new Registry();
+                }
+            }
+        }
+        return instance;
+    }
+}
+
+class SimplerRegistry {
+    private static class Holder {
+        static final SimplerRegistry INSTANCE = new SimplerRegistry();
+    }
+
+    static SimplerRegistry get() {
+        return Holder.INSTANCE;
+    }
+}</code></pre>
+      <p>Without volatile, a thread that skips the lock could get an object whose fields are not visible yet. The second version needs neither, because the JVM initializes Holder once, on first use, under its own lock.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Reasoning about threads with &quot;the CPU cache is flushed&quot; and testing on a laptop. A race can stay hidden on one processor and appear on another, or only after the JIT has compiled the loop. Argue from happens-before.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A worker loops on <code>while (!stopped)</code>, and another thread sets the plain field <code>stopped</code>. The loop never ends in production. Why?</summary><p>Nothing orders the write before the reads, so the worker is not guaranteed to see it. The JIT may even read the field once and turn the loop into an endless one. Make the field <code>volatile</code>, or stop the thread with an interrupt, which also wakes it when it is blocked.</p><ul><li>No happens-before relation</li><li>The JIT may move the read out of the loop</li><li>volatile fixes the visibility</li><li>An interrupt also ends blocking calls</li></ul></details><details><summary>Why does double-checked locking need <code>volatile</code>, and what is simpler?</summary><p>The first check runs without the lock. Without <code>volatile</code> a thread can see the reference before the writes of the constructor and use a half-built object. The volatile write orders them. Simpler is a static holder class, which the JVM initializes safely on first use, or an enum with one value.</p><ul><li>The unlocked read has no ordering</li><li>It could see a partly built object</li><li>volatile publishes safely</li><li>Holder class or enum instead</li></ul></details>
+  </section><section id="garbage-collection-and-leaks" class="guide-concept">
+    <h3>Garbage collection and memory leaks</h3>
+    <p class="guide-gist">The collector keeps everything that can be reached from the roots, so a leak in Java is an object you no longer need but still refer to.</p>
+    <p>The collector starts from the <strong>roots</strong>, such as local variables of running threads and static fields, and keeps what it can reach. Most objects die young, so the common collectors are <strong>generational</strong>: new objects are collected often and cheaply, and survivors move to an old area that is collected less.</p>
+    <p>Choose a collector by what you care about. <strong>G1</strong> is the default and aims for a pause goal with good throughput. <strong>ZGC</strong> does nearly all its work while the application runs, keeps pauses under a millisecond at any heap size, and pays with some throughput. <strong>Parallel</strong> gives the most throughput and accepts long pauses. Before Java 27 the JVM chose the Serial collector on small machines and containers unless you said otherwise.</p>
+    <p>The usual leaks are a static map without a limit, listeners that are never removed, and a <code>ThreadLocal</code> on a pooled thread. The pool keeps the thread, the thread keeps the value, and nobody removes it. Call <code>remove()</code> in <code>finally</code>.</p>
+    <p>Take a heap dump with <code>jcmd &lt;pid&gt; GC.heap_dump app.hprof</code>, or let <code>-XX:+HeapDumpOnOutOfMemoryError</code> write one. In an analyzer such as Eclipse MAT, sort by <strong>retained size</strong>, the memory that would be freed with the object, and follow the path to the root that keeps it.</p>
+    <p>The process needs more than the heap: thread stacks, Metaspace, compiled code and direct buffers come on top. The default maximum heap is a quarter of the memory the JVM sees. In a container set <code>-XX:MaxRAMPercentage</code> and leave room for the rest. <code>-XX:NativeMemoryTracking=summary</code> shows how the parts add up.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Setting <code>-Xmx</code> to the container’s memory limit. The heap alone may then use all of it, and the kernel kills the process. There is no <code>OutOfMemoryError</code> and no heap dump, because the JVM never saw a problem.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A Java container is killed for using too much memory, but the log shows no <code>OutOfMemoryError</code>. What does that tell you?</summary><p>The kernel killed the process for passing the container’s limit. The JVM did not run out of heap. Total memory is heap plus thread stacks, Metaspace, code cache and direct buffers. Lower the heap share, for example with <code>MaxRAMPercentage</code>, and use native memory tracking to see which part outside the heap is growing.</p><ul><li>The kernel acted, not the JVM</li><li>The heap is only part of the process</li><li>Leave headroom below the limit</li><li>Native memory tracking for the rest</li></ul></details><details><summary>How does a <code>ThreadLocal</code> cause a leak in a web server?</summary><p>Worker threads in the pool live as long as the server, and each one refers to its thread-local values. A value set during a request stays after the request ends, and the next request on that thread can even read it. Call <code>remove()</code> in a <code>finally</code> block or in a filter.</p><ul><li>Pooled threads never end</li><li>The thread keeps a reference to the value</li><li>Data can leak into another request</li><li>remove() in finally</li></ul></details>
+  </section></section>
+    <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights"><dt>The queue is where overload hides</dt><dd>When a Java service slows down under load, the CPU often looks fine and a thread pool or connection pool has a long line in front of it. Export queue length and wait time for every pool. Without those numbers, people tune the garbage collector for a problem it does not have.</dd><dt>Say which Java version you mean</dt><dd>Many well-known answers have changed: synchronized and virtual threads, the default collector in small containers, what a switch can do. Naming the version shows that you know why the advice existed, and it stops you from repeating a rule that no longer applies.</dd><dt>Immutability is the cheapest concurrency tool</dt><dd>Most locks in business code protect objects that did not have to change. Pass records between threads and replace one reference instead of editing fields, and most visibility questions disappear. The locks that remain are few enough to review one by one.</dd></dl></section>
+    <nav class="pager" aria-label="Adjacent guides">
+      <span>← <a data-prev-entry href="go.html">Go</a></span>
+      <span><a data-next-entry href="sql.html">SQL</a> →</span>
+    </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#jvm-and-jit">Bytecode, the JVM and the JIT</a></li><li><a href="#primitives-and-boxing">Primitives, wrappers and boxing</a></li><li><a href="#equals-hashcode-hashmap">equals, hashCode and how HashMap works</a></li><li><a href="#strings-and-immutability">Strings and immutability</a></li><li><a href="#generics">Generics, erasure and wildcards</a></li><li><a href="#collections">Choosing a collection</a></li><li><a href="#exceptions">Exceptions and resources</a></li><li><a href="#modern-types">Interfaces, records, sealed types and patterns</a></li><li><a href="#streams">Streams and Optional</a></li><li><a href="#locks-and-atomics">Shared state: synchronized, volatile and atomics</a></li><li><a href="#executors-and-futures">Thread pools and CompletableFuture</a></li><li><a href="#virtual-threads">Virtual threads</a></li><li><a href="#memory-model">The Java memory model</a></li><li><a href="#garbage-collection-and-leaks">Garbage collection and memory leaks</a></li><li><a href="#insights">What experience teaches</a></li></ul>
+  </aside>
+</div></main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
+  </p></footer>
+</body>
+</html>

@@ -1,0 +1,232 @@
+# LinearBits Tech Encyclopedia
+
+> Production-grade systems engineering encyclopedia covering 160 languages, databases, cloud platforms, AI infrastructure, and architecture concepts.
+
+Production-grade systems engineering field manual covering 160 entries across 15 categories, with decision guides, scale envelopes, incident playbooks, 324 code examples, and 800 flashcards.
+
+## Interactive tools
+
+- [Side-by-Side Comparator](https://encyclopedia.linearbits.com/compare.html): 16 curated technology matchups and interactive comparison.
+- [Ecosystem Knowledge Graph](https://encyclopedia.linearbits.com/graph.html): Interactive 160-node dependency explorer.
+- [Reference Architecture Stacks](https://encyclopedia.linearbits.com/stacks.html): 8 production architecture blueprints.
+- [Role Career Roadmaps](https://encyclopedia.linearbits.com/roadmaps.html): 6 staged engineering mastery paths.
+- [ADR Markdown Generator](https://encyclopedia.linearbits.com/adr.html): Draft grounded Architecture Decision Records.
+- [Launch Readiness Auditor](https://encyclopedia.linearbits.com/audit.html): Unified pre-launch checklist and runbooks.
+- [Senior Interview Simulator](https://encyclopedia.linearbits.com/interview.html): Timed scenario drills with self-grading.
+- [Spaced-Repetition Deck](https://encyclopedia.linearbits.com/flashcards.html): 800 recall cards with Anki TSV export.
+- [Master A–Z Lexicon](https://encyclopedia.linearbits.com/glossary.html): 765+ systems terms and aliases.
+- [Runnable Snippet Explorer](https://encyclopedia.linearbits.com/snippets.html): 324 multi-language code patterns.
+
+## Categories
+
+- [Languages](https://encyclopedia.linearbits.com/categories/language.html): Systems, application, query, and scripting programming languages.
+- [Frontend](https://encyclopedia.linearbits.com/categories/frontend.html): Browser UI frameworks, state libraries, build tooling, and web performance.
+- [Backend](https://encyclopedia.linearbits.com/categories/backend.html): Server runtimes, web frameworks, ORMs, durable workflows, and service patterns.
+- [APIs](https://encyclopedia.linearbits.com/categories/api.html): REST, GraphQL, gRPC, WebSockets, OpenAPI contracts, and RPC transport.
+- [Databases](https://encyclopedia.linearbits.com/categories/database.html): Relational, analytical, document, key-value, graph, and vector storage engines.
+- [Data & Streaming](https://encyclopedia.linearbits.com/categories/data.html): Event logs, CDC, lakehouse table formats, distributed compute, and ELT.
+- [Cloud](https://encyclopedia.linearbits.com/categories/cloud.html): Hyperscale clouds, serverless platforms, edge runtimes, and managed infrastructure.
+- [DevOps & Infra](https://encyclopedia.linearbits.com/categories/devops.html): Containers, orchestration, GitOps, IaC, CI/CD pipelines, and Linux foundations.
+- [AI & ML](https://encyclopedia.linearbits.com/categories/ai-ml.html): Classical ML, deep learning frameworks, foundation models, and Hybrid RAG.
+- [Mobile](https://encyclopedia.linearbits.com/categories/mobile.html): Native iOS/Android platforms and cross-platform mobile UI toolkits.
+- [Architecture & Systems](https://encyclopedia.linearbits.com/categories/architecture.html): Distributed consensus, load balancing, rate limiting, caching, and resilience.
+- [Security & Identity](https://encyclopedia.linearbits.com/categories/security.html): OAuth/OIDC, JWT, TLS/mTLS, secrets management, zero-trust, and OWASP defense.
+- [Testing & Quality](https://encyclopedia.linearbits.com/categories/testing.html): Unit, integration, cross-browser E2E testing, and runtime schema validation.
+- [Observability & SRE](https://encyclopedia.linearbits.com/categories/observability.html): Metrics, OpenTelemetry tracing, dashboards, SLO error budgets, and telemetry.
+- [Concepts](https://encyclopedia.linearbits.com/categories/concept.html): Cross-cutting engineering principles, complexity analysis, and trade-offs.
+
+## Study guides
+
+- [TypeScript interview guide](https://encyclopedia.linearbits.com/guides/typescript.html): 14 concepts, 28 questions, 18 min read
+- [JavaScript interview guide](https://encyclopedia.linearbits.com/guides/javascript.html): 14 concepts, 28 questions, 18 min read
+- [Python interview guide](https://encyclopedia.linearbits.com/guides/python.html): 14 concepts, 28 questions, 21 min read
+- [Go interview guide](https://encyclopedia.linearbits.com/guides/go.html): 14 concepts, 27 questions, 20 min read
+- [Java interview guide](https://encyclopedia.linearbits.com/guides/java.html): 14 concepts, 28 questions, 20 min read
+- [SQL interview guide](https://encyclopedia.linearbits.com/guides/sql.html): 14 concepts, 27 questions, 21 min read
+- [React interview guide](https://encyclopedia.linearbits.com/guides/react.html): 14 concepts, 26 questions, 16 min read
+- [Next.js interview guide](https://encyclopedia.linearbits.com/guides/nextjs.html): 14 concepts, 28 questions, 19 min read
+- [Node.js interview guide](https://encyclopedia.linearbits.com/guides/nodejs.html): 13 concepts, 27 questions, 19 min read
+- [PostgreSQL interview guide](https://encyclopedia.linearbits.com/guides/postgresql.html): 14 concepts, 28 questions, 21 min read
+- [Redis interview guide](https://encyclopedia.linearbits.com/guides/redis.html): 14 concepts, 27 questions, 21 min read
+- [Kafka interview guide](https://encyclopedia.linearbits.com/guides/kafka.html): 14 concepts, 28 questions, 20 min read
+- [Kubernetes interview guide](https://encyclopedia.linearbits.com/guides/kubernetes.html): 14 concepts, 28 questions, 19 min read
+- [Docker interview guide](https://encyclopedia.linearbits.com/guides/docker.html): 14 concepts, 28 questions, 19 min read
+- [LLMs interview guide](https://encyclopedia.linearbits.com/guides/llms.html): 14 concepts, 28 questions, 21 min read
+- [REST interview guide](https://encyclopedia.linearbits.com/guides/rest.html): 14 concepts, 25 questions, 21 min read
+- [System Design interview guide](https://encyclopedia.linearbits.com/guides/system-design.html): 14 concepts, 28 questions, 22 min read
+- [Concurrency interview guide](https://encyclopedia.linearbits.com/guides/concurrency.html): 14 concepts, 28 questions, 21 min read
+- [Caching interview guide](https://encyclopedia.linearbits.com/guides/caching.html): 14 concepts, 28 questions, 21 min read
+- [Auth & OAuth interview guide](https://encyclopedia.linearbits.com/guides/auth-oauth.html): 14 concepts, 28 questions, 22 min read
+- [CSS interview guide](https://encyclopedia.linearbits.com/guides/css.html): 14 concepts, 28 questions, 17 min read
+- [Distributed Systems interview guide](https://encyclopedia.linearbits.com/guides/distributed-systems.html): 14 concepts, 28 questions, 22 min read
+- [HTTP, DNS & TCP/IP interview guide](https://encyclopedia.linearbits.com/guides/http-networking.html): 13 concepts, 27 questions, 20 min read
+- [Web & API Security (OWASP) interview guide](https://encyclopedia.linearbits.com/guides/web-security.html): 14 concepts, 28 questions, 19 min read
+- [Web Performance & Core Web Vitals interview guide](https://encyclopedia.linearbits.com/guides/web-performance.html): 14 concepts, 28 questions, 20 min read
+
+## Entries
+
+- [TypeScript](https://encyclopedia.linearbits.com/entries/typescript.html): Typed superset of JavaScript that compiles to plain JS — the default for large frontends.
+- [JavaScript](https://encyclopedia.linearbits.com/entries/javascript.html): The language of the web — runs in every browser and, via Node.js, on servers.
+- [Python](https://encyclopedia.linearbits.com/entries/python.html): General-purpose language dominating data science, ML, scripting, and backend services.
+- [Go](https://encyclopedia.linearbits.com/entries/go.html): Google's compiled language for fast, concurrent backend services and cloud tooling.
+- [Rust](https://encyclopedia.linearbits.com/entries/rust.html): Systems language focused on memory safety without garbage collection.
+- [Java](https://encyclopedia.linearbits.com/entries/java.html): Long-standing enterprise language for backend services, Android, and big data.
+- [Kotlin](https://encyclopedia.linearbits.com/entries/kotlin.html): Modern JVM language — the preferred language for Android development.
+- [Swift](https://encyclopedia.linearbits.com/entries/swift.html): Apple's language for iOS, iPadOS, and macOS apps.
+- [C++](https://encyclopedia.linearbits.com/entries/cpp.html): High-performance systems language for engines, trading, embedded, and OS work.
+- [C#](https://encyclopedia.linearbits.com/entries/csharp.html): Microsoft's language for .NET services, desktop apps, and Unity games.
+- [Ruby](https://encyclopedia.linearbits.com/entries/ruby.html): Dynamic language best known for the Rails web framework.
+- [PHP](https://encyclopedia.linearbits.com/entries/php.html): Server-side web language powering WordPress, Laravel, and much of the web.
+- [Scala](https://encyclopedia.linearbits.com/entries/scala.html): JVM language blending OO and functional styles; strong in data engineering (Spark).
+- [Elixir](https://encyclopedia.linearbits.com/entries/elixir.html): Functional language on the Erlang VM for highly concurrent, fault-tolerant systems.
+- [SQL](https://encyclopedia.linearbits.com/entries/sql.html): The query language for relational databases — near-universal in data-touching roles.
+- [Dart](https://encyclopedia.linearbits.com/entries/dart.html): Client-optimized language behind Flutter for multi-platform UI apps.
+- [React](https://encyclopedia.linearbits.com/entries/react.html): The most widely used JavaScript library for building component-based UIs.
+- [Next.js](https://encyclopedia.linearbits.com/entries/nextjs.html): React framework adding server rendering, routing, and full-stack capabilities.
+- [Vue](https://encyclopedia.linearbits.com/entries/vue.html): Progressive JavaScript framework for building reactive web UIs.
+- [Angular](https://encyclopedia.linearbits.com/entries/angular.html): Google's batteries-included TypeScript framework for large web apps.
+- [Svelte](https://encyclopedia.linearbits.com/entries/svelte.html): Compiler-based UI framework that ships minimal runtime JavaScript.
+- [GraphQL](https://encyclopedia.linearbits.com/entries/graphql.html): Query language for APIs that lets clients ask for exactly the data they need.
+- [Tailwind](https://encyclopedia.linearbits.com/entries/tailwind.html): Utility-first CSS framework for styling directly in markup.
+- [Node.js](https://encyclopedia.linearbits.com/entries/nodejs.html): JavaScript runtime for servers, CLIs, and tooling.
+- [Django](https://encyclopedia.linearbits.com/entries/django.html): Python's batteries-included web framework with ORM and admin out of the box.
+- [Rails](https://encyclopedia.linearbits.com/entries/rails.html): Ruby's convention-over-configuration full-stack web framework.
+- [Spring](https://encyclopedia.linearbits.com/entries/spring.html): The dominant Java framework for enterprise backend services.
+- [FastAPI](https://encyclopedia.linearbits.com/entries/fastapi.html): Modern Python API framework with type hints, async support, and OpenAPI built in.
+- [Flask](https://encyclopedia.linearbits.com/entries/flask.html): Minimal Python WSGI microframework for APIs and small web apps.
+- [Express](https://encyclopedia.linearbits.com/entries/express.html): Minimal Node.js web framework — the long-time default for HTTP APIs.
+- [NestJS](https://encyclopedia.linearbits.com/entries/nestjs.html): Opinionated TypeScript Node framework with modules, DI, and Angular-inspired structure.
+- [Vite](https://encyclopedia.linearbits.com/entries/vite.html): Next-generation frontend build tool with instant dev server and Rollup production builds.
+- [Flutter](https://encyclopedia.linearbits.com/entries/flutter.html): UI toolkit for building natively compiled apps from one Dart codebase.
+- [React Native](https://encyclopedia.linearbits.com/entries/react-native.html): Build mobile apps with React — native widgets driven by JavaScript/TypeScript.
+- [PyTorch](https://encyclopedia.linearbits.com/entries/pytorch.html): The dominant deep-learning framework in research and increasingly in production.
+- [TensorFlow](https://encyclopedia.linearbits.com/entries/tensorflow.html): Google's end-to-end deep-learning framework.
+- [PostgreSQL](https://encyclopedia.linearbits.com/entries/postgresql.html): Advanced open-source relational database — the default choice for new backends.
+- [MySQL](https://encyclopedia.linearbits.com/entries/mysql.html): Widely deployed open-source relational database, especially in LAMP and SaaS stacks.
+- [MongoDB](https://encyclopedia.linearbits.com/entries/mongodb.html): Document database storing flexible JSON-like records (BSON).
+- [Redis](https://encyclopedia.linearbits.com/entries/redis.html): In-memory data store used for caching, queues, sessions, and real-time features.
+- [Kafka](https://encyclopedia.linearbits.com/entries/kafka.html): Distributed event-streaming platform for high-throughput data pipelines.
+- [Elasticsearch](https://encyclopedia.linearbits.com/entries/elasticsearch.html): Search and analytics engine for full-text and log data.
+- [Spark](https://encyclopedia.linearbits.com/entries/spark.html): Distributed compute engine for large-scale data processing.
+- [Airflow](https://encyclopedia.linearbits.com/entries/airflow.html): Workflow orchestrator for scheduling and monitoring data pipelines.
+- [dbt](https://encyclopedia.linearbits.com/entries/dbt.html): SQL-first transformation tool that brings software practices to analytics.
+- [Snowflake](https://encyclopedia.linearbits.com/entries/snowflake.html): Cloud data warehouse for analytics at scale.
+- [AWS](https://encyclopedia.linearbits.com/entries/aws.html): Amazon Web Services — the largest cloud platform (EC2, S3, Lambda, and 200+ services).
+- [GCP](https://encyclopedia.linearbits.com/entries/gcp.html): Google Cloud Platform — compute, data, and ML services (BigQuery, GKE).
+- [Azure](https://encyclopedia.linearbits.com/entries/azure.html): Microsoft’s cloud platform, strongest in enterprise and .NET shops.
+- [Kubernetes](https://encyclopedia.linearbits.com/entries/kubernetes.html): Container orchestration standard for deploying and scaling services.
+- [Docker](https://encyclopedia.linearbits.com/entries/docker.html): Container tooling that packages apps with their dependencies.
+- [Terraform](https://encyclopedia.linearbits.com/entries/terraform.html): Infrastructure-as-code tool for declaratively provisioning cloud resources.
+- [CI/CD](https://encyclopedia.linearbits.com/entries/ci-cd.html): Continuous integration and delivery — automated build, test, and deploy pipelines.
+- [Git](https://encyclopedia.linearbits.com/entries/git.html): Distributed version control — the standard for tracking source code history.
+- [Linux](https://encyclopedia.linearbits.com/entries/linux.html): The dominant OS for servers, containers, and cloud VMs.
+- [Nginx](https://encyclopedia.linearbits.com/entries/nginx.html): High-performance web server and reverse proxy.
+- [Ansible](https://encyclopedia.linearbits.com/entries/ansible.html): Agentless automation for configuration management and app deployment.
+- [Prometheus](https://encyclopedia.linearbits.com/entries/prometheus.html): Open-source metrics collection and alerting toolkit.
+- [Grafana](https://encyclopedia.linearbits.com/entries/grafana.html): Observability dashboards and visualization across metrics, logs, and traces.
+- [Machine Learning](https://encyclopedia.linearbits.com/entries/machine-learning.html): Building models that learn patterns from data to make predictions.
+- [LLMs](https://encyclopedia.linearbits.com/entries/llms.html): Large language models — building with or fine-tuning models like GPT and Claude.
+- [NLP](https://encyclopedia.linearbits.com/entries/nlp.html): Natural language processing — teaching software to understand and generate text.
+- [Computer Vision](https://encyclopedia.linearbits.com/entries/computer-vision.html): Systems that interpret images and video.
+- [REST](https://encyclopedia.linearbits.com/entries/rest.html): Resource-oriented HTTP APIs using standard methods and status codes.
+- [gRPC](https://encyclopedia.linearbits.com/entries/grpc.html): High-performance RPC framework using HTTP/2 and Protocol Buffers.
+- [WebSocket](https://encyclopedia.linearbits.com/entries/websocket.html): Full-duplex persistent connections over a single TCP socket for real-time apps.
+- [System Design](https://encyclopedia.linearbits.com/entries/system-design.html): Designing scalable, reliable software systems and the tradeoffs that shape them.
+- [Concurrency](https://encyclopedia.linearbits.com/entries/concurrency.html): Structuring programs to make progress on multiple tasks safely and efficiently.
+- [Caching](https://encyclopedia.linearbits.com/entries/caching.html): Storing reusable results closer to the consumer to cut latency and load.
+- [Auth & OAuth](https://encyclopedia.linearbits.com/entries/auth-oauth.html): Authentication, authorization, and delegated access with OAuth 2 / OIDC.
+- [Observability](https://encyclopedia.linearbits.com/entries/observability.html): Understanding system behavior from metrics, logs, and traces.
+- [Microservices](https://encyclopedia.linearbits.com/entries/microservices.html): Architecting a system as independently deployable services.
+- [Big-O](https://encyclopedia.linearbits.com/entries/big-o.html): Asymptotic notation for describing how algorithms scale with input size.
+- [HTML](https://encyclopedia.linearbits.com/entries/html.html): Standard markup language for structuring web documents, landmarks, and accessible DOM trees.
+- [CSS](https://encyclopedia.linearbits.com/entries/css.html): Stylesheet language governing layout, typography, responsive design, and animations on the web.
+- [Redux](https://encyclopedia.linearbits.com/entries/redux.html): Predictable state container for JavaScript apps built around unidirectional data flow and reducers.
+- [Webpack](https://encyclopedia.linearbits.com/entries/webpack.html): Battle-tested module bundler for JavaScript applications with code splitting and Module Federation.
+- [Electron](https://encyclopedia.linearbits.com/entries/electron.html): Cross-platform desktop framework combining Chromium rendering with a Node.js main process.
+- [Laravel](https://encyclopedia.linearbits.com/entries/laravel.html): Full-stack PHP web framework with Eloquent ORM, queues, broadcasting, and first-party cloud tooling.
+- [Android](https://encyclopedia.linearbits.com/entries/android.html): Google’s mobile operating system and native SDK built with Kotlin, Jetpack Compose, and Coroutines.
+- [iOS](https://encyclopedia.linearbits.com/entries/ios.html): Apple’s mobile platform powered by Swift, SwiftUI, UIKit, and GCD/Swift Concurrency.
+- [Apache Cassandra](https://encyclopedia.linearbits.com/entries/cassandra.html): Masterless wide-column NoSQL store engineered for linear write scalability and multi-region availability.
+- [Amazon DynamoDB](https://encyclopedia.linearbits.com/entries/dynamodb.html): AWS managed serverless key-value and wide-column database delivering single-digit millisecond latency at any scale.
+- [RabbitMQ](https://encyclopedia.linearbits.com/entries/rabbitmq.html): Message broker implementing AMQP with flexible exchange routing, dead-letter queues, and per-message acks.
+- [BigQuery](https://encyclopedia.linearbits.com/entries/bigquery.html): Google Cloud’s serverless, columnar enterprise data warehouse built on the Dremel execution engine.
+- [SQLite](https://encyclopedia.linearbits.com/entries/sqlite.html): Embedded, zero-configuration, transactional SQL database engine stored in a single cross-platform file.
+- [ClickHouse](https://encyclopedia.linearbits.com/entries/clickhouse.html): High-performance columnar OLAP database engineered for real-time analytical queries over billions of rows.
+- [DuckDB](https://encyclopedia.linearbits.com/entries/duckdb.html): In-process vectorized columnar SQL OLAP engine ("SQLite for analytics") querying Parquet, CSV, and Arrow directly.
+- [Jenkins](https://encyclopedia.linearbits.com/entries/jenkins.html): Self-hosted automation server for building, testing, and deploying software via declarative Groovy pipelines.
+- [GitHub Actions](https://encyclopedia.linearbits.com/entries/github-actions.html): Event-driven CI/CD and repository automation platform integrated natively into GitHub.
+- [Helm](https://encyclopedia.linearbits.com/entries/helm.html): Package manager for Kubernetes that templates, versions, and manages multi-resource application releases.
+- [AWS Lambda](https://encyclopedia.linearbits.com/entries/lambda.html): Event-driven serverless compute service on AWS that runs code in microVMs with automatic scaling to zero.
+- [Serverless Architecture](https://encyclopedia.linearbits.com/entries/serverless.html): Cloud execution model where infrastructure provisioning, scaling-to-zero, and patching are fully managed per request.
+- [Datadog](https://encyclopedia.linearbits.com/entries/datadog.html): Unified cloud observability platform correlating distributed APM traces, infrastructure metrics, logs, and RUM.
+- [Bash & Shell Scripting](https://encyclopedia.linearbits.com/entries/bash.html): Unix command language and scripting shell for process composition, CI glue, and system automation.
+- [Pandas](https://encyclopedia.linearbits.com/entries/pandas.html): Python’s foundational tabular data manipulation library built around indexed DataFrames and Series.
+- [NumPy](https://encyclopedia.linearbits.com/entries/numpy.html): Fundamental Python library for N-dimensional arrays, vectorized broadcasting, and linear algebra.
+- [scikit-learn](https://encyclopedia.linearbits.com/entries/scikit-learn.html): Industry-standard Python library for classical machine learning, pipelines, and model evaluation.
+- [LangChain](https://encyclopedia.linearbits.com/entries/langchain.html): Orchestration framework for building LLM applications, tool-calling agents, and RAG pipelines.
+- [OpenAI API](https://encyclopedia.linearbits.com/entries/openai.html): Developer platform for frontier GPT/o-series reasoning models, structured outputs, tool calling, and embeddings.
+- [Retrieval-Augmented Generation (RAG)](https://encyclopedia.linearbits.com/entries/rag.html): Architecture grounding LLM responses in retrieved domain chunks via vector + lexical search to cut hallucinations and token cost.
+- [Vector Databases](https://encyclopedia.linearbits.com/entries/vector-databases.html): Storage engines indexing high-dimensional embeddings with HNSW/IVF graphs for sub-millisecond semantic similarity search.
+- [Hugging Face](https://encyclopedia.linearbits.com/entries/huggingface.html): Open-source ML ecosystem hosting model weights, tokenizers, datasets, and the Transformers/PEFT libraries.
+- [Jest](https://encyclopedia.linearbits.com/entries/jest.html): JavaScript and TypeScript testing framework with built-in assertions, mocking, snapshots, and parallel workers.
+- [Vitest](https://encyclopedia.linearbits.com/entries/vitest.html): Blazing-fast Vite-native unit test framework with ESM, TypeScript, and Jest-compatible APIs out of the box.
+- [Cypress](https://encyclopedia.linearbits.com/entries/cypress.html): Browser-based E2E and component testing runner with interactive time-travel DOM snapshots and network stubbing.
+- [Playwright](https://encyclopedia.linearbits.com/entries/playwright.html): Cross-browser end-to-end testing and automation framework driving Chromium, WebKit, and Firefox over DevTools protocols.
+- [Selenium](https://encyclopedia.linearbits.com/entries/selenium.html): W3C WebDriver standard browser automation suite supporting Java, Python, C#, Ruby, and JavaScript.
+- [Pytest](https://encyclopedia.linearbits.com/entries/pytest.html): Python’s flagship testing framework featuring composable dependency-injected fixtures and parameterized tests.
+- [Prisma](https://encyclopedia.linearbits.com/entries/prisma.html): Schema-first TypeScript and Node.js ORM generating end-to-end type-safe database queries and migrations.
+- [tRPC](https://encyclopedia.linearbits.com/entries/trpc.html): End-to-end typesafe RPC layer for TypeScript monorepos without code generation or OpenAPI schemas.
+- [Zod](https://encyclopedia.linearbits.com/entries/zod.html): TypeScript-first schema declaration and runtime validation library with static type inference.
+- [Salesforce](https://encyclopedia.linearbits.com/entries/salesforce.html): Enterprise CRM cloud platform extensible via Apex, SOQL, Lightning Web Components, and REST/Bulk APIs.
+- [Jira](https://encyclopedia.linearbits.com/entries/jira.html): Issue tracking and agile project management platform for sprint planning, incident tracking, and delivery workflows.
+- [Figma](https://encyclopedia.linearbits.com/entries/figma.html): Collaborative interface design and prototyping platform bridging design tokens, Auto Layout, and frontend code.
+- [DevOps Engineering](https://encyclopedia.linearbits.com/entries/devops.html): Engineering discipline unifying software development and infrastructure operations through CI/CD, IaC, and automation.
+- [Site Reliability Engineering (SRE)](https://encyclopedia.linearbits.com/entries/sre.html): Discipline applying software engineering to operations using SLIs, SLOs, error budgets, and blameless postmortems.
+- [OpenTelemetry](https://encyclopedia.linearbits.com/entries/opentelemetry.html): CNCF vendor-neutral standard and SDK suite for instrumenting, collecting, and exporting traces, metrics, and logs.
+- [Argo CD](https://encyclopedia.linearbits.com/entries/argocd.html): Declarative GitOps continuous delivery controller for Kubernetes that reconciles cluster state with Git repositories.
+- [Cloudflare Workers & Edge](https://encyclopedia.linearbits.com/entries/cloudflare.html): Global edge platform running V8 isolates, Durable Objects, R2 object storage, and CDN/WAF across 300+ cities.
+- [Supabase](https://encyclopedia.linearbits.com/entries/supabase.html): Open-source Postgres development platform bundling Row-Level Security, Auth, Realtime subscriptions, and pgvector.
+- [JSON Web Tokens (JWT)](https://encyclopedia.linearbits.com/entries/jwt.html): Compact, cryptographically signed token standard (RFC 7519) for stateless identity and claim propagation across services.
+- [Event-Driven Architecture](https://encyclopedia.linearbits.com/entries/event-driven.html): Architectural pattern decoupling producers and consumers via immutable domain events, brokers, and eventual consistency.
+- [Distributed Systems](https://encyclopedia.linearbits.com/entries/distributed-systems.html): Core principles for building fault-tolerant, scalable multi-node systems under partial network and hardware failures.
+- [Zero-Trust Security](https://encyclopedia.linearbits.com/entries/zero-trust.html): Security model verifying identity, context, and least-privilege authorization on every request regardless of network perimeter.
+- [C](https://encyclopedia.linearbits.com/entries/c.html): Foundational systems programming language giving deterministic memory layout, zero-overhead abstractions, and direct OS/hardware ABI access.
+- [HTTP, DNS & TCP/IP](https://encyclopedia.linearbits.com/entries/http-networking.html): Foundational web transport protocols governing DNS resolution, TCP/QUIC connections, HTTP semantics, headers, and caching.
+- [TLS & PKI](https://encyclopedia.linearbits.com/entries/tls-pki.html): Transport Layer Security and Public Key Infrastructure providing encryption, integrity, and cryptographic identity over untrusted networks.
+- [Web & API Security (OWASP)](https://encyclopedia.linearbits.com/entries/web-security.html): Application security defenses protecting web UIs and APIs from XSS, CSRF, SSRF, injection, and broken object authorization.
+- [Secrets Management & KMS](https://encyclopedia.linearbits.com/entries/secrets-management.html): Managing API keys, database credentials, and encryption keys securely via KMS envelope encryption, short-lived leases, and secret rotation.
+- [OpenAPI & API Contracts](https://encyclopedia.linearbits.com/entries/openapi.html): Machine-readable YAML/JSON specification for HTTP REST APIs powering docs, type codegen, validation, and contract tests.
+- [Load Balancing & Traffic Routing](https://encyclopedia.linearbits.com/entries/load-balancing.html): Distributing client connections and requests across healthy backend pools using L4/L7 routing, health checks, and graceful draining.
+- [Rate Limiting & Backpressure](https://encyclopedia.linearbits.com/entries/rate-limiting.html): Protecting services and downstream stores from bursts, abuse, and cascading overload using token buckets, load shedding, and bounded queues.
+- [Consensus & Raft](https://encyclopedia.linearbits.com/entries/consensus-raft.html): Fault-tolerant distributed consensus protocols (Raft, Paxos) electing leaders and replicating ordered state logs across quorum nodes.
+- [Change Data Capture (CDC)](https://encyclopedia.linearbits.com/entries/cdc.html): Streaming committed database row inserts, updates, and deletes directly from the transaction log into downstream search, caches, and lakes.
+- [Temporal & Durable Execution](https://encyclopedia.linearbits.com/entries/temporal.html): Durable execution platform turning long-running multi-step workflows, retries, timers, and sagas into fault-tolerant deterministic code.
+- [Apache Iceberg](https://encyclopedia.linearbits.com/entries/iceberg.html): Open-source lakehouse table format bringing ACID transactions, time travel, schema evolution, and hidden partitioning to Parquet on object storage.
+- [Neo4j & Graph Databases](https://encyclopedia.linearbits.com/entries/neo4j.html): Native labeled-property graph database built on index-free adjacency for sub-second multi-hop relationship queries.
+- [TanStack Query](https://encyclopedia.linearbits.com/entries/tanstack-query.html): Asynchronous server-state management library automating caching, request deduplication, background revalidation, and optimistic UI updates.
+- [Web Performance & Core Web Vitals](https://encyclopedia.linearbits.com/entries/web-performance.html): Engineering fast loading, responsive interaction, and visual stability in browsers measured by LCP, INP, and CLS.
+- [Valkey](https://encyclopedia.linearbits.com/entries/valkey.html): Linux Foundation open-source in-memory data structure server delivering sub-millisecond caching, pub/sub, and multi-threaded I/O.
+- [Memcached](https://encyclopedia.linearbits.com/entries/memcached.html): Multi-threaded volatile in-memory key-value cache engineered around deterministic slab allocation and predictable tail latency.
+- [CockroachDB](https://encyclopedia.linearbits.com/entries/cockroachdb.html): Geo-distributed PostgreSQL-wire-compatible SQL database providing Raft-replicated survivability and serializable ACID transactions.
+- [eBPF](https://encyclopedia.linearbits.com/entries/ebpf.html): Linux kernel verifier-backed bytecode runtime enabling zero-instrumentation observability, XDP packet processing, and runtime security.
+- [WebAssembly (WASM)](https://encyclopedia.linearbits.com/entries/wasm.html): Portable, capability-sandboxed binary instruction format delivering near-native execution across browsers, edge POPs, and plugin hosts.
+- [Envoy Proxy](https://encyclopedia.linearbits.com/entries/envoy.html): Cloud-native C++ L4/L7 edge and service mesh proxy featuring dynamic xDS APIs, gRPC/HTTP3 routing, circuit breaking, and rich telemetry.
+- [NATS & JetStream](https://encyclopedia.linearbits.com/entries/nats.html): Single-binary Go messaging fabric uniting sub-millisecond subject-based pub/sub, request-reply RPC, and Raft-backed JetStream persistence.
+- [Drizzle ORM](https://encyclopedia.linearbits.com/entries/drizzle-orm.html): Zero-codegen, SQL-mirroring TypeScript ORM compiling relational queries to single predictable SQL statements across server and edge runtimes.
+- [Pydantic](https://encyclopedia.linearbits.com/entries/pydantic.html): Rust-accelerated Python data validation, JSON Schema generation, and structured LLM output contract library.
+- [vLLM](https://encyclopedia.linearbits.com/entries/vllm.html): High-throughput open-weight LLM inference and serving engine powered by PagedAttention, continuous batching, and OpenAI-compatible APIs.
+- [Ray](https://encyclopedia.linearbits.com/entries/ray.html): Unified distributed Python compute runtime orchestrating stateless tasks, stateful GPU actors, streaming ML data, and multi-node training.
+- [Passkeys & WebAuthn](https://encyclopedia.linearbits.com/entries/passkeys-webauthn.html): Phishing-resistant W3C/FIDO2 public-key authentication binding asymmetric credentials cryptographically to the relying party origin.
+- [Apache Flink](https://encyclopedia.linearbits.com/entries/flink.html): True event-at-a-time stateful stream processing engine featuring RocksDB state backends, event-time watermarks, and Chandy-Lamport checkpoints.
+- [Bun](https://encyclopedia.linearbits.com/entries/bun.html): All-in-one JavaScriptCore and Zig runtime uniting native TypeScript execution, ultra-fast package installation, bundling, and Jest-compatible testing.
+- [Zig](https://encyclopedia.linearbits.com/entries/zig.html): Low-level systems language with explicit allocators, compile-time code execution (comptime), zero hidden control flow, and drop-in C cross-compilation.
+- [Open Policy Agent (OPA)](https://encyclopedia.linearbits.com/entries/open-policy-agent.html): CNCF general-purpose policy engine decoupling fine-grained authorization and compliance guardrails into version-controlled Rego policies.
+- [Grafana k6](https://encyclopedia.linearbits.com/entries/k6.html): Developer-centric load, stress, spike, and soak testing engine executing TypeScript/JavaScript scenarios inside a high-concurrency Go runtime.
+- [Expo](https://encyclopedia.linearbits.com/entries/expo.html): Production React Native framework providing file-based universal routing, Continuous Native Generation, and over-the-air JS bundle updates.
+- [Apache Parquet](https://encyclopedia.linearbits.com/entries/parquet.html): Open columnar storage file format combining hybrid RLE/dictionary encoding, row-group min/max statistics, and bloom filters for lakehouse analytics.
+- [CRDTs & Local-First Sync](https://encyclopedia.linearbits.com/entries/crdts.html): Mathematically convergent replicated data structures enabling instant offline-first writes and lock-free real-time collaboration.
+
+## Optional
+
+- [LinearBits Platform](https://linearbits.com/): Main coding interview preparation platform.
+- [Full plain-text encyclopedia index](https://encyclopedia.linearbits.com/llms-full.txt): Expanded summaries, aliases, and category groupings.

@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CSS interview guide · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="CSS for interviews: 14 concepts, 28 questions, 17 min read, with answers and common mistakes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/guides/css.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/guides/css.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="CSS interview guide · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="CSS for interviews: 14 concepts, 28 questions, 17 min read, with answers and common mistakes.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSS interview guide · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="CSS for interviews: 14 concepts, 28 questions, 17 min read, with answers and common mistakes.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"CSS interview guide","description":"CSS for interviews: 14 concepts, 28 questions, 17 min read, with answers and common mistakes.","url":"https://encyclopedia.linearbits.com/guides/css.html","dateModified":"2026-12-01","about":{"@type":"DefinedTerm","name":"CSS","url":"https://encyclopedia.linearbits.com/entries/css.html"}}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
+    </div>
+  </div></header>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="index.html">Study guides</a> <span aria-hidden="true">/</span> <span>CSS</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#1572B6"><path fill-rule="evenodd" d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8zm3 4.2.2 2h7.6l-.2 1.8H8.4l.2 1.9h5.8l-.3 2.7-2.1.6-2.1-.6-.1-1.4H7.7l.3 3.2 4 1.1 4-1.1.8-8.2H7z"/></svg><h1>CSS interview guide</h1></div>
+    <p class="muted">14 concepts, 28 questions, 17 min read. CSS as supported in current Chrome, Firefox and Safari. Checked December 2026.</p>
+    <p class="lead">For every element the browser settles two questions. First, which value does each property get: that is the cascade. Second, how big is the box and where does it go: that is layout, and the rules depend on the <code>display</code> of the parent. When something looks wrong, find out which of the two you are looking at. A style that is crossed out in the inspector is a cascade problem. A style that applies and does nothing is a layout problem.</p>
+    <p class="cta-row"><a href="https://linearbits.com/learn/tech/css">Practice these questions in Learn</a> <a href="../entries/css.html">CSS reference</a></p>
+    <section class="entry-section"><h2>Core</h2><p class="muted">Asked in almost every interview on this topic.</p><section id="cascade" class="guide-concept">
+    <h3>The cascade and inheritance</h3>
+    <p class="guide-gist">When several rules set the same property, the browser compares them in a fixed order of tests, and specificity is only one of these tests.</p>
+    <p>The browser collects every declaration that matches the element and compares them step by step. First come origin and <code>!important</code>, then inline styles, then <strong>cascade layers</strong>, then specificity, and last the order in the file. A later step counts only if the earlier ones are equal.</p>
+    <p>Specificity has three numbers: IDs, then classes with attributes and pseudo-classes, then elements. One ID beats any number of classes.</p>
+    <p><code>@layer reset, components, utilities</code> sets an order that you choose. A rule in a later layer wins over one in an earlier layer, even if the earlier selector has an ID. Styles outside every layer beat normal styles in any layer.</p>
+    <p>Some properties, such as <code>color</code> and <code>font-size</code>, are <strong>inherited</strong> if no rule matches the element itself. Inheritance is the weakest source: even <code>* { color: gray }</code> wins against a color that comes down from the parent.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A class beats an ID</strong><div><span class="pill">css</span> <button type="button" class="copy-btn" data-copy-target="ex-cascade">Copy</button></div></div>
+      <pre><code id="ex-cascade">@layer base, components;
+
+@layer base {
+  #app button {
+    color: black;
+  }
+}
+
+@layer components {
+  .btn {
+    color: white;
+  }
+}</code></pre>
+      <p>A button with class btn inside #app is white. The layer order is compared before specificity, so the ID never gets a say.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using <code>!important</code> in layers without knowing that it <strong>reverses</strong> their order. An important rule in the first layer beats an important rule in the last one, and it beats unlayered important rules too.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A section has <code>#main { color: navy }</code>. Paragraphs inside it are gray because of <code>* { color: gray }</code>. Why does the ID lose?</summary><p>The ID rule matches the section, not the paragraph. The paragraph could only inherit its color, and an inherited value is used only when no declaration matches the element. The universal selector does match it, so it wins although its specificity is zero. Set defaults on <code>body</code> and let them inherit.</p><ul><li>Specificity compares rules that match the same element</li><li>Inheritance applies only if nothing matches</li><li>Set text defaults on the root and avoid the star selector</li></ul></details><details><summary>You want your own styles to beat a component library whose selectors are more specific. How do cascade layers help, and what do you watch for?</summary><p>Import the library into a layer, for example <code>@import &quot;lib.css&quot; layer(vendor)</code>. Your unlayered styles, or those in a later layer, then win with simple selectors. Watch for <code>!important</code> in the library, because in an earlier layer it becomes stronger. Declare the layer order once, at the top of the first stylesheet.</p><ul><li>Put the library into an early layer</li><li>Layer order comes before specificity</li><li>Important declarations reverse the order</li><li>Declare the order in one place</li></ul></details>
+  </section><section id="box-model" class="guide-concept">
+    <h3>The box model</h3>
+    <p class="guide-gist">A box is content, padding, border and margin, and by default <code>width</code> measures the content only.</p>
+    <p>With the default, <code>box-sizing: content-box</code>, padding and border are <strong>added</strong> to the width you set. A box with <code>width: 200px</code>, 20 pixels of padding and a 2 pixel border is 244 pixels wide. With <code>border-box</code> it stays at 200, and the content gets what is left.</p>
+    <p>Most projects set <code>border-box</code> on everything, because then <code>width: 100%</code> with padding does not stick out of the parent.</p>
+    <p>Margin is outside the box. It has no background and takes no clicks. Padding is inside and has both. That is why you make a small button easier to hit with padding.</p>
+    <p>Percentages in padding and margin refer to the <strong>width</strong> of the containing block, also for top and bottom. <code>height: 50%</code> refers to the height of the parent and does nothing if that height is <code>auto</code>.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>The usual reset</strong><div><span class="pill">css</span> <button type="button" class="copy-btn" data-copy-target="ex-box-model">Copy</button></div></div>
+      <pre><code id="ex-box-model">*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.field {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid;
+}</code></pre>
+      <p>The field is exactly as wide as its parent. With content-box it would be 26 pixels wider and cause a horizontal scrollbar.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Giving text containers a fixed <code>height</code>. The text grows with the language, the zoom level and the user’s font size, and then it spills out. Use <code>min-height</code> or padding.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You set <code>height: 100%</code> on a child and nothing happens. Why, and what do you do?</summary><p>A percentage needs a known height to refer to. If the parent has <code>height: auto</code>, its height depends on its content, so the percentage is ignored. Give the parent a real height, or let layout do the work: a flex or grid parent stretches its items, and <code>min-height: 100dvh</code> fills the screen.</p><ul><li>Percentages need a definite parent height</li><li>An auto height depends on the content</li><li>Flex and grid stretch their items instead</li></ul></details><details><summary>Margin, padding or <code>gap</code>: how do you decide where spacing between elements belongs?</summary><p>Padding is space inside a box: it shares the background and is part of the click area. Space between siblings belongs to the parent, so I use <code>gap</code> in a flex or grid container. A component that sets its own outer margin is hard to reuse, because every place it is used in needs a different distance.</p><ul><li>Padding belongs to the component</li><li>The parent sets distances, with gap</li><li>No outer margins on reusable components</li></ul></details>
+  </section><section id="formatting-contexts" class="guide-concept">
+    <h3>Normal flow and margin collapse</h3>
+    <p class="guide-gist">Blocks stack from top to bottom, and vertical margins that touch merge into one unless something separates them.</p>
+    <p>Without flex or grid, blocks take the full width and stack, and text flows in lines. This is <strong>normal flow</strong>. In it, the vertical margins of two blocks that touch <strong>collapse</strong>: margins of 30 and 20 pixels give 30, not 50.</p>
+    <p>It also happens between a parent and its first or last child. The margin of a heading at the top of a card moves out of the card and pushes the whole card down, unless the card has padding or a border there.</p>
+    <p>A <strong>block formatting context</strong> is a closed area. Margins do not leave it, and it contains its floats. <code>display: flow-root</code> creates one and has no other effect. <code>overflow: hidden</code> creates one as well, but it also cuts off shadows, menus and focus rings.</p>
+    <p>The items of a flex or grid container never collapse their margins. The same two blocks are 50 pixels apart there.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Where did the margin go?</strong><div><span class="pill">html</span> <button type="button" class="copy-btn" data-copy-target="ex-formatting-contexts">Copy</button></div></div>
+      <pre><code id="ex-formatting-contexts">&lt;div class=&quot;card&quot;&gt;&lt;h2&gt;Title&lt;/h2&gt;&lt;/div&gt;
+
+&lt;style&gt;
+  h2 {
+    margin: 40px 0 0;
+    line-height: 20px;
+  }
+  .card {
+    background: tomato;
+    /* display: flow-root; */
+  }
+&lt;/style&gt;</code></pre>
+      <p>The red box is 20 pixels high, and the 40 pixels are above it. With flow-root the margin stays inside, and the box is 60 pixels high.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Adding <code>overflow: hidden</code> to stop the collapse. Months later a dropdown inside the card is cut off, and nobody remembers why the rule is there.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A heading has a top margin, but the gap appears above its card instead of inside it. What is going on, and how do you fix it?</summary><p>Nothing separates the top margin of the heading from the edge of the card, so the two margins collapse and the space ends up outside. Padding or a border on the card stops it, and so does <code>display: flow-root</code>, or making the card a flex or grid container. Best is to give the card padding and the heading no margin.</p><ul><li>Margins of parent and first child collapse</li><li>Padding or a border separates them</li><li>flow-root, flex and grid keep them inside</li></ul></details><details><summary>Two paragraphs have margins of 30 and 20 pixels. How far apart are they in normal flow, and how far in a flex column?</summary><p>In normal flow they are 30 pixels apart, because touching vertical margins collapse to the larger one. In a flex column they are 50 apart, because flex items do not collapse margins. Horizontal margins never collapse. This is why changing a wrapper to flex can shift the spacing, and why <code>gap</code> is easier to predict.</p><ul><li>Normal flow takes the larger margin</li><li>Flex and grid items add both</li><li>Only vertical margins collapse</li></ul></details>
+  </section><section id="positioning-and-stacking" class="guide-concept">
+    <h3>Positioning and stacking contexts</h3>
+    <p class="guide-gist">A <code>z-index</code> is compared only inside its own stacking context, so a huge number cannot lift an element out of a low parent.</p>
+    <p><code>relative</code> moves a box visually and keeps its space. <code>absolute</code> takes it out of the flow and places it relative to the nearest ancestor that is positioned. <code>fixed</code> uses the viewport, unless an ancestor has a <code>transform</code> or <code>filter</code>: then that ancestor takes over.</p>
+    <p><code>sticky</code> behaves like <code>relative</code> until the element reaches the edge you gave it, and then it stays there. It never leaves its parent. It also refers to the nearest ancestor with a scrolling <code>overflow</code>, and <code>overflow: hidden</code> counts as one.</p>
+    <p>A <strong>stacking context</strong> is a group that is painted as one piece. Among others, these create one: a positioned element with a <code>z-index</code>, <code>opacity</code> below 1, <code>transform</code>, <code>filter</code>, <code>position: fixed</code> and <code>sticky</code>. Inside the group the numbers count. Outside, only the number of the group counts.</p>
+    <p>For things that must be above everything, use the <strong>top layer</strong>: <code>&lt;dialog&gt;</code> opened with <code>showModal()</code>, or an element with <code>popover</code>. The browser paints it above all contexts, so no <code>z-index</code> is needed. <code>isolation: isolate</code> creates a context on purpose, so that a component’s numbers stay private.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>9999 loses to 2</strong><div><span class="pill">html</span> <button type="button" class="copy-btn" data-copy-target="ex-positioning-and-stacking">Copy</button></div></div>
+      <pre><code id="ex-positioning-and-stacking">&lt;header&gt;Menu&lt;/header&gt;
+&lt;main&gt;
+  &lt;div class=&quot;modal&quot;&gt;...&lt;/div&gt;
+&lt;/main&gt;
+
+&lt;style&gt;
+  header { position: fixed; z-index: 2; }
+  main   { position: relative; z-index: 1; }
+  .modal { position: fixed; z-index: 9999; inset: 0; }
+&lt;/style&gt;</code></pre>
+      <p>The header covers the modal. The 9999 counts only inside main, and main as a whole is at 1.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Raising the number until it works. The next component raises it further, and the first <code>opacity</code> or <code>transform</code> on a wrapper breaks all of them at once.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A tooltip with <code>z-index: 9999</code> is still behind the next card. How do you find the cause?</summary><p>Some ancestor creates a stacking context that is lower than the next card. I walk up from the tooltip and look for <code>z-index</code>, <code>opacity</code>, <code>transform</code>, <code>filter</code> or <code>will-change</code>. Then I raise the ancestor, remove the property, or move the tooltip out with a portal. The <code>popover</code> attribute avoids the problem, because it uses the top layer.</p><ul><li>The z-index counts only in its context</li><li>Look for the ancestor that creates one</li><li>transform and opacity create one too</li><li>The top layer avoids the problem</li></ul></details><details><summary>A header has <code>position: sticky</code> and scrolls away anyway. What are the usual reasons?</summary><p>First, there is no <code>top</code> value, so there is no edge to stick to. Second, an ancestor has <code>overflow: hidden</code> or <code>auto</code>, and the header sticks to that box instead of the page. <code>overflow: clip</code> cuts off content without this effect. Third, the parent is no taller than the header, so there is no room to move.</p><ul><li>top or another edge is missing</li><li>An ancestor with overflow becomes the reference</li><li>It cannot leave its parent</li><li>overflow: clip does not have this effect</li></ul></details>
+  </section><section id="flexbox" class="guide-concept">
+    <h3>Flexbox</h3>
+    <p class="guide-gist">Flexbox lays items out in one direction, starts from their natural size, and then hands out or takes away space.</p>
+    <p>Each item starts with its <code>flex-basis</code>. If there is space left, <code>flex-grow</code> divides it. If there is too little, <code>flex-shrink</code> takes it away, and larger items give up more. So <code>flex-grow: 2</code> means twice the <strong>extra</strong> space, not twice the size.</p>
+    <p><code>flex: 1</code> sets the basis to 0, so all the space is extra and the items become equally wide. <code>flex: auto</code> starts from the content, so an item with more text ends up wider.</p>
+    <p>An item does not shrink below its content by default, because <code>min-width</code> is <code>auto</code>. A long line without breaks therefore pushes the whole row wider. <code>min-width: 0</code> allows it to shrink.</p>
+    <p><code>justify-content</code> works along the main direction and <code>align-items</code> across it. With <code>flex-direction: column</code> the two swap. An <code>auto</code> margin takes all the free space on its side, which is the simplest way to push one item to the far end.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A title that gets cut off, and a button that does not move</strong><div><span class="pill">css</span> <button type="button" class="copy-btn" data-copy-target="ex-flexbox">Copy</button></div></div>
+      <pre><code id="ex-flexbox">.row {
+  display: flex;
+  gap: 12px;
+}
+.row .text {
+  flex: 1;
+  min-width: 0;
+}
+.row .title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}</code></pre>
+      <p>Without min-width: 0 the text block is as wide as the full title, and the button after it is pushed out of the row.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Changing the visual order with <code>order</code> or <code>row-reverse</code>. The keyboard and screen readers follow the HTML, so the focus jumps around the page.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Two columns with <code>flex: 1</code> are equally wide, but with <code>flex: auto</code> they are not. Why?</summary><p><code>flex: 1</code> means grow 1, shrink 1, basis 0. All the space is shared, so both get half. <code>flex: auto</code> has the basis <code>auto</code>: each item first takes the width of its content, and only the rest is shared equally. The column with more text ends up wider.</p><ul><li>The basis is the starting size</li><li>flex: 1 starts from zero</li><li>flex: auto starts from the content</li><li>Grow shares only what is left</li></ul></details><details><summary>A page is a flex column, and <code>main</code> has <code>flex: 1</code>, but the footer does not reach the bottom of the screen. What is missing?</summary><p>The container is only as high as its content, so there is no free space to share. Growing works only if the container is larger than its items. Give it <code>min-height: 100dvh</code>. Then <code>main</code> takes the rest and the footer sits at the bottom, and longer pages still grow.</p><ul><li>No height on the container means no free space</li><li>min-height on the container creates it</li><li>min-height, not height, so content can grow</li></ul></details>
+  </section><section id="grid" class="guide-concept">
+    <h3>Grid</h3>
+    <p class="guide-gist">With grid the parent defines rows and columns first, and the items are placed into them.</p>
+    <p>Grid works in two directions at once, and the parent decides the sizes. Use it when things must line up across rows. Use flexbox when the items decide how much space they need, as in a toolbar.</p>
+    <p><code>fr</code> is a share of the space that is left after fixed sizes and gaps. But <code>1fr</code> means <code>minmax(auto, 1fr)</code>, so a column cannot get narrower than its longest word. Write <code>minmax(0, 1fr)</code> when the columns must stay equal.</p>
+    <p><code>repeat(auto-fit, minmax(16rem, 1fr))</code> fits as many columns as there is room for, without any media query. <code>auto-fit</code> closes the empty columns, so that few items stretch. <code>auto-fill</code> keeps them empty.</p>
+    <p>With <strong>subgrid</strong> a child uses the tracks of its parent. The titles, texts and buttons of cards in a row then line up with each other, although each card is its own element.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Grid table"><table><thead><tr><th scope="col">Two cards in a 1000px container</th><th scope="col">Columns</th></tr></thead><tbody><tr><th scope="row"><code>auto-fit</code></th><td>Two of 492px, they fill the row</td></tr><tr><th scope="row"><code>auto-fill</code></th><td>Three of 323px, the last one is empty</td></tr></tbody></table></div>
+    <div class="example">
+      <div class="example-head"><strong>Responsive cards without a breakpoint</strong><div><span class="pill">css</span> <button type="button" class="copy-btn" data-copy-target="ex-grid">Copy</button></div></div>
+      <pre><code id="ex-grid">.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+}</code></pre>
+      <p>The min() is for containers narrower than 16rem. Without it, the single column stays at 16rem and sticks out.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Building a page grid from nested flex rows with percentage widths. The rows know nothing about each other, so nothing lines up when the content changes.</p>
+    <h4>Interview questions</h4>
+    <details><summary>How do you decide between grid and flexbox?</summary><p>I ask who decides the sizes. If the layout does, with rows and columns that must line up, I use grid. If the content does, along one line, as in a toolbar or a list of tags, I use flexbox. They combine well: a grid for the page, and flex inside the components.</p><ul><li>Grid: the parent defines tracks in two directions</li><li>Flexbox: content decides along one direction</li><li>Combining them is normal</li></ul></details><details><summary>Two columns are set to <code>1fr 1fr</code>, but one is much wider. Why, and what fixes it?</summary><p><code>1fr</code> has an automatic minimum: the column cannot be narrower than its content allows, for example a long URL, a table or a code block. That column takes what it needs, and the other gets the rest. <code>minmax(0, 1fr)</code> removes the minimum. The long content then has to wrap or scroll inside its column.</p><ul><li>1fr is minmax(auto, 1fr)</li><li>Unbreakable content sets the minimum</li><li>minmax(0, 1fr) makes them equal</li><li>Handle the overflow inside the column</li></ul></details>
+  </section><section id="sizing-and-units" class="guide-concept">
+    <h3>Units and sizing</h3>
+    <p class="guide-gist">Choose the unit by what the size should follow: the user’s font size, the element’s own text, the viewport or nothing.</p>
+    <p><code>rem</code> follows the font size of the root element, which is the browser setting unless you change it. A user who needs larger text sets it there. If your font sizes are in <code>px</code>, that setting has no effect.</p>
+    <p><code>em</code> follows the font size of the element itself. That suits padding that should grow with the text of a button. As a <code>font-size</code> it multiplies with each level of nesting.</p>
+    <p>On phones, <code>100vh</code> is the height with the toolbar hidden, so the bottom of a full-screen layout is covered while the toolbar is visible. <code>100svh</code> is the smallest height, and <code>100dvh</code> follows the toolbar as it moves.</p>
+    <p><code>clamp(min, preferred, max)</code> lets a value grow between two limits. Give <code>line-height</code> a number without a unit. <code>1.5</code> is multiplied by the font size of each element, but <code>1.5em</code> is calculated once, and children with larger text inherit the small result.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Text that grows with the screen</strong><div><span class="pill">css</span> <button type="button" class="copy-btn" data-copy-target="ex-sizing-and-units">Copy</button></div></div>
+      <pre><code id="ex-sizing-and-units">h2 {
+  font-size: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+  line-height: 1.25;
+}</code></pre>
+      <p>With the default font size it is 16px up to a 400px wide screen, 24px from 1200px, and grows evenly in between.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using <code>vw</code> alone for font sizes. It ignores zoom, so users cannot enlarge the text, which fails WCAG 1.4.4. Always add a <code>rem</code> part.</p>
+    <h4>Interview questions</h4>
+    <details><summary>When do you use <code>rem</code>, <code>em</code> and <code>px</code>?</summary><p><code>rem</code> for font sizes and most spacing, so that they follow the font size a user chose in the browser. <code>em</code> for spacing that belongs to the text of the element, such as the padding of a badge. <code>px</code> for things that should not scale with text, such as a hairline border.</p><ul><li>rem respects the browser font setting</li><li>em follows the element’s own text</li><li>px for borders and fine details</li></ul></details><details><summary>A full-screen page with <code>height: 100vh</code> hides its bottom button on phones. Why, and what do you use?</summary><p>Mobile browsers calculate <code>vh</code> as if the toolbar were hidden. While it is visible, the page is taller than the visible area. <code>100svh</code> always fits. <code>100dvh</code> follows the toolbar, but the layout moves while it slides. For a page with a button at the bottom, I use <code>min-height: 100svh</code>.</p><ul><li>vh assumes that the toolbar is hidden</li><li>svh is the safe minimum</li><li>dvh follows, and causes some movement</li><li>Prefer min-height to height</li></ul></details>
+  </section></section><section class="entry-section"><h2>Production</h2><p class="muted">Asked of people who have run it for real users.</p><section id="responsive" class="guide-concept">
+    <h3>Media and container queries</h3>
+    <p class="guide-gist">Media queries ask about the screen and the user, container queries ask how much space the component was given.</p>
+    <p>Start with layouts that adapt by themselves: wrapping, <code>auto-fit</code> grids, <code>clamp()</code>. Add a query only where the <strong>structure</strong> has to change, at the width where the content stops working, not at the width of some phone.</p>
+    <p>A media query knows the viewport. A card in a sidebar and the same card in the main area get the same answer. With <code>container-type: inline-size</code> on a wrapper, <code>@container (width &gt; 30rem)</code> asks about the wrapper, so the card works in both places.</p>
+    <p>There is a rule behind this. An element cannot style <strong>itself</strong> based on its own size, because the style could change the size again. So the container is always an ancestor. For the same reason, an inline-size container ignores its content when it calculates its width. If it should shrink to fit, it collapses to zero.</p>
+    <p>Media queries also report preferences: <code>prefers-reduced-motion</code>, <code>prefers-color-scheme</code>, <code>hover</code> and <code>pointer</code>. Ask about the ability, not the device. A laptop can have a touch screen.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>The card asks its wrapper</strong><div><span class="pill">css</span> <button type="button" class="copy-btn" data-copy-target="ex-responsive">Copy</button></div></div>
+      <pre><code id="ex-responsive">.card-slot {
+  container-type: inline-size;
+}
+
+.card {
+  display: grid;
+  gap: 1rem;
+}
+
+@container (width &gt; 30rem) {
+  .card {
+    grid-template-columns: 10rem 1fr;
+  }
+}</code></pre>
+      <p>The query cannot change .card-slot itself, only what is inside it. That is why the extra wrapper is needed.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Hiding content that is only for desktop with <code>display: none</code>. It is still in the HTML, its scripts still run, and images without <code>loading=&quot;lazy&quot;</code> are still downloaded.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You add <code>container-type: inline-size</code> to an element, and it disappears. What happened?</summary><p>An inline-size container calculates its width without looking at its content, because the content may depend on that width. Where the width comes from the content, for example in a flex row or an inline block, nothing is left and it becomes zero. Give it a width, let it grow, or put the containment on a parent that has one.</p><ul><li>Containment ignores the width of the content</li><li>Otherwise size and style would depend on each other</li><li>Give the container its width from outside</li></ul></details><details><summary>How do you choose breakpoints for a new page?</summary><p>I start narrow and widen the window until the layout looks wrong: lines too long, or too much empty space. There I add a breakpoint, in <code>rem</code> so that it also reacts to larger text. Device lists change every year, the content does not. Many components need none, because wrapping and grid adapt.</p><ul><li>Let the content decide, not a device list</li><li>Start with the narrow layout</li><li>Use rem in queries</li><li>First try layouts that adapt by themselves</li></ul></details>
+  </section><section id="custom-properties" class="guide-concept">
+    <h3>Custom properties and theming</h3>
+    <p class="guide-gist">A custom property is a real, inherited property, so it can differ per element and change while the page is running.</p>
+    <p>A Sass variable is replaced at build time and is gone. A <strong>custom property</strong> is part of the page. Children inherit it, a media query or a class can change it, and JavaScript can set it. Everything that uses it updates.</p>
+    <p>That makes themes simple. Components use names for a <strong>purpose</strong>, such as <code>--surface</code> or <code>--text-muted</code>, and a theme gives them values. If a component uses <code>--gray-200</code> directly, dark mode has nothing to change.</p>
+    <p>The browser cannot check a custom property when it reads the file. If the value turns out not to fit, as in <code>color: var(--gap)</code>, the declaration is dropped when the value is computed. It is then too late to use an earlier rule, so the property gets its inherited or initial value.</p>
+    <p>A property is calculated <strong>where it is declared</strong>. If <code>:root</code> has <code>--double: calc(var(--base) * 2)</code>, a child that changes <code>--base</code> still inherits the finished result. Declare derived values on the element that uses them.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Two themes, with a manual switch</strong><div><span class="pill">css</span> <button type="button" class="copy-btn" data-copy-target="ex-custom-properties">Copy</button></div></div>
+      <pre><code id="ex-custom-properties">:root {
+  color-scheme: light dark;
+  --surface: light-dark(#ffffff, #16181d);
+  --text: light-dark(#1b1d22, #e8eaee);
+}
+:root[data-theme=&#39;light&#39;] { color-scheme: light; }
+:root[data-theme=&#39;dark&#39;] { color-scheme: dark; }
+
+body {
+  background: var(--surface);
+  color: var(--text);
+}</code></pre>
+      <p>Without the attribute the page follows the system. color-scheme also switches scrollbars and form controls.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Expecting a fallback for wrong values. <code>var(--c, blue)</code> is used only if <code>--c</code> is <strong>not set</strong>. If it holds something that is not a color, the fallback is ignored.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A rule has <code>color: red</code> and then <code>color: var(--c)</code>. <code>--c</code> contains <code>20px</code>. Which color do you see, and why not red?</summary><p>You see the inherited color. The second line wins the cascade when the file is read, because the browser cannot know yet what the variable holds. Later, the value does not fit, and the red declaration is already gone. So <code>color</code> behaves as if it were unset. Registering the variable with <code>@property</code> gives it a type and a safe initial value.</p><ul><li>Invalid only when the value is computed</li><li>The earlier declaration was already discarded</li><li>It falls back to the inherited or initial value</li><li>@property adds a type</li></ul></details><details><summary>A user chose dark mode, but each page load flashes white first. What causes this, and how do you prevent it?</summary><p>The choice is stored in the browser and applied by JavaScript that runs after the first paint. Set it earlier: a tiny inline script in the <code>&lt;head&gt;</code> reads the value and sets an attribute on <code>&lt;html&gt;</code>, before anything is painted. If the choice is in a cookie, the server can write the attribute itself.</p><ul><li>The theme is applied after the first paint</li><li>Use an inline script in the head</li><li>Or render the attribute on the server</li><li>Set color-scheme as well</li></ul></details>
+  </section><section id="modern-selectors" class="guide-concept">
+    <h3>Modern selectors</h3>
+    <p class="guide-gist"><code>:has()</code> selects an element by what it contains, and <code>:where()</code> lets you write rules that are easy to override.</p>
+    <p><code>:has()</code> asks about descendants or the elements that follow. <code>.field:has(:user-invalid)</code> styles a field when the input inside it is wrong. This used to need JavaScript and an extra class. Keep it close to its target: <code>body:has(...)</code> makes the browser check again after many changes in the page.</p>
+    <p><code>:is()</code> and <code>:where()</code> both take a list. <code>:is()</code> counts with the specificity of its <strong>strongest</strong> entry. <code>:where()</code> always counts as zero, so it suits resets and library defaults that others should be able to override with one class.</p>
+    <p>Native <strong>nesting</strong> works like <code>:is()</code>. In <code>.card, #promo { h3 { ... } }</code> the inner rule has the specificity of the ID, even for the heading of a <code>.card</code>. Sass writes two separate selectors, so moving from Sass can change which rule wins.</p>
+    <p>Before you use something new, look up its <strong>Baseline</strong> status. <code>:has()</code>, nesting and <code>:where()</code> work in all current browsers. <code>@scope</code> reached the last of them in March 2026, so older versions still lack it.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>State without JavaScript</strong><div><span class="pill">css</span> <button type="button" class="copy-btn" data-copy-target="ex-modern-selectors">Copy</button></div></div>
+      <pre><code id="ex-modern-selectors">.field:has(:user-invalid) {
+  border-color: crimson;
+}
+
+.gallery:has(&gt; :nth-child(5)) {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+:where(.prose) a {
+  text-decoration: underline;
+}</code></pre>
+      <p>The second rule applies to galleries with at least five children. The third counts as one element, so any class on the link overrides it.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using a selector that an older browser does not know inside a normal list, such as <code>.a, .b:new-thing</code>. The whole rule is dropped, including the part for <code>.a</code>.</p>
+    <h4>Interview questions</h4>
+    <details><summary>What is the difference between <code>:is()</code> and <code>:where()</code>, and when does it matter?</summary><p>They match the same elements and count differently. <code>:is()</code> takes the specificity of its strongest argument, even for elements that matched a weaker one. <code>:where()</code> counts as zero. I use <code>:where()</code> for resets and shared defaults, so that one class can override them, and <code>:is()</code> to shorten long lists.</p><ul><li>Same matching, different specificity</li><li>:is takes the strongest argument</li><li>:where is always zero</li></ul></details><details><summary>Name two things you would now do with <code>:has()</code> instead of JavaScript, and one case where you would be careful.</summary><p>Marking a form field when its input is invalid, and changing a card’s layout when it contains an image. Both used to need a class set by a script. I would be careful with a broad anchor such as <code>body:has(...)</code> on a page that changes often, because the browser may have to check it again after every change.</p><ul><li>Parent styles that depend on a child</li><li>No class to keep in sync</li><li>Avoid broad anchors on busy pages</li></ul></details>
+  </section><section id="accessibility" class="guide-concept">
+    <h3>Accessibility in CSS</h3>
+    <p class="guide-gist">CSS decides who can read the text, see the focus and use the page zoomed in, so these are requirements and not extras.</p>
+    <p>Each way of hiding something hides it from different people. Decide first who should still get the content, and then pick from the table.</p>
+    <p>Keyboard users need to see where they are. Never remove an outline without a replacement. <code>:focus-visible</code> shows it when the browser thinks it helps, mostly for keyboard use, so there is no reason to remove it for the mouse. Draw it with <code>outline</code>, because <code>box-shadow</code> is switched off in forced colors mode.</p>
+    <p>WCAG AA asks for a contrast of 4.5 to 1 for normal text and 3 to 1 for large text, for targets of at least 24 by 24 CSS pixels with some exceptions, and for pages that work at a width of 320 pixels. That is what a 1280 pixel window becomes at 400% zoom.</p>
+    <p>Large movements can make people dizzy. Put them behind <code>prefers-reduced-motion</code>, and replace a slide with a short fade. Do not signal anything by color alone.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Accessibility in CSS table"><table><thead><tr><th scope="col">Technique</th><th scope="col">Takes up space</th><th scope="col">Focus</th><th scope="col">Screen readers</th></tr></thead><tbody><tr><th scope="row"><code>display: none</code></th><td>No</td><td>No</td><td>No</td></tr><tr><th scope="row"><code>visibility: hidden</code></th><td>Yes</td><td>No</td><td>No</td></tr><tr><th scope="row"><code>opacity: 0</code></th><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Visually hidden class</th><td>No</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row"><code>aria-hidden=&quot;true&quot;</code></th><td>Yes</td><td>Yes</td><td>No</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Hiding a closed menu with <code>opacity: 0</code> alone. Nobody sees it, but the Tab key still walks through every link in it. Add <code>visibility: hidden</code> or the <code>inert</code> attribute.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A button shows only an icon. How do you give it a name for screen readers, and why does <code>display: none</code> on the text not work?</summary><p><code>display: none</code> removes the text for everybody, so the button has no name. Use a visually hidden class that shrinks the text to one clipped pixel and keeps it in the accessibility tree, or an <code>aria-label</code>. Mark the icon with <code>aria-hidden</code>, so that it is not announced as well.</p><ul><li>display: none hides it from everyone</li><li>A visually hidden class keeps it available</li><li>aria-label is the alternative</li><li>Hide the decorative icon</li></ul></details><details><summary>Design wants to remove the focus ring because it appears on click. What do you suggest?</summary><p>Keep a ring and use <code>:focus-visible</code>. Browsers then show it for keyboard use and normally not when a button is clicked with the mouse. I would style it to fit the design, with enough contrast and an <code>outline-offset</code>. Removing it completely leaves keyboard users without any idea where they are, and it fails WCAG.</p><ul><li>focus-visible solves the complaint</li><li>Style the ring, do not remove it</li><li>Use outline, it survives forced colors</li><li>Without it the page cannot be used by keyboard</li></ul></details>
+  </section><section id="rendering-cost" class="guide-concept">
+    <h3>Rendering cost and animation</h3>
+    <p class="guide-gist">A change can cost layout, paint or only compositing, and an animation pays that price again in every frame.</p>
+    <p>After a change the browser works through a chain. It recalculates styles, then <strong>layout</strong> (size and position), then <strong>paint</strong> (pixels), then <strong>compositing</strong> (putting the layers together). Changing <code>width</code> or <code>top</code> starts at layout, and that can move many other elements. Changing a color starts at paint. <code>transform</code> and <code>opacity</code> can often skip both.</p>
+    <p>At 60 frames per second there are 16.7 milliseconds for everything in a frame. An animation of <code>transform</code> can run on the compositor, outside the main thread, so it stays smooth even while JavaScript is busy.</p>
+    <p>Layout is normally done once per frame. If a script writes a style and then reads <code>offsetHeight</code>, the browser has to do the layout immediately to give a correct answer. In a loop this is <strong>layout thrashing</strong>. Read everything first, then write.</p>
+    <p>For long pages, <code>content-visibility: auto</code> skips the work for sections that are off screen. Add <code>contain-intrinsic-size</code> with an estimated height, or the scrollbar will jump. <code>will-change</code> prepares a layer, but it uses memory, so set it only where you measured a problem.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Move with transform, and ask about motion</strong><div><span class="pill">css</span> <button type="button" class="copy-btn" data-copy-target="ex-rendering-cost">Copy</button></div></div>
+      <pre><code id="ex-rendering-cost">.drawer {
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 200ms ease-out, visibility 200ms;
+}
+.drawer[data-open] {
+  transform: none;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer { transition: none; }
+}</code></pre>
+      <p>The visibility takes the closed drawer out of the tab order. Its transition makes it wait until the drawer has moved out.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Writing <code>transition: all</code>. It also animates properties you change later without thinking about it, such as <code>height</code> or <code>padding</code>, and each of them costs layout in every frame.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why is animating <code>transform</code> smoother than animating <code>left</code>, although both move the box by the same distance?</summary><p><code>left</code> changes the layout, so the browser calculates positions and paints again in every frame, on the main thread. <code>transform</code> does not affect the layout. The element can be painted once and moved by the compositor, so it keeps running while JavaScript is busy. The space in the layout stays where it was.</p><ul><li>left triggers layout and paint per frame</li><li>transform needs only compositing</li><li>The compositor works beside the main thread</li></ul></details><details><summary>What is layout thrashing? Describe code that causes it and how you fix it.</summary><p>It is layout that is forced many times within one frame. A loop sets the width of an element, then reads <code>offsetHeight</code>, and repeats. Every read needs a fresh layout because of the write before it. Read all values first and write afterwards, or use <code>ResizeObserver</code>. The performance panel in the browser marks forced layouts.</p><ul><li>A read after a write forces layout</li><li>In a loop it happens per item</li><li>Do all reads first, then all writes</li><li>The performance panel shows it</li></ul></details>
+  </section></section><section class="entry-section"><h2>Staff</h2><p class="muted">Asked for senior and staff roles.</p><section id="loading-and-layout-shift" class="guide-concept">
+    <h3>Loading CSS, fonts and layout shift</h3>
+    <p class="guide-gist">The browser shows nothing until the stylesheets in the head have arrived, and moves things around when sizes come late.</p>
+    <p>A stylesheet in the <code>&lt;head&gt;</code> <strong>blocks rendering</strong>. The browser waits, because it would otherwise show unstyled text and change it a moment later. So keep this CSS small, serve it from your own domain, and avoid <code>@import</code>: the browser finds the second file only after it has loaded the first.</p>
+    <p>You can put the styles for the first screen into the HTML and load the rest later. It saves a request on the first visit. In return, that CSS is not cached separately, and somebody has to maintain the split, so let a tool do it or leave it.</p>
+    <p>Fonts arrive late. With <code>font-display: swap</code> the text appears at once in a fallback font and changes later. If the two fonts have different widths, lines break differently and the page <strong>shifts</strong>. <code>size-adjust</code> in a second <code>@font-face</code> scales the fallback to match.</p>
+    <p>Reserve space for everything that comes later. Images need <code>width</code> and <code>height</code> attributes or an <code>aspect-ratio</code>. Ads, embeds and banners need a <code>min-height</code>. The metric for this is Cumulative Layout Shift, and up to 0.1 is considered good.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A fallback font with matching width</strong><div><span class="pill">css</span> <button type="button" class="copy-btn" data-copy-target="ex-loading-and-layout-shift">Copy</button></div></div>
+      <pre><code id="ex-loading-and-layout-shift">@font-face {
+  font-family: &#39;Brand&#39;;
+  src: url(&#39;/fonts/brand.woff2&#39;) format(&#39;woff2&#39;);
+  font-display: swap;
+}
+@font-face {
+  font-family: &#39;Brand Fallback&#39;;
+  src: local(&#39;Arial&#39;);
+  size-adjust: 104%;
+}
+body {
+  font-family: &#39;Brand&#39;, &#39;Brand Fallback&#39;, sans-serif;
+}</code></pre>
+      <p>The percentage depends on your font. Tools can calculate it, and frameworks such as Next.js do it for you.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Preloading every font file and weight. They compete with the styles and the main image for the connection. Preload the one or two files that the first screen needs.</p>
+    <h4>Interview questions</h4>
+    <details><summary>The HTML arrives quickly, but the screen stays white for two seconds. How can CSS be the cause, and what do you try?</summary><p>Stylesheets in the head block rendering until they are loaded. I look in the network panel for large files, other domains and <code>@import</code> chains. Then I remove unused CSS, split it by page, host it on the same domain, and load what is only for print or other media with a <code>media</code> attribute. Scripts without <code>defer</code> can also be the cause.</p><ul><li>CSS in the head blocks the first paint</li><li>Other domains and @import add round trips</li><li>Split it and remove what is not used</li><li>Check for blocking scripts too</li></ul></details><details><summary>Users complain that the page jumps while it loads. Which causes do you check, and what do you do about each?</summary><p>Images without dimensions: add <code>width</code> and <code>height</code>, so that the browser can reserve the space. Web fonts: adjust the metrics of the fallback font. Content inserted above what people are reading, such as banners: reserve a place or show it as an overlay. The performance panel lists each shift with the elements that moved.</p><ul><li>Dimensions or aspect-ratio for media</li><li>A fallback font with matching metrics</li><li>Reserve space for late content</li><li>Find the elements with the performance panel</li></ul></details>
+  </section><section id="architecture" class="guide-concept">
+    <h3>CSS that survives a large team</h3>
+    <p class="guide-gist">All class names share one global space, so every method for large projects is a way to limit how far a rule can reach.</p>
+    <p>By default any rule can affect any page. So nobody dares to delete anything, and the file only grows. The methods below differ in <strong>how</strong> they limit this, but all of them do.</p>
+    <p>Whichever you choose, agree on three things. <strong>Design tokens</strong>, custom properties for colors, spacing and type, so that values are not invented per component. A <strong>layer order</strong>, so that overriding does not depend on the import order. And one owner for the shared parts.</p>
+    <p>Give components a public interface. A button that reads <code>--btn-bg</code> with a default can be adjusted from outside without anyone knowing its inner structure. Selectors that reach into a component from outside, such as <code>.sidebar .btn span</code>, break with its next change.</p>
+    <p>Let tools keep the rules. Stylelint can forbid raw colors and IDs in selectors, visual regression tests catch side effects, and a size limit in CI makes growth visible.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="CSS that survives a large team table"><table><thead><tr><th scope="col">Approach</th><th scope="col">How it limits reach</th><th scope="col">Price</th></tr></thead><tbody><tr><th scope="row">Naming, such as BEM</th><td>By convention</td><td>Works only with discipline</td></tr><tr><th scope="row">CSS Modules</th><td>Class names made unique at build time</td><td>Sharing needs tokens or composition</td></tr><tr><th scope="row">Utility classes</th><td>Styles sit on the element itself</td><td>Long class lists, a vocabulary to learn</td></tr><tr><th scope="row">Runtime CSS-in-JS</th><td>Generated per component</td><td>Work in the browser, client components only</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Rewriting all styles in a new system at once. For months you have both, and a freeze on design changes. Put the old CSS into the lowest layer and migrate component by component.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Your team starts a new product and asks which styling approach to use. How do you decide?</summary><p>I look at the framework, the team and the design system. With server components, I prefer something without run-time work: CSS Modules or utility classes. Modules suit people who like to write CSS, utilities suit fast changes with fixed tokens. Tokens, layers and linting matter more than the choice, so I settle those first.</p><ul><li>Rendering model of the framework</li><li>What the team knows</li><li>Run-time cost</li><li>Tokens and rules matter more than the tool</li></ul></details><details><summary>A 400 KB stylesheet has grown for years. How do you find out what can be deleted, without breaking pages?</summary><p>The coverage panel shows what one page did not use, but not states such as errors, dialogs or other roles. So I collect class names from templates and scripts, including names that are put together at run time, and compare. Then I delete in small steps, by component, with visual regression tests, and watch for reports before the next step.</p><ul><li>Coverage is a hint, not proof</li><li>Class names can be built dynamically</li><li>Small deletions with visual tests</li><li>Prevent regrowth with scoping</li></ul></details>
+  </section></section>
+    <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights"><dt>The parent lays out, the child fills</dt><dd>Most reusable components become hard to reuse because they set their own margin, width or position. If a component fills the space it gets and the parent decides distance and size, it works in a sidebar, a modal and a grid without a single extra class.</dd><dt>Remove a rule before you add one</dt><dd>When a layout is broken, the cause is often a property somebody added to fix something else: a fixed height, an <code>overflow: hidden</code>, a <code>z-index</code>. Switch rules off in the inspector one at a time. The fix that deletes a line is usually the right one.</dd><dt>Test with bad content</dt><dd>A layout that works with the text from the design file proves little. Try a name with forty characters, a German translation, an empty list, 200% zoom and a missing image. Interviewers notice when you bring this up before they ask.</dd></dl></section>
+    <nav class="pager" aria-label="Adjacent guides">
+      <span>← <a data-prev-entry href="auth-oauth.html">Auth &amp; OAuth</a></span>
+      <span><a data-next-entry href="distributed-systems.html">Distributed Systems</a> →</span>
+    </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#cascade">The cascade and inheritance</a></li><li><a href="#box-model">The box model</a></li><li><a href="#formatting-contexts">Normal flow and margin collapse</a></li><li><a href="#positioning-and-stacking">Positioning and stacking contexts</a></li><li><a href="#flexbox">Flexbox</a></li><li><a href="#grid">Grid</a></li><li><a href="#sizing-and-units">Units and sizing</a></li><li><a href="#responsive">Media and container queries</a></li><li><a href="#custom-properties">Custom properties and theming</a></li><li><a href="#modern-selectors">Modern selectors</a></li><li><a href="#accessibility">Accessibility in CSS</a></li><li><a href="#rendering-cost">Rendering cost and animation</a></li><li><a href="#loading-and-layout-shift">Loading CSS, fonts and layout shift</a></li><li><a href="#architecture">CSS that survives a large team</a></li><li><a href="#insights">What experience teaches</a></li></ul>
+  </aside>
+</div></main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
+  </p></footer>
+</body>
+</html>

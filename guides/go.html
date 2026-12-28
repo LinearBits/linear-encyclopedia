@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Go interview guide · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="Go for interviews: 14 concepts, 27 questions, 20 min read, with answers and common mistakes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/guides/go.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/guides/go.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="Go interview guide · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="Go for interviews: 14 concepts, 27 questions, 20 min read, with answers and common mistakes.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Go interview guide · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="Go for interviews: 14 concepts, 27 questions, 20 min read, with answers and common mistakes.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Go interview guide","description":"Go for interviews: 14 concepts, 27 questions, 20 min read, with answers and common mistakes.","url":"https://encyclopedia.linearbits.com/guides/go.html","dateModified":"2026-12-01","about":{"@type":"DefinedTerm","name":"Go","url":"https://encyclopedia.linearbits.com/entries/go.html"}}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
+    </div>
+  </div></header>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="index.html">Study guides</a> <span aria-hidden="true">/</span> <span>Go</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#00ADD8"><path d="M4.2 10.2c-.2 0-.2.1-.2.2l.3 1.1c0 .1.1.2.2.2h7.7c.1 0 .2-.1.2-.2l-.2-1.1c0-.1-.1-.2-.2-.2zm10.2.4c-.5 0-.8.3-.8.7 0 .4.3.7.8.7s.8-.3.8-.7-.3-.7-.8-.7zm3.3 0c-.5 0-.8.3-.8.7 0 .4.3.7.8.7s.8-.3.8-.7-.3-.7-.8-.7zM2.8 12.8c-.2 0-.3.1-.2.3l1.5 4.1c.1.2.2.3.4.3h2.2c.2 0 .3-.2.2-.3l-1.5-4.1c-.1-.2-.2-.3-.4-.3zm6.4 0c-.2 0-.3.1-.2.3l1.5 4.1c.1.2.2.3.4.3h2.1c.2 0 .3-.2.2-.3l-1.5-4.1c-.1-.2-.2-.3-.4-.3zm5.8-.2c-1.7 0-3 1.2-3 2.8 0 1.7 1.4 2.8 3.2 2.8 1.1 0 1.9-.3 2.6-.9l-.6-1c-.5.4-1.1.7-1.9.7-.9 0-1.5-.5-1.6-1.2h4.5c0-.1.1-.3.1-.5 0-1.6-1.1-2.7-3.3-2.7zm-9.5.1c-.2 0-.3.2-.2.3l.8 2.1h-.1l-.9-2.1c-.1-.2-.2-.3-.4-.3H4.1c-.2 0-.3.2-.2.3l1.7 4c.1.2.2.3.4.3h1.4c.2 0 .3-.1.4-.3l1.7-4c.1-.2 0-.3-.2-.3zm12.8 0c-.9 0-1.5.4-1.8 1.1l1.1.5c.1-.3.4-.5.8-.5.5 0 .7.3.7.6v.2h-1.1c-1.1 0-1.7.5-1.7 1.4 0 .8.6 1.4 1.5 1.4.6 0 1.1-.3 1.3-.7v.6h1.2v-2.7c0-1.1-.8-1.9-2-1.9zm-3.3 2.5c.1.6.6 1 1.3 1 .4 0 .7-.1.9-.3v-.9h-2.2z"/></svg><h1>Go interview guide</h1></div>
+    <p class="muted">14 concepts, 27 questions, 20 min read. Go 1.27, with the version noted where behavior changed. Checked December 2026.</p>
+    <p class="lead">Go copies values. Assigning, passing and ranging all copy, and some types, such as slices and maps, are small values that point to shared data. Concurrency is cheap to start and never stopped for you: a goroutine runs until its function returns. The language hides very little, so most Go questions are about what was copied, what is still shared, and who makes the goroutine end.</p>
+    <p class="cta-row"><a href="https://linearbits.com/learn/tech/go">Practice these questions in Learn</a> <a href="../entries/go.html">Go reference</a></p>
+    <section class="entry-section"><h2>Core</h2><p class="muted">Asked in almost every interview on this topic.</p><section id="values-and-pointers" class="guide-concept">
+    <h3>Values, copies and pointers</h3>
+    <p class="guide-gist">Every assignment and every argument is a copy, and a pointer is how you share one value on purpose.</p>
+    <p>Assigning a struct copies all its fields. So does passing it to a function, returning it, or ranging over a slice of structs. A function that changes its struct parameter changes its own copy.</p>
+    <p>Some values are small descriptions of data that lives elsewhere. A slice, a map and a channel all contain a reference to shared data. Copying one is cheap, and both copies then refer to the same elements.</p>
+    <p>A <strong>pointer</strong> shares one value. Use a pointer receiver when the method changes the value, when the struct contains something that must not be copied, such as a <code>sync.Mutex</code>, or when it is large. Use a value for small things that behave like a number or a date. If one method of a type needs a pointer receiver, give all of them one.</p>
+    <p>Returning the address of a local variable is safe. The compiler sees that the value outlives the function and puts it on the heap. Every type also has a usable <strong>zero value</strong>: <code>0</code>, <code>&quot;&quot;</code>, <code>nil</code>, or a struct of zero fields. Good types work without a constructor, as <code>sync.Mutex</code> and <code>bytes.Buffer</code> do.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>The loop changes a copy</strong><div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-values-and-pointers">Copy</button></div></div>
+      <pre><code id="ex-values-and-pointers">type Account struct {
+	Name    string
+	Balance int
+}
+
+func main() {
+	accounts := []Account{{&quot;a&quot;, 10}, {&quot;b&quot;, 20}}
+	for _, acc := range accounts {
+		acc.Balance = 0
+	}
+	fmt.Println(accounts)
+
+	for i := range accounts {
+		accounts[i].Balance = 0
+	}
+	fmt.Println(accounts)
+}</code></pre>
+      <p>It prints [{a 10} {b 20}] and then [{a 0} {b 0}]. The range variable is a copy of the element. Indexing reaches the element itself.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using pointers everywhere &quot;for speed&quot;. A pointer often forces the value onto the heap, which gives the garbage collector more work than copying a small struct would have cost.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You loop with <code>for _, u := range users { u.Active = true }</code> over a <code>[]User</code>, and nothing changes. Why?</summary><p><code>u</code> is a copy of each element, so the assignment changes the copy and is lost. Write <code>users[i].Active = true</code>, or store pointers in the slice if the elements really have to be shared. Copying large structs on every iteration also costs time.</p><ul><li>The range variable is a copy</li><li>Index into the slice to change it</li><li>Or hold pointers</li></ul></details><details><summary>How do you decide between a value receiver and a pointer receiver?</summary><p>Pointer if the method changes the value, if the struct holds a mutex or anything else that must not be copied, or if it is large. Value for small immutable data. Keep it the same for all methods of a type, because mixing them makes it unclear which interfaces the plain value satisfies.</p><ul><li>Mutation needs a pointer</li><li>Never copy a mutex</li><li>Small immutable data can be a value</li><li>Be consistent within a type</li></ul></details>
+  </section><section id="slices" class="guide-concept">
+    <h3>Slices and their backing array</h3>
+    <p class="guide-gist">A slice is a pointer, a length and a capacity, and two slices can look at the same array.</p>
+    <p>A slice value has three parts: a pointer into an array, a <strong>length</strong> and a <strong>capacity</strong>, which is the space from the pointer to the end of the array. <code>a[1:3]</code> copies no elements. It makes a new slice value over the same array.</p>
+    <p><code>append</code> checks the capacity. If there is room, it writes into the existing array, and every other slice over that array can see the write. If there is no room, it allocates a larger array, copies the elements and returns a slice over the new one. That is why you must use the result: <code>s = append(s, x)</code>.</p>
+    <p>So whether two slices are still linked after an append depends on the capacity at that moment. To cut the link, limit the capacity with a full slice expression, <code>a[:2:2]</code>, or copy with <code>slices.Clone</code>.</p>
+    <p>A <code>nil</code> slice has length zero, and you can range over it and append to it. It differs from an empty slice in a few places: it equals <code>nil</code>, and <code>encoding/json</code> writes it as <code>null</code>, not <code>[]</code>. If you know the final size, <code>make([]T, 0, n)</code> avoids repeated growth.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>An append that overwrites a neighbor</strong><div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-slices">Copy</button></div></div>
+      <pre><code id="ex-slices">a := []int{1, 2, 3, 4}
+b := a[:2]
+b = append(b, 99)
+fmt.Println(a, b)
+
+c := a[:2:2]
+c = append(c, 7)
+fmt.Println(a, c)</code></pre>
+      <p>It prints [1 2 99 4] [1 2 99] and then [1 2 99 4] [1 2 7]. b had room for four elements, so append wrote into a. c had no spare capacity, so append copied first.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Appending to a slice parameter and expecting the caller to see it. The caller has its own length, so even when the write lands in the shared array the new element is outside what the caller can see. Return the slice.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Two functions each append to the same slice they were given, and one overwrites the other’s element. How is that possible?</summary><p>The slice had spare capacity. Both appends then write to the same free position of the shared array, because each function has its own copy of the length. The second write wins. Pass <code>s[:len(s):len(s)]</code> or a clone, so that the first append has to allocate a new array.</p><ul><li>append writes in place when capacity allows</li><li>Both copies have the same length</li><li>Limit the capacity or clone</li></ul></details><details><summary>Is there a practical difference between a nil slice and an empty one?</summary><p>Mostly no: both have length zero and both work with <code>range</code>, <code>len</code> and <code>append</code>. They differ when compared with <code>nil</code> and in output: <code>encoding/json</code> writes a nil slice as <code>null</code> and an empty one as <code>[]</code>, which can break a client that expects a list. Test <code>len(s) == 0</code>, not <code>s == nil</code>.</p><ul><li>range, len and append treat them alike</li><li>JSON gives null or []</li><li>Check the length, not nil</li></ul></details>
+  </section><section id="maps" class="guide-concept">
+    <h3>Maps</h3>
+    <p class="guide-gist">A map is a shared hash table with no fixed order, no safe concurrent writes, and a zero value you can read but not write.</p>
+    <p>Reading a missing key returns the zero value, so <code>counts[word]++</code> works on a new key. Use the second result to tell &quot;missing&quot; from &quot;stored zero&quot;: <code>v, ok := m[k]</code>.</p>
+    <p>The zero value of a map is <code>nil</code>. You can read it, range over it and take its length, but writing to it panics. Create it with <code>make</code> or a literal before the first write. This often shows up in a struct with a map field that nobody initialized.</p>
+    <p>Iteration order is not specified, and Go varies it on purpose so that nobody depends on it. For stable output, collect the keys, sort them and loop over those. Keys must be <strong>comparable</strong>, so a slice cannot be a key, but a struct or an array of comparable fields can.</p>
+    <p>A map is not safe for concurrent use if any goroutine writes. The runtime detects some of these cases and stops the program with <code>fatal error: concurrent map writes</code>. That is not a panic, and <code>recover</code> cannot catch it. Protect the map with a mutex.</p>
+    <p>Map elements have no address, because the table moves them when it grows. <code>m[&quot;a&quot;].Count = 1</code> does not compile for a map of structs. Read the value, change it and store it back, or keep pointers in the map.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Reaching for <code>sync.Map</code> as the default concurrent map. It is made for keys that are written once and read many times, or for goroutines that work on separate keys. For everything else a plain map with a mutex is simpler, keeps its types and is usually as fast.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A struct has a field <code>tags map[string]string</code>. Reading <code>s.tags[&quot;x&quot;]</code> works, and <code>s.tags[&quot;x&quot;] = &quot;y&quot;</code> panics. Why?</summary><p>The field was never initialized, so the map is nil. Reads on a nil map return the zero value, but a write needs a table to store into, so it panics. Create it with <code>make</code> in the constructor or before the first write.</p><ul><li>The zero value of a map is nil</li><li>Reads are allowed, writes panic</li><li>Initialize with make</li></ul></details><details><summary>A server dies with <code>fatal error: concurrent map writes</code>, although a middleware recovers every panic. Why did recover not help, and what is the fix?</summary><p>It is a fatal runtime error, not a panic, so nothing can recover it. The map may already be damaged, and the runtime stops on purpose. Guard all access, reads included, with a mutex, or let one goroutine own the map. Run the tests with <code>-race</code> to find the other places.</p><ul><li>Fatal errors cannot be recovered</li><li>Reads must be protected too when someone writes</li><li>Mutex or a single owner</li><li>The race detector finds it earlier</li></ul></details>
+  </section><section id="strings-and-runes" class="guide-concept">
+    <h3>Strings, bytes and runes</h3>
+    <p class="guide-gist">A string is a read-only sequence of bytes, usually UTF-8, so its length counts bytes and not characters.</p>
+    <p><code>len(s)</code> returns the number of bytes, and <code>s[i]</code> is one byte. Go source files are UTF-8, so a letter such as é takes two bytes and many emoji take four or more.</p>
+    <p>A <strong>rune</strong> is an <code>int32</code> that holds one Unicode code point. <code>for i, r := range s</code> decodes UTF-8 as it goes: <code>i</code> is the byte position where the rune starts, so it can jump, and <code>r</code> is the rune. <code>utf8.RuneCountInString(s)</code> counts runes. Even that is not always what a person calls a character, because some are built from several code points.</p>
+    <p>Strings cannot be changed, so <code>s += x</code> allocates a new string and copies everything so far. In a loop the total work grows with the square of the length. <code>strings.Builder</code> collects the pieces in one buffer. Converting between <code>string</code> and <code>[]byte</code> normally copies as well.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Bytes and runes</strong><div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-strings-and-runes">Copy</button></div></div>
+      <pre><code id="ex-strings-and-runes">s := &quot;héllo&quot;
+fmt.Println(len(s), s[1], utf8.RuneCountInString(s))
+for i, r := range s {
+	fmt.Print(i, &quot;:&quot;, string(r), &quot; &quot;)
+}</code></pre>
+      <p>It prints 6 195 5 and then 0:h 1:é 3:l 4:l 5:o. The byte 195 is only the first half of é, and the index skips 2.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Shortening text with <code>s[:20]</code>. It can cut a character in half and leave invalid UTF-8, which then appears as � or is rejected by a database. Cut at a rune boundary.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A preview function returns <code>s[:50]</code>, and some users see broken characters at the end. What is wrong?</summary><p>Slicing a string counts bytes, and characters outside ASCII take two to four bytes in UTF-8. A cut at byte 50 can land in the middle of one. Range over the string and stop at the byte index where the rune limit is reached, or convert to <code>[]rune</code> when the text is short.</p><ul><li>String indexes are byte positions</li><li>UTF-8 uses one to four bytes per code point</li><li>Cut where a rune starts</li></ul></details>
+  </section><section id="interfaces" class="guide-concept">
+    <h3>Interfaces</h3>
+    <p class="guide-gist">A type satisfies an interface by having its methods, and an interface value holds two things: a type and a value.</p>
+    <p>There is no <code>implements</code> keyword. Any type with the right methods fits, including types written before the interface existed. So the package that <strong>uses</strong> a behavior usually declares the interface, with only the methods it needs. Accept interfaces and return concrete types.</p>
+    <p>A method with a pointer receiver belongs to <code>*T</code>, not to <code>T</code>. If <code>Save</code> is declared on <code>*Store</code>, then <code>&amp;store</code> satisfies an interface with <code>Save</code>, and <code>store</code> does not. The compiler rejects it, because an interface holds a copy and the method would change that copy.</p>
+    <p>An interface value stores a <strong>dynamic type</strong> and a <strong>dynamic value</strong>. It equals <code>nil</code> only when both are missing. If you put a nil <code>*MyError</code> into an <code>error</code>, the type is set, so the result is not <code>nil</code>. Functions that can fail should declare their result as <code>error</code> and return a literal <code>nil</code>.</p>
+    <p>A type assertion takes the concrete value out: <code>f, ok := r.(*os.File)</code>. Without <code>ok</code>, a wrong type panics. A type switch tests several types in turn.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>An error that is nil and not nil</strong><div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-interfaces">Copy</button></div></div>
+      <pre><code id="ex-interfaces">type FieldError struct{ Field string }
+
+func (e *FieldError) Error() string { return &quot;invalid &quot; + e.Field }
+
+func validate(name string) error {
+	var err *FieldError
+	if name == &quot;&quot; {
+		err = &amp;FieldError{Field: &quot;name&quot;}
+	}
+	return err
+}
+
+func main() {
+	fmt.Println(validate(&quot;Ada&quot;) == nil)
+}</code></pre>
+      <p>It prints false. The returned interface holds the type *FieldError and a nil pointer. Return nil directly in the success case.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Declaring an interface next to its only implementation, with one method for every method of the struct. It hides nothing, every change has to be made twice, and callers still depend on all of it.</p>
+    <h4>Interview questions</h4>
+    <details><summary>The compiler says that <code>Store</code> does not implement <code>Saver</code> because &quot;method Save has pointer receiver&quot;. What does it mean?</summary><p><code>Save</code> is defined on <code>*Store</code>, so only a pointer has it. An interface value holds a copy, and calling a method that changes its receiver on a hidden copy would lose the change, so Go refuses. Pass <code>&amp;store</code>. Use a value receiver only if the method does not need to change anything.</p><ul><li>Pointer-receiver methods belong to *T</li><li>The interface would hold a copy</li><li>Pass the address</li></ul></details><details><summary>Where should an interface be declared in Go, and how large should it be?</summary><p>In the package that uses it, with only the methods that package calls. Types satisfy interfaces without naming them, so the provider can return its concrete type and know nothing about it. Small interfaces like <code>io.Reader</code> fit many types and are easy to fake in a test.</p><ul><li>Declared by the consumer</li><li>Only the methods it needs</li><li>Satisfied implicitly</li><li>Return concrete types</li></ul></details>
+  </section><section id="errors" class="guide-concept">
+    <h3>Errors as values</h3>
+    <p class="guide-gist">An error is an ordinary return value, and wrapping it adds context without losing the original cause.</p>
+    <p><code>error</code> is an interface with one method, <code>Error() string</code>. A function returns it last, and the caller decides at once: handle it, or add context and pass it up.</p>
+    <p><code>fmt.Errorf(&quot;load user %d: %w&quot;, id, err)</code> <strong>wraps</strong> the error. The message gets context, and the original stays reachable. With <code>%v</code> only the text survives. Wrapping makes the inner error part of your API, because callers can now test for it. Use <code>%v</code> at a boundary where you want to hide the cause.</p>
+    <p><code>errors.Is(err, ErrNotFound)</code> asks whether a certain <strong>value</strong> is anywhere in the chain. <code>errors.As(err, &amp;target)</code> looks for a certain <strong>type</strong> and gives you access to its fields. Go 1.26 added <code>errors.AsType[T](err)</code>, which returns the typed error and a bool. Comparing with <code>==</code> finds only an error that nobody wrapped.</p>
+    <p>Handle each error once. If a function logs an error and also returns it, every level above does the same, and one failure fills the log five times.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Two questions about one error</strong><div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-errors">Copy</button></div></div>
+      <pre><code id="ex-errors">var ErrNotFound = errors.New(&quot;not found&quot;)
+
+type QueryError struct {
+	Table string
+	Err   error
+}
+
+func (e *QueryError) Error() string { return e.Table + &quot;: &quot; + e.Err.Error() }
+func (e *QueryError) Unwrap() error { return e.Err }
+
+func main() {
+	err := fmt.Errorf(&quot;load user 7: %w&quot;, &amp;QueryError{&quot;users&quot;, ErrNotFound})
+	fmt.Println(err)
+	fmt.Println(errors.Is(err, ErrNotFound))
+
+	var qe *QueryError
+	if errors.As(err, &amp;qe) {
+		fmt.Println(qe.Table)
+	}
+}</code></pre>
+      <p>It prints &quot;load user 7: users: not found&quot;, then true, then users. The Unwrap method is what lets errors.Is look inside QueryError.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Deciding what to do from the text, as in <code>strings.Contains(err.Error(), &quot;not found&quot;)</code>. Somebody improves the message and the check fails without a compile error.</p>
+    <h4>Interview questions</h4>
+    <details><summary>What is the difference between <code>err == ErrNotFound</code>, <code>errors.Is</code> and <code>errors.As</code>?</summary><p><code>==</code> compares only the outermost error, so it fails as soon as someone wraps it. <code>errors.Is</code> walks the chain looking for that value. <code>errors.As</code> walks the chain looking for a type and gives you that error, so that you can read its fields. Both rely on wrapping with <code>%w</code> or on an <code>Unwrap</code> method.</p><ul><li>== sees only the outer error</li><li>Is finds a value in the chain</li><li>As finds a type and extracts it</li><li>Needs %w or Unwrap</li></ul></details><details><summary>When would you use <code>%v</code> instead of <code>%w</code> in <code>fmt.Errorf</code>?</summary><p>When callers should not depend on the cause. With <code>%w</code> they can test for the inner error, so it becomes part of your contract. If your storage package wraps a driver’s error, changing the driver breaks them. Use <code>%v</code>, or translate it to an error of your own, at a package boundary.</p><ul><li>%w exposes the cause to callers</li><li>The inner error becomes part of the API</li><li>%v keeps only the text</li><li>Translate at boundaries</li></ul></details>
+  </section><section id="defer-and-panic" class="guide-concept">
+    <h3>Defer, panic and recover</h3>
+    <p class="guide-gist">Deferred calls run in reverse order when the function returns, and only a deferred function can stop a panic.</p>
+    <p><code>defer</code> schedules a call for when the surrounding <strong>function</strong> returns, by any path, including a panic. Put <code>defer f.Close()</code> right after the successful open, so that cleanup cannot be forgotten.</p>
+    <p>The arguments are evaluated when the <code>defer</code> statement runs, not when the call happens. Several deferred calls run last in, first out. A deferred closure can also read and change <strong>named results</strong>, which is how a function can set its error during cleanup.</p>
+    <p>Because it waits for the function, a <code>defer</code> in a loop collects one call per iteration. Opening ten thousand files that way keeps them all open to the end. Move the loop body into its own function.</p>
+    <p>A <strong>panic</strong> unwinds the stack and runs deferred calls on the way. <code>recover</code> stops it, but only when called directly in a deferred function, and only in the same goroutine. A panic that no one recovers ends the whole program, whichever goroutine it started in. Use panics for bugs, and errors for what can go wrong in normal operation.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Order, arguments and a named result</strong><div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-defer-and-panic">Copy</button></div></div>
+      <pre><code id="ex-defer-and-panic">func f() (n int) {
+	defer func() { n *= 2 }()
+	for i := range 3 {
+		defer fmt.Print(i, &quot; &quot;)
+	}
+	return 5
+}
+
+func main() {
+	fmt.Println(f())
+}</code></pre>
+      <p>It prints 2 1 0 10. Each Print kept the value i had at its defer. The closure was deferred first, so it runs last, after return has set n to 5.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Ignoring the error from <code>Close</code> on a file you wrote to. The operating system may report a failed write only then, so <code>defer f.Close()</code> can lose data without a sign. Return the error of <code>Close</code> when writing.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A function opens each of 50,000 files in a loop with <code>defer f.Close()</code> and fails with &quot;too many open files&quot;. Why, and what do you change?</summary><p>A deferred call runs when the function returns, not at the end of the iteration, so all files stay open until the loop is over. Move the body into a function that opens, defers and processes one file. Its return closes the file before the next one opens.</p><ul><li>defer is tied to the function, not the block</li><li>Descriptors accumulate</li><li>Extract the loop body into a function</li></ul></details><details><summary>Your HTTP middleware recovers panics, yet a panic in a handler still takes the server down. How can that be?</summary><p>The handler probably started a goroutine and the panic happened there. <code>recover</code> works only in the goroutine that panics, so the middleware’s deferred function never sees it, and an unrecovered panic ends the process. Put a deferred recover in goroutines that run risky code, and report the failure as an error.</p><ul><li>recover is per goroutine</li><li>An unrecovered panic ends the whole program</li><li>Defer a recover inside the new goroutine</li></ul></details>
+  </section><section id="goroutines" class="guide-concept">
+    <h3>Goroutines and the scheduler</h3>
+    <p class="guide-gist">A goroutine is a function the Go runtime runs on a small set of OS threads, and it ends only when that function returns.</p>
+    <p>A goroutine starts with a stack of a few kilobytes that grows when needed. An operating system thread is much heavier. The Go scheduler spreads many goroutines over a few threads. When one waits for a channel, a lock or the network, its thread takes the next goroutine, so waiting costs almost nothing.</p>
+    <p><code>GOMAXPROCS</code> limits how many threads run Go code at the same time. It defaults to the number of CPUs. Since Go 1.25, on Linux it also respects the CPU limit of the container and follows changes to it. Older versions saw all CPUs of the host, ran too many threads for the quota and were throttled.</p>
+    <p>Nothing waits for a goroutine by itself. When <code>main</code> returns, the program ends and the others are cut off. Use a <code>sync.WaitGroup</code>: <code>wg.Go(f)</code>, added in Go 1.25, starts and counts in one call. <code>errgroup.Group</code> also collects the first error and can cancel the others.</p>
+    <p>Since Go 1.22 each iteration of a <code>for</code> loop has its <strong>own</strong> loop variable, so closures and goroutines started in a loop see different values. Before that they all shared one. The switch is the <code>go</code> line in <code>go.mod</code>: a module that says 1.21 keeps the old behavior even with a new compiler.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Start, count and wait</strong><div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-goroutines">Copy</button></div></div>
+      <pre><code id="ex-goroutines">results := make([]int, 3)
+var wg sync.WaitGroup
+for i := range results {
+	wg.Go(func() {
+		results[i] = i * i
+	})
+}
+wg.Wait()
+fmt.Println(results)</code></pre>
+      <p>It prints [0 1 4]. Each goroutine writes to its own element, so no lock is needed, and Wait makes the writes visible to the reader.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Starting one goroutine per item for input of unknown size. They are cheap, but what they use is not: 100,000 goroutines open 100,000 connections. Limit them with <code>errgroup</code>’s <code>SetLimit</code> or a fixed number of workers.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A loop runs <code>for i := 0; i &lt; 3; i++ { go func() { fmt.Println(i) }() }</code>. What does it print, and why does the answer depend on <code>go.mod</code>?</summary><p>With <code>go 1.22</code> or later in <code>go.mod</code> it prints 0, 1 and 2 in any order, because each iteration has its own <code>i</code>. With an older version line all goroutines share one variable and often print 3 three times. Either way <code>main</code> has to wait for them, or it may print nothing.</p><ul><li>Per-iteration variables since Go 1.22</li><li>Controlled by the go line in go.mod</li><li>The order is not defined</li><li>main must wait</li></ul></details><details><summary>A Go service has a limit of 2 CPUs on a 64-core node and shows bursts of latency. What would you check?</summary><p>The Go version and <code>GOMAXPROCS</code>. Before 1.25 the runtime saw 64 CPUs and ran up to 64 threads, used the quota early in each period and was then paused by the kernel. Since 1.25 the default follows the container’s limit on Linux. On older versions set <code>GOMAXPROCS</code> to match. Setting it by hand also turns off the automatic value.</p><ul><li>Older versions ignore the cgroup CPU limit</li><li>Too many threads use up the quota and get throttled</li><li>Automatic since Go 1.25 on Linux</li><li>A manual value disables the automatic one</li></ul></details>
+  </section><section id="channels" class="guide-concept">
+    <h3>Channels and select</h3>
+    <p class="guide-gist">A channel passes a value and a guarantee that one thing happened before another, and <code>select</code> waits on several at once.</p>
+    <p>On an <strong>unbuffered</strong> channel the sender waits until a receiver takes the value, so both sides meet. A <strong>buffered</strong> channel lets the sender continue while there is room. A buffer absorbs a short burst. It does not help a consumer that is always slower, it only delays the moment the sender blocks.</p>
+    <p>Closing a channel says that no more values will come. Receivers first get the values still in the buffer, then the zero value at once and forever, with <code>ok</code> false. <code>range</code> over a channel ends at that point. Only the <strong>sender</strong> should close, because sending on a closed channel panics.</p>
+    <p>You do not have to close a channel to free it. Close it when receivers need to know that the data has ended. Closing is also a broadcast: everyone waiting to receive wakes up, which is how <code>ctx.Done()</code> works.</p>
+    <p><code>select</code> waits until one of its cases can proceed. If several can, it picks one at random. A <code>default</code> case makes it not wait at all. A <code>nil</code> channel blocks forever, so setting a channel variable to <code>nil</code> turns its case off.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Channels and select table"><table><thead><tr><th scope="col">Operation</th><th scope="col">nil channel</th><th scope="col">Open channel</th><th scope="col">Closed channel</th></tr></thead><tbody><tr><th scope="row">Send</th><td>Blocks forever</td><td>Waits for a receiver or space</td><td>Panics</td></tr><tr><th scope="row">Receive</th><td>Blocks forever</td><td>Waits for a value</td><td>Remaining values, then zero and false</td></tr><tr><th scope="row">Close</th><td>Panics</td><td>Works</td><td>Panics</td></tr></tbody></table></div>
+    <div class="example">
+      <div class="example-head"><strong>Switching off a finished input</strong><div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-channels">Copy</button></div></div>
+      <pre><code id="ex-channels">func merge(a, b &lt;-chan int) &lt;-chan int {
+	out := make(chan int)
+	go func() {
+		defer close(out)
+		for a != nil || b != nil {
+			select {
+			case v, ok := &lt;-a:
+				if !ok {
+					a = nil
+					continue
+				}
+				out &lt;- v
+			case v, ok := &lt;-b:
+				if !ok {
+					b = nil
+					continue
+				}
+				out &lt;- v
+			}
+		}
+	}()
+	return out
+}</code></pre>
+      <p>Without a = nil, a closed channel would always be ready, and the loop would spin on zero values until the other input ended.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Making the buffer larger to cure a deadlock. The program works until the load fills the new buffer and then stops in production. Find out who should be receiving and why it is not.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Several goroutines send on one channel, and one receives. Who closes it, and what goes wrong otherwise?</summary><p>None of the senders, because another one may still send, and sending on a closed channel panics. Count them with a <code>WaitGroup</code> and let one extra goroutine call <code>wg.Wait()</code> and then <code>close</code>. If nobody closes it, a receiver that uses <code>range</code> waits forever.</p><ul><li>Send on a closed channel panics</li><li>Close once, after all senders finish</li><li>WaitGroup plus a closing goroutine</li><li>range needs the close to end</li></ul></details><details><summary>When do you give a channel a buffer, and how do you choose its size?</summary><p>Start without one, since a handoff also tells the sender that the value was taken. Add a buffer for a known count, such as one slot per worker, or one slot for a result that nobody may collect. A buffer smooths bursts and cannot fix a consumer that is slower on average.</p><ul><li>Unbuffered means both sides meet</li><li>Size it from a known number</li><li>It hides a slow consumer for a while</li></ul></details>
+  </section></section><section class="entry-section"><h2>Production</h2><p class="muted">Asked of people who have run it for real users.</p><section id="context-and-leaks" class="guide-concept">
+    <h3>Context, cancellation and goroutine leaks</h3>
+    <p class="guide-gist">A context tells the code below it to stop, and that code has to listen, or its goroutine stays forever.</p>
+    <p>A <code>context.Context</code> carries a deadline and a cancellation signal down a call tree. It is the first parameter of every function that waits for something. Cancelling a parent cancels all contexts made from it, never the other way round.</p>
+    <p>Cancelling stops nothing by itself. It closes the channel from <code>ctx.Done()</code>. Code has to check it, in a <code>select</code> or by handing the context to a call that supports it, such as <code>http.NewRequestWithContext</code> or <code>db.QueryContext</code>. Go has no way to stop a goroutine from outside.</p>
+    <p><code>WithTimeout</code> and <code>WithCancel</code> return a <code>cancel</code> function. Always call it, normally with <code>defer cancel()</code>. Without it the parent holds on to the child and its timer until the deadline passes or the parent itself is cancelled, which for a long-lived parent is a memory leak.</p>
+    <p>A <strong>goroutine leak</strong> is a goroutine that waits for something that will never come. Its stack and everything it refers to stay in memory. Watch the number of goroutines, and use the goroutine profile from <code>net/http/pprof</code> to see where they wait. Go 1.27 adds a <code>goroutineleak</code> profile that lists goroutines blocked on something nothing else can reach.</p>
+    <p>Use context values only for data that belongs to the request and crosses API boundaries, such as a trace ID. A value hidden in a context is a parameter the compiler cannot check.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>One slot of buffer prevents the leak</strong><div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-context-and-leaks">Copy</button></div></div>
+      <pre><code id="ex-context-and-leaks">func fetch(ctx context.Context, url string) (string, error) {
+	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
+	defer cancel()
+
+	result := make(chan string, 1)
+	go func() { result &lt;- slowCall(url) }()
+
+	select {
+	case r := &lt;-result:
+		return r, nil
+	case &lt;-ctx.Done():
+		return &quot;&quot;, ctx.Err()
+	}
+}</code></pre>
+      <p>After a timeout nobody receives. Without the buffer, the send would block forever and the goroutine would leak on every timeout. slowCall still runs to its end, so it should take ctx too.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using the request’s context for work that should continue after the response, such as writing an audit record. It is cancelled when the handler returns, and the write fails. Use <code>context.WithoutCancel(ctx)</code> with a new timeout.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You cancel a context, and a goroutine that received it keeps running for a minute. Why?</summary><p>Cancelling only closes the <code>Done</code> channel and sets <code>ctx.Err()</code>. The goroutine has to look at it. It is probably in a long calculation or in a call that takes no context. Check <code>ctx.Err()</code> in loops, <code>select</code> on <code>ctx.Done()</code> when waiting, and pass the context to every blocking call.</p><ul><li>Cancellation is a signal, not a kill</li><li>The goroutine must check Done or Err</li><li>Pass ctx to blocking calls</li></ul></details><details><summary>The goroutine count of a service climbs steadily. How do you find the leak, and what is the usual cause?</summary><p>Take the goroutine profile from pprof twice and see which stack keeps growing. It names the line where they wait. The usual cause is a send or receive whose other side returned early, often after a timeout. Give each goroutine a way out: a <code>ctx.Done()</code> case or a buffer for its one result. Go 1.27 also has a <code>goroutineleak</code> profile.</p><ul><li>Compare goroutine profiles over time</li><li>The stack shows the blocked line</li><li>Typically a channel whose partner left</li><li>Every goroutine needs an exit</li></ul></details>
+  </section><section id="sync-and-races" class="guide-concept">
+    <h3>Locks, atomics and data races</h3>
+    <p class="guide-gist">When two goroutines touch the same memory and one writes, they need synchronization, or the program has no defined order.</p>
+    <p>A <strong>data race</strong> is a write that happens at the same time as another read or write of the same memory, without synchronization. It is always a bug. The compiler and the CPU may reorder plain reads and writes, so another goroutine can see changes late, in another order or never. A race on a multiword value such as an interface or a slice can corrupt memory.</p>
+    <p>Synchronization creates order. Unlocking a mutex comes before the next lock. A send comes before the matching receive completes. <code>wg.Wait</code> returns after every counted goroutine is done. Everything written before the first event is visible after the second.</p>
+    <p>A <code>sync.Mutex</code> protects data, so keep it next to the fields it guards and say so in a comment. Hold it briefly and never during a network call. Do not copy a struct that contains one, because the copy has its own lock. <code>go vet</code> reports such copies.</p>
+    <p><code>sync.RWMutex</code> lets readers run together. It helps when reads are frequent and hold the lock for a while. For short sections a plain mutex is often as fast. <code>sync/atomic</code> suits one independent value such as a counter or a flag. Two related values need a lock.</p>
+    <p>The <strong>race detector</strong>, <code>go test -race</code>, watches the memory accesses that happen while the program runs. What it reports is real. It cannot see a race on a path that did not run, so use it on tests that exercise concurrency.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A lock beside the data it guards</strong><div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-sync-and-races">Copy</button></div></div>
+      <pre><code id="ex-sync-and-races">type Hits struct {
+	mu     sync.Mutex
+	byPath map[string]int // guarded by mu
+}
+
+func (h *Hits) Add(path string) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if h.byPath == nil {
+		h.byPath = make(map[string]int)
+	}
+	h.byPath[path]++
+}
+
+func (h *Hits) Snapshot() map[string]int {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	return maps.Clone(h.byPath)
+}</code></pre>
+      <p>Snapshot returns a copy. Returning h.byPath would hand out the shared map, and the caller would read it without the lock.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Locking the writers and leaving the readers unlocked because &quot;reading is safe&quot;. A read during a write is a race too, and for a map it can stop the program.</p>
+    <h4>Interview questions</h4>
+    <details><summary>One goroutine sets <code>done = true</code>, and another loops on <code>for !done {}</code>. What can go wrong?</summary><p>It is a data race. Without synchronization nothing guarantees that the loop ever sees the write, so it may run forever, and even if it ends, other writes made before <code>done</code> may not be visible yet. Use a channel that is closed, a context, or an <code>atomic.Bool</code>.</p><ul><li>No synchronization means no visibility guarantee</li><li>The loop may never end</li><li>Other writes may not be visible either</li><li>Close a channel or use an atomic</li></ul></details><details><summary>The test suite passes with <code>-race</code>. Does that prove the code has no data races?</summary><p>No. The detector reports races between accesses that actually happened in that run. A path without a test, or one where only one goroutine ran, shows nothing. Write tests that run the operations at the same time, and run a race-enabled build under realistic load. It uses more CPU and memory, so not everywhere.</p><ul><li>It is dynamic and sees only executed code</li><li>Reports are real, silence is no proof</li><li>Add concurrent tests</li><li>It has a run-time cost</li></ul></details>
+  </section><section id="testing" class="guide-concept">
+    <h3>Tests and benchmarks</h3>
+    <p class="guide-gist">The standard library covers table tests, parallel tests, fake time, fuzzing and benchmarks, so most projects need little else.</p>
+    <p>The common form is a <strong>table test</strong>: a slice of cases and one loop that calls <code>t.Run</code> for each. Every case gets a name, fails on its own and can be run alone with <code>-run</code>. Mark helpers with <code>t.Helper()</code> so that failures point to the caller, and register cleanup with <code>t.Cleanup</code>.</p>
+    <p>Interfaces declared by the consumer make fakes easy: write a small struct with the methods the code calls. For HTTP, <code>httptest.NewServer</code> starts a real local server.</p>
+    <p>Code that waits is hard to test with a real clock. <code>testing/synctest</code>, stable since Go 1.25, runs a test in a bubble with a <strong>fake clock</strong>. Time moves forward when every goroutine in the bubble is blocked, so a sleep of an hour takes no real time and the result is the same on each run.</p>
+    <p>A <strong>benchmark</strong> runs the code until the timing is stable. Since Go 1.24, write <code>for b.Loop() { ... }</code>. It keeps the compiler from removing a call whose result is unused, which the older loop over <code>b.N</code> did not. Run with <code>-benchmem</code> to see allocations, repeat with <code>-count</code>, and compare the runs with <code>benchstat</code>.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Half an hour, instantly</strong><div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-testing">Copy</button></div></div>
+      <pre><code id="ex-testing">func TestCacheExpires(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		cache := NewCache(30 * time.Minute)
+		cache.Set(&quot;k&quot;, &quot;v&quot;)
+
+		time.Sleep(29 * time.Minute)
+		if _, ok := cache.Get(&quot;k&quot;); !ok {
+			t.Error(&quot;expired too early&quot;)
+		}
+
+		time.Sleep(2 * time.Minute)
+		if _, ok := cache.Get(&quot;k&quot;); ok {
+			t.Error(&quot;should have expired&quot;)
+		}
+	})
+}</code></pre>
+      <p>The cache uses the ordinary time package. Inside the bubble time.Now and time.Sleep use the fake clock, so the production code needs no clock interface.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Waiting for a goroutine in a test with <code>time.Sleep(100 * time.Millisecond)</code>. It slows every run and still fails on a busy CI machine. Wait for a signal, or use <code>synctest.Wait</code>.</p>
+    <h4>Interview questions</h4>
+    <details><summary>How do you test a retry that waits up to ten minutes without a slow or flaky test?</summary><p>Run it in <code>testing/synctest</code>. Its clock is fake and jumps forward when all goroutines in the bubble are blocked, so the waits take no real time and always happen in the same order. Before Go 1.25 you had to pass in a clock or a sleep function and replace it in the test.</p><ul><li>synctest gives a fake clock</li><li>Time advances when everything is blocked</li><li>Deterministic and fast</li><li>Otherwise inject a clock</li></ul></details><details><summary>A benchmark reports 0.3 nanoseconds for a function that parses a string. What happened, and how do you get a number you can trust?</summary><p>The compiler saw that the result is unused and removed the call, so you measured an empty loop. Use <code>b.Loop()</code>, which keeps arguments and results alive. Then run it several times with <code>-count</code> and compare with <code>benchstat</code>, because a single run on a busy laptop is mostly noise.</p><ul><li>Dead code elimination removed the work</li><li>b.Loop prevents it</li><li>Repeat and compare statistically</li></ul></details>
+  </section><section id="generics" class="guide-concept">
+    <h3>Generics</h3>
+    <p class="guide-gist">A type parameter lets one function work on many types while the compiler still checks each use.</p>
+    <p><code>func Keys[K comparable, V any](m map[K]V) []K</code> works for every map. The names in square brackets are <strong>type parameters</strong>, and <code>comparable</code> and <code>any</code> are <strong>constraints</strong>. A constraint says which types are allowed and therefore what the body may do. <code>any</code> allows almost nothing. <code>comparable</code> allows <code>==</code>. <code>cmp.Ordered</code> allows <code>&lt;</code>.</p>
+    <p>A constraint can list types: <code>~int | ~float64</code>. The tilde includes types whose underlying type is <code>int</code>, such as <code>type UserID int</code>. Without it those are rejected.</p>
+    <p>Use generics when the <strong>logic is the same for every type</strong>: containers, and helpers for slices, maps and channels. Use an interface when each type <strong>behaves differently</strong>. If a type parameter is used only to call a method on it, an ordinary interface parameter is simpler.</p>
+    <p>Since Go 1.27 a method may declare its own type parameters. Interface methods may not, and a generic method cannot satisfy an interface. In earlier versions only functions and types could have them. Check the standard <code>slices</code> and <code>maps</code> packages before you write a helper.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Why the tilde matters</strong><div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-generics">Copy</button></div></div>
+      <pre><code id="ex-generics">type Cents int
+
+func Sum[T ~int | ~float64](items []T) T {
+	var total T
+	for _, v := range items {
+		total += v
+	}
+	return total
+}
+
+func main() {
+	total := Sum([]Cents{250, 199})
+	fmt.Printf(&quot;%T %d\n&quot;, total, total)
+}</code></pre>
+      <p>It prints main.Cents 449. The result keeps the caller’s type. With int instead of ~int in the constraint, this call would not compile.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Replacing interfaces with type parameters to make code faster. Go does not promise a separate compiled version for every type, so the gain may not exist. Measure before you make a signature harder to read.</p>
+    <h4>Interview questions</h4>
+    <details><summary>How do you choose between a type parameter and an interface parameter?</summary><p>If the same code works for every type and callers care about getting their type back, as with <code>slices.Max</code>, use a type parameter. If each type does something different behind the same method, as with <code>io.Reader</code>, use an interface. A type parameter that is only used to call its methods is a sign that an interface is enough.</p><ul><li>Same logic for all types: generics</li><li>Different behavior per type: interface</li><li>Type parameters keep the concrete type</li></ul></details>
+  </section></section><section class="entry-section"><h2>Staff</h2><p class="muted">Asked for senior and staff roles.</p><section id="memory-and-gc" class="guide-concept">
+    <h3>Allocation and the garbage collector</h3>
+    <p class="guide-gist">The compiler keeps what it can on the stack, and the collector’s cost depends on how fast you allocate and how much stays alive.</p>
+    <p><strong>Escape analysis</strong> decides where a value lives. If the compiler can prove that it is not used after the function returns, it goes on the stack and is free to clean up. Otherwise it escapes to the heap. Returning a pointer, storing a value in a longer-lived object, or converting it to an interface often causes that. <code>go build -gcflags=-m</code> prints the decisions.</p>
+    <p>The collector marks reachable objects and frees the rest, mostly <strong>while your code runs</strong>. The program is stopped only for short moments between phases. You pay in CPU time during marking, and goroutines that allocate quickly are made to help. It does not move objects.</p>
+    <p><code>GOGC</code> sets how much new memory may be allocated before the next cycle. At the default of 100, the heap grows to about twice the live data. Doubling the value roughly halves the CPU cost and doubles that extra memory.</p>
+    <p><code>GOMEMLIMIT</code> is a soft limit on all memory the runtime manages. Near the limit the collector runs more often. In a container, set it 5 to 10 percent below the container’s limit. If the live data itself comes close to the limit, the collector runs constantly, up to about half of the CPU, and memory can still pass the limit.</p>
+    <p>To reduce the cost, allocate less: preallocate slices, reuse buffers, avoid a pointer per element. A slice or a substring keeps its <strong>whole</strong> backing array alive, so copy the small part you need from a large buffer. The <code>alloc_space</code> view of a heap profile shows where allocation happens, and <code>inuse_space</code> shows what is being kept.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Keep 64 bytes, not the whole file</strong><div><span class="pill">go</span> <button type="button" class="copy-btn" data-copy-target="ex-memory-and-gc">Copy</button></div></div>
+      <pre><code id="ex-memory-and-gc">func header(path string) ([]byte, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	return bytes.Clone(data[:min(64, len(data))]), nil
+}</code></pre>
+      <p>Without Clone, the returned slice points into the full file contents. A cache of a thousand headers would then keep a thousand files in memory.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Adding <code>sync.Pool</code> before looking at a profile. A pool helps only for large buffers that are used often and are easy to reset. Used elsewhere it brings bugs in which old data from one request appears in another.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A Go container with a 1 GiB limit is killed for memory, although live data is only 600 MiB. Explain it and fix it.</summary><p>With <code>GOGC=100</code> the collector lets the heap grow to about twice the live data, so roughly 1.2 GiB before the next cycle. Set <code>GOMEMLIMIT</code> to about 950 MiB, so that it collects earlier as it gets close. If that costs too much CPU, reduce live data and allocation, or raise the limit.</p><ul><li>The heap target is about twice the live heap</li><li>GOMEMLIMIT makes the GC react to the limit</li><li>Leave headroom below the container limit</li><li>Too little headroom means constant collection</li></ul></details><details><summary>Is it safe to return a pointer to a local variable in Go? What does it cost?</summary><p>It is safe. Escape analysis sees that the value outlives the function and allocates it on the heap. The cost is that allocation and later work for the garbage collector. Returning a small struct by value usually stays on the stack. Check with <code>-gcflags=-m</code>, and only where a profile shows a problem.</p><ul><li>The compiler moves it to the heap</li><li>Heap values cost allocation and GC work</li><li>Small values are cheap to return by copy</li></ul></details><details><summary>A service caches a 100-byte token cut from each 5 MB message, and memory explodes. Why?</summary><p>A slice of a slice shares the backing array, and the collector keeps the whole array while anything points into it. So every cached token holds a full message. Copy the token with <code>bytes.Clone</code>, or <code>strings.Clone</code> for a string, before you store it. In a heap profile the memory is attributed to the code that read the message.</p><ul><li>Subslices share the backing array</li><li>The entire array stays reachable</li><li>Clone the small part</li></ul></details>
+  </section></section>
+    <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights"><dt>Know how every goroutine ends before you start it</dt><dd>In review, ask one question about each <code>go</code> statement: what makes this return? If the answer needs more than one sentence, the leak is already there. Letting the caller decide whether to run something concurrently removes many of these questions.</dd><dt>Interfaces are found, not designed</dt><dd>Teams that come from Java often begin with an interface per service. In Go it works better to write the concrete type, wait until a second user or a test needs something smaller, and declare that small interface where it is used.</dd><dt>The profile usually blames allocation, not the algorithm</dt><dd>When a Go service burns CPU, much of the profile is often <code>mallocgc</code> and the collector. Fixing two or three hot spots, typically JSON handling, string building or slices that grow in a loop, tends to do more than changing <code>GOGC</code>.</dd></dl></section>
+    <nav class="pager" aria-label="Adjacent guides">
+      <span>← <a data-prev-entry href="python.html">Python</a></span>
+      <span><a data-next-entry href="java.html">Java</a> →</span>
+    </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#values-and-pointers">Values, copies and pointers</a></li><li><a href="#slices">Slices and their backing array</a></li><li><a href="#maps">Maps</a></li><li><a href="#strings-and-runes">Strings, bytes and runes</a></li><li><a href="#interfaces">Interfaces</a></li><li><a href="#errors">Errors as values</a></li><li><a href="#defer-and-panic">Defer, panic and recover</a></li><li><a href="#goroutines">Goroutines and the scheduler</a></li><li><a href="#channels">Channels and select</a></li><li><a href="#context-and-leaks">Context, cancellation and goroutine leaks</a></li><li><a href="#sync-and-races">Locks, atomics and data races</a></li><li><a href="#testing">Tests and benchmarks</a></li><li><a href="#generics">Generics</a></li><li><a href="#memory-and-gc">Allocation and the garbage collector</a></li><li><a href="#insights">What experience teaches</a></li></ul>
+  </aside>
+</div></main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
+  </p></footer>
+</body>
+</html>

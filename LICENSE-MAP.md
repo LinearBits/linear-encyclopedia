@@ -10,7 +10,8 @@ No current source path in this repository is proprietary. The community tooling,
 | --- | --- |
 | Software, including scripts, build tooling, tests, type definitions, module entry points and catalog processing logic | [`AGPL-3.0-or-later`](LICENSE), with the attribution terms in [NOTICE](NOTICE) |
 | Encyclopedia entries in `src/`, authored text in generated catalogs, flashcards and other teaching text | [`CC-BY-NC-SA-4.0`](LICENSE-CONTENT.md) |
-| Artwork: SVG marks, diagrams, and any image, audio, video, or 3D model file | [`CC-BY-NC-ND-4.0`](LICENSE-CONTENT.md) |
+| Original artwork, including diagrams, illustrations, audio, video and 3D models | [`CC-BY-NC-ND-4.0`](LICENSE-CONTENT.md) |
+| Third-party product names and brand marks in `src/marks.ts` and generated copies | Their owners retain rights in the marks and underlying artwork. The content licenses grant no third-party rights. |
 | LinearBits names, logos, and product marks | All rights reserved; see [TRADEMARKS.md](TRADEMARKS.md) |
 | Third-party npm dependencies | Their own terms |
 

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TypeScript interview guide · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="TypeScript for interviews: 14 concepts, 28 questions, 18 min read, with answers and common mistakes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/guides/typescript.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/guides/typescript.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="TypeScript interview guide · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="TypeScript for interviews: 14 concepts, 28 questions, 18 min read, with answers and common mistakes.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TypeScript interview guide · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="TypeScript for interviews: 14 concepts, 28 questions, 18 min read, with answers and common mistakes.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"TypeScript interview guide","description":"TypeScript for interviews: 14 concepts, 28 questions, 18 min read, with answers and common mistakes.","url":"https://encyclopedia.linearbits.com/guides/typescript.html","dateModified":"2026-12-01","about":{"@type":"DefinedTerm","name":"TypeScript","url":"https://encyclopedia.linearbits.com/entries/typescript.html"}}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
+    </div>
+  </div></header>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="index.html">Study guides</a> <span aria-hidden="true">/</span> <span>TypeScript</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#3178C6"><path d="M1.5 1.5h21v21h-21z"/><path fill="#fff" d="M13.2 12.1v7.4h-2.1v-7.4H7.8V10.4h8.7v1.7zm5.2 5.9c-.3.5-.8.9-1.5 1.1-.6.2-1.3.2-2.1 0v-1.7c.4.2.8.3 1.2.3.4 0 .6-.1.6-.3 0-.2-.2-.3-.7-.5l-1-.3c-.9-.3-1.5-.8-1.5-1.8 0-.7.3-1.3.8-1.7.5-.4 1.2-.6 2.1-.6.7 0 1.3.1 1.9.3v1.7c-.4-.2-.9-.3-1.3-.3-.3 0-.5.1-.5.3 0 .2.2.3.7.5l.9.3c1 .3 1.6.9 1.6 1.9 0 .8-.3 1.4-.8 1.9z"/></svg><h1>TypeScript interview guide</h1></div>
+    <p class="muted">14 concepts, 28 questions, 18 min read. TypeScript 7.1, with notes where 5.9 differs. Checked December 2026.</p>
+    <p class="lead">A type is a set of allowed values, and the compiler checks that every value you pass belongs to the set the receiver expects. It works out most types by following your code, narrows them at each check, and then removes them all, so nothing of it exists at run time. Interview questions come back to three points: which set does this type describe, what does the compiler know at this line, and what happens when real data does not match.</p>
+    <p class="cta-row"><a href="https://linearbits.com/learn/tech/typescript">Practice these questions in Learn</a> <a href="../entries/typescript.html">TypeScript reference</a></p>
+    <section class="entry-section"><h2>Core</h2><p class="muted">Asked in almost every interview on this topic.</p><section id="structural-typing" class="guide-concept">
+    <h3>Structural typing</h3>
+    <p class="guide-gist">A value fits a type if it has the required members, whatever it is called and wherever it came from.</p>
+    <p>TypeScript compares shapes, not names. If a function needs an object with <code>x</code> and <code>y</code> numbers, any object that has them is accepted. It does not have to declare that it implements anything, and extra members are allowed.</p>
+    <p>There is one special check. When you pass an object <strong>literal</strong> straight to a typed place, unknown properties are an error. The literal can be used nowhere else, so an extra property is probably a typo. Store the object in a variable first, and the check does not apply.</p>
+    <p>Because extra members are allowed, a type never lists everything an object holds. That is why <code>Object.keys(user)</code> returns <code>string[]</code> and not the known keys: the object may have more.</p>
+    <p>Two types with the same shape are interchangeable, so a <code>UserId</code> that is only a <code>string</code> accepts any string. If they must not mix, add a <strong>brand</strong>, a marker property that exists only in the type.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>The same object, two results</strong><div><span class="pill">ts</span> <button type="button" class="copy-btn" data-copy-target="ex-structural-typing">Copy</button></div></div>
+      <pre><code id="ex-structural-typing">interface Point {
+  x: number;
+  y: number;
+}
+const sum = (p: Point) =&gt; p.x + p.y;
+
+const pixel = { x: 1, y: 2, color: &#39;red&#39; };
+sum(pixel); // fine
+
+sum({ x: 1, y: 2, color: &#39;red&#39; });
+//                ~~~~~ &#39;color&#39; does not exist in type &#39;Point&#39;</code></pre>
+      <p>Both objects fit Point. Only the second call is an error, because a literal written in place gets the extra-property check.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Relying on the compiler to keep extra fields out. A value typed as <code>PublicUser</code> can still carry a password hash, and <code>JSON.stringify</code> will send it. Build a new object with the fields you want.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why is an extra property an error in an object literal, but fine when the same object is in a variable?</summary><p>The object fits the type both times, because extra members are allowed. For a literal written directly where a type is expected, TypeScript adds an extra-property check, since nobody else can use that property and it is likely a typo. A variable may be used elsewhere, so only the shape is checked.</p><ul><li>Structural typing allows extra members</li><li>Fresh literals get an additional check</li><li>The check exists to catch typos</li></ul></details><details><summary>Why does <code>Object.keys(user)</code> return <code>string[]</code> and not an array of the keys of <code>User</code>?</summary><p>A value of type <code>User</code> has at least those keys, and it may have more, because types are structural. Returning only the known keys would be a false promise. If you control the object and know it is exact, cast the result, or keep the keys in a constant array and derive the type from that.</p><ul><li>A type is a minimum, not an exact list</li><li>Extra properties are possible at run time</li><li>Cast only when you know the object is exact</li></ul></details>
+  </section><section id="interfaces-and-aliases" class="guide-concept">
+    <h3>Interfaces and type aliases</h3>
+    <p class="guide-gist">Both can describe an object, but interfaces can be extended and reopened, while aliases can name any type at all.</p>
+    <p>An <code>interface</code> describes an object or a function. A <code>type</code> alias gives a name to any type: a union, a tuple, a mapped type, a primitive. For a plain object type, you will rarely notice which one you used.</p>
+    <p>They differ when you combine types. <code>interface B extends A</code> reports a conflict where you wrote it. An intersection, <code>A &amp; B</code>, does not complain. A property that is <code>string</code> on one side and <code>number</code> on the other becomes <code>never</code>, and you find out later, when you cannot create a value.</p>
+    <p>Interfaces with the same name in the same scope <strong>merge</strong>. This is how you add a field to a type from a library, such as the request object of a web framework. An alias cannot be declared twice.</p>
+    <p>A workable rule: <code>interface</code> for object shapes that others extend, <code>type</code> for unions and everything computed. Being consistent matters more than which one you pick.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Interfaces and type aliases table"><table><thead><tr><th scope="col"></th><th scope="col"><code>interface</code></th><th scope="col"><code>type</code></th></tr></thead><tbody><tr><th scope="row">Object shapes</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Unions, tuples, mapped types</th><td>No</td><td>Yes</td></tr><tr><th scope="row">Same name declared twice</th><td>Merges</td><td>Error</td></tr><tr><th scope="row">Combining</th><td><code>extends</code>, conflicts are errors</td><td><code>&amp;</code>, conflicts become <code>never</code></td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Building large types from long chains of <code>&amp;</code>. Conflicts stay silent, and the compiler caches less than it does for interfaces, so checking gets slower too.</p>
+    <h4>Interview questions</h4>
+    <details><summary>When do you use an <code>interface</code> and when a <code>type</code>? Name a case where only one of them works.</summary><p>I use <code>interface</code> for object shapes, above all ones that are extended, and <code>type</code> for unions, tuples and types computed from others. Only an alias can name a union. Only an interface can be reopened, which I need to add a field to a type declared by a library.</p><ul><li>Unions need a type alias</li><li>Declaration merging needs an interface</li><li>extends reports conflicts early</li><li>Pick one convention for the rest</li></ul></details><details><summary>What is the type of <code>id</code> in <code>{ id: string } &amp; { id: number }</code>, and why does it matter?</summary><p>It is <code>never</code>, because no value is both a string and a number. The compiler accepts the declaration, and the error shows up somewhere else, when you try to create such an object. With <code>interface B extends A</code> the same conflict is reported at the declaration.</p><ul><li>An intersection has to satisfy both sides</li><li>The property becomes never</li><li>No error where the mistake was made</li><li>extends would have reported it</li></ul></details>
+  </section><section id="inference-and-widening" class="guide-concept">
+    <h3>Inference, widening and `satisfies`</h3>
+    <p class="guide-gist">The compiler picks a type from the value you write, and it picks a wider one if the value could change later.</p>
+    <p>You rarely need to annotate local variables. <code>const method = &quot;GET&quot;</code> has the type <code>&quot;GET&quot;</code>. <code>let method = &quot;GET&quot;</code> has the type <code>string</code>, because it may be assigned again. This is <strong>widening</strong>. Properties widen even in a <code>const</code> object, because properties can be changed.</p>
+    <p><code>as const</code> turns the widening off. Every property becomes read-only and keeps its exact literal type.</p>
+    <p>An annotation, <code>const routes: Record&lt;string, Route&gt; = ...</code>, checks the value and then <strong>forgets</strong> the details: the compiler no longer knows which keys exist. <code>satisfies</code> checks the value and <strong>keeps</strong> the inferred type.</p>
+    <p><code>as Route</code> is different. It tells the compiler to believe you. It accepts an object with missing fields, so it hides the mistakes the other two would report. Annotate the borders of your code, such as parameters and exported return types, and let inference do the rest.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Inference, widening and `satisfies` table"><table><thead><tr><th scope="col">Form</th><th scope="col">Checks the value</th><th scope="col">Resulting type</th></tr></thead><tbody><tr><th scope="row"><code>const x: T = v</code></th><td>Yes</td><td><code>T</code></td></tr><tr><th scope="row"><code>const x = v satisfies T</code></th><td>Yes</td><td>Inferred from <code>v</code></td></tr><tr><th scope="row"><code>const x = v as T</code></th><td>Only that the types overlap</td><td><code>T</code></td></tr><tr><th scope="row"><code>const x = v as const</code></th><td>No</td><td>Exact, read-only literals</td></tr></tbody></table></div>
+    <div class="example">
+      <div class="example-head"><strong>Checked, and still precise</strong><div><span class="pill">ts</span> <button type="button" class="copy-btn" data-copy-target="ex-inference-and-widening">Copy</button></div></div>
+      <pre><code id="ex-inference-and-widening">type Route = { path: string; auth: boolean };
+
+const routes = {
+  home: { path: &#39;/&#39;, auth: false },
+  admin: { path: &#39;/admin&#39;, auth: true },
+} satisfies Record&lt;string, Route&gt;;
+
+routes.admin.path; // string
+routes.missing;
+//     ~~~~~~~ Property &#39;missing&#39; does not exist</code></pre>
+      <p>With an annotation of type <code>Record&lt;string, Route&gt;</code> instead of satisfies, routes.missing would compile, because any string would be a valid key.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Silencing an error with <code>as</code>. A forgotten field is no longer reported, and the next person who adds a required field gets no error either.</p>
+    <h4>Interview questions</h4>
+    <details><summary><code>const req = { method: &quot;GET&quot; }; send(req.method)</code> fails, although <code>send</code> accepts <code>&quot;GET&quot; | &quot;POST&quot;</code>. Why, and what are two fixes?</summary><p>The <code>const</code> protects the variable, not its properties. <code>method</code> could be reassigned, so its type is widened to <code>string</code>, which is not in the union. Add <code>as const</code>, or annotate the object with a type whose <code>method</code> is the union, or use <code>satisfies</code> with that type.</p><ul><li>Properties of a const object are mutable</li><li>The literal widens to string</li><li>as const keeps the literal</li><li>An annotation or satisfies gives the context</li></ul></details><details><summary>What do you gain from <code>satisfies</code> compared with an annotation, and compared with <code>as</code>?</summary><p>An annotation checks the value but replaces its type with the wider one, so known keys and literals are lost. <code>satisfies</code> does the same check and keeps the precise inferred type. <code>as</code> hardly checks: it passes even when required fields are missing. For configuration objects and lookup tables, <code>satisfies</code> is usually what you want.</p><ul><li>All the checking of an annotation</li><li>Keeps exact keys and literals</li><li>as overrides the compiler</li><li>Good for config and lookup tables</li></ul></details>
+  </section><section id="unions-and-narrowing" class="guide-concept">
+    <h3>Unions and narrowing</h3>
+    <p class="guide-gist">On a union you can use only what all members share, until a check in the code tells the compiler which member it has.</p>
+    <p>A value of type <code>string | string[]</code> is one or the other. The compiler lets you use only what works on both. When you test it, the compiler follows the branches and gives the variable a smaller type in each. This is <strong>narrowing</strong>.</p>
+    <p>Ordinary JavaScript does it: <code>typeof</code>, <code>instanceof</code>, <code>in</code>, comparing with <code>===</code>, <code>Array.isArray</code>, an early <code>return</code>. You can write your own check as a function that returns <code>value is User</code>, a <strong>type predicate</strong>. For simple functions the compiler infers the predicate, so <code>filter((x) =&gt; x !== undefined)</code> drops <code>undefined</code> from the type.</p>
+    <p>Narrowing lasts as long as the compiler can be sure. In a callback that runs later, a variable that is assigned again anywhere after the check goes back to its full type. A <code>const</code> keeps its narrowed type.</p>
+    <p>For object properties the compiler is more trusting than it should be. After <code>if (box.value)</code>, it assumes the value stays, even if you call a function in between that sets it to <code>null</code>. Copy the property into a <code>const</code> when that can happen.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>The type gets smaller line by line</strong><div><span class="pill">ts</span> <button type="button" class="copy-btn" data-copy-target="ex-unions-and-narrowing">Copy</button></div></div>
+      <pre><code id="ex-unions-and-narrowing">function format(value: string | string[] | null): string {
+  if (value === null) return &#39;-&#39;;
+  // string | string[]
+  if (typeof value === &#39;string&#39;) return value.trim();
+  // string[]
+  return value.join(&#39;, &#39;);
+}</code></pre>
+      <p>No cast is needed. Each early return removes one member from the union for the lines below it.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Testing <code>typeof value === &quot;object&quot;</code> and forgetting that <code>typeof null</code> is <code>&quot;object&quot;</code> as well. Under <code>strict</code> the compiler keeps <code>null</code> in the type and reminds you. Without it, you find out at run time.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A function returns <code>value is User</code>. Who makes sure that the claim is true?</summary><p>Only the author of the function. The compiler requires the body to return a boolean and then believes the result everywhere it is used. A predicate that checks too little compiles and moves the crash somewhere else. Test such functions, or generate them from a schema, and prefer the built-in checks where they are enough.</p><ul><li>The compiler does not verify the body</li><li>A wrong predicate acts like a hidden cast</li><li>Use a schema or test it</li></ul></details><details><summary>You check that <code>name</code> is not null, but inside a callback its type is <code>string | null</code> again. When does this happen, and what do you do?</summary><p>It happens when the variable is assigned again later in the function. The callback may run after that, so the check proves nothing for it. If the variable is never reassigned after the check, the narrowing survives. Store the checked value in a <code>const</code> and use that in the callback.</p><ul><li>The callback may run later</li><li>A later assignment cancels the narrowing</li><li>A const keeps its narrowed type</li></ul></details>
+  </section><section id="any-unknown-never" class="guide-concept">
+    <h3>`any`, `unknown` and `never`</h3>
+    <p class="guide-gist"><code>unknown</code> is the type of every value, <code>never</code> is the type of no value, and <code>any</code> switches the checking off.</p>
+    <p>Think of sets. <code>unknown</code> contains everything, so you can assign anything to it, but you can do nothing with it before you narrow it. <code>never</code> is the empty set, so nothing can be assigned to it, and it can be assigned to everything.</p>
+    <p><code>any</code> is not a set. It fits in both directions and turns off the checks for everything it touches. A property of an <code>any</code> is <code>any</code>, and so is the result of calling it, so one untyped value spreads through a file without a single error.</p>
+    <p><code>any</code> often arrives without being written. <code>JSON.parse</code> and <code>response.json()</code> return it, and so do packages without types. Lint rules such as <code>no-unsafe-assignment</code> in typescript-eslint show where it flows. Give such a value the type <code>unknown</code>, or validate it straight away.</p>
+    <p><code>never</code> appears when nothing is left: after every member of a union was handled, as the result of a function that always throws, or for a property nobody can satisfy. In a union it disappears, <code>string | never</code> is <code>string</code>, and that is how conditional types filter.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="`any`, `unknown` and `never` table"><table><thead><tr><th scope="col"></th><th scope="col"><code>unknown</code></th><th scope="col"><code>any</code></th><th scope="col"><code>never</code></th></tr></thead><tbody><tr><th scope="row">What you can assign to it</th><td>Everything</td><td>Everything</td><td>Nothing</td></tr><tr><th scope="row">Where you can use it</th><td>Only after narrowing</td><td>Everywhere, unchecked</td><td>Everywhere, but no value exists</td></tr><tr><th scope="row">In a union with <code>string</code></th><td><code>unknown</code></td><td><code>any</code></td><td><code>string</code></td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Replacing <code>any</code> with <code>unknown</code> and then casting on the next line. The cast is as unsafe as the <code>any</code> was. Narrow the value or parse it.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Your code base has no explicit <code>any</code>, and still a typo in a property name reached production. How can <code>any</code> be involved?</summary><p>It came in through a function that returns it, such as <code>JSON.parse</code>, <code>response.json()</code> or an untyped package. Everything read from that value is <code>any</code> too, so the typo was never checked. <code>noImplicitAny</code> does not cover this. Use the no-unsafe rules of typescript-eslint, and validate or annotate at the point of entry.</p><ul><li>JSON.parse and response.json return any</li><li>any spreads to everything derived from it</li><li>noImplicitAny covers missing annotations only</li><li>Lint for unsafe use, validate on entry</li></ul></details><details><summary>You hover over a variable and see <code>never</code>. What is the compiler telling you?</summary><p>That no value can reach this point. Either every member of a union was already handled, which is what you want in an exhaustive check, or two requirements contradict each other, for example an intersection of <code>string</code> and <code>number</code>. An empty array inside an object literal also gets the type <code>never[]</code>.</p><ul><li>never is the empty set</li><li>All cases are handled, or the types conflict</li><li>It is assignable to everything, so errors may appear later</li></ul></details>
+  </section><section id="generics" class="guide-concept">
+    <h3>Generics and constraints</h3>
+    <p class="guide-gist">A type parameter ties the type of one place to another, such as the return value to the argument.</p>
+    <p>A generic function takes a type as an extra parameter, and the compiler normally works it out from the arguments. The point is the <strong>connection</strong>: whatever you pass in as <code>T</code> comes out as <code>T</code>. With a union or <code>unknown</code>, the caller would lose that information.</p>
+    <p><code>extends</code> sets a limit. <code>K extends keyof T</code> means that <code>K</code> has to be one of the keys of <code>T</code>, and <code>T[K]</code> is then the type of that property. Inside the function you may use only what the limit guarantees.</p>
+    <p>A parameter that appears <strong>once</strong> connects nothing. <code>function log&lt;T&gt;(value: T): void</code> is the same as taking <code>unknown</code>. A parameter used only in the return type is worse, because the caller picks it freely and the compiler checks nothing.</p>
+    <p>Two refinements help library code. <code>&lt;const T&gt;</code> infers literals as if the caller had written <code>as const</code>. <code>NoInfer&lt;T&gt;</code> keeps an argument from taking part in the inference, so that a default value has to match the other arguments.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Two parameters that work together</strong><div><span class="pill">ts</span> <button type="button" class="copy-btn" data-copy-target="ex-generics">Copy</button></div></div>
+      <pre><code id="ex-generics">function get&lt;T, K extends keyof T&gt;(obj: T, key: K): T[K] {
+  return obj[key];
+}
+
+const age = get({ name: &#39;Ada&#39;, age: 36 }, &#39;age&#39;); // number
+
+get({ name: &#39;Ada&#39; }, &#39;email&#39;);
+//                   ~~~~~~~ not assignable to &#39;&quot;name&quot;&#39;</code></pre>
+      <p>The compiler infers T from the object and K from the string. The return type follows from both, and a wrong key is an error.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Adding type parameters because the function &quot;should be flexible&quot;. If you can replace one with <code>unknown</code> or a concrete type and the callers notice nothing, remove it.</p>
+    <h4>Interview questions</h4>
+    <details><summary>What is wrong with <code>async function getJson&lt;T&gt;(url: string): Promise&lt;T&gt;</code>, called as <code>getJson&lt;User&gt;(&quot;/me&quot;)</code>?</summary><p><code>T</code> appears only in the return type, so nothing connects it to a real value. The caller claims that the response is a <code>User</code>, and the compiler believes it. It is a cast that looks like type safety. Return <code>unknown</code>, or take a schema as an argument, check the data with it, and infer <code>T</code> from the schema.</p><ul><li>T is not inferred from any argument</li><li>It is a hidden type assertion</li><li>Pass a schema and infer from it</li></ul></details><details><summary>When does a function need a type parameter, and when is a union or <code>unknown</code> enough?</summary><p>It needs one when two places must agree: argument and result, an object and one of its keys, or an array and the callback for its items. If the type appears in only one place, there is nothing to connect, and a union or <code>unknown</code> says the same with less noise.</p><ul><li>Generics express a relationship</li><li>A parameter should appear at least twice</li><li>Otherwise use a union or unknown</li></ul></details>
+  </section></section><section class="entry-section"><h2>Production</h2><p class="muted">Asked of people who have run it for real users.</p><section id="discriminated-unions" class="guide-concept">
+    <h3>Discriminated unions</h3>
+    <p class="guide-gist">Give every member of a union a shared property with its own literal value, and one check tells you everything else about it.</p>
+    <p>Write one type per situation instead of one type with many optional fields. Each member has a <strong>discriminant</strong>, such as <code>status</code>, with a literal that no other member uses. After you test it, the compiler knows which other fields exist. A loading state cannot carry an error, because there is no such type.</p>
+    <p>The discriminant has to be a literal type in each member and has to sit at the top level of the object. Testing a nested property, such as <code>event.meta.kind</code>, narrows <code>event.meta</code> but not <code>event</code>.</p>
+    <p>In the last branch, assign the value to <code>never</code>. If somebody adds a member, the value is no longer <code>never</code>, and every <code>switch</code> that forgot it becomes a compile error. The list of places to change writes itself.</p>
+    <p>That guarantee covers your code, not the data. A newer server can send a <code>status</code> this build has never heard of. Decide at the boundary what to do with it, for example map it to an <code>unknown</code> member.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Adding a state breaks the build, on purpose</strong><div><span class="pill">ts</span> <button type="button" class="copy-btn" data-copy-target="ex-discriminated-unions">Copy</button></div></div>
+      <pre><code id="ex-discriminated-unions">type Load =
+  | { status: &#39;loading&#39; }
+  | { status: &#39;done&#39;; items: string[] }
+  | { status: &#39;failed&#39;; error: Error };
+
+function label(state: Load): string {
+  switch (state.status) {
+    case &#39;loading&#39;:
+      return &#39;Loading&#39;;
+    case &#39;done&#39;:
+      return `${state.items.length} items`;
+    case &#39;failed&#39;:
+      return state.error.message;
+    default:
+      return state satisfies never;
+  }
+}</code></pre>
+      <p>Add a member { status: &quot;empty&quot; } to Load, and the default line fails to compile, because state is no longer never there.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Adding a <code>default</code> branch that returns something harmless. It looks careful, but it swallows every state added later, and the compiler has nothing left to report.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You test <code>event.meta.kind</code>, but TypeScript does not narrow <code>event</code>. What does it need before a property can tell union members apart?</summary><p>The property has to be on the object itself, exist in every member, and have a literal type that differs between them. A test on a nested property narrows only the nested object. Move <code>kind</code> to the top level. Also check that it is a literal and has not been widened to <code>string</code>.</p><ul><li>Top level, not nested</li><li>Present in every member</li><li>Literal types, not string</li></ul></details><details><summary>Your <code>switch</code> over event types is exhaustive and compiles. In production an event arrives with a type nobody handled. How, and what should the code do?</summary><p>Exhaustive means that every member of the type is handled, and the type describes what this build knew. A newer server or an old client can send something else. Validate at the boundary, log unknown types, and ignore them or show a neutral result. A <code>default</code> that throws can take the whole screen down.</p><ul><li>Types do not constrain incoming data</li><li>Versions of client and server differ</li><li>Map unknown variants at the boundary</li><li>Fail softly and log it</li></ul></details>
+  </section><section id="mapped-and-utility-types" class="guide-concept">
+    <h3>Mapped and utility types</h3>
+    <p class="guide-gist">A mapped type loops over the keys of another type, and <code>Partial</code>, <code>Pick</code> and <code>Record</code> are one-line examples of it.</p>
+    <p><code>keyof T</code> is the union of the property names of <code>T</code>. <code>T[K]</code> looks up the type of a property. A <strong>mapped type</strong> puts them together: <code>{ [K in keyof T]?: T[K] }</code> walks over the keys and makes each one optional. That is the whole definition of <code>Partial</code>.</p>
+    <p>You can add or remove <code>?</code> and <code>readonly</code>, as in <code>-readonly</code>, and you can rename keys with <code>as</code>. Mapping a key to <code>never</code> leaves it out.</p>
+    <p>Derive types instead of repeating them. If the input of an update is <code>Partial&lt;Pick&lt;User, &quot;name&quot; | &quot;email&quot;&gt;&gt;</code>, a renamed field in <code>User</code> shows up as an error, where a hand-written copy would silently go out of date.</p>
+    <p><code>Omit</code> has two surprises. It does not check that the key exists, so a typo removes nothing. And on a union it keeps only the keys that <strong>all</strong> members share. To omit a key from each member, wrap it in a conditional type that distributes.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Renaming keys while mapping</strong><div><span class="pill">ts</span> <button type="button" class="copy-btn" data-copy-target="ex-mapped-and-utility-types">Copy</button></div></div>
+      <pre><code id="ex-mapped-and-utility-types">type Getters&lt;T&gt; = {
+  [K in keyof T &amp; string as `get${Capitalize&lt;K&gt;}`]: () =&gt; T[K];
+};
+
+type UserGetters = Getters&lt;{ name: string; age: number }&gt;;
+// { getName: () =&gt; string; getAge: () =&gt; number }</code></pre>
+      <p>The as clause computes the new key. T[K] still uses the old one to look up the type of the property.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using <code>Omit</code> on a discriminated union. <code>Omit&lt;Circle | Square, &quot;id&quot;&gt;</code> keeps only <code>kind</code>, so <code>radius</code> and <code>side</code> disappear and the union is no longer a union.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Write <code>Partial</code> and <code>Pick</code> yourself, and explain each part.</summary><p><code>type Partial&lt;T&gt; = { [K in keyof T]?: T[K] }</code>: go over every key of <code>T</code>, make it optional, keep its type. <code>type Pick&lt;T, K extends keyof T&gt; = { [P in K]: T[P] }</code>: go over only the keys in <code>K</code>. The <code>extends keyof T</code> turns a key that does not exist into an error.</p><ul><li>keyof T gives the union of keys</li><li>K in loops over it</li><li>T[K] looks up the property type</li><li>The constraint on Pick catches typos</li></ul></details><details><summary>You apply <code>Omit</code> to a union of shapes and lose the fields that differ between them. Why, and how do you fix it?</summary><p><code>Omit</code> is not applied to each member. It uses <code>keyof</code> on the whole union, and that contains only the shared keys. Make it distribute: <code>type DistributiveOmit&lt;T, K extends PropertyKey&gt; = T extends unknown ? Omit&lt;T, K&gt; : never</code>. The condition is always true. It is there only to handle the members one by one.</p><ul><li>keyof a union gives only the common keys</li><li>Omit works on the union as a whole</li><li>A conditional type distributes over members</li></ul></details>
+  </section><section id="conditional-types" class="guide-concept">
+    <h3>Conditional types and `infer`</h3>
+    <p class="guide-gist"><code>T extends U ? A : B</code> chooses a type, <code>infer</code> pulls a piece out of the match, and a union is handled member by member.</p>
+    <p>A conditional type asks whether <code>T</code> fits a pattern. With <code>infer</code> you name a part of the pattern and use it in the result. <code>T extends Promise&lt;infer V&gt; ? V : T</code> takes the value type out of a promise.</p>
+    <p>When <code>T</code> is a plain type parameter and you pass a union, the condition runs <strong>once per member</strong>, and the results are joined. That is useful for filtering: <code>Exclude&lt;T, U&gt;</code> is <code>T extends U ? never : T</code>. To test the union as a whole, wrap both sides in a tuple, <code>[T] extends [U]</code>.</p>
+    <p><code>never</code> is a union with no members. A distributive condition on it runs zero times and returns <code>never</code>, whatever the branches say.</p>
+    <p>Template literal types apply the same idea to strings, for example to read the parameter names out of a route. It is easy to go too far. A type that needs a paragraph of explanation costs every reader more than it saves, so keep it for library code that many people call.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Parameter names from a route</strong><div><span class="pill">ts</span> <button type="button" class="copy-btn" data-copy-target="ex-conditional-types">Copy</button></div></div>
+      <pre><code id="ex-conditional-types">type Param&lt;Path extends string&gt; =
+  Path extends `${string}:${infer Name}/${infer Rest}`
+    ? Name | Param&lt;Rest&gt;
+    : Path extends `${string}:${infer Name}`
+      ? Name
+      : never;
+
+type P = Param&lt;&#39;/orgs/:org/users/:id&#39;&gt;; // &#39;org&#39; | &#39;id&#39;</code></pre>
+      <p>The first branch takes one name and calls itself with the rest. The second branch handles a parameter at the end of the path.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Testing for <code>never</code> with <code>T extends never ? true : false</code>. It gives <code>never</code>, not <code>true</code>, because there is no member to test. Write <code>[T] extends [never]</code>.</p>
+    <h4>Interview questions</h4>
+    <details><summary><code>type ToArray&lt;T&gt; = T extends unknown ? T[] : never</code>. What is <code>ToArray&lt;string | number&gt;</code>, and how do you get <code>(string | number)[]</code>?</summary><p>It is <code>string[] | number[]</code>. The condition tests a plain type parameter, so it runs for each member of the union and joins the results. Wrap both sides in a tuple, <code>[T] extends [unknown] ? T[] : never</code>, and the union is tested as one type, which gives <code>(string | number)[]</code>.</p><ul><li>Conditional types distribute over unions</li><li>Only for a plain type parameter</li><li>Wrapping in a tuple turns it off</li></ul></details><details><summary>How would you write <code>ReturnType</code> yourself, and what does <code>infer</code> do in it?</summary><p><code>type Ret&lt;F&gt; = F extends (...args: never[]) =&gt; infer R ? R : never</code>. It asks whether <code>F</code> is a function. <code>infer R</code> marks the place of the return type, and if <code>F</code> matches, the compiler fills in <code>R</code> and I can use it in the true branch. For anything that is not a function, the result is <code>never</code>.</p><ul><li>Match against a function shape</li><li>infer names a part of the match</li><li>R exists only in the true branch</li></ul></details>
+  </section><section id="erasure-and-validation" class="guide-concept">
+    <h3>Types disappear at run time</h3>
+    <p class="guide-gist">The compiler deletes the types, so data from outside is only what you claimed it to be until you check it.</p>
+    <p>After compilation there are no interfaces, aliases or generics left. You cannot use <code>instanceof</code> with an interface or look at <code>T</code> inside a function. A cast changes nothing in the output.</p>
+    <p>So a type on data you did not create is a claim. API responses, form input, environment variables, <code>localStorage</code> and message queues can all differ from it. Check them once, where they enter, with a <strong>schema</strong> library such as Zod, and derive the type from the schema so that the two cannot drift apart.</p>
+    <p>A few features do produce code: <code>enum</code>, parameter properties and namespaces with values. Node.js can now run a <code>.ts</code> file by blanking out the types, and it rejects these. The option <code>erasableSyntaxOnly</code> reports them at compile time. Note that Node.js checks no types when it does this, so you still need <code>tsc</code>.</p>
+    <p>A union of string literals, or an <code>as const</code> array with a type derived from it, does the work of an enum without extra code. You can loop over the array and use it to validate.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>One source for the check and the type</strong><div><span class="pill">ts</span> <button type="button" class="copy-btn" data-copy-target="ex-erasure-and-validation">Copy</button></div></div>
+      <pre><code id="ex-erasure-and-validation">import { z } from &#39;zod&#39;;
+
+const User = z.object({
+  id: z.string(),
+  age: z.number().optional(),
+});
+type User = z.infer&lt;typeof User&gt;;
+
+export async function loadUser(id: string): Promise&lt;User&gt; {
+  const res = await fetch(`/api/users/${id}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return User.parse(await res.json());
+}</code></pre>
+      <p>If the API changes, parse throws here with the name of the field, not three components later with &quot;undefined is not a function&quot;.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Trusting the generated types of an API client as proof. They describe the specification on the day you generated them. The server can deploy without you.</p>
+    <h4>Interview questions</h4>
+    <details><summary>The type says <code>price: number</code>, and production throws &quot;Cannot read properties of undefined&quot; on <code>price.toFixed()</code>. How is that possible?</summary><p>Types are removed at compile time, so nothing checked the real value. The data came from outside, or someone used a cast, <code>any</code> or an array index, and the type was wrong. I would find where the value enters the program and validate it there, so that the failure is early and names the field.</p><ul><li>Types do not exist at run time</li><li>External data was only claimed to fit</li><li>Casts, any and indexing hide it too</li><li>Validate at the boundary</li></ul></details><details><summary>Do you use <code>enum</code>? What are the arguments for and against, and what is the alternative?</summary><p>An enum groups names and values, but it is one of the few features that generate code, so tools that only strip types reject it. A numeric enum also creates a reverse mapping, which doubles its keys. I prefer an <code>as const</code> array or object with a derived union: plain JavaScript, readable values, and usable for validation.</p><ul><li>Enums emit run-time code</li><li>Type stripping in Node.js does not support them</li><li>Numeric enums have reverse mappings</li><li>as const plus a derived union replaces them</li></ul></details>
+  </section><section id="strictness" class="guide-concept">
+    <h3>Compiler strictness</h3>
+    <p class="guide-gist"><code>strict</code> makes <code>null</code> and missing types visible, and two more options close the gaps it leaves open.</p>
+    <p><code>strict</code> is a bundle. The most important part is <code>strictNullChecks</code>, which makes <code>null</code> and <code>undefined</code> types of their own that you have to handle. <code>noImplicitAny</code> rejects parameters without a type, and <code>useUnknownInCatchVariables</code> types caught errors as <code>unknown</code>. Since TypeScript 6.0 <code>strict</code> is on by default.</p>
+    <p>Two useful options are not part of it. <code>noUncheckedIndexedAccess</code> adds <code>undefined</code> to every array and record lookup, because the element may not exist. <code>exactOptionalPropertyTypes</code> separates &quot;missing&quot; from &quot;present with the value <code>undefined</code>&quot;. <code>tsc --init</code> turns both on for new projects.</p>
+    <p><code>skipLibCheck</code> skips the inside of declaration files. Most projects use it for speed and because two packages may disagree with each other. Your own use of those types is still checked.</p>
+    <p>When you tighten an existing code base, do it in steps. Turn on one option, fix or mark what fails, and let CI block new errors. An <code>// @ts-expect-error</code> with a reason is better than <code>@ts-ignore</code>, because it reports when it is no longer needed.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>What strict does not catch</strong><div><span class="pill">ts</span> <button type="button" class="copy-btn" data-copy-target="ex-strictness">Copy</button></div></div>
+      <pre><code id="ex-strictness">const prices: Record&lt;string, number&gt; = { tea: 3 };
+
+const price = prices[&#39;coffee&#39;];
+// number              with strict alone
+// number | undefined  with noUncheckedIndexedAccess
+
+price.toFixed(2);
+// with noUncheckedIndexedAccess: &#39;price&#39; is possibly &#39;undefined&#39;</code></pre>
+      <p>With strict alone this compiles and crashes. The option costs you a few more checks and finds real missing-key bugs.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Silencing null errors with <code>!</code>. The assertion produces no check, so you have only told the compiler to stop warning you. Handle the case, or throw with a message that says what was missing.</p>
+    <h4>Interview questions</h4>
+    <details><summary><code>strict</code> is on, and <code>users[0].name</code> still crashes on an empty array. Why did the compiler not warn you?</summary><p><code>strict</code> types an array lookup as the element type and ignores that the index may be out of range. <code>noUncheckedIndexedAccess</code> adds <code>undefined</code> to such lookups, on arrays and on records with string keys. It is a separate option, so check that it is on. In an old project, enable it once the rest is clean.</p><ul><li>Index access is assumed to succeed</li><li>noUncheckedIndexedAccess adds undefined</li><li>It is not included in strict</li></ul></details><details><summary>How would you move a large JavaScript code base to strict TypeScript while the team keeps shipping?</summary><p>Allow JavaScript and TypeScript side by side with <code>allowJs</code>, and convert shared leaf modules first, since everything else gets types from them. Start with loose settings, then turn on one strict option at a time. Record the remaining errors, let CI reject new ones, and make the list shorter with every change.</p><ul><li>Mix files with allowJs</li><li>Start with the most imported modules</li><li>One option at a time</li><li>A ratchet in CI stops new errors</li></ul></details>
+  </section></section><section class="entry-section"><h2>Staff</h2><p class="muted">Asked for senior and staff roles.</p><section id="variance" class="guide-concept">
+    <h3>Variance</h3>
+    <p class="guide-gist">Whether <code>Box&lt;Dog&gt;</code> can stand in for <code>Box&lt;Animal&gt;</code> depends on whether the type parameter is read, written or both.</p>
+    <p>Every <code>Dog</code> is an <code>Animal</code>. If a type only <strong>produces</strong> values, the relationship carries over: a function that returns a <code>Dog</code> works where one returning an <code>Animal</code> is expected. That is <strong>covariance</strong>.</p>
+    <p>If a type only <strong>consumes</strong> values, it flips. A handler for any <code>Animal</code> can handle dogs, but a handler for dogs cannot take every animal. That is <strong>contravariance</strong>. A type that does both, such as a mutable box, should fit only exactly.</p>
+    <p>TypeScript checks function parameters this way under <code>strictFunctionTypes</code>, with one deliberate gap. Parameters of members written in <strong>method syntax</strong>, <code>handle(value: T): void</code>, are compared in both directions. Write callbacks as properties, <code>handle: (value: T) =&gt; void</code>, to get the strict check.</p>
+    <p>Arrays are another gap. A <code>Dog[]</code> is accepted as an <code>Animal[]</code>, and then you can push a cat into it. Take <code>readonly Animal[]</code> as a parameter: it accepts both and cannot be misused.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Handlers go the other way</strong><div><span class="pill">ts</span> <button type="button" class="copy-btn" data-copy-target="ex-variance">Copy</button></div></div>
+      <pre><code id="ex-variance">interface Animal {
+  name: string;
+}
+interface Dog extends Animal {
+  bark(): void;
+}
+type Handler&lt;T&gt; = (value: T) =&gt; void;
+
+const onAnimal: Handler&lt;Animal&gt; = (a) =&gt; console.log(a.name);
+const onDog: Handler&lt;Dog&gt; = onAnimal; // fine
+
+const broken: Handler&lt;Animal&gt; = (dog: Dog) =&gt; dog.bark();
+//    ~~~~~~ &#39;bark&#39; is missing in type &#39;Animal&#39;</code></pre>
+      <p>Anything that can handle every animal can handle a dog. The last line would call bark on a cat.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Declaring callbacks in method syntax in a public type. A handler for the wrong subtype then compiles, and it fails only when the other subtype arrives.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Can you pass a function that takes an <code>Animal</code> where a function that takes a <code>Dog</code> is expected? And the other way round?</summary><p>The first is safe: the function will receive dogs, and it can handle any animal. The other way is an error, because it would receive animals that are not dogs. Parameters are contravariant, return types are covariant. TypeScript enforces it for function types, but not for members in method syntax.</p><ul><li>Parameters are contravariant</li><li>Return types are covariant</li><li>strictFunctionTypes enforces it</li><li>Method syntax is an exception</li></ul></details><details><summary>TypeScript lets you assign <code>Dog[]</code> to <code>Animal[]</code>. Show how that breaks, and how you would write the parameter.</summary><p>Through the <code>Animal[]</code> name I can push a <code>Cat</code>, and the original <code>Dog[]</code> now contains it. The next <code>bark()</code> call crashes without a compile error. Arrays are treated as covariant for convenience, although they can be written to. If the function only reads, take <code>readonly Animal[]</code>, which has no <code>push</code>.</p><ul><li>Both names refer to one array</li><li>Pushing a Cat is allowed by the wider type</li><li>Safe only for reading</li><li>Use a readonly array parameter</li></ul></details>
+  </section><section id="modules-and-declarations" class="guide-concept">
+    <h3>Module resolution and declaration files</h3>
+    <p class="guide-gist">The compiler has to find the same file that the run time will load, and a <code>.d.ts</code> file tells it what that file contains.</p>
+    <p>A <code>.d.ts</code> file describes JavaScript without containing any. Packages ship their own, or somebody publishes them as <code>@types/name</code>. If the description is wrong, the compiler is wrong with it.</p>
+    <p><code>moduleResolution</code> has to match what runs the code. Use <code>nodenext</code> when Node.js loads your output directly: it follows <code>exports</code> in <code>package.json</code> and wants file extensions in the relative imports of ES modules. Use <code>bundler</code> when a bundler resolves the imports. The old <code>node</code> setting was removed in TypeScript 7.</p>
+    <p>Since 6.0, <code>types</code> is empty by default, so global types such as <code>process</code> or <code>describe</code> are missing until you list them, for example <code>&quot;types&quot;: [&quot;node&quot;]</code>. Projects upgrading from 5.x notice this first.</p>
+    <p><code>verbatimModuleSyntax</code> keeps every import you write unless you mark it <code>import type</code>. This makes the output predictable for tools that compile one file at a time and cannot know whether a name is only a type.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Adding a field to somebody else’s type</strong><div><span class="pill">ts</span> <button type="button" class="copy-btn" data-copy-target="ex-modules-and-declarations">Copy</button></div></div>
+      <pre><code id="ex-modules-and-declarations">import type { User } from &#39;./user.js&#39;;
+
+declare global {
+  namespace Express {
+    interface Request {
+      user?: User;
+    }
+  }
+}</code></pre>
+      <p>Interfaces with the same name merge, so every request now has an optional user. The import makes the file a module, which is why declare global is needed.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using <code>paths</code> aliases and expecting the output to work. The compiler uses them to find types and leaves the import text as it is. Without a bundler, Node.js then fails with <code>ERR_MODULE_NOT_FOUND</code>. Use <code>imports</code> in <code>package.json</code>, which both understand.</p>
+    <h4>Interview questions</h4>
+    <details><summary><code>import { db } from &quot;@lib/db&quot;</code> type-checks and builds with <code>tsc</code>, but Node.js cannot find the module. Why?</summary><p><code>paths</code> tells the compiler where to look for types. It does not rewrite the import, so the output still says <code>@lib/db</code>, and Node.js knows nothing about <code>tsconfig.json</code>. Let a bundler resolve it, use relative paths, or define the alias under <code>imports</code> in <code>package.json</code> with a leading <code>#</code>.</p><ul><li>paths affects type checking only</li><li>tsc does not rewrite specifiers</li><li>Node.js ignores tsconfig</li><li>package.json imports works for both</li></ul></details><details><summary>What do you check before you publish a package with types?</summary><p>That <code>exports</code> leads to a declaration file for every entry point, with <code>types</code> listed first and matching the module format of the code. That the public signatures use only types from real dependencies. Then I install the packed tarball in a small project and compile it with both <code>nodenext</code> and <code>bundler</code> resolution.</p><ul><li>types condition first in exports</li><li>Declarations match ESM or CommonJS output</li><li>Types you expose come from real dependencies</li><li>Test the packed package, not the source</li></ul></details>
+  </section><section id="type-performance" class="guide-concept">
+    <h3>Compile time at scale</h3>
+    <p class="guide-gist">Check time follows the amount of type work, so make types cheap, split the project, and only then add hardware.</p>
+    <p>TypeScript 7 is a port of the compiler to native code, with parallel parsing, checking and output. The team reports full builds that are typically 8 to 12 times faster than version 6. The type rules stayed the same, so an expensive type is still expensive. It just takes longer until you notice.</p>
+    <p>The usual costs are large unions that have to be compared member by member, recursive conditional types, deep intersections, and huge inferred types that are written into declaration files. <code>interface ... extends</code> is cheaper than <code>&amp;</code>, because the relationship is cached. A named return type on an exported function saves the compiler from printing an enormous one.</p>
+    <p><strong>Project references</strong> split a repository into parts that are built and cached separately. A change in one package rebuilds only what depends on it.</p>
+    <p><code>isolatedDeclarations</code> requires explicit types on everything you export. Then the declaration file of a module can be produced from that file alone, so other tools can do it, and packages do not have to wait for the type check of the ones below them.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Dropping type checking from CI because the bundler does not need it. Bundlers and Node.js strip types without looking at them, so errors pass silently. Run <code>tsc --noEmit</code> as its own step.</p>
+    <h4>Interview questions</h4>
+    <details><summary>What changed with TypeScript 7, and which slow builds does it not fix?</summary><p>The compiler was ported to native code and does much of its work in parallel, so full builds are often around ten times faster. The type system is the same. A type that explodes into thousands of combinations still does so. Options deprecated in 6.0 are now errors, so upgrade to 6.0 first and clear its warnings.</p><ul><li>Native port with parallel checking</li><li>Same type rules as 6.0</li><li>Expensive types remain expensive</li><li>Go through 6.0 to remove deprecated options</li></ul></details><details><summary>What does <code>isolatedDeclarations</code> demand from your code, and what do you get for it?</summary><p>Every export needs a type that can be read from the file itself, which mostly means explicit return types on exported functions. In return, a declaration file can be generated without looking at other files. Fast tools can do that in parallel, so in a monorepo the packages no longer wait for each other’s type check.</p><ul><li>Explicit types on exports</li><li>Declarations from a single file</li><li>Enables parallel builds across packages</li></ul></details>
+  </section></section>
+    <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights"><dt>Good types make wrong states impossible to write</dt><dd>When you review a type, do not ask whether it describes the data. Ask which nonsense it allows. Three optional fields allow eight combinations, and most of them mean nothing. Every combination you remove is an <code>if</code> and a test nobody has to write.</dd><dt>Count the assertions, not the coverage</dt><dd>The places where TypeScript fails a team are nearly always marked in the code: <code>as</code>, <code>!</code>, <code>any</code>, <code>@ts-ignore</code>. Searching for them shows you quickly where the real risk is. Most sit at the edges, where data enters, and one validated boundary replaces dozens of them.</dd><dt>The clever type is rarely the best answer</dt><dd>Interviewers ask for a type-level puzzle to see how you think, and then they ask whether you would merge it. A strong answer names the cost: unreadable errors, slower checks, one person who understands it. Two overloads or a generated file are often the better solution.</dd></dl></section>
+    <nav class="pager" aria-label="Adjacent guides">
+      <span></span>
+      <span><a data-next-entry href="javascript.html">JavaScript</a> →</span>
+    </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#structural-typing">Structural typing</a></li><li><a href="#interfaces-and-aliases">Interfaces and type aliases</a></li><li><a href="#inference-and-widening">Inference, widening and `satisfies`</a></li><li><a href="#unions-and-narrowing">Unions and narrowing</a></li><li><a href="#any-unknown-never">`any`, `unknown` and `never`</a></li><li><a href="#generics">Generics and constraints</a></li><li><a href="#discriminated-unions">Discriminated unions</a></li><li><a href="#mapped-and-utility-types">Mapped and utility types</a></li><li><a href="#conditional-types">Conditional types and `infer`</a></li><li><a href="#erasure-and-validation">Types disappear at run time</a></li><li><a href="#strictness">Compiler strictness</a></li><li><a href="#variance">Variance</a></li><li><a href="#modules-and-declarations">Module resolution and declaration files</a></li><li><a href="#type-performance">Compile time at scale</a></li><li><a href="#insights">What experience teaches</a></li></ul>
+  </aside>
+</div></main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
+  </p></footer>
+</body>
+</html>

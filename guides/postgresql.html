@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PostgreSQL interview guide · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="PostgreSQL for interviews: 14 concepts, 28 questions, 21 min read, with answers and common mistakes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/guides/postgresql.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/guides/postgresql.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="PostgreSQL interview guide · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="PostgreSQL for interviews: 14 concepts, 28 questions, 21 min read, with answers and common mistakes.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PostgreSQL interview guide · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="PostgreSQL for interviews: 14 concepts, 28 questions, 21 min read, with answers and common mistakes.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"PostgreSQL interview guide","description":"PostgreSQL for interviews: 14 concepts, 28 questions, 21 min read, with answers and common mistakes.","url":"https://encyclopedia.linearbits.com/guides/postgresql.html","dateModified":"2026-12-01","about":{"@type":"DefinedTerm","name":"PostgreSQL","url":"https://encyclopedia.linearbits.com/entries/postgresql.html"}}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
+    </div>
+  </div></header>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="index.html">Study guides</a> <span aria-hidden="true">/</span> <span>PostgreSQL</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#4169E1"><path d="M12.4 2.3c-2.4 0-4.3.6-5.3 1.5-.3-.1-.8-.2-1.3-.1-1.1.1-1.9.6-2.1 1.3-.4 1.1.5 2.4 1.7 3.4-.1.5-.2 1-.2 1.6 0 1.5.5 2.8 1.3 3.8-.3.8-.4 1.7-.2 2.5.3 1.3 1.3 2.1 2.6 2.2.5 0 1-.1 1.4-.3.7 1.3 1.8 2.2 3.2 2.4l.4-1.3c-1-.2-1.8-.9-2.3-1.8.8-.2 1.6-.6 2.2-1.2.9.4 1.9.6 3 .5 1.3-.1 2.3-.9 2.6-2.2.2-.8.1-1.7-.2-2.5.8-1 1.3-2.3 1.3-3.8 0-.5-.1-1.1-.2-1.6 1.2-1 2.1-2.3 1.7-3.4-.2-.7-1-.1.2-1.3-.5-.1-1 0-1.3.1C16.7 2.9 14.8 2.3 12.4 2.3zm-6 2.2c.2 0 .4 0 .6.1-.7.6-1.2 1.4-1.5 2.3-.7-.5-1.1-1.1-.9-1.6.1-.3.5-.6 1.1-.7.2 0 .5-.1.7-.1zm12.1 0c.2 0 .4 0 .6.1.6.1 1 .4 1.1.7.2.5-.2 1.1-.9 1.6-.3-.9-.8-1.7-1.5-2.3.2-.1.4-.1.7-.1z"/></svg><h1>PostgreSQL interview guide</h1></div>
+    <p class="muted">14 concepts, 28 questions, 21 min read. PostgreSQL 18, with what changed in PostgreSQL 19 noted. Examples ran on 18. Checked December 2026.</p>
+    <p class="lead">PostgreSQL never changes a row in place. An update writes a new version, and each query decides from its snapshot which version it may see. Readers and writers therefore do not block each other, but old versions pile up until VACUUM removes them. Most PostgreSQL questions come back to three things: who can still see an old version, who is waiting for a lock, and how many pages the plan has to read.</p>
+    <p class="cta-row"><a href="https://linearbits.com/learn/tech/postgresql">Practice these questions in Learn</a> <a href="../entries/postgresql.html">PostgreSQL reference</a></p>
+    <section class="entry-section"><h2>Core</h2><p class="muted">Asked in almost every interview on this topic.</p><section id="mvcc" class="guide-concept">
+    <h3>Row versions and snapshots</h3>
+    <p class="guide-gist">Every update writes a new copy of the row, and a snapshot decides which copy each query sees.</p>
+    <p>Each stored row version carries two transaction IDs: <code>xmin</code>, which created it, and <code>xmax</code>, which deleted, replaced or locked it. A <strong>snapshot</strong> records which transactions had committed when it was taken. A query sees a version if its creator is committed in the snapshot and its deleter is not. This is multiversion concurrency control, or MVCC.</p>
+    <p>An <code>UPDATE</code> therefore marks the old version and inserts a new one, even if you change a single integer. A <code>DELETE</code> only marks. An aborted transaction leaves its versions behind as garbage, so a rollback is quick and undoes nothing on disk.</p>
+    <p>The benefit is that <strong>readers do not block writers and writers do not block readers</strong>. A report running for ten minutes keeps seeing the data as of its snapshot. Only two writers of the same row have to wait for each other.</p>
+    <p>The cost is dead versions, called dead tuples. The indexes point at them too. They can be removed only when no snapshot anywhere can still see them, which is why one forgotten transaction affects the whole database.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Watch a version change</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-mvcc">Copy</button></div></div>
+      <pre><code id="ex-mvcc">CREATE TABLE t (id int PRIMARY KEY, v text);
+INSERT INTO t VALUES (1, &#39;a&#39;);
+SELECT ctid, xmin, xmax, v FROM t;   -- (0,1) | 1342 |    0 | a
+
+UPDATE t SET v = &#39;b&#39; WHERE id = 1;
+SELECT ctid, xmin, xmax, v FROM t;   -- (0,2) | 1343 |    0 | b
+
+BEGIN; UPDATE t SET v = &#39;c&#39; WHERE id = 1; ROLLBACK;
+SELECT ctid, xmin, xmax, v FROM t;   -- (0,2) | 1343 | 1344 | b</code></pre>
+      <p>ctid is the physical position: page 0, slot 2 after the update. After the rollback the row still shows xmax 1344, but that transaction aborted, so the version stays visible.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Updating rows that do not change, as in <code>UPDATE users SET active = true</code> over the whole table. Every row gets a new version, new WAL and possibly new index entries. Add <code>WHERE active IS DISTINCT FROM true</code>.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You update one integer in a wide row. What does PostgreSQL write?</summary><p>A whole new row version, with the old one marked by the updating transaction’s ID. Large values stored out of line in TOAST are reused if they did not change. Indexes get new entries too, unless it is a heap-only update. The change is logged in the WAL, and the old version waits for cleanup.</p><ul><li>A new version, not an in-place edit</li><li>The old version is marked with xmax</li><li>New index entries unless the update is HOT</li><li>Dead version cleaned up later</li></ul></details><details><summary>A long report reads a table that is being updated heavily. Who blocks whom?</summary><p>Nobody. The report reads the versions its snapshot can see, and the writers add new ones. Only two writers of the same row wait for each other. The hidden cost is cleanup: versions that died after the report’s snapshot must be kept until it ends, so the table grows.</p><ul><li>Reads use a snapshot and take no row locks</li><li>Writers of the same row wait for each other</li><li>The old snapshot holds back cleanup</li></ul></details>
+  </section><section id="vacuum" class="guide-concept">
+    <h3>VACUUM, bloat and wraparound</h3>
+    <p class="guide-gist">VACUUM makes the space of dead rows reusable, keeps the visibility map current and freezes old rows before transaction IDs run out.</p>
+    <p>Plain <code>VACUUM</code> removes dead versions from the table and its indexes and marks the space as free <strong>for that table</strong>. It does not shrink the file, except when pages at the very end are empty. So after a large delete the disk usage stays the same and new rows fill the gaps. Space that dead rows and gaps take beyond the normal level is <strong>bloat</strong>.</p>
+    <p>Autovacuum starts on a table when dead rows pass 50 plus 20% of the table by default, with an upper limit of 100 million rows since version 18. On large, busy tables 20% is far too late, so lower <code>autovacuum_vacuum_scale_factor</code> for those tables. Never turn autovacuum off.</p>
+    <p>VACUUM cannot remove a version that some snapshot might still need. Four things hold that line back: a long transaction, a session that is <strong>idle in transaction</strong>, a forgotten prepared transaction, and a replication slot or a standby with <code>hot_standby_feedback</code> that needs old rows. If autovacuum keeps running and dead rows stay, look for one of these.</p>
+    <p>Transaction IDs are 32 bits and are compared in a circle, so a row older than about two billion transactions would seem to come from the future. VACUUM <strong>freezes</strong> old rows to mark them as visible to everyone. If freezing falls too far behind, PostgreSQL refuses new write transactions rather than lose data.</p>
+    <p>To give space back to the operating system you have to rewrite the table. <code>VACUUM FULL</code> does that while blocking all access. PostgreSQL 19 adds <code>REPACK (CONCURRENTLY)</code>, which needs the exclusive lock only for the final swap. Before 19, people use the <code>pg_repack</code> extension.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>An old snapshot stops cleanup</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-vacuum">Copy</button></div></div>
+      <pre><code id="ex-vacuum">-- Session A, left open:
+BEGIN ISOLATION LEVEL REPEATABLE READ;
+SELECT count(*) FROM other_table;
+
+-- Session B:
+UPDATE vv SET n = 1;       -- 1,000 rows
+VACUUM (VERBOSE) vv;
+-- tuples: 0 removed, 2000 remain, 1000 are dead but not yet removable
+
+-- After session A commits:
+VACUUM (VERBOSE) vv;
+-- tuples: 1000 removed, 1000 remain, 0 are dead but not yet removable</code></pre>
+      <p>Session A never touched vv. Its snapshot is old enough to need the previous versions in theory, and that is enough to keep them.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Running <code>VACUUM FULL</code> on a production table to &quot;fix bloat&quot;. It blocks reads as well as writes for as long as the rewrite takes, and the table bloats again if the cause is still there.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You deleted 80% of a table and ran <code>VACUUM</code>, but disk usage did not change. Why?</summary><p>VACUUM makes the space reusable for new rows of that table. It returns space to the operating system only if the last pages are empty. To shrink the file, rewrite the table: <code>VACUUM FULL</code> with an outage, or <code>pg_repack</code> or <code>REPACK (CONCURRENTLY)</code> in version 19 with a short lock. If the table will grow again, leave it.</p><ul><li>Space is reused, not returned</li><li>Only empty pages at the end are cut off</li><li>A rewrite is needed to shrink</li><li>Often not worth doing</li></ul></details><details><summary>Autovacuum runs on a table again and again, yet the number of dead rows keeps rising. What do you check?</summary><p>Something still holds an old snapshot. Check <code>pg_stat_activity</code> for the oldest <code>backend_xmin</code>, especially sessions idle in transaction, then <code>pg_prepared_xacts</code>, replication slots, and standbys with <code>hot_standby_feedback</code>. End the holder, and set <code>idle_in_transaction_session_timeout</code>. Tuning autovacuum does not help until that is gone.</p><ul><li>VACUUM keeps rows any snapshot may need</li><li>Long or idle transactions</li><li>Prepared transactions and replication slots</li><li>Remove the holder before tuning</li></ul></details><details><summary>What is transaction ID wraparound, and what do you do if the warnings start?</summary><p>IDs are 32 bits and compared in a circle, so rows must be frozen before they are about two billion transactions old. Otherwise PostgreSQL stops accepting writes to protect them. Find what blocks freezing, such as old transactions, prepared transactions or slots, remove it, then run a plain <code>VACUUM</code> on the oldest tables. Alert on <code>age(relfrozenxid)</code> long before that.</p><ul><li>32-bit IDs in a circular space</li><li>Freezing marks rows as visible to all</li><li>Writes stop before data is lost</li><li>Remove blockers, then plain VACUUM</li><li>Monitor age(relfrozenxid)</li></ul></details>
+  </section><section id="index-types" class="guide-concept">
+    <h3>Index types and when each fits</h3>
+    <p class="guide-gist">Choose the index by the question: order and ranges, values inside a value, overlap and distance, or a huge table in physical order.</p>
+    <p><strong>B-tree</strong> is the default and covers equality, ranges and sorting. It is the right answer unless the operator you need is not one of those.</p>
+    <p><strong>GIN</strong> is an inverted index: it stores each element once with the list of rows that contain it. Use it for <code>jsonb</code> containment, arrays, full-text search and, with the <code>pg_trgm</code> extension, <code>LIKE &#39;%text%&#39;</code>. Reads are fast and writes are more expensive, because one row can add many entries.</p>
+    <p><strong>GiST</strong> handles data where &quot;overlaps&quot;, &quot;contains&quot; or &quot;nearest&quot; is the question, such as ranges and geometry. It also backs exclusion constraints, which can say &quot;no two bookings of one room may overlap&quot;.</p>
+    <p><strong>BRIN</strong> stores only a summary, such as the lowest and highest value, for each block range. It is tiny and works when the physical order of the table follows the column, as with timestamps in an append-only log. If rows are updated or inserted out of order, every range covers everything and the index is useless. <strong>Hash</strong> indexes only support equality, and a B-tree does that well too.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Index types and when each fits table"><table><thead><tr><th scope="col">Query</th><th scope="col">Index</th><th scope="col">Note</th></tr></thead><tbody><tr><th scope="row"><code>status = $1 ORDER BY created_at</code></th><td>B-tree on <code>(status, created_at)</code></td><td>Finds and sorts in one step</td></tr><tr><th scope="row"><code>body @&gt; &#39;{&quot;type&quot;:&quot;refund&quot;}&#39;</code></th><td>GIN on the <code>jsonb</code> column</td><td>Containment, not <code>-&gt;&gt;</code> equality</td></tr><tr><th scope="row"><code>name ILIKE &#39;%ann%&#39;</code></th><td>GIN with <code>gin_trgm_ops</code></td><td>Needs the <code>pg_trgm</code> extension</td></tr><tr><th scope="row"><code>during &amp;&amp; $1</code></th><td>GiST on a range column</td><td>Overlap, exclusion constraints</td></tr><tr><th scope="row"><code>at BETWEEN $1 AND $2</code> on a huge log</th><td>BRIN on <code>at</code></td><td>Only if rows are stored in time order</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Creating a GIN index on a <code>jsonb</code> column and querying it with <code>body-&gt;&gt;&#39;type&#39; = &#39;refund&#39;</code>. The default operator class supports <code>@&gt;</code>, the key-exists operators and jsonpath matches, not <code>-&gt;&gt;</code>, so the planner scans the table.</p>
+    <h4>Interview questions</h4>
+    <details><summary><code>WHERE name ILIKE &#39;%ann%&#39;</code> scans the whole table despite a B-tree on <code>name</code>. What do you do?</summary><p>A B-tree is sorted from the first character, so it cannot help when the start is unknown. Install <code>pg_trgm</code> and create a GIN index with <code>gin_trgm_ops</code>. It indexes three-character pieces and finds rows that contain them. For search by words with ranking, use full-text search instead.</p><ul><li>B-tree needs a known prefix</li><li>pg_trgm with a GIN index</li><li>Full-text search for words and ranking</li></ul></details><details><summary>When does a BRIN index beat a B-tree, and what makes it useless?</summary><p>On a very large table whose rows are stored in the order of the column, like an append-only log by time. It keeps one summary per block range, so in a test with a million rows it took 24 kB against 21 MB for the B-tree. It is useless when values are scattered, because then every block range may match.</p><ul><li>Large, append-only, physically ordered table</li><li>Summaries per block range, so tiny</li><li>Scattered values defeat it</li><li>Poor for finding single rows</li></ul></details>
+  </section><section id="btree-design" class="guide-concept">
+    <h3>Composite, partial and covering indexes</h3>
+    <p class="guide-gist">Order the columns by how the query uses them, index only the rows it needs, and add columns so that the table need not be read.</p>
+    <p>In a <strong>composite</strong> index, put the columns tested with <code>=</code> first, then one column for a range or for the sort. An equality on the leading columns plus a range on the next one is what limits the part of the index that is read. Conditions on later columns are only checked along the way.</p>
+    <p>Since version 18 a B-tree can use a <strong>skip scan</strong>: with an index on <code>(region, created_at)</code> and a filter on <code>created_at</code> alone, it repeats the search for each region. That pays off when the skipped column has few distinct values. It saves a second index in some cases, but it does not replace choosing the right order.</p>
+    <p>A <strong>partial</strong> index has a <code>WHERE</code> clause and contains only the matching rows. If 2% of a million events are open, the index over the open ones is small, cheap to maintain and quick to scan. The query’s condition has to imply the index’s condition, and the planner must be able to see that at planning time.</p>
+    <p>A <strong>covering</strong> index adds columns with <code>INCLUDE</code> so that the query can be answered from the index alone, which is called an index-only scan. Included columns are not used for searching. They make the index bigger, so add only narrow ones for a query you know is hot.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Three indexes, three reasons</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-btree-design">Copy</button></div></div>
+      <pre><code id="ex-btree-design">-- Equality first, then the sort column.
+CREATE INDEX ON events (account_id, created_at);
+
+-- Only the 2% of rows that are open: 456 kB.
+-- The same index over all rows, (status, created_at), took 30 MB.
+CREATE INDEX ON events (created_at) WHERE status = &#39;open&#39;;
+
+-- Answers &quot;status by account&quot; without reading the table.
+CREATE INDEX ON events (account_id) INCLUDE (status);
+
+-- Uniqueness for part of the table: one active plan per account.
+CREATE UNIQUE INDEX ON plans (account_id) WHERE cancelled_at IS NULL;</code></pre>
+      <p>Sizes are from a table with 1,000,000 rows. The last index is also a constraint: it allows any number of cancelled plans and one that is active.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Expecting a partial index to be used for <code>status = $1</code> in a prepared statement. If PostgreSQL uses a generic plan, it does not know the value is <code>open</code> and cannot prove that the index covers the rows. Write the constant in the query.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A jobs table has 50 million finished rows and 2,000 pending ones. Which index do you create for the worker query, and what is the catch?</summary><p>A partial index on the ordering column with <code>WHERE state = &#39;pending&#39;</code>. It holds only 2,000 entries and finished rows never enter it. The query has to contain a condition that implies the predicate in a form the planner recognizes, so write <code>state = &#39;pending&#39;</code> as a constant and not as a parameter.</p><ul><li>Partial index over pending rows</li><li>Small and cheap to maintain</li><li>The query must imply the predicate</li><li>Parameters in a generic plan do not match</li></ul></details><details><summary>What is the difference between a key column and an <code>INCLUDE</code> column in an index?</summary><p>Key columns define the sort order, so they can limit the search, provide the <code>ORDER BY</code> and enforce uniqueness. <code>INCLUDE</code> columns are only stored in the entries so that an index-only scan can return them. Put a column in the key if you search or sort by it, and in <code>INCLUDE</code> if you only select it.</p><ul><li>Keys define order and search</li><li>INCLUDE is payload for index-only scans</li><li>Uniqueness covers only the key columns</li></ul></details>
+  </section><section id="explain" class="guide-concept">
+    <h3>EXPLAIN and row estimates</h3>
+    <p class="guide-gist">Compare estimated and actual rows at each node, because the planner’s choices are only as good as its estimates.</p>
+    <p><code>EXPLAIN (ANALYZE, BUFFERS)</code> runs the query and shows, for each node, the rows it expected, the rows it got, the time and the 8 kB pages touched. <code>shared hit</code> pages were in PostgreSQL’s cache and <code>read</code> pages were not. Since version 18, <code>ANALYZE</code> includes the buffer numbers by default. Pages are steadier than time, since time depends on what is cached.</p>
+    <p>Estimates come from statistics that <code>ANALYZE</code> gathers by sampling each column. The planner then assumes that conditions are <strong>independent</strong> and multiplies their probabilities. City and postcode are not independent, so the estimate comes out far too low. A low estimate makes a nested loop look cheap.</p>
+    <p><code>CREATE STATISTICS</code> tells the planner to measure the columns together. For a column with an uneven distribution, raise its statistics target. After a bulk load, run <code>ANALYZE</code> yourself instead of waiting for autovacuum.</p>
+    <p>Look for memory too. <code>Sort Method: external merge Disk</code> means that a sort did not fit in <code>work_mem</code>, which is 4 MB by default. Raise it for that session or role. The limit applies to <strong>each</strong> sort or hash in each connection, so a large global value multiplied by many sessions can exhaust the server.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Two correlated columns</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-explain">Copy</button></div></div>
+      <pre><code id="ex-explain">EXPLAIN ANALYZE SELECT * FROM addr
+WHERE city = &#39;city7&#39; AND zip = &#39;zip7&#39;;
+-- Seq Scan on addr  (... rows=1 ...) (actual ... rows=100.00 loops=1)
+
+CREATE STATISTICS addr_dep (dependencies) ON city, zip FROM addr;
+ANALYZE addr;
+
+EXPLAIN ANALYZE SELECT * FROM addr
+WHERE city = &#39;city7&#39; AND zip = &#39;zip7&#39;;
+-- Seq Scan on addr  (... rows=99 ...) (actual ... rows=100.00 loops=1)</code></pre>
+      <p>The query is no faster by itself. But a join above this node is now planned for about 100 rows instead of 1, and that can change the join method.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Turning off nested loops with <code>enable_nestloop = off</code> to fix one query. It hides the bad estimate and hurts every other query in the session. Use it only as a test to see what the other plan would cost.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A plan node estimates 1 row and returns 80,000. Why might that happen, and why does it matter?</summary><p>Statistics are out of date, or the filter combines correlated columns that the planner treats as independent, or it uses an expression it has no statistics for. It matters because every node above is planned for 1 row, typically as a nested loop that then runs 80,000 times. Run <code>ANALYZE</code>, then add extended statistics.</p><ul><li>Stale statistics</li><li>Correlated columns treated as independent</li><li>Wrong join method above the node</li><li>ANALYZE, then CREATE STATISTICS</li></ul></details><details><summary>A sort shows <code>external merge Disk: 150MB</code>. Do you raise <code>work_mem</code> globally?</summary><p>No. The limit applies to each sort or hash operation in each connection, so 200 MB across hundreds of sessions can exhaust memory. Raise it for that role or transaction with <code>SET LOCAL</code>. First check whether an index could return the rows already sorted, or whether fewer columns or rows would do.</p><ul><li>The sort spilled to disk</li><li>work_mem is per operation, not per server</li><li>Set it for one role or transaction</li><li>An index may remove the sort</li></ul></details>
+  </section></section><section class="entry-section"><h2>Production</h2><p class="muted">Asked of people who have run it for real users.</p><section id="hot-updates" class="guide-concept">
+    <h3>HOT updates and the visibility map</h3>
+    <p class="guide-gist">An update can skip every index if no indexed column changes and the page has room, and an index-only scan depends on VACUUM.</p>
+    <p>Normally a new row version needs a new entry in every index, even in indexes whose columns did not change. A <strong>heap-only tuple</strong> (HOT) update avoids that. It is possible when the update changes no indexed column (BRIN indexes do not count) and the new version fits on the same page. The old index entry then leads to the page, and a short chain leads to the current version. Dead versions in the chain can be removed without waiting for VACUUM.</p>
+    <p>So one extra index can make a table slower in a surprising way. If you index <code>last_seen_at</code> and every request updates it, none of those updates can be HOT, and each one writes to all the indexes. A lower <code>fillfactor</code>, for example 90, leaves room on each page and makes HOT updates more likely.</p>
+    <p>Indexes do not store visibility. An <strong>index-only scan</strong> first checks the <strong>visibility map</strong>, which marks pages where every row is visible to everyone. For other pages it has to fetch the row. VACUUM maintains that map, so on a table with heavy updates the plan can say &quot;Index Only Scan&quot; and still read the table. The plan shows this as <code>Heap Fetches</code>.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>One index ends HOT updates</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-hot-updates">Copy</button></div></div>
+      <pre><code id="ex-hot-updates">-- h has 1,000 rows, fillfactor 50 and an index on id only.
+UPDATE h SET n = n + 1;
+SELECT n_tup_upd, n_tup_hot_upd
+FROM pg_stat_user_tables WHERE relname = &#39;h&#39;;   -- 1000 | 1000
+
+CREATE INDEX ON h (n);
+UPDATE h SET n = n + 1;
+SELECT n_tup_upd, n_tup_hot_upd
+FROM pg_stat_user_tables WHERE relname = &#39;h&#39;;   -- 2000 | 1000</code></pre>
+      <p>All of the first 1,000 updates were heap-only. After n was indexed, none of the next 1,000 were.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Adding an index on a column such as <code>updated_at</code> for a rare admin query. Every update of the table now pays for it in all indexes, in WAL and in cleanup.</p>
+    <h4>Interview questions</h4>
+    <details><summary>After adding one index, write latency and WAL volume went up far more than one index should cost. Why?</summary><p>The new index covers a column that is updated often. Updates that used to be heap-only now need new entries in every index, not only the new one. Compare <code>n_tup_hot_upd</code> with <code>n_tup_upd</code> before and after. Drop the index or make it partial, and consider a lower fillfactor.</p><ul><li>HOT needs all indexed columns unchanged</li><li>Losing it adds writes to every index</li><li>Check n_tup_hot_upd</li><li>Drop the index or lower the fillfactor</li></ul></details><details><summary>A plan says &quot;Index Only Scan&quot; but reports many heap fetches. What is going on?</summary><p>Index entries do not say whether a row is visible. For pages that are not marked all-visible in the visibility map, the scan has to read the table. The marks are lost when a page changes, and VACUUM sets them again. Vacuum the table more often if this query matters.</p><ul><li>Visibility is not stored in the index</li><li>The visibility map lets the scan skip the table</li><li>Updates clear it, VACUUM sets it</li><li>More frequent autovacuum helps</li></ul></details>
+  </section><section id="isolation" class="guide-concept">
+    <h3>Isolation levels as PostgreSQL implements them</h3>
+    <p class="guide-gist">Read Committed takes a new snapshot per statement, Repeatable Read keeps one per transaction, and Serializable also watches reads.</p>
+    <p><strong>Read Committed</strong> is the default. Each statement gets its own snapshot, so two identical selects in one transaction can differ. When an <code>UPDATE</code> meets a row that another transaction has just changed, it waits, then checks its <code>WHERE</code> clause again on the <strong>new</strong> version. That is why <code>SET balance = balance - 80 WHERE balance &gt;= 80</code> is safe under concurrency.</p>
+    <p><strong>Repeatable Read</strong> takes one snapshot at the first statement and keeps it. This is snapshot isolation, so it also prevents phantoms, which the SQL standard does not require at this level. If it tries to change a row that someone else changed after the snapshot, it fails with &quot;could not serialize access due to concurrent update&quot;.</p>
+    <p><strong>Serializable</strong> works the same way and also tracks which data was read. If the outcome might not match any one-at-a-time order, it cancels a transaction. It does this without blocking readers. In return you must be ready to retry, and every transaction that takes part in the rule should run at this level.</p>
+    <p>Read Uncommitted behaves like Read Committed: PostgreSQL never shows uncommitted data. Sequences are the exception to rollback. A number taken by an aborted transaction is not given back, so generated IDs have gaps.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Isolation levels as PostgreSQL implements them table"><table><thead><tr><th scope="col">Level</th><th scope="col">Snapshot</th><th scope="col">Conflicting write</th><th scope="col">Still possible</th></tr></thead><tbody><tr><th scope="row">Read Committed</th><td>Per statement</td><td>Waits, then re-checks the row</td><td>Lost update in read-then-write code</td></tr><tr><th scope="row">Repeatable Read</th><td>Per transaction</td><td>Error, retry</td><td>Write skew</td></tr><tr><th scope="row">Serializable</th><td>Per transaction, reads tracked</td><td>Error, retry</td><td>Nothing among serializable transactions</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Turning on Repeatable Read or Serializable without a retry loop. The database now reports conflicts it used to let through, and users see them as random 500 errors. Retry on SQLSTATE <code>40001</code> and <code>40P01</code>.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Two sessions run <code>UPDATE accounts SET balance = balance - 80 WHERE id = 1 AND balance &gt;= 80</code> on a balance of 100. What happens at Read Committed?</summary><p>The second waits for the first one’s row lock. After the commit it re-evaluates its <code>WHERE</code> clause on the new version, where the balance is 20, finds no match and updates 0 rows. The balance never goes negative. The application has to treat zero updated rows as &quot;insufficient funds&quot;.</p><ul><li>The second session waits on the row lock</li><li>WHERE is checked again on the new version</li><li>UPDATE 0, no overdraft</li><li>The application checks the row count</li></ul></details><details><summary>How does PostgreSQL’s Repeatable Read differ from what the SQL standard describes?</summary><p>It is snapshot isolation. All statements see the data as of the first one, so phantoms do not appear, although the standard would allow them. A write to a row changed since then fails with a serialization error instead of waiting and continuing. Write skew is still possible, which is what Serializable adds.</p><ul><li>One snapshot for the whole transaction</li><li>No phantoms</li><li>Concurrent update gives an error to retry</li><li>Write skew remains</li></ul></details>
+  </section><section id="locks-and-migrations" class="guide-concept">
+    <h3>Locks and lock queues in migrations</h3>
+    <p class="guide-gist">A migration that waits for its lock makes everyone behind it wait too, so set a timeout and split slow steps out of the lock.</p>
+    <p>A plain <code>SELECT</code> takes the weakest table lock, and only <code>ACCESS EXCLUSIVE</code> conflicts with it. Many forms of <code>ALTER TABLE</code> take exactly that lock. Holding it for a few milliseconds is fine. <strong>Waiting</strong> for it is the danger: lock requests queue, so an <code>ALTER</code> stuck behind one long report blocks every new query on the table that arrives after it.</p>
+    <p>So run migrations with <code>SET lock_timeout = &#39;2s&#39;</code> and retry. It is better for the migration to fail than for the site to stop.</p>
+    <p>Know which operations are slow under the lock. Adding a column with a constant default only changes metadata. A volatile default such as <code>gen_random_uuid()</code>, or a type change like <code>int</code> to <code>bigint</code>, rewrites the whole table. Constraints can be split: <code>ADD CONSTRAINT ... NOT VALID</code> checks only new rows and is quick, and <code>VALIDATE CONSTRAINT</code> scans the old rows later under a lock that lets reads and writes continue.</p>
+    <p><code>CREATE INDEX</code> blocks writes until it finishes. <code>CREATE INDEX CONCURRENTLY</code> does not, but it scans the table twice, waits for older transactions, cannot run inside a transaction block, and leaves an <strong>invalid</strong> index behind if it fails.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Constraint and index changes on a busy table</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-locks-and-migrations">Copy</button></div></div>
+      <pre><code id="ex-locks-and-migrations">SET lock_timeout = &#39;2s&#39;;
+
+-- Quick: new rows are checked, old rows are not scanned.
+ALTER TABLE orders
+  ADD CONSTRAINT orders_customer_fk
+  FOREIGN KEY (customer_id) REFERENCES customers NOT VALID;
+
+-- Slow, but reads and writes continue.
+ALTER TABLE orders VALIDATE CONSTRAINT orders_customer_fk;
+
+-- Run outside a transaction block.
+CREATE INDEX CONCURRENTLY orders_customer_idx ON orders (customer_id);
+
+-- If that failed, find what is left and drop or rebuild it.
+SELECT indexrelid::regclass FROM pg_index WHERE NOT indisvalid;</code></pre>
+      <p>Validation takes SHARE UPDATE EXCLUSIVE on orders, which conflicts with other schema changes and VACUUM but not with INSERT, UPDATE or DELETE.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Judging a migration by how fast the statement runs on an idle database. The statement may need 5 ms, but one transaction that has been open for ten minutes makes it, and all traffic behind it, wait ten minutes.</p>
+    <h4>Interview questions</h4>
+    <details><summary>How do you add a foreign key to a 500-million-row table without blocking writes?</summary><p>Set a short <code>lock_timeout</code>, then add the constraint as <code>NOT VALID</code>. That takes a brief lock and enforces new rows only. Then run <code>VALIDATE CONSTRAINT</code> in a separate transaction, which scans the old rows while reads and writes continue. Build an index on the referencing column concurrently, since PostgreSQL does not create it.</p><ul><li>lock_timeout first</li><li>ADD CONSTRAINT ... NOT VALID</li><li>VALIDATE CONSTRAINT separately</li><li>Index the referencing column concurrently</li></ul></details><details><summary><code>CREATE INDEX CONCURRENTLY</code> failed halfway. What state are you in, and what do you do?</summary><p>An index marked invalid is left behind. Queries ignore it, but writes still maintain it, so it only costs. If it is unique it may still reject duplicates. Drop it with <code>DROP INDEX CONCURRENTLY</code> or rebuild it with <code>REINDEX INDEX CONCURRENTLY</code>, after fixing the cause, such as duplicate rows or a deadlock.</p><ul><li>Leaves an invalid index</li><li>Ignored by reads, maintained by writes</li><li>Drop or reindex concurrently</li><li>Fix the cause first</li></ul></details>
+  </section><section id="job-queues" class="guide-concept">
+    <h3>A job queue with SKIP LOCKED</h3>
+    <p class="guide-gist">FOR UPDATE SKIP LOCKED lets many workers each take a different row without waiting, inside the database you already have.</p>
+    <p>If workers all run &quot;take the oldest ready job&quot;, they compete for the same row. <code>FOR UPDATE</code> makes them wait in line. <code>FOR UPDATE SKIP LOCKED</code> makes each worker pass over rows that are locked and take the next free one.</p>
+    <p>The strength of this design is the <strong>shared transaction</strong>. The job can be inserted in the same transaction as the order it belongs to, so there is never a job without an order or an order without a job. For moderate volume this removes the need for a separate queue.</p>
+    <p>Decide what happens when a worker dies. If it holds the row lock for the whole job, the lock disappears with the connection and another worker retries, but long jobs mean long transactions, which hold back VACUUM. For anything longer than a moment, mark the row as running, commit, and let a sweeper return jobs whose lease has expired. Either way a job can run twice, so make it safe to repeat.</p>
+    <p>Queue tables create dead rows quickly. Index only the ready rows with a partial index, make autovacuum more aggressive on that table, and delete or archive finished jobs.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Claim one job</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-job-queues">Copy</button></div></div>
+      <pre><code id="ex-job-queues">CREATE INDEX job_ready ON job (run_at, id) WHERE state = &#39;ready&#39;;
+
+UPDATE job
+SET state = &#39;running&#39;, attempts = attempts + 1, locked_until = now() + interval &#39;5 min&#39;
+WHERE id = (
+  SELECT id FROM job
+  WHERE state = &#39;ready&#39; AND run_at &lt;= now()
+  ORDER BY run_at, id
+  LIMIT 1
+  FOR UPDATE SKIP LOCKED
+)
+RETURNING id, payload;</code></pre>
+      <p>Two workers running this at the same moment get jobs 1 and 2, and neither waits. A sweeper sets rows back to ready when locked_until has passed.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using <code>SKIP LOCKED</code> for anything other than a queue. It leaves out rows without telling you, so a report or a balance check built on it is wrong whenever someone is writing.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Would you use PostgreSQL as a job queue? How, and when would you stop?</summary><p>Yes, for moderate volume, mainly because jobs commit in the same transaction as the data. Claim with <code>FOR UPDATE SKIP LOCKED</code>, keep a lease and an attempt count, and make jobs safe to repeat. Move to a broker when many independent consumers need the events or when churn and VACUUM on the queue table start to hurt.</p><ul><li>Enqueue in the same transaction as the data</li><li>SKIP LOCKED gives each worker its own row</li><li>Lease, attempts and idempotent jobs</li><li>Leave when volume or fan-out grows</li></ul></details>
+  </section><section id="connections" class="guide-concept">
+    <h3>Connections and pooling</h3>
+    <p class="guide-gist">Each connection is an operating system process, so put a small pool in front and let requests wait there instead of in the database.</p>
+    <p>PostgreSQL starts one server process per connection. Processes cost memory, and once there are more active queries than CPU cores and disks can serve, adding more only makes each one slower. The default <code>max_connections</code> is 100. A deploy that doubles the number of instances can use up the limit without any extra traffic.</p>
+    <p>A <strong>pool</strong> keeps a small number of connections busy. An application pool helps one instance. With many instances or serverless functions, the pools add up, so put an external pooler such as PgBouncer in front of the database.</p>
+    <p>In <strong>session</strong> mode the pooler gives a client one server connection until it disconnects. In <strong>transaction</strong> mode a connection is assigned only for the length of a transaction, so a few dozen can serve thousands of clients. The price is that state tied to a session breaks: <code>SET</code>, <code>LISTEN</code>, session-level advisory locks, SQL <code>PREPARE</code>, and temporary tables that outlive the transaction. PgBouncer can track prepared statements made at the protocol level, which is the kind many drivers use.</p>
+    <p>Size a pool by what the database can run at once, not by how many clients there are. Start small, such as a few connections per core, measure, and set a timeout for waiting in the pool so that overload fails quickly.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Raising <code>max_connections</code> to 2,000 when connections run out. The limit was protecting the server. More processes compete for the same cores, latency rises for everyone, and memory can run out.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You switch PgBouncer from session to transaction mode. What breaks, and why is it worth it?</summary><p>Consecutive transactions of one client may use different server connections, so anything stored in the session is lost: <code>SET</code>, <code>LISTEN</code>, session-level advisory locks and SQL-level <code>PREPARE</code>. Use <code>SET LOCAL</code> and transaction-level locks. It is worth it because idle clients no longer hold a server connection, so few connections serve many clients.</p><ul><li>Connection assigned per transaction</li><li>Session state breaks</li><li>Use SET LOCAL and transaction-level locks</li><li>Many clients on few connections</li></ul></details><details><summary>Why can a smaller connection pool make an application faster?</summary><p>The database can only run about as many queries at once as it has cores and disk capacity. Extra active connections compete for CPU, locks and cache, and every query takes longer. With a small pool, requests wait briefly in the pool, then run at full speed. Measure throughput while lowering the size to find the point.</p><ul><li>Throughput is limited by cores and I/O</li><li>Extra active queries add contention</li><li>Waiting in the pool is cheaper</li><li>Find the size by measuring</li></ul></details>
+  </section><section id="jsonb" class="guide-concept">
+    <h3>JSONB or columns</h3>
+    <p class="guide-gist">Use columns for what you filter, join or constrain, and jsonb for attributes whose shape you do not control.</p>
+    <p><code>jsonb</code> stores a parsed form of the document. It drops whitespace and key order and keeps only the last of duplicate keys. The <code>json</code> type keeps the original text, which matters only if you have to return it exactly.</p>
+    <p>Columns give you types, <code>NOT NULL</code>, foreign keys, and per-column statistics that the planner uses. A key inside a document has none of that: PostgreSQL falls back to a rough guess about how many rows match. A good compromise is a table with real columns for the core fields and one <code>jsonb</code> column for the variable rest.</p>
+    <p>To search inside documents, use a GIN index for containment (<code>@&gt;</code>), or a B-tree on an expression such as <code>(body-&gt;&gt;&#39;type&#39;)</code> when you always ask about one key. The expression index also gives the planner statistics for that expression.</p>
+    <p>Updates are the hidden cost. A document is one value, so changing one key writes a new copy of all of it. Two requests that change different keys of the same document also block each other, because the lock is on the row.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>What a small change costs in a large document</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-jsonb">Copy</button></div></div>
+      <pre><code id="ex-jsonb">-- One row with a jsonb document of about 700 kB and a status column.
+UPDATE j SET status = &#39;b&#39;;
+-- WAL written: 168 bytes
+
+UPDATE j SET body = jsonb_set(body, &#39;{0}&#39;, &#39;&quot;z&quot;&#39;);
+-- WAL written: 781 kB</code></pre>
+      <p>The first update reuses the document, which is stored out of line. The second changes one element and has to store and log the whole document again.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Putting everything in one <code>jsonb</code> column &quot;for flexibility&quot;. The fields are still a schema, but now it is checked nowhere, and each version of the code has to handle every shape that was ever written.</p>
+    <h4>Interview questions</h4>
+    <details><summary>How do you decide what goes into a <code>jsonb</code> column and what becomes a real column?</summary><p>Anything you filter, join, sort or constrain becomes a column, because it gets types, constraints and planner statistics. Use <code>jsonb</code> for attributes that vary by customer or come from outside, and that are read as a whole. If a key starts to matter in queries, add an expression index or promote it to a column.</p><ul><li>Columns for filters, joins and constraints</li><li>jsonb for varying or external attributes</li><li>Statistics and types favor columns</li><li>Updates rewrite the whole document</li></ul></details>
+  </section></section><section class="entry-section"><h2>Staff</h2><p class="muted">Asked for senior and staff roles.</p><section id="replication" class="guide-concept">
+    <h3>WAL, replication and failover</h3>
+    <p class="guide-gist">Every change goes to the write-ahead log first, and a replica is a server that keeps replaying that log.</p>
+    <p>A commit is durable once its record in the <strong>write-ahead log</strong> (WAL) is flushed to disk. Data pages can be written later, because the log can recreate them after a crash. The same log feeds everything else: standbys replay it, archived WAL gives point-in-time recovery, and logical decoding turns it into row changes.</p>
+    <p><strong>Physical</strong> replication copies the whole cluster and serves for failover and read replicas. <strong>Logical</strong> replication sends row changes for chosen tables and works between major versions, which makes it useful for upgrades with little downtime. It does not replicate schema changes.</p>
+    <p>Replication is asynchronous by default, so a failover can lose the last commits. With <code>synchronous_standby_names</code> set, a commit waits for the standby to flush, and if no standby answers, commits wait too. That is why you name more than one candidate. To read your own writes from a replica, send that user to the primary for a while or wait until the replica has replayed your position. PostgreSQL 19 adds <code>WAIT FOR LSN</code> for this.</p>
+    <p>A <strong>replication slot</strong> makes the primary keep WAL until the consumer has read it. If the consumer is gone, WAL grows until the disk is full. Set <code>max_slot_wal_keep_size</code> and alert on slots that are inactive. PostgreSQL also does not detect failure or promote a standby by itself. That takes a tool such as Patroni or a managed service, and the old primary must be fenced so that two servers never accept writes.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="WAL, replication and failover table"><table><thead><tr><th scope="col"><code>synchronous_commit</code></th><th scope="col">Commit waits for</th><th scope="col">Risk on failover</th></tr></thead><tbody><tr><th scope="row"><code>off</code></th><td>Nothing</td><td>The last commits can be lost even in a local crash</td></tr><tr><th scope="row"><code>local</code></th><td>Flush on the primary</td><td>The last commits can be missing</td></tr><tr><th scope="row"><code>on</code> with a sync standby</th><td>Flush on the standby</td><td>Acknowledged commits are on both</td></tr><tr><th scope="row"><code>remote_apply</code></th><td>Replay on the standby</td><td>As <code>on</code>, and visible to reads there</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Treating a replica as a backup. A mistaken <code>DELETE</code> is replayed on it within moments. You also need base backups with archived WAL, and a restore that someone has actually tested.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Users save a profile, reload, and see the old values. Reads go to a replica. What are your options?</summary><p>The replica had not replayed the change yet. Send reads to the primary for a short time after a write, or remember the write’s log position and wait until the replica has reached it, which PostgreSQL 19 supports with <code>WAIT FOR LSN</code>. <code>remote_apply</code> also solves it, but it slows every commit.</p><ul><li>Asynchronous replay lags behind</li><li>Route recent writers to the primary</li><li>Wait for the log position</li><li>remote_apply trades commit latency</li></ul></details><details><summary>The primary’s disk is filling with WAL files. What is the most likely cause, and the fix?</summary><p>A replication slot whose consumer is gone or slow, because the primary keeps all WAL after the slot’s position. Look at <code>pg_replication_slots</code> for inactive slots and their retained size. Bring the consumer back or drop the slot. Prevent it with <code>max_slot_wal_keep_size</code> and an alert. Failing archiving is the other suspect.</p><ul><li>An inactive or slow replication slot</li><li>Check pg_replication_slots</li><li>Restore the consumer or drop the slot</li><li>Limit with max_slot_wal_keep_size</li></ul></details><details><summary>The primary dies and you promote a standby. Can you lose committed data? What else can go wrong?</summary><p>With asynchronous replication, yes: commits that had not reached the standby are gone. Synchronous replication prevents that at the cost of commit latency, and it blocks writes when no standby is available. The other danger is split brain, if the old primary returns and accepts writes, so it must be fenced and rebuilt or rewound.</p><ul><li>Async can lose the last commits</li><li>Sync costs latency and availability</li><li>Fence the old primary</li><li>pg_rewind or rebuild it as a standby</li></ul></details>
+  </section><section id="partitioning" class="guide-concept">
+    <h3>Partitioning</h3>
+    <p class="guide-gist">Partitioning splits one table into many physical ones, mainly so that old data can be dropped instantly and maintenance stays small.</p>
+    <p>A partitioned table is an empty parent with real tables beneath it, divided by range, list or hash of a key. The clearest gain is <strong>retention</strong>. Deleting a month of rows creates millions of dead versions to clean up, while dropping that month’s partition is almost free. Indexes and VACUUM also work on one partition at a time.</p>
+    <p>Queries get faster only through <strong>pruning</strong>: the planner skips partitions that cannot match. That needs a condition on the partition key. A query without one has to visit every partition, which is slower than one big table with one index.</p>
+    <p>Constraints follow from there being no index across partitions. A primary key or unique constraint must include the partition key, so you cannot enforce a globally unique <code>email</code> on a table partitioned by date.</p>
+    <p>Choose the key from your retention rule and your most common filter, usually time or tenant. Create future partitions ahead of time, because an insert with no matching partition fails. Run <code>ANALYZE</code> on the parent yourself, since autovacuum does not. A rule of thumb in the documentation is to consider partitioning when a table is larger than the server’s memory, and too many partitions cost planning time.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Monthly partitions and instant retention</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-partitioning">Copy</button></div></div>
+      <pre><code id="ex-partitioning">CREATE TABLE metrics (
+  tenant_id int NOT NULL,
+  at timestamptz NOT NULL,
+  value float8
+) PARTITION BY RANGE (at);
+
+CREATE TABLE metrics_2026_11 PARTITION OF metrics
+  FOR VALUES FROM (&#39;2026-11-01&#39;) TO (&#39;2026-12-01&#39;);
+CREATE TABLE metrics_2026_12 PARTITION OF metrics
+  FOR VALUES FROM (&#39;2026-12-01&#39;) TO (&#39;2027-01-01&#39;);
+
+-- Reads one partition. WHERE tenant_id = 7 alone would read all of them.
+SELECT sum(value) FROM metrics
+WHERE at &gt;= &#39;2026-12-10&#39; AND at &lt; &#39;2026-12-11&#39;;
+
+-- Retention without a DELETE.
+ALTER TABLE metrics DETACH PARTITION metrics_2026_11 CONCURRENTLY;
+DROP TABLE metrics_2026_11;</code></pre>
+      <p>The upper bound is exclusive. Inserting a row for February 2027 fails with <code>no partition of relation &quot;metrics&quot; found for row</code> until that partition exists.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Partitioning to fix a slow query that lacks an index. Without a filter on the partition key you have made it slower, and you now maintain hundreds of tables.</p>
+    <h4>Interview questions</h4>
+    <details><summary>When would you partition a table, and when is it the wrong answer?</summary><p>When data expires by time and deleting it is painful, or when one table is so large that VACUUM and index builds take too long, and most queries filter by the partition key. It is wrong for a query that needs an index, for tables that fit in memory, or when you need uniqueness that does not include the key.</p><ul><li>Retention by dropping partitions</li><li>Maintenance per partition</li><li>Queries must filter by the key</li><li>Not a substitute for an index</li></ul></details><details><summary>You partition <code>users</code> by <code>created_at</code> and can no longer have a unique <code>email</code>. Why?</summary><p>Each partition has its own index, and there is none across all of them. PostgreSQL can only guarantee uniqueness if equal values must land in the same partition, so the constraint has to include the partition key. Partition by hash of <code>email</code>, or keep emails in a separate unpartitioned table.</p><ul><li>Indexes are per partition</li><li>Unique constraints must include the partition key</li><li>Choose another key or a side table</li></ul></details>
+  </section><section id="slow-database" class="guide-concept">
+    <h3>Diagnosing a slow database</h3>
+    <p class="guide-gist">First find out whether sessions are working or waiting, then find which query or which transaction is responsible.</p>
+    <p>Start with <code>pg_stat_activity</code>: what is each session doing right now? If the <code>wait_event_type</code> is <code>Lock</code>, the problem is a blocker, and <code>pg_blocking_pids</code> names it. If it is an I/O wait, queries read more than the cache holds. If sessions are active with no wait event, the CPU is busy. If many are <code>idle in transaction</code>, the application is holding transactions open while it does something else.</p>
+    <p>Then use <code>pg_stat_statements</code> to rank normalized queries by <strong>total</strong> time. A 3 ms query that runs 5,000 times a second matters more than a report that takes 30 seconds once an hour. Compare with an earlier snapshot of the same view to see what changed.</p>
+    <p>Take the worst query to <code>EXPLAIN (ANALYZE, BUFFERS)</code>. If the plan was good last week, suspect changed statistics or data size, bloat, or a generic plan for a prepared statement. Load the <code>auto_explain</code> module so that slow plans are logged when they happen, because the plan you get later may not be the one that hurt.</p>
+    <p>In an incident, act in this order: stop the bleeding, then explain. Cancelling one blocker or stopping one batch job usually helps more than changing a setting.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Who is waiting, and for whom</strong><div><span class="pill">sql</span> <button type="button" class="copy-btn" data-copy-target="ex-slow-database">Copy</button></div></div>
+      <pre><code id="ex-slow-database">SELECT pid, state,
+       now() - xact_start AS xact_age,
+       wait_event_type, wait_event,
+       pg_blocking_pids(pid) AS blocked_by,
+       left(query, 60) AS query
+FROM pg_stat_activity
+WHERE state &lt;&gt; &#39;idle&#39;
+ORDER BY xact_start;
+
+-- Try the gentle one first.
+SELECT pg_cancel_backend(12345);      -- stops the current query
+SELECT pg_terminate_backend(12345);   -- closes the connection
+
+SELECT calls, total_exec_time, mean_exec_time, rows, query
+FROM pg_stat_statements
+ORDER BY total_exec_time DESC
+LIMIT 10;</code></pre>
+      <p>The first query is sorted so that the oldest transaction is on top. In a lock pile-up it is often idle in transaction, and everyone else is waiting behind it.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Restarting the database first. It clears the locks but also empties the cache and destroys the evidence, and the same blocker returns with the next deploy.</p>
+    <h4>Interview questions</h4>
+    <details><summary>All API endpoints that use PostgreSQL became slow five minutes ago. Walk through your first steps.</summary><p>Look at <code>pg_stat_activity</code>, grouped by state and wait event. Lock waits lead to the blocker through <code>pg_blocking_pids</code>. I/O or CPU leads to <code>pg_stat_statements</code> for the query with the most total time. Check for a recent deploy, migration or batch job. Cancel the culprit to recover, save the evidence, then fix the cause.</p><ul><li>Working or waiting: pg_stat_activity</li><li>Find blockers with pg_blocking_pids</li><li>Rank queries by total time</li><li>Correlate with recent changes</li><li>Mitigate first, keep evidence</li></ul></details><details><summary>You see dozens of sessions &quot;idle in transaction&quot;. What does it mean, and why is it harmful?</summary><p>The application opened a transaction and is not sending anything, often because it calls another service in between or forgot to commit after an error. Those sessions keep their locks, use up pooled connections and hold back VACUUM. Move slow work outside the transaction and set <code>idle_in_transaction_session_timeout</code> as a safety net.</p><ul><li>Transaction open, no query running</li><li>Holds locks and connections</li><li>Prevents cleanup of dead rows</li><li>Fix the code and set the timeout</li></ul></details>
+  </section></section>
+    <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights"><dt>The oldest transaction explains more than the slowest query</dt><dd>Bloat, dead rows that will not go away, a migration that hangs and lock pile-ups often lead back to one session that opened a transaction and forgot it. Put the age of the oldest transaction on the first dashboard.</dd><dt>Lock time is decided by other people’s queries</dt><dd>A schema change that needs a millisecond waits for whatever is already running, and everything new waits behind it. Teams that never have a migration outage are the ones that use a lock timeout and a retry every time.</dd><dt>Say which version you mean</dt><dd>Answers change between releases. Skip scans arrived in 18. Version 19 can rebuild a table without blocking it, logs long lock waits by default and turns JIT off by default. &quot;That depends on the version, and here is why&quot; is a strong answer.</dd></dl></section>
+    <nav class="pager" aria-label="Adjacent guides">
+      <span>← <a data-prev-entry href="nodejs.html">Node.js</a></span>
+      <span><a data-next-entry href="redis.html">Redis</a> →</span>
+    </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#mvcc">Row versions and snapshots</a></li><li><a href="#vacuum">VACUUM, bloat and wraparound</a></li><li><a href="#index-types">Index types and when each fits</a></li><li><a href="#btree-design">Composite, partial and covering indexes</a></li><li><a href="#explain">EXPLAIN and row estimates</a></li><li><a href="#hot-updates">HOT updates and the visibility map</a></li><li><a href="#isolation">Isolation levels as PostgreSQL implements them</a></li><li><a href="#locks-and-migrations">Locks and lock queues in migrations</a></li><li><a href="#job-queues">A job queue with SKIP LOCKED</a></li><li><a href="#connections">Connections and pooling</a></li><li><a href="#jsonb">JSONB or columns</a></li><li><a href="#replication">WAL, replication and failover</a></li><li><a href="#partitioning">Partitioning</a></li><li><a href="#slow-database">Diagnosing a slow database</a></li><li><a href="#insights">What experience teaches</a></li></ul>
+  </aside>
+</div></main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
+  </p></footer>
+</body>
+</html>

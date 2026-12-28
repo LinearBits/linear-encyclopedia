@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kubernetes interview guide · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="Kubernetes for interviews: 14 concepts, 28 questions, 19 min read, with answers and common mistakes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/guides/kubernetes.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/guides/kubernetes.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="Kubernetes interview guide · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="Kubernetes for interviews: 14 concepts, 28 questions, 19 min read, with answers and common mistakes.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kubernetes interview guide · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="Kubernetes for interviews: 14 concepts, 28 questions, 19 min read, with answers and common mistakes.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Kubernetes interview guide","description":"Kubernetes for interviews: 14 concepts, 28 questions, 19 min read, with answers and common mistakes.","url":"https://encyclopedia.linearbits.com/guides/kubernetes.html","dateModified":"2026-12-01","about":{"@type":"DefinedTerm","name":"Kubernetes","url":"https://encyclopedia.linearbits.com/entries/kubernetes.html"}}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
+    </div>
+  </div></header>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="index.html">Study guides</a> <span aria-hidden="true">/</span> <span>Kubernetes</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#326CE5"><path d="M12 2.3 3.8 7v10L12 21.7 20.2 17V7zm0 1.8 6.4 3.7v7.4L12 19.1l-6.4-3.7V7.8zm0 2.4-3.5 2v4l3.5 2 3.5-2v-4zm0 1.7 1.7 1v2l-1.7 1-1.7-1v-2z"/></svg><h1>Kubernetes interview guide</h1></div>
+    <p class="muted">14 concepts, 28 questions, 19 min read. Kubernetes 1.38, core APIs and Gateway API v1. Checked December 2026.</p>
+    <p class="lead">Kubernetes is a database of what you want and a set of loops that keep pushing the real world toward it. You write an object that says &quot;three copies of this image&quot;. Separate controllers notice the gap between that and reality, and each closes its own part. Nothing carries out your command from start to finish, so when something is stuck, ask which loop has work it cannot complete, and read what it reported.</p>
+    <p class="cta-row"><a href="https://linearbits.com/learn/tech/kubernetes">Practice these questions in Learn</a> <a href="../entries/kubernetes.html">Kubernetes reference</a></p>
+    <section class="entry-section"><h2>Core</h2><p class="muted">Asked in almost every interview on this topic.</p><section id="desired-state-and-control-plane" class="guide-concept">
+    <h3>Desired state and the control plane</h3>
+    <p class="guide-gist">You store the state you want in the API server, and independent controllers compare it with reality and act on the difference.</p>
+    <p>Every object has a <code>spec</code>, what you asked for, and usually a <code>status</code>, what is true now. A <strong>controller</strong> watches one kind of object and works to make the two match. It never finishes: if reality drifts, it acts again. This is why a pod you delete by hand comes back.</p>
+    <p>The <strong>API server</strong> is the only door. Everything reads and writes through it, and it stores objects in <strong>etcd</strong>, the cluster’s database. The <strong>scheduler</strong> looks for pods without a node and picks one. The <strong>controller manager</strong> runs the built-in loops. On each machine a <strong>kubelet</strong> starts the containers of the pods assigned to it and reports back.</p>
+    <p>These parts do not call each other. Creating a Deployment writes one object. The Deployment controller sees it and writes a ReplicaSet, the ReplicaSet controller writes pods, the scheduler writes a node name into each pod, and the kubelet on that node starts containers.</p>
+    <p>The design has a useful result. If the control plane is down, containers that are already running keep running. What stops is change: no rollouts, no new pods, no replacement for a pod that dies with its node.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Desired state and the control plane table"><table><thead><tr><th scope="col">Component</th><th scope="col">Job</th><th scope="col">If it is down</th></tr></thead><tbody><tr><th scope="row">API server</th><td>Checks and stores every change</td><td>No changes at all, <code>kubectl</code> fails</td></tr><tr><th scope="row">etcd</th><td>Holds all cluster state</td><td>The API server cannot work</td></tr><tr><th scope="row">Scheduler</th><td>Picks a node for new pods</td><td>New pods stay <code>Pending</code></td></tr><tr><th scope="row">Controller manager</th><td>Runs the built-in loops</td><td>No scaling, healing or rollouts</td></tr><tr><th scope="row">kubelet</th><td>Runs pods on one node</td><td>That node becomes <code>NotReady</code></td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Fixing production with <code>kubectl edit</code> when the manifests live in Git. The next deploy or the GitOps controller restores the old value, because the declared state wins. Change the source.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You run <code>kubectl apply</code> on a new Deployment. Trace what happens until a container is running.</summary><p>The API server validates the object and stores it in etcd. The Deployment controller creates a ReplicaSet, and the ReplicaSet controller creates pods with no node. The scheduler assigns each pod to a node. The kubelet there pulls the image and starts the containers, then reports status back. Each step reacts to a stored object.</p><ul><li>API server validates and stores in etcd</li><li>Deployment, then ReplicaSet, then pods</li><li>Scheduler binds pods to nodes</li><li>kubelet starts containers and reports status</li></ul></details><details><summary>The whole control plane goes down for ten minutes. What happens to your running application?</summary><p>Containers that are running keep running and existing Service routing stays in place, so users may notice nothing. But nothing can change. Crashed containers are restarted by the kubelet, while pods lost with a node are not replaced, and scaling and deploys wait until the API server is back.</p><ul><li>Running pods keep serving</li><li>No scheduling, scaling or rollouts</li><li>The kubelet still restarts containers locally</li><li>Lost nodes are not compensated</li></ul></details>
+  </section><section id="pods" class="guide-concept">
+    <h3>Why the pod is the unit</h3>
+    <p class="guide-gist">A pod is one or more containers that are placed together and share a network address and volumes, and it is replaced, never moved.</p>
+    <p>Containers in one pod always run on the same node. They share an IP address, so they reach each other on <code>localhost</code>, and they can share volumes. That allows a helper next to the main program without building it into the same image.</p>
+    <p>A pod is given a node <strong>once</strong>. If the node fails, that pod is gone, and a controller creates a new one with a new name and a new address. So never store a pod’s IP address, and rarely create a pod directly. A bare pod has nobody to replace it.</p>
+    <p><strong>Init containers</strong> run one after another and must finish before the main containers start. They suit setup work. A <strong>sidecar</strong> is an init container with <code>restartPolicy: Always</code>. It starts before the application, keeps running beside it, and is stopped after it.</p>
+    <p>Put two containers in one pod only if they must live, scale and fail together. An API and its database do not. You would not want a second database every time you add an API replica.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A real sidecar</strong><div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-pods">Copy</button></div></div>
+      <pre><code id="ex-pods">apiVersion: v1
+kind: Pod
+metadata:
+  name: api
+spec:
+  initContainers:
+    - name: proxy
+      image: example/proxy:2.1
+      restartPolicy: Always
+      startupProbe:
+        tcpSocket: { port: 15000 }
+  containers:
+    - name: api
+      image: example/api:1.4</code></pre>
+      <p>restartPolicy: Always inside initContainers is what makes it a sidecar. The api container starts only after the proxy passes its startup probe.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Adding a proxy as a normal second container in a Job. The Job’s main work ends, the proxy does not, and the pod never completes. A sidecar declared as an init container does not hold up the Job.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why does Kubernetes schedule pods and not single containers?</summary><p>Some processes have to be together: an app with its proxy or its log shipper. A pod guarantees they land on the same node, share an address and volumes, and start and stop as one. For the scheduler it is one unit with one total of resource requests.</p><ul><li>Shared network and volumes</li><li>Always on the same node</li><li>One lifecycle and one scaling unit</li></ul></details><details><summary>A teammate wants the API and its Redis cache in one pod &quot;so they are close&quot;. What do you say?</summary><p>Then every API replica brings its own Redis with different contents, both scale together, and every deploy of the API empties the cache. Run Redis as its own workload behind a Service. Sharing a pod is right only for helpers that belong to one instance, such as a proxy.</p><ul><li>Everything in a pod scales together</li><li>Everything restarts on each deploy</li><li>Use a separate workload and a Service</li><li>Pods are for tightly coupled helpers</li></ul></details>
+  </section><section id="deployments-and-rollouts" class="guide-concept">
+    <h3>Deployments, ReplicaSets and rollouts</h3>
+    <p class="guide-gist">A Deployment changes versions by growing a new ReplicaSet while shrinking the old one, and readiness decides how fast.</p>
+    <p>A <strong>ReplicaSet</strong> keeps a number of identical pods alive. A <strong>Deployment</strong> manages ReplicaSets, one for each version of the pod template. When you change the template, it creates a new ReplicaSet and moves pods over step by step.</p>
+    <p>Two numbers control the steps, both 25% by default. <code>maxSurge</code> is how many extra pods may exist, rounded up. <code>maxUnavailable</code> is how many may be missing, rounded down. The rollout continues only when new pods become <strong>ready</strong>, so without a readiness probe a broken version can replace a good one.</p>
+    <p>If the new pods never become ready, the rollout stops and the old ones keep serving. After <code>progressDeadlineSeconds</code>, 600 by default, the Deployment is marked as failed. It does <strong>not</strong> go back on its own. You run <code>kubectl rollout undo</code>, or your delivery tool does.</p>
+    <p>Rolling back scales the old ReplicaSet up again. It restores the pod template and nothing else. A database migration or a changed ConfigMap stays as it is, which is why the previous version must be able to run against the new schema.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A rollout that never drops capacity</strong><div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-deployments-and-rollouts">Copy</button></div></div>
+      <pre><code id="ex-deployments-and-rollouts">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  replicas: 4
+  strategy:
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
+  selector:
+    matchLabels: { app: api }
+  template:
+    metadata:
+      labels: { app: api }
+    spec:
+      containers:
+        - name: api
+          image: registry.example.com/api:1.4.2
+          readinessProbe:
+            httpGet: { path: /ready, port: 3000 }</code></pre>
+      <p>There are never fewer than four ready pods and never more than five that count toward the rollout. The cluster needs room for the extra one.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Expecting a failed rollout to undo itself. The Deployment reports <code>ProgressDeadlineExceeded</code> and waits. If the pipeline does not check <code>kubectl rollout status</code>, it shows green while half of the change is stuck.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A Deployment has 10 replicas and default rollout settings. How many pods can exist, and how many must be available, during an update?</summary><p>Up to 13 pods, with at least 8 available. The surge of 25% is 2.5, rounded up to 3. The unavailable share is also 2.5, rounded down to 2. Pods that are still terminating are not counted, so for a while you can see more than 13.</p><ul><li>Defaults are 25% and 25%</li><li>Surge rounds up, unavailable rounds down</li><li>At most 13, at least 8</li></ul></details><details><summary>A new version crashes at startup. What does the default rolling update do, and what does it not do?</summary><p>New pods never become ready, so the Deployment stops replacing old ones, and most of the old pods keep serving. After the progress deadline it is marked as failed. It does not roll back by itself. You undo it or ship a fix, and the pipeline should watch the rollout status.</p><ul><li>Readiness gates each step</li><li>Old pods continue to serve</li><li>Marked failed after the deadline</li><li>No automatic rollback</li></ul></details>
+  </section><section id="services-and-dns" class="guide-concept">
+    <h3>Services, labels and DNS</h3>
+    <p class="guide-gist">A Service is a stable name and address for whichever ready pods carry the matching labels right now.</p>
+    <p>Pods come and go with new addresses. A <strong>Service</strong> has a fixed virtual IP and a DNS name such as <code>orders.shop.svc.cluster.local</code>, which pods in the same namespace can shorten to <code>orders</code>. A controller keeps the list of matching pod addresses in <strong>EndpointSlices</strong>, and pods that are not ready are not used.</p>
+    <p>No process sits behind the virtual IP. On every node, <code>kube-proxy</code> or a network plugin installs rules that send a new <strong>connection</strong> to one of the pods. The choice is made once per connection, not once per request.</p>
+    <p>The types build on each other. <code>ClusterIP</code> is reachable only inside the cluster. <code>NodePort</code> also opens a port on every node. <code>LoadBalancer</code> also asks the cloud provider for an external load balancer. A <strong>headless</strong> Service, with <code>clusterIP: None</code>, has no virtual IP, and its DNS name returns the pod addresses.</p>
+    <p>The link between a Service and its pods is only labels. One wrong letter in the selector is not an error. It gives you a Service with no endpoints.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Port and targetPort</strong><div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-services-and-dns">Copy</button></div></div>
+      <pre><code id="ex-services-and-dns">apiVersion: v1
+kind: Service
+metadata:
+  name: orders
+  namespace: shop
+spec:
+  selector: { app: orders }
+  ports:
+    - port: 80
+      targetPort: 3000</code></pre>
+      <p>Clients call http://orders on port 80, and the traffic goes to port 3000 of pods labelled app: orders. If the selector matches nothing, the Service exists and every connection fails.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Looking for the fault in DNS or the network first. Run <code>kubectl get endpointslices -l kubernetes.io/service-name=orders</code>. An empty list means wrong labels or pods that are not ready, and those are the usual causes.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Pods are running, the Service exists, and connections to it fail. What do you check, in order?</summary><p>First the endpoints. If the list is empty, compare the Service selector with the pod labels and check that the pods are ready. If there are endpoints, check that <code>targetPort</code> is the port the app listens on and that it listens on all interfaces. After that, look at network policies.</p><ul><li>EndpointSlices first</li><li>Selector against labels, then readiness</li><li>targetPort and the bind address</li><li>Network policy last</li></ul></details><details><summary>You scale a gRPC backend from 2 to 10 pods and the new ones stay idle. Why?</summary><p>A Service balances connections, not requests. gRPC keeps one HTTP/2 connection open and sends every call over it, so existing clients stay on the old pods. Balance per request instead: use client-side balancing with a headless Service, or a proxy or mesh that understands HTTP/2.</p><ul><li>kube-proxy decides per connection</li><li>HTTP/2 reuses one long connection</li><li>Client-side or proxy balancing per request</li></ul></details>
+  </section><section id="config-and-secrets" class="guide-concept">
+    <h3>ConfigMaps and Secrets</h3>
+    <p class="guide-gist">Both hold configuration outside the image. A Secret is only encoded, so what protects it is access control and encryption you turn on.</p>
+    <p>A <strong>ConfigMap</strong> holds plain settings and a <strong>Secret</strong> holds sensitive ones. A pod reads them as environment variables or as files in a mounted volume. Both live in one namespace, and a ConfigMap is limited to 1 MiB.</p>
+    <p>Updates behave differently. Environment variables are set when the container starts and never change. Mounted files are updated after a delay, but not when mounted with <code>subPath</code>, and your application still has to read them again. Nothing restarts by itself.</p>
+    <p>A clean way to handle this is to treat configuration as part of the version. Give each ConfigMap a name with a hash of its content, or put that hash in an annotation on the pod template. Then a changed setting starts a normal rollout, and you can roll it back.</p>
+    <p>Values in a Secret are <strong>base64</strong>, which is an encoding and not encryption. By default they are stored unencrypted in etcd. Turn on encryption at rest, limit who can read Secrets, and consider an external secret store that syncs them in, so that they are not in Git.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Committing a Secret manifest because &quot;it is encoded&quot;. Anyone can decode base64 in one command. Commit a reference to an external store or an encrypted form.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You changed a ConfigMap and the application still uses the old value. Why, and how do you make it reliable?</summary><p>If it is read as an environment variable, the value is fixed until the container restarts. A mounted file is updated after a delay, but the app has to reload it, and <code>subPath</code> mounts never update. Put a hash of the config in the pod template or in its name, so each change triggers a rollout.</p><ul><li>Environment variables do not change</li><li>Mounted files update later, except subPath</li><li>The app has to reload</li><li>Hash the config to trigger a rollout</li></ul></details><details><summary>How safe is a Kubernetes Secret out of the box?</summary><p>Not very. The value is base64, stored unencrypted in etcd by default, and readable by anyone with <code>get</code> or <code>list</code> on Secrets. Anyone who can create pods in the namespace can also mount it. Enable encryption at rest, restrict access tightly, and keep the source in an external manager.</p><ul><li>base64 is not encryption</li><li>Unencrypted in etcd by default</li><li>Creating pods implies reading Secrets</li><li>Encryption at rest, RBAC, external store</li></ul></details>
+  </section></section><section class="entry-section"><h2>Production</h2><p class="muted">Asked of people who have run it for real users.</p><section id="probes" class="guide-concept">
+    <h3>Choosing what a probe checks</h3>
+    <p class="guide-gist">A failed liveness probe restarts the container and a failed readiness probe only stops its traffic, so each needs a different question.</p>
+    <p>Pick the check by asking what the action would fix. <strong>Liveness</strong> restarts, so it should fail only when a restart helps, such as a deadlock. <strong>Readiness</strong> removes the pod from Services, so it should fail when this pod cannot serve now. <strong>Startup</strong> holds the other two back until the program has started.</p>
+    <p>The defaults are strict: a check every 10 seconds, a <strong>timeout of 1 second</strong>, and three failures in a row. A busy process that answers in 1.2 seconds therefore counts as failing, exactly when it is under load. Restarting it moves the load to the others.</p>
+    <p>Dependencies need thought. If readiness checks a database that every replica shares, a database problem makes all pods unready at once, and clients get connection failures in place of your own error page. Check what is specific to this pod, and handle a shared outage in the application.</p>
+    <p>If the process exits by itself when it is broken, you may not need a liveness probe. The kubelet restarts an exited container anyway.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Three different questions</strong><div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-probes">Copy</button></div></div>
+      <pre><code id="ex-probes">startupProbe:
+  httpGet: { path: /live, port: 3000 }
+  periodSeconds: 5
+  failureThreshold: 30
+livenessProbe:
+  httpGet: { path: /live, port: 3000 }
+  periodSeconds: 10
+  timeoutSeconds: 3
+  failureThreshold: 6
+readinessProbe:
+  httpGet: { path: /ready, port: 3000 }
+  periodSeconds: 5
+  timeoutSeconds: 2</code></pre>
+      <p>Startup may take 5 × 30 = 150 seconds. After that, a stuck process is restarted after about a minute, but stops receiving traffic much sooner.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Solving a slow start with a long <code>initialDelaySeconds</code> on liveness. It delays the detection of real hangs on every start, and it still fails on the day startup takes longer. Use a startup probe.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Should a readiness probe fail when the shared database is down?</summary><p>Usually not. All replicas would become unready together, the Service would have no endpoints, and clients would see connection errors where a clear error or cached data was possible. Let readiness describe this pod. It can make sense when the pod is useless without that dependency and others may still reach it.</p><ul><li>A shared dependency fails all pods at once</li><li>No endpoints means no response at all</li><li>Readiness is about this pod</li><li>Name the exception</li></ul></details><details><summary>An app needs 70 seconds to start and has only a default liveness probe on its HTTP port. What happens, and what do you change?</summary><p>The probe runs every 10 seconds and gives up after 3 failures, so the container is killed within about 30 seconds and never finishes starting. Add a startup probe with room to spare, such as 30 attempts 5 seconds apart. Liveness begins only after the startup probe has passed.</p><ul><li>Default period 10 s, threshold 3</li><li>Killed before startup completes</li><li>A startup probe holds liveness back</li></ul></details>
+  </section><section id="requests-and-limits" class="guide-concept">
+    <h3>Requests, limits and who gets evicted</h3>
+    <p class="guide-gist">Requests are promises used for placing pods, limits are ceilings enforced by the kernel, and usage above the request is borrowed.</p>
+    <p>The scheduler looks only at <strong>requests</strong>. It adds up what the pods on a node have asked for, not what they use. A cluster can be 20% busy and still refuse a pod, because the capacity is already promised.</p>
+    <p>When CPU is contested, the kernel shares it in proportion to requests. A CPU <strong>limit</strong> is a hard ceiling that throttles even when the node is idle, so many teams leave it off for latency-sensitive services and set good requests. Memory cannot be shared out like that. Set a memory limit, and for steady services make it equal to the request.</p>
+    <p>When a node runs low on memory, the kubelet <strong>evicts</strong> pods. Those using more than they requested go first, ordered by priority and by how far over they are. A pod with no requests is over from its first byte.</p>
+    <p>The <strong>QoS class</strong> is a label that follows from your settings. <code>Guaranteed</code> means requests equal limits for CPU and memory in every container, <code>BestEffort</code> means neither is set, and everything else is <code>Burstable</code>. Requests should come from measurements. Since version 1.35 you can also change CPU and memory of a running pod in place.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Requests, limits and who gets evicted table"><table><thead><tr><th scope="col"></th><th scope="col">Request</th><th scope="col">Limit</th></tr></thead><tbody><tr><th scope="row">Used by</th><td>The scheduler and the autoscaler</td><td>The kernel on the node</td></tr><tr><th scope="row">CPU</th><td>Share when the node is busy</td><td>Throttled above it</td></tr><tr><th scope="row">Memory</th><td>Protection from eviction</td><td>Killed above it</td></tr><tr><th scope="row">If it is missing</th><td>Placed anywhere, evicted first</td><td>May use what the node has</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Copying the same generous requests into every service. Nodes fill up on paper, new pods stay <code>Pending</code>, the autoscaler buys machines, and actual usage stays low.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Nodes show 20% CPU use, but a new pod stays <code>Pending</code> with &quot;Insufficient cpu&quot;. How is that possible?</summary><p>Scheduling is based on requests, not on usage. Existing pods have reserved nearly all of the CPU even though they use little of it. Compare requests with measured use and lower the inflated ones. Adding nodes also works, but you pay for capacity that nobody uses.</p><ul><li>The scheduler counts requests</li><li>Reserved is not the same as used</li><li>Right-size requests before adding nodes</li></ul></details><details><summary>A node runs short of memory. Which pods are evicted first, and how do you protect an important one?</summary><p>Pods that use more memory than they requested go first, ordered by priority and by how far they are over. Pods without requests are always over. To protect one, set a realistic memory request, make the limit equal to it, and give it a higher priority class.</p><ul><li>Usage above the request goes first</li><li>Then priority, then the size of the excess</li><li>Realistic requests protect the pod</li><li>A priority class helps</li></ul></details>
+  </section><section id="scheduling" class="guide-concept">
+    <h3>Placing pods: affinity, taints and spread</h3>
+    <p class="guide-gist">Affinity pulls a pod toward nodes, a taint pushes pods away unless they tolerate it, and spread constraints keep replicas apart.</p>
+    <p>The scheduler first removes nodes that cannot run the pod, then scores the rest. Your rules can take part in either step. A <strong>required</strong> rule filters and can leave a pod <code>Pending</code>. A <strong>preferred</strong> rule only changes the score.</p>
+    <p><strong>Node affinity</strong> is a wish of the pod: run me where this label exists. A <strong>taint</strong> is a refusal by the node: nobody here without permission. The permission is a <strong>toleration</strong>. It allows a pod onto the node but does not send it there. To reserve nodes for a team you need both, the taint to keep others out and the affinity to bring yours in.</p>
+    <p>Replicas help only if they do not fail together. A <strong>topology spread constraint</strong> limits how uneven the count may be between zones or nodes. With <code>maxSkew: 1</code> across three zones, six replicas become two in each.</p>
+    <p>These rules count only when a pod is placed. Nothing is moved afterwards, so scaling down or losing a zone can leave an uneven layout until pods are recreated.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Spread replicas over zones</strong><div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-scheduling">Copy</button></div></div>
+      <pre><code id="ex-scheduling">topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: topology.kubernetes.io/zone
+    whenUnsatisfiable: ScheduleAnyway
+    labelSelector:
+      matchLabels: { app: api }
+    matchLabelKeys: [pod-template-hash]</code></pre>
+      <p>ScheduleAnyway makes it a preference. DoNotSchedule would leave pods Pending when a zone is full. The hash key counts only pods of the same version, so a rollout spreads properly.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using required anti-affinity &quot;one per node&quot; on a service that scales. When replicas outnumber nodes, the extra pods stay <code>Pending</code>, usually during the peak you were scaling for.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You taint GPU nodes and add the toleration to the training jobs. Some jobs still land on normal nodes. Why?</summary><p>A toleration only permits a pod to use the tainted node. It does not attract it. Add node affinity or a node selector for the GPU label so the jobs must go there. Requesting the GPU resource also has that effect. The taint keeps other workloads out.</p><ul><li>A toleration allows, it does not attract</li><li>Affinity or a selector attracts</li><li>Dedicated nodes need both</li></ul></details><details><summary>You had six replicas, one zone failed, and the service went down. What was missing?</summary><p>Nothing required the replicas to be in different zones, so most or all sat in the zone that failed. Add a topology spread constraint on the zone label with a skew of 1, keep enough capacity in the remaining zones, and check that storage and load balancers are also not tied to one zone.</p><ul><li>Replicas alone do not spread</li><li>Spread constraint on the zone key</li><li>Spare capacity in the other zones</li><li>Zonal storage can still pin a pod</li></ul></details>
+  </section><section id="ingress-and-gateway" class="guide-concept">
+    <h3>Getting traffic in: Ingress and Gateway API</h3>
+    <p class="guide-gist">Ingress and Gateway API objects only describe HTTP routes, and a controller you install runs the proxy that follows them.</p>
+    <p>A <code>LoadBalancer</code> Service gives you one external address per service and works on connections. For web traffic you want one entry point that routes by host and path and ends TLS. That is what an <strong>Ingress</strong> or a <strong>Gateway</strong> describes.</p>
+    <p>The object alone does nothing. An <strong>Ingress controller</strong>, a proxy such as Traefik, HAProxy or a cloud load balancer, must be installed to read it. A cluster without one accepts your Ingress and gives it no address.</p>
+    <p>The Ingress API is stable but <strong>frozen</strong>. It covers hosts, paths and TLS, and everything else went into annotations that differ between controllers. The Kubernetes project now recommends <strong>Gateway API</strong>. The community’s own Ingress NGINX controller was retired in March 2026 and gets no more security fixes, so many teams are migrating.</p>
+    <p>Gateway API splits the work by role. The platform team owns the <code>Gateway</code>: addresses, ports and certificates. Application teams own <code>HTTPRoute</code> objects that attach to it. Header matching and weighted traffic are part of the standard, so a canary needs no annotation.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A canary with weights</strong><div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-ingress-and-gateway">Copy</button></div></div>
+      <pre><code id="ex-ingress-and-gateway">apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: shop
+spec:
+  parentRefs:
+    - name: public
+  hostnames: [shop.example.com]
+  rules:
+    - matches:
+        - path: { type: PathPrefix, value: /api }
+      backendRefs:
+        - { name: api-v1, port: 80, weight: 95 }
+        - { name: api-v2, port: 80, weight: 5 }</code></pre>
+      <p>About 5% of the requests to /api reach the new version. By default the Gateway named public accepts routes only from its own namespace.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Creating a <code>LoadBalancer</code> Service for every microservice. Each one can become a billed cloud load balancer with its own address and certificate, and nothing is shared.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You created an Ingress and it never gets an address. No errors anywhere. What is the most likely reason?</summary><p>No controller is handling it. An Ingress is only a description, and the API server accepts it even if nothing reads it. Check that an Ingress controller is installed and that <code>ingressClassName</code> matches its class. If both are right, read the controller’s own logs.</p><ul><li>The object needs a controller</li><li>The ingress class has to match</li><li>Look at the controller’s logs</li></ul></details><details><summary>What does Gateway API give you that Ingress does not?</summary><p>Ingress standardizes only hosts, paths and TLS, so other features became annotations that work with one vendor. Gateway API has traffic weights, header matching and gRPC routes in the standard. It also separates roles: operators own the Gateway, teams own their routes. Ingress is frozen, not removed.</p><ul><li>Portable features in place of annotations</li><li>Separate objects for operators and app teams</li><li>Weights and header matching built in</li><li>Ingress is frozen but still supported</li></ul></details>
+  </section><section id="autoscaling" class="guide-concept">
+    <h3>Autoscaling pods and nodes</h3>
+    <p class="guide-gist">The pod autoscaler changes replicas from a metric ratio, and the node autoscaler adds machines only when pods cannot be placed.</p>
+    <p>The <strong>Horizontal Pod Autoscaler</strong> checks metrics every 15 seconds by default and computes <code>ceil(current replicas × current value ÷ target)</code>. Four pods at 90% with a target of 60% become six. Differences under 10% are ignored.</p>
+    <p>CPU utilization is a percentage of the <strong>request</strong>. If a container has no CPU request, the autoscaler cannot compute it and does nothing. If the request is too low, a pod can show 300% while it is fine.</p>
+    <p>Scaling up acts at once. Scaling down uses the highest recommendation of the last five minutes, which prevents flapping. The limits on both can be tuned per workload.</p>
+    <p>A <strong>node autoscaler</strong> reacts to pods that are <code>Pending</code>, and it also counts requests, not usage. So a spike goes through a chain: metric delay, new pods, new machine, image pull, startup, readiness. This takes minutes. Scale on something that moves earlier than CPU, such as queue length or requests in flight, and keep some spare room.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Scale early, shrink slowly</strong><div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-autoscaling">Copy</button></div></div>
+      <pre><code id="ex-autoscaling">apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: api }
+  minReplicas: 3
+  maxReplicas: 30
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 60 }
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 600</code></pre>
+      <p>A target of 60% leaves room for the time that new pods need to start. maxReplicas also protects the database from too many connections.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Setting <code>replicas</code> in the manifest while an autoscaler manages the same Deployment. Every apply resets the count, and the service shrinks in the middle of the day. Remove the field.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A Deployment has 5 pods at 80% CPU and an autoscaling target of 50%. How many replicas follow? And at 53%?</summary><p>Eight. The formula is current replicas times current value divided by target: 5 × 80 ÷ 50 = 8. At 53% the ratio is 1.06, which is within the default tolerance of 10%, so nothing changes.</p><ul><li>ceil(5 × 80 / 50) = 8</li><li>Percentage is relative to the request</li><li>10% tolerance prevents small changes</li></ul></details><details><summary>Traffic triples within a minute, the autoscaler works, and users still see errors for five minutes. What do you change?</summary><p>Scaling has a chain of delays: metrics, scheduling, perhaps a new node, image pull and startup. Keep more headroom with a lower target or a higher minimum, scale on a leading signal such as queue length, make images and startup faster, and shed load meanwhile. For known peaks, scale ahead of time.</p><ul><li>Name the chain of delays</li><li>Headroom or a higher minimum</li><li>A leading metric instead of CPU</li><li>Faster startup</li><li>Schedule known peaks</li></ul></details>
+  </section><section id="shutdown-and-disruption" class="guide-concept">
+    <h3>Graceful shutdown and disruption budgets</h3>
+    <p class="guide-gist">A pod gets its stop signal at the same moment the cluster starts to route around it, so for a short time it must serve while leaving.</p>
+    <p>When a pod is deleted, two things start <strong>in parallel</strong>. The kubelet runs the <code>preStop</code> hook and then sends <code>SIGTERM</code>. The control plane marks the endpoint as not ready, and every node and load balancer has to learn about it. If your process exits at once, new connections still arrive for a moment and fail.</p>
+    <p>So wait a little before stopping. A <code>preStop</code> sleep of a few seconds gives the change time to spread. Then handle <code>SIGTERM</code>: stop accepting, finish open requests, exit. All of it has to fit in <code>terminationGracePeriodSeconds</code>, 30 by default, after which the rest is killed.</p>
+    <p>Pods also stop because of maintenance. A <strong>PodDisruptionBudget</strong> says how many pods may be missing at a time during a <strong>voluntary</strong> disruption, such as draining a node for an upgrade. It does not help against a crash, and it does not limit a rollout of the Deployment itself.</p>
+    <p>A budget can also block. If it allows zero disruptions, which is what <code>minAvailable: 1</code> means for a single replica, the drain never completes. Set <code>unhealthyPodEvictionPolicy: AlwaysAllow</code>, so pods that are already broken cannot hold up an upgrade.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Leave slowly, and one at a time</strong><div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-shutdown-and-disruption">Copy</button></div></div>
+      <pre><code id="ex-shutdown-and-disruption"># In the pod template
+spec:
+  terminationGracePeriodSeconds: 45
+  containers:
+    - name: api
+      image: registry.example.com/api:1.4.2
+      lifecycle:
+        preStop:
+          sleep: { seconds: 5 }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: api
+spec:
+  maxUnavailable: 1
+  unhealthyPodEvictionPolicy: AlwaysAllow
+  selector:
+    matchLabels: { app: api }</code></pre>
+      <p>The sleep runs inside the grace period, so 40 seconds are left for open requests. The built-in sleep action needs no shell in the image.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Failing the readiness probe on <code>SIGTERM</code> and calling it solved. The endpoint is already marked not ready on deletion. What is missing is time for the news to arrive, not another signal.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Each deploy causes a few seconds of 502 errors, although the app handles <code>SIGTERM</code> and exits quickly. Why?</summary><p>Exiting quickly is the problem. The signal and the removal from the load balancer happen in parallel, so some proxies still send traffic to a process that is gone. Add a short <code>preStop</code> sleep, then drain open requests, and keep the total inside the grace period. Also check readiness on the new pods.</p><ul><li>Termination and endpoint removal run in parallel</li><li>Keep serving for a few seconds</li><li>preStop sleep, then drain</li><li>Stay within the grace period</li></ul></details><details><summary>A node upgrade hangs because a drain never finishes. What is a common cause, and how do you fix it?</summary><p>A PodDisruptionBudget allows no evictions. Typical cases are <code>minAvailable: 1</code> with one replica, or a budget on pods that are already unhealthy. Run at least two replicas and use <code>maxUnavailable: 1</code>. Set <code>unhealthyPodEvictionPolicy: AlwaysAllow</code> for broken pods. <code>kubectl get pdb</code> shows the allowed disruptions.</p><ul><li>The budget allows zero disruptions</li><li>A single replica cannot be both protected and drained</li><li>Unhealthy pods can block by default</li><li>Check allowed disruptions with kubectl get pdb</li></ul></details>
+  </section><section id="debugging" class="guide-concept">
+    <h3>Reading a pod that is stuck</h3>
+    <p class="guide-gist">The status tells you which step failed, and each step has one place that explains it: events, the previous logs or the endpoints.</p>
+    <p>Follow the order in which a pod comes to life: scheduled, image pulled, configuration found, container started, ready. The status names the step where it stopped. <code>kubectl describe pod</code> shows the <strong>events</strong>, which are messages from the scheduler and the kubelet. They answer most questions about a container that never ran.</p>
+    <p><code>CrashLoopBackOff</code> is not a cause. It says the container started, ended, and is waiting before the next try. The wait doubles from 10 seconds up to 5 minutes. The logs you want are from the attempt that died: <code>kubectl logs --previous</code>.</p>
+    <p>Then read the last state in <code>describe</code>. <code>OOMKilled</code> is memory. Exit code 137 with the reason <code>Error</code> often means a failed liveness probe or a missed shutdown. Exit code 0 in a Deployment means that the program finished, which a server should not do.</p>
+    <p>If the image has no shell, <code>kubectl debug</code> adds a temporary container with your tools to the running pod. Before you blame the platform, compare with the last version that worked: <code>kubectl rollout history</code>, and a diff of the manifests.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Reading a pod that is stuck table"><table><thead><tr><th scope="col">You see</th><th scope="col">It means</th><th scope="col">Look at</th></tr></thead><tbody><tr><th scope="row"><code>Pending</code></th><td>No node fits, or a volume is missing</td><td>Events from the scheduler</td></tr><tr><th scope="row"><code>ImagePullBackOff</code></th><td>Wrong name or tag, or no registry access</td><td>Events, pull secret</td></tr><tr><th scope="row"><code>CreateContainerConfigError</code></th><td>A ConfigMap, Secret or key does not exist</td><td>Events</td></tr><tr><th scope="row"><code>CrashLoopBackOff</code></th><td>The process keeps ending</td><td><code>logs --previous</code>, exit code</td></tr><tr><th scope="row">Running, <code>0/1</code> ready</th><td>The readiness probe fails</td><td>Events, probe path and port</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Deleting the pod to &quot;restart it&quot; before looking. The events, the previous logs and the exit code go with it. Save them first.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A pod is in <code>CrashLoopBackOff</code> and <code>kubectl logs</code> shows nothing useful. What next?</summary><p>Use <code>kubectl logs --previous</code>, because the current container may have only just started. Then read the last state and exit code in <code>kubectl describe</code>: <code>OOMKilled</code>, a failed liveness probe, or 127 for a wrong command. If it dies too early, run the image with its command replaced and look around.</p><ul><li>Logs of the previous container</li><li>Last state, reason and exit code</li><li>Events about probes</li><li>Override the command to investigate</li></ul></details><details><summary>Give the main reasons for a pod to stay <code>Pending</code>, and say how you tell them apart.</summary><p>Not enough requested CPU or memory on any node, a taint without a toleration, an affinity or spread rule that no node meets, or a volume that is unbound or in another zone. The scheduler writes the reason in the pod’s events with a count of nodes for each one.</p><ul><li>Requests do not fit</li><li>Taints, affinity or spread rules</li><li>Unbound or zonal volumes</li><li>Scheduler events list the reasons per node</li></ul></details>
+  </section></section><section class="entry-section"><h2>Staff</h2><p class="muted">Asked for senior and staff roles.</p><section id="stateful-workloads" class="guide-concept">
+    <h3>StatefulSets, volumes and databases</h3>
+    <p class="guide-gist">A StatefulSet gives each pod a fixed name and its own disk. It does not know anything about replication or failover.</p>
+    <p>Pods of a Deployment are interchangeable. A <strong>StatefulSet</strong> gives each one an identity that survives restarts: <code>db-0</code>, <code>db-1</code>, with a stable DNS name through a headless Service, and a <strong>PersistentVolumeClaim</strong> of its own. By default they start in order and are updated in reverse order.</p>
+    <p>A claim asks for storage, and a <strong>StorageClass</strong> creates a disk for it. Cloud disks usually belong to one zone, so use <code>WaitForFirstConsumer</code>, which picks the zone after the pod is scheduled. <code>ReadWriteOnce</code> means one <strong>node</strong> may mount it, not one pod. For one pod there is <code>ReadWriteOncePod</code>.</p>
+    <p>Kubernetes protects identity more than availability. If a node stops answering, its StatefulSet pod is not replaced until the node returns or is removed, because two running copies of <code>db-0</code> could corrupt data. Plan for this delay.</p>
+    <p>What remains is the hard part: electing a leader, replicating, taking backups, upgrading. That is the job of an <strong>operator</strong> for the specific database. Deleting or shrinking a StatefulSet keeps its volumes by default. This is safe, and it costs money until you clean up.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Scaling a database StatefulSet from one to three and assuming it is now replicated. You have three separate empty databases with their own disks, unless the software or an operator joins them.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A node dies. Deployment pods are back within minutes, but <code>db-0</code> hangs in <code>Terminating</code>. Why, and what do you do?</summary><p>A StatefulSet promises at most one pod per identity. The control plane cannot tell a dead node from an unreachable one, so it does not start a second <code>db-0</code>. First confirm that the machine is really off, then delete the Node object. Forcing the pod while the old one still runs risks two writers.</p><ul><li>At most one pod per identity</li><li>Unreachable is not proof of dead</li><li>Confirm, then remove the node</li><li>Force deletion can cause split brain</li></ul></details><details><summary>Would you run your main Postgres database on Kubernetes?</summary><p>It works with a mature operator that handles failover, backups and upgrades, a team that knows both systems, and storage with known limits. Otherwise a managed database is the better choice, since a StatefulSet gives only identity and disks. I would decide by who will restore it at night and how often we rehearse that.</p><ul><li>A StatefulSet does not provide failover or backups</li><li>Needs an operator and the skills</li><li>A managed service is a sound default</li><li>Decide on recovery, not on installation</li></ul></details>
+  </section><section id="access-and-isolation" class="guide-concept">
+    <h3>RBAC, network policy and tenancy</h3>
+    <p class="guide-gist">By default pods can talk to every other pod, and the right to create pods quietly includes most other rights in the namespace.</p>
+    <p><strong>RBAC</strong> gives verbs on resources to users and service accounts. A <code>Role</code> applies in one namespace and a <code>ClusterRole</code> can apply everywhere. Rules only add. There is no deny rule, so a grant that is too wide cannot be narrowed by another one.</p>
+    <p>Some rights are larger than they look. Whoever can create pods in a namespace can mount any Secret there and run as any service account in it. Being able to <code>list</code> Secrets shows their contents. So the <strong>namespace</strong> is the smallest useful boundary, and two teams that do not trust each other should not share one.</p>
+    <p>All pods can reach each other until a <strong>NetworkPolicy</strong> selects them. From then on only what some policy allows gets through. Policies are additive, and for a connection both the sender’s egress and the receiver’s ingress must allow it. They work only if your network plugin enforces them. Without that the API accepts them and nothing changes.</p>
+    <p>Limit what a pod can do to its node with <strong>Pod Security</strong> admission, using the <code>restricted</code> level where possible. Then a stolen token or a broken process has less to work with. Pods that do not call the API should not mount a token: <code>automountServiceAccountToken: false</code>.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Deny by default, then allow</strong><div><span class="pill">yaml</span> <button type="button" class="copy-btn" data-copy-target="ex-access-and-isolation">Copy</button></div></div>
+      <pre><code id="ex-access-and-isolation">apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: shop
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns
+  namespace: shop
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: kube-system }
+      ports:
+        - { protocol: UDP, port: 53 }
+        - { protocol: TCP, port: 53 }</code></pre>
+      <p>The first policy also blocks DNS, which makes every hostname fail. The second opens it again. After these, add one policy for each connection you know about.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Giving a CI job <code>cluster-admin</code> because one permission was missing. The pipeline then holds the keys to the whole cluster, and anyone who can change a build script has them too.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A developer may create Deployments in a namespace but has no access to Secrets. Can they read a Secret there?</summary><p>Yes. They create a pod that mounts the Secret and prints it. They can also run a pod under any service account in that namespace and use its rights. So treat the right to create workloads as access to everything in the namespace, and separate sensitive workloads into their own.</p><ul><li>Pods can mount any Secret in the namespace</li><li>Pods can use any service account there</li><li>The namespace is the real boundary</li></ul></details><details><summary>You apply a default-deny network policy. In one cluster everything breaks, in another nothing changes. Explain both.</summary><p>In the first, denying egress also blocks DNS, so names stop resolving. Allow port 53 to the cluster DNS, then the connections you need on both sides. In the second, the network plugin does not enforce policies, so the object is stored and ignored. Test a policy by trying a connection it should block.</p><ul><li>Default-deny egress blocks DNS</li><li>Sender and receiver must both allow</li><li>Enforcement depends on the network plugin</li><li>Verify with a blocked connection</li></ul></details>
+  </section></section>
+    <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights"><dt>The platform is the expensive part, not the cluster</dt><dd>Creating a cluster takes minutes. Upgrades several times a year, certificates, network plugins, monitoring and access rules take people. With a few services and one team, a managed container platform is usually the better answer, and saying so in an interview shows more judgment than defending Kubernetes.</dd><dt>Requests are the most valuable numbers in the cluster</dt><dd>Scheduling, node count, autoscaling, eviction order and the bill all follow from resource requests, and most teams guess them once and never look again. Comparing requests with measured use every quarter often saves more than any new tool.</dd><dt>Good answers name the component</dt><dd>&quot;Kubernetes restarts it&quot; invites a follow-up you may not enjoy. &quot;The kubelet restarts the container on the same node, but if the node is gone the ReplicaSet controller creates a new pod&quot; shows that you know which loop acts, and that is what the interviewer is trying to find out.</dd></dl></section>
+    <nav class="pager" aria-label="Adjacent guides">
+      <span>← <a data-prev-entry href="kafka.html">Kafka</a></span>
+      <span><a data-next-entry href="docker.html">Docker</a> →</span>
+    </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#desired-state-and-control-plane">Desired state and the control plane</a></li><li><a href="#pods">Why the pod is the unit</a></li><li><a href="#deployments-and-rollouts">Deployments, ReplicaSets and rollouts</a></li><li><a href="#services-and-dns">Services, labels and DNS</a></li><li><a href="#config-and-secrets">ConfigMaps and Secrets</a></li><li><a href="#probes">Choosing what a probe checks</a></li><li><a href="#requests-and-limits">Requests, limits and who gets evicted</a></li><li><a href="#scheduling">Placing pods: affinity, taints and spread</a></li><li><a href="#ingress-and-gateway">Getting traffic in: Ingress and Gateway API</a></li><li><a href="#autoscaling">Autoscaling pods and nodes</a></li><li><a href="#shutdown-and-disruption">Graceful shutdown and disruption budgets</a></li><li><a href="#debugging">Reading a pod that is stuck</a></li><li><a href="#stateful-workloads">StatefulSets, volumes and databases</a></li><li><a href="#access-and-isolation">RBAC, network policy and tenancy</a></li><li><a href="#insights">What experience teaches</a></li></ul>
+  </aside>
+</div></main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
+  </p></footer>
+</body>
+</html>

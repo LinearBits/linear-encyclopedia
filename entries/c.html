@@ -2,33 +2,64 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>C · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="Foundational systems programming language giving deterministic memory layout, zero-overhead abstractions, and direct OS/hardware ABI access.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/entries/c.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/entries/c.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="C · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="Foundational systems programming language giving deterministic memory layout, zero-overhead abstractions, and direct OS/hardware ABI access.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="C · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="Foundational systems programming language giving deterministic memory layout, zero-overhead abstractions, and direct OS/hardware ABI access.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="../style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"C","termCode":"c","description":"Foundational systems programming language giving deterministic memory layout, zero-overhead abstractions, and direct OS/hardware ABI access.","alternateName":["c99","c11","ansi c"],"url":"https://linearbits.com/learn/tech/c","inDefinedTermSet":"https://linearbits.com/learn/tech"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"DefinedTerm","name":"C","termCode":"c","description":"Foundational systems programming language giving deterministic memory layout, zero-overhead abstractions, and direct OS/hardware ABI access.","alternateName":["c99","c11","ansi c"],"url":"https://encyclopedia.linearbits.com/entries/c.html","inDefinedTermSet":"https://encyclopedia.linearbits.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tech Encyclopedia","item":"https://encyclopedia.linearbits.com/"},{"@type":"ListItem","position":2,"name":"C","item":"https://encyclopedia.linearbits.com/entries/c.html"}]}]}</script>
   <script src="../search-index.js" defer></script>
   <script src="../search.js" defer></script>
 </head>
 <body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
   <header class="site-header"><div class="wrap">
-    <a class="brand" href="../index.html">LinearBits Tech Encyclopedia</a>
-    <nav class="nav-links" aria-label="Site navigation">
-      <a href="../compare.html">Compare</a><a href="../graph.html">Graph</a><a href="../stacks.html">Stacks</a><a href="../roadmaps.html">Roadmaps</a><a href="../adr.html">ADR</a><a href="../audit.html">Audit</a><a href="../interview.html">Interview</a><a href="../flashcards.html">Flashcards</a><a href="../glossary.html">Glossary</a><a href="../snippets.html">Snippets</a>
-      <a href="../offline/index.html">Mobile</a>
-      <a href="https://linearbits.com/learn/tech">Learn ↗</a>
-    </nav>
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
     <div class="header-tools">
-      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K)">⌘K</button>
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
       <select id="theme-select" class="theme-select" aria-label="Color theme">
-        <option value="auto">Theme: Auto</option>
+        <option value="auto">Auto</option>
         <option value="light">Light</option>
         <option value="dark">Dark</option>
         <option value="blueprint">Blueprint</option>
       </select>
-      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)">?</button>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
     </div>
   </div></header>
-  <main class="wrap"><div class="entry-layout">
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
   <article id="overview">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="../categories/language.html">Languages</a> <span aria-hidden="true">/</span> <span>C</span></nav>
     <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#283593"><path fill-rule="evenodd" d="M12 2.2 20.5 7.1v9.8L12 21.8 3.5 16.9V7.1zm0 4.6a5.2 5.2 0 100 10.4c1.9 0 3.6-1 4.5-2.5l-2.3-1.3a2.6 2.6 0 110-2.8l2.3-1.3A5.2 5.2 0 0012 6.8z"/></svg><h1>C</h1></div>
@@ -46,6 +77,7 @@
     <div class="categories"><a href="../categories/language.html">Languages</a> <a href="../categories/backend.html">Backend</a></div>
     <p class="lead">Foundational systems programming language giving deterministic memory layout, zero-overhead abstractions, and direct OS/hardware ABI access.</p>
     <p class="description">C underpins operating system kernels, database engines, language runtimes, and embedded firmware. With manual heap management (malloc/free), explicit pointers, predictable struct layouts, and the universal C ABI, understanding C illuminates how stacks, heaps, syscalls, and FFI boundaries actually execute on hardware.</p>
+    
     <section id="scale-envelope" class="entry-section"><h2>Scale &amp; operational envelope</h2><div class="scale-grid">
         <div class="scale-item"><span>Latency Tier</span><strong>sub-ms</strong></div>
         <div class="scale-item"><span>Ops Complexity</span><strong>low</strong></div>
@@ -103,7 +135,7 @@ cleanup:
     <section id="interview-practice" class="entry-section"><h2>Interview practice</h2><details><summary>A C service occasionally crashes under load with memory corruption that vanishes under a debugger. How do you isolate it?</summary><p>Timing differences alter heap layout and mask undefined behavior like use-after-free, out-of-bounds writes, or data races. Rebuild test suites with AddressSanitizer, UndefinedBehaviorSanitizer, and ThreadSanitizer, audit ownership boundaries and buffer lengths, and replace unbounded string/copy calls. Follow-up: how do you expose a safe C library boundary to another language via FFI?</p></details><details><summary>Explain stack vs heap allocation in C and what causes a dangling pointer.</summary><p>Stack frames automatically unwind on return (fast, LIFO, bounded); heap memory persists across calls until free(). Returning the address of a stack local creates a dangling pointer.</p></details><details><summary>Why is the C ABI the universal foreign-function interface across programming languages?</summary><p>Predictable struct padding, unmangled symbol names, and standard calling conventions let Python ctypes, Rust extern &quot;C&quot;, and cgo interoperate cleanly.</p></details><details><summary>Where have you used C, and what decision can you defend from that experience?</summary><p>Use a real project or clearly label a practice exercise. Describe the constraint, your own contribution, why C fit, one alternative you considered, and the result you actually observed. Tie your explanation to this review point: “Pointer &amp; memory model”. Do not invent metrics or claim team work as your own. Follow-up: what would you change if you repeated the project?</p></details></section>
     <section id="cheat-sheet" class="entry-section"><h2>Cheat sheet</h2><dl class="cheat-grid"><div class="cheat-item"><dt>sizeof(T)</dt><dd>Compile-time byte size of a type or expression including struct padding.</dd></div><div class="cheat-item"><dt>malloc / calloc / free</dt><dd>Explicit heap allocation, zero-initialized allocation, and deallocation.</dd></div><div class="cheat-item"><dt>const T * vs T * const</dt><dd>Pointer to immutable data vs immutable pointer address.</dd></div><div class="cheat-item"><dt>valgrind / ASan</dt><dd>Runtime sanitizers detecting leaks, use-after-free, and out-of-bounds reads.</dd></div></dl></section>
     <section id="related" class="entry-section"><h2>Related entries</h2><h3>Outbound connections</h3><ul><li><a href="cpp.html">C++</a> <span class="muted">related</span></li><li><a href="rust.html">Rust</a> <span class="muted">alternative</span></li><li><a href="linux.html">Linux</a> <span class="muted">pairs with</span></li><li><a href="sqlite.html">SQLite</a> <span class="muted">related</span></li><li><a href="zig.html">Zig</a> <span class="muted">alternative</span></li></ul><h3>Referenced by</h3><ul><li><a href="rust.html">Rust</a> <span class="muted">(alternative → C)</span></li><li><a href="cpp.html">C++</a> <span class="muted">(related → C)</span></li><li><a href="linux.html">Linux</a> <span class="muted">(related → C)</span></li><li><a href="sqlite.html">SQLite</a> <span class="muted">(related → C)</span></li><li><a href="wasm.html">WebAssembly (WASM)</a> <span class="muted">(pairs with → C)</span></li><li><a href="zig.html">Zig</a> <span class="muted">(alternative → C)</span></li></ul></section>
-    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" data-entry-notes="c" placeholder="Record architecture notes, production gotchas, or links for C (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted">Stored privately in browser localStorage.</p></section>
+    <section id="personal-notes" class="entry-section"><h2>Personal engineering notes</h2><textarea class="notes-area" aria-label="Personal notes for C" aria-describedby="notes-save-status" data-entry-notes="c" placeholder="Record architecture notes, production gotchas, or links for C (saved locally in your browser)…"></textarea><p id="notes-save-status" class="muted" role="status">Stored only in this browser.</p></section>
     <div class="cta-row"><a href="https://en.cppreference.com/w/c">Official documentation for C ↗</a></div>
     
     <nav class="pager" aria-label="Adjacent entries">
@@ -118,9 +150,9 @@ cleanup:
 </div>
 <p class="cta-row"><a href="https://linearbits.com/learn/tech/c">Open C in Learn</a></p></main>
   <footer class="wrap"><p>
-    <a href="https://github.com/LinearBits/linear-encyclopedia-oss">Source</a> ·
-    <a href="https://github.com/LinearBits/linear-encyclopedia-oss/blob/main/LICENSE-MAP.md">Software, content and artwork licenses</a> ·
-    <a href="https://github.com/LinearBits/linear-encyclopedia-oss/blob/main/NOTICE">Attribution</a>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
   </p></footer>
 </body>
 </html>

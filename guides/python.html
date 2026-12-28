@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Python interview guide · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="Python for interviews: 14 concepts, 28 questions, 21 min read, with answers and common mistakes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/guides/python.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/guides/python.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="Python interview guide · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="Python for interviews: 14 concepts, 28 questions, 21 min read, with answers and common mistakes.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Python interview guide · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="Python for interviews: 14 concepts, 28 questions, 21 min read, with answers and common mistakes.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Python interview guide","description":"Python for interviews: 14 concepts, 28 questions, 21 min read, with answers and common mistakes.","url":"https://encyclopedia.linearbits.com/guides/python.html","dateModified":"2026-12-01","about":{"@type":"DefinedTerm","name":"Python","url":"https://encyclopedia.linearbits.com/entries/python.html"}}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
+    </div>
+  </div></header>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="index.html">Study guides</a> <span aria-hidden="true">/</span> <span>Python</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#3776AB"><path fill="#3776AB" d="M12.1 2c-1.7 0-1.6 0.7-1.6 1.6v1.7h3.3c.9 0 1.6.7 1.6 1.6v3.5c0 .9-.7 1.6-1.6 1.6H7.8c-1.7 0-3.2 1.4-3.2 3.1v2.2c0 1.7 1.5 2.7 3.2 2.7h1.1v-1.9c0-1.1.9-2.1 2.1-2.1h4.7c1.1 0 2-.9 2-2V9.5c0-1.7-1.4-2.6-3.1-2.6h-3.2V5.1c0-1.7 1.5-3.1 3.2-3.1h3.6C18.5 2 20 3.4 20 5.1v1.8h-2.1c-1.1 0-2 .9-2 2v4.9c0 1.1-.9 2.1-2 2.1H9.5c-1.1 0-2-.9-2-2V9.3c0-1.7 1.5-3.2 3.2-3.2h5.3V4.4c0-.9-.7-1.6-1.6-1.6H12.1z"/><path fill="#FFD43B" d="M11.9 22c1.7 0 1.6-.7 1.6-1.6v-1.7H10.2c-.9 0-1.6-.7-1.6-1.6v-3.5c0-.9.7-1.6 1.6-1.6h6c1.7 0 3.2-1.4 3.2-3.1V6.7c0-1.7-1.5-2.7-3.2-2.7h-1.1v1.9c0 1.1-.9 2.1-2.1 2.1H8.3c-1.1 0-2 .9-2 2v4.9c0 1.7 1.4 2.6 3.1 2.6h3.2v1.8c0 1.7-1.5 3.1-3.2 3.1H5.8C4 21.4 2.5 20 2.5 18.3v-1.8h2.1c1.1 0 2-.9 2-2V9.6c0-1.1.9-2.1 2-2.1h4.4c1.1 0 2 .9 2 2v3.8c0 1.7-1.5 3.2-3.2 3.2H8.5v1.7c0 .9.7 1.6 1.6 1.6h1.8z"/><circle fill="#fff" cx="9.7" cy="5.2" r="0.9"/><circle fill="#fff" cx="14.3" cy="18.8" r="0.9"/></svg><h1>Python interview guide</h1></div>
+    <p class="muted">14 concepts, 28 questions, 21 min read. CPython 3.15, with notes for the older versions still in use. Checked December 2026.</p>
+    <p class="lead">A Python name is a label on an object, not a box that holds a value. Every value is an object with a type, and syntax such as <code>+</code>, <code>[]</code>, <code>for</code> and <code>with</code> calls methods on that type. CPython runs your code as bytecode, one step at a time, and in the default build only one thread does so at any moment. Most Python questions come down to one of three things: which object a name points to, which method the syntax calls, and who holds the interpreter right now.</p>
+    <p class="cta-row"><a href="https://linearbits.com/learn/tech/python">Practice these questions in Learn</a> <a href="../entries/python.html">Python reference</a></p>
+    <section class="entry-section"><h2>Core</h2><p class="muted">Asked in almost every interview on this topic.</p><section id="names-and-objects" class="guide-concept">
+    <h3>Names, objects and mutability</h3>
+    <p class="guide-gist">Assignment attaches a name to an object and never copies it, so two names can see the same change.</p>
+    <p><code>b = a</code> gives the same object a second name. A change made through one name is visible through the other. Calling a function works the same way: the parameter becomes another name for the caller’s object. The function can change that object, but assigning to the parameter only moves the local name.</p>
+    <p>An <strong>immutable</strong> object, such as an <code>int</code>, <code>str</code> or <code>tuple</code>, cannot change after it is created, so an operation on it returns a new object. Lists, dicts, sets and most classes you write are <strong>mutable</strong>. A tuple is immutable but can contain a list, and that list can still change.</p>
+    <p><code>x += y</code> first asks the object to change itself in place. A list does, so every name for that list sees the new items. An int cannot, so <code>x</code> moves to a new object and other names keep the old one.</p>
+    <p><code>def</code> is a statement that runs once. It evaluates the default values at that moment and stores them on the function. A mutable default is therefore shared by every call, and any default that is computed is computed only once. Use <code>None</code> as the default and create the value inside the function.</p>
+    <p>For an independent object, copy it. <code>list(a)</code>, <code>dict(a)</code> and <code>copy.copy(a)</code> are <strong>shallow</strong>: a new container that holds the same inner objects. <code>copy.deepcopy(a)</code> copies everything it can reach.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Three rows or one</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-names-and-objects">Copy</button></div></div>
+      <pre><code id="ex-names-and-objects">row = [0, 0]
+grid = [row] * 3
+grid[0][0] = 1
+print(grid)
+
+grid = [[0, 0] for _ in range(3)]
+grid[0][0] = 1
+print(grid)</code></pre>
+      <p>It prints [[1, 0], [1, 0], [1, 0]] and then [[1, 0], [0, 0], [0, 0]]. The multiplication repeats a reference to one list. The comprehension runs [0, 0] three times and gets three lists.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Saying that Python passes mutable objects by reference and immutable ones by value. There is one rule for both: the parameter is a new name for the same object. An int only looks different because nothing can change it.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A function receives a list, runs <code>items.append(1)</code> and then <code>items = []</code>. What does the caller see?</summary><p>The caller’s list has the 1 in it and is not emptied. Inside the function <code>items</code> is a second name for the same list, so <code>append</code> changes the shared object. The assignment only points the local name at a new list, which the caller never sees.</p><ul><li>The parameter is another name for the same object</li><li>append changes the shared object</li><li>Assignment moves only the local name</li></ul></details><details><summary>You copy a config with <code>dict(base)</code>, change a nested list in the copy, and the original changes too. What went wrong?</summary><p>The copy is shallow. The outer dict is new, but its values are the same objects, so both dicts point to one inner list. Build a new inner list for the key you change, or use <code>copy.deepcopy</code> if the whole structure must be independent.</p><ul><li>dict() copies one level</li><li>Inner objects are shared</li><li>Replace the inner value or deepcopy</li></ul></details>
+  </section><section id="equality-and-hashing" class="guide-concept">
+    <h3>Equality, identity and hashing</h3>
+    <p class="guide-gist"><code>is</code> compares objects, <code>==</code> compares values, and a dict finds a key by its hash first and by <code>==</code> second.</p>
+    <p><code>==</code> asks whether two objects have equal values, and it calls <code>__eq__</code>. <code>is</code> asks whether two names point to one object. Use <code>is</code> for <code>None</code> and for sentinel objects, and <code>==</code> for everything else.</p>
+    <p>CPython reuses some immutable objects, such as small integers and many string literals, to save memory. So <code>is</code> can return <code>True</code> for equal values in one place and <code>False</code> in another. That depends on the implementation and says nothing about the values.</p>
+    <p>A dict or a set stores each key by its <strong>hash</strong>, a number computed from the key. A lookup uses the hash to find a slot and then <code>==</code> to confirm the match, so it takes constant time on average, whatever the size. <code>x in some_list</code> has to compare items one at a time. Dicts also keep insertion order.</p>
+    <p>This only works if equal objects have equal hashes and a hash never changes while the object is a key. That is why lists and dicts refuse to be hashed. If your class defines <code>__eq__</code> and not <code>__hash__</code>, Python sets <code>__hash__</code> to <code>None</code> and its instances cannot be keys.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A key that gets lost</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-equality-and-hashing">Copy</button></div></div>
+      <pre><code id="ex-equality-and-hashing">class Tag:
+    def __init__(self, name):
+        self.name = name
+
+    def __eq__(self, other):
+        return isinstance(other, Tag) and self.name == other.name
+
+    def __hash__(self):
+        return hash(self.name)
+
+tag = Tag(&quot;draft&quot;)
+tags = {tag}
+tag.name = &quot;final&quot;
+print(tag in tags, len(tags))</code></pre>
+      <p>It prints False 1. The set stored the hash of &quot;draft&quot; and now looks for the hash of &quot;final&quot;. The object is still in the set, but no lookup finds it.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Comparing strings or numbers with <code>is</code> because it worked in a quick test. It worked because CPython happened to reuse the object. The same comparison fails when the value comes from a file or a request.</p>
+    <h4>Interview questions</h4>
+    <details><summary><code>if status is &quot;done&quot;</code> passes your tests and fails in production. Explain.</summary><p><code>is</code> checks for the same object, not the same text. In the test both sides were literals, and CPython reused one string object. In production the value is built at run time from a request or a file, so it is an equal but separate object. Use <code>==</code>.</p><ul><li>is compares identity</li><li>Literals can share one object</li><li>Strings built at run time are separate objects</li><li>Use == for values, is for None</li></ul></details><details><summary>You add <code>__eq__</code> to a class and its instances stop working as dict keys. Why, and what are your options?</summary><p>Defining <code>__eq__</code> without <code>__hash__</code> sets <code>__hash__</code> to <code>None</code>, because the inherited hash is based on identity and would disagree with the new equality. Hash the same fields you compare, and make sure they never change. A frozen dataclass does both for you.</p><ul><li>Python sets __hash__ to None</li><li>Equal objects must have equal hashes</li><li>Hash only fields that do not change</li><li>A frozen dataclass generates both</li></ul></details>
+  </section><section id="iterators-and-generators" class="guide-concept">
+    <h3>Iterators, generators and comprehensions</h3>
+    <p class="guide-gist">An iterator hands out one item at a time and can be used once; a generator is an iterator written as a function that pauses.</p>
+    <p>A <code>for</code> loop calls <code>iter()</code> on the object to get an <strong>iterator</strong>, then calls <code>next()</code> on it until it raises <code>StopIteration</code>. A list is <strong>iterable</strong>: every loop asks for a fresh iterator, so you can loop as often as you like. An iterator returns itself and remembers its position, so once it is used up it stays empty.</p>
+    <p>A function that contains <code>yield</code> is a <strong>generator function</strong>. Calling it runs none of its body. It returns a generator, and each <code>next()</code> runs the body to the next <code>yield</code>, hands out that value and pauses with the local variables intact.</p>
+    <p>A list comprehension builds the whole list now. A generator expression, written with round brackets, produces items when they are asked for. Choose the list when you need its length, an index or a second pass. Choose the generator when you use each item once or when all of them would not fit in memory.</p>
+    <p>Laziness delays errors as well as work. An exception appears where the generator is consumed, not where it was created, and a resource opened around the generator may be closed before the first item is read. To check arguments at once, use an ordinary function that returns a generator.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Nothing runs until you ask</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-iterators-and-generators">Copy</button></div></div>
+      <pre><code id="ex-iterators-and-generators">def read_lines(path):
+    print(&quot;opening&quot;, path)
+    with open(path) as f:
+        for line in f:
+            yield line.rstrip()
+
+lines = read_lines(&quot;missing.txt&quot;)
+print(&quot;created&quot;)
+next(lines)</code></pre>
+      <p>It prints &quot;created&quot;, then &quot;opening missing.txt&quot;, and only then raises FileNotFoundError. The call on line 7 runs none of the body.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Passing a generator to code that reads it twice, for example to count the items and then process them. The second pass sees nothing and raises no error, so the result is wrong without any message.</p>
+    <h4>Interview questions</h4>
+    <details><summary><code>nums = (n for n in range(3))</code>. What do <code>sum(nums)</code> and then <code>max(nums)</code> do?</summary><p><code>sum</code> returns 3 and uses up the generator. <code>max</code> then gets an empty iterator and raises <code>ValueError</code>. A generator is an iterator with one position that only moves forward. If you need two passes, build a list or create the generator again.</p><ul><li>sum returns 3 and consumes it</li><li>max sees an empty iterator and raises ValueError</li><li>An iterable can be looped again, an iterator cannot</li></ul></details><details><summary>A generator function checks its argument on the first line, but calling it with a bad value raises nothing. Why, and how do you fix it?</summary><p>Calling a generator function only creates the generator. The check runs at the first <code>next()</code>, possibly far from the mistake. Make the public function an ordinary one that validates at once and then returns an inner generator that does the yielding.</p><ul><li>The body starts at the first next()</li><li>The error appears at the consumer</li><li>Validate in a plain function that returns a generator</li></ul></details>
+  </section><section id="closures-and-decorators" class="guide-concept">
+    <h3>Scope, closures and decorators</h3>
+    <p class="guide-gist">An inner function keeps a link to the variables around it, and a decorator uses that to wrap one function in another.</p>
+    <p>A nested function can read variables of the function around it. It holds the <strong>variable</strong>, not the value it had at that moment. Lambdas created in one loop therefore all see the last value of the loop variable. <code>lambda i=i: i</code> keeps the current one, because a default is evaluated when the lambda is created.</p>
+    <p>Python decides scope when it compiles the function. A name that is assigned anywhere in a function is local in all of it. Reading it before that assignment raises <code>UnboundLocalError</code>, even if a global with the same name exists. <code>nonlocal</code> and <code>global</code> tell Python to use the outer variable instead.</p>
+    <p>A <strong>decorator</strong> takes a function and returns what should replace it. Writing <code>@timed</code> above <code>def save</code> means <code>save = timed(save)</code>. It runs when the <code>def</code> runs, normally at import, and not when <code>save</code> is called.</p>
+    <p>A decorator with arguments needs one more layer: <code>retry(3)</code> returns the decorator, and the decorator returns the wrapper. Put <code>functools.wraps</code> on the wrapper so that it keeps the original name, docstring and signature. Web frameworks, test tools and debuggers read them.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A decorator that takes an argument</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-closures-and-decorators">Copy</button></div></div>
+      <pre><code id="ex-closures-and-decorators">import functools
+
+def retry(times):
+    def decorate(fn):
+        @functools.wraps(fn)
+        def wrapper(*args, **kwargs):
+            for attempt in range(1, times + 1):
+                try:
+                    return fn(*args, **kwargs)
+                except ConnectionError:
+                    if attempt == times:
+                        raise
+        return wrapper
+    return decorate
+
+@retry(3)
+def fetch(url):
+    print(&quot;trying&quot;, url)
+    raise ConnectionError(url)</code></pre>
+      <p>fetch(&quot;/a&quot;) prints &quot;trying /a&quot; three times and then raises ConnectionError. retry(3) and decorate run once at import; wrapper runs on each call and still sees times and fn.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Leaving out <code>functools.wraps</code>. Every decorated function is then called <code>wrapper</code> in tracebacks and generated documentation, and a framework that registers functions by name sees duplicates.</p>
+    <h4>Interview questions</h4>
+    <details><summary><code>count = 0</code> is at module level, and a function runs <code>count += 1</code>. Why does it raise <code>UnboundLocalError</code> when <code>print(count)</code> alone works?</summary><p>The assignment makes <code>count</code> local for the whole function, and that is decided when the function is compiled. <code>count += 1</code> then reads a local that has no value yet. With only <code>print</code>, nothing assigns the name, so Python finds the global. Use <code>global</code>, or better, pass the value in and return it.</p><ul><li>Assignment anywhere makes the name local</li><li>Decided at compile time, not line by line</li><li>Reading alone finds the global</li><li>global or nonlocal, or return the value</li></ul></details><details><summary>What are the three functions in a decorator such as <code>@retry(3)</code>, and when does each one run?</summary><p><code>retry(3)</code> runs once, at definition, and returns the real decorator. The decorator runs once, receives the function and returns a wrapper. The wrapper runs on every call, does the retries and calls the original, which it reaches through the closure. <code>functools.wraps</code> keeps the original’s name and signature.</p><ul><li>The outer call takes the arguments</li><li>The decorator receives the function</li><li>The wrapper runs per call</li><li>functools.wraps preserves metadata</li></ul></details>
+  </section><section id="data-model" class="guide-concept">
+    <h3>The data model: syntax calls methods</h3>
+    <p class="guide-gist">Operators, loops and built-in functions call special methods on the object’s type, so your classes can support the same syntax.</p>
+    <p><code>len(x)</code> calls <code>__len__</code>, <code>a + b</code> calls <code>__add__</code>, <code>x[k]</code> calls <code>__getitem__</code>, and <code>with</code> calls <code>__enter__</code> and <code>__exit__</code>. Implement the method and the syntax works. No base class is required. Code that only cares about the methods an object has, and not its class, uses <strong>duck typing</strong>.</p>
+    <p>Python looks for these methods on the <strong>type</strong>, not on the instance. Assigning <code>obj.__len__ = f</code> does not make <code>len(obj)</code> work.</p>
+    <p>A condition such as <code>if x:</code> calls <code>__bool__</code>, and if that is missing it calls <code>__len__</code> and treats zero as false. So empty containers, zero, the empty string and <code>None</code> are all false.</p>
+    <p>Reading <code>obj.name</code> follows an order. Python first looks on the class for a <code>property</code> or another <strong>data descriptor</strong>, an object that controls access to an attribute. Then come the instance’s own <code>__dict__</code> and ordinary class attributes. <code>__getattr__</code> is called only if all of that fails. This is why assigning on an instance cannot bypass a property.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Two methods, five behaviors</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-data-model">Copy</button></div></div>
+      <pre><code id="ex-data-model">class Page:
+    def __init__(self, items):
+        self._items = items
+
+    def __len__(self):
+        return len(self._items)
+
+    def __getitem__(self, index):
+        return self._items[index]
+
+page = Page([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;])
+print(len(page), page[-1], &quot;b&quot; in page)
+print(list(reversed(page)), bool(Page([])))</code></pre>
+      <p>It prints 3 c True and then [&#39;c&#39;, &#39;b&#39;, &#39;a&#39;] False. Membership, iteration, reversal and truth all come from __len__ and __getitem__.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Writing <code>if page:</code> when you mean <code>if page is not None:</code>. An empty container is false, so a page that exists and has no items is treated as missing.</p>
+    <h4>Interview questions</h4>
+    <details><summary><code>def render(items=None): items = items or load()</code> reloads data even though the caller passed a list. When does that happen, and why?</summary><p>When the list is empty. <code>or</code> tests truth, and a list with length zero is false, so the caller’s empty list is discarded and <code>load()</code> runs. Zero and the empty string have the same problem. Test for the missing value itself: <code>if items is None</code>.</p><ul><li>or uses truth testing</li><li>Truth uses __bool__, then __len__</li><li>Empty containers and zero are false</li><li>Compare with None explicitly</li></ul></details><details><summary>What does Python do when you read <code>obj.name</code>?</summary><p>It looks on the class for a data descriptor such as a property and uses it if found. Otherwise it checks the instance’s <code>__dict__</code>, then other attributes on the class and its parents, where functions become bound methods. If nothing matches it calls <code>__getattr__</code> if that is defined, or raises <code>AttributeError</code>.</p><ul><li>Data descriptors on the class win</li><li>Then the instance dictionary</li><li>Then other class attributes</li><li>__getattr__ is the last resort</li></ul></details>
+  </section><section id="classes-and-mro" class="guide-concept">
+    <h3>Classes, inheritance and dataclasses</h3>
+    <p class="guide-gist">With several parents Python puts all classes in one ordered list, and <code>super()</code> means the next class in that list.</p>
+    <p>A value assigned in the class body is one object that all instances share. <code>self.tags.append(x)</code> on a class-level list changes it for everyone. <code>self.tags = []</code> in <code>__init__</code> gives each instance its own.</p>
+    <p>An ordinary method receives the instance. A <strong>classmethod</strong> receives the class, which suits alternative constructors such as <code>Order.from_json(data)</code>, because a subclass gets an object of its own type. A <strong>staticmethod</strong> receives neither, so it is a plain function kept in the class for its name.</p>
+    <p>For multiple inheritance Python computes the <strong>method resolution order</strong>, or MRO: a single list in which every class comes before its parents. <code>super()</code> continues with the next class in the list of the instance’s type. That can be a sibling and not your own parent, and the chain works only if every class in it calls <code>super()</code>.</p>
+    <p><code>@dataclass</code> writes <code>__init__</code>, <code>__repr__</code> and <code>__eq__</code> from the annotated fields. It rejects an unhashable default such as a list, so write <code>field(default_factory=list)</code>. <code>frozen=True</code> blocks assignment and makes instances hashable if their fields are.</p>
+    <p><code>slots=True</code> stores fields in fixed places instead of a dictionary per instance. That saves memory when you hold very many small objects, and assigning to a misspelled attribute fails. The cost is that you cannot add attributes later.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>super() goes sideways</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-classes-and-mro">Copy</button></div></div>
+      <pre><code id="ex-classes-and-mro">class Store:
+    def save(self):
+        print(&quot;store&quot;)
+
+class Audited(Store):
+    def save(self):
+        print(&quot;audit&quot;)
+        super().save()
+
+class Cached(Store):
+    def save(self):
+        print(&quot;cache&quot;)
+        super().save()
+
+class OrderStore(Audited, Cached):
+    pass
+
+OrderStore().save()</code></pre>
+      <p>It prints audit, cache, store. In Audited, super() calls Cached, a class it knows nothing about, because the MRO is OrderStore, Audited, Cached, Store.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Calling the parent by name, as in <code>Store.save(self)</code>, in a class used with multiple inheritance. It skips the classes in between, and in the example above the cache would never be updated.</p>
+    <h4>Interview questions</h4>
+    <details><summary>In a diamond hierarchy, which method does <code>super().save()</code> call?</summary><p>The next class in the method resolution order of the instance’s type, which may be a sibling and not the parent of the class you are reading. Every class appears once, before its own parents. So each method runs once, provided that every class in the chain calls <code>super()</code>.</p><ul><li>super follows the MRO of the instance’s type</li><li>It can reach a sibling class</li><li>Each class appears once, before its parents</li><li>Every class has to cooperate</li></ul></details><details><summary>When do you use <code>classmethod</code>, and when <code>staticmethod</code>?</summary><p>Use a classmethod for alternative constructors. It receives the class, so calling it on a subclass builds the subclass. A staticmethod receives nothing and is only a function placed in the class. If it needs neither the instance nor the class, a module-level function is often clearer.</p><ul><li>classmethod receives the class</li><li>Alternative constructors that respect subclasses</li><li>staticmethod is a plain function in a namespace</li></ul></details>
+  </section><section id="exceptions-and-context-managers" class="guide-concept">
+    <h3>Exceptions and context managers</h3>
+    <p class="guide-gist">Handle an error where you can do something about it, and use <code>with</code> so that cleanup happens however the block ends.</p>
+    <p>Python code usually tries an operation and handles the failure. Checking first leaves a gap: a file can disappear between <code>exists()</code> and <code>open()</code>. Keep the <code>try</code> body short, catch the narrowest type you can deal with, and let everything else go up to the caller.</p>
+    <p><code>else</code> runs when nothing was raised, and <code>finally</code> runs in every case. A <code>return</code> inside <code>finally</code> replaces the value or the exception that was on its way out. Since Python 3.14 the compiler warns about it.</p>
+    <p>Use <code>raise OrderError(...) from err</code> to translate an error and keep the original cause in the traceback. A bare <code>raise</code> passes the current exception on. <code>except Exception</code> leaves <code>KeyboardInterrupt</code>, <code>SystemExit</code> and <code>asyncio.CancelledError</code> alone. A bare <code>except:</code> catches them too, and the program then ignores requests to stop.</p>
+    <p><code>with</code> calls <code>__enter__</code>, binds the result, and calls <code>__exit__</code> when the block ends, whether by finishing, returning or raising. <code>__exit__</code> receives the exception and can suppress it by returning a true value.</p>
+    <p><code>contextlib.contextmanager</code> lets you write one as a generator. The code before <code>yield</code> is the setup and the code after it is the cleanup. An exception in the block is raised at the <code>yield</code>, so the cleanup needs <code>try</code> and <code>finally</code> around it.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Commit or roll back</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-exceptions-and-context-managers">Copy</button></div></div>
+      <pre><code id="ex-exceptions-and-context-managers">from contextlib import contextmanager
+
+@contextmanager
+def transaction(conn):
+    conn.begin()
+    try:
+        yield conn
+    except BaseException:
+        conn.rollback()
+        raise
+    else:
+        conn.commit()</code></pre>
+      <p>The bare raise matters. Without it the context manager swallows the error, and the caller carries on as if the transaction had been saved.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Catching <code>Exception</code>, logging it and continuing. The code after it now runs with a missing or half-finished result, and the real failure appears later in an unrelated place.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A function has <code>return 1</code> in <code>try</code> and <code>return 2</code> in <code>finally</code>. What does it return, and what is the danger?</summary><p>It returns 2, because <code>finally</code> runs last and its <code>return</code> replaces the pending one. It does the same to an exception, so an error disappears without a trace. Keep <code>finally</code> for cleanup only. From Python 3.14 the compiler gives a <code>SyntaxWarning</code>.</p><ul><li>Returns 2</li><li>finally overrides the pending result</li><li>It also swallows exceptions</li></ul></details><details><summary>You wrote a lock with <code>@contextmanager</code>. After an exception in the <code>with</code> block the lock is never released. What is missing?</summary><p>A <code>try</code> and <code>finally</code> around the <code>yield</code>. The exception from the block is raised at the <code>yield</code>, so any code after it is skipped. With the release in <code>finally</code> it runs on success, on error and on an early return.</p><ul><li>The exception is raised at the yield</li><li>Lines after it do not run</li><li>Release in a finally block</li></ul></details>
+  </section></section><section class="entry-section"><h2>Production</h2><p class="muted">Asked of people who have run it for real users.</p><section id="typing" class="guide-concept">
+    <h3>Type hints</h3>
+    <p class="guide-gist">Type hints are checked by a separate tool before the code runs, and Python itself does not enforce them.</p>
+    <p>A checker such as mypy or Pyright reads the hints. The interpreter stores them and moves on, so <code>def f(x: int)</code> accepts a string without complaint. Data from outside, such as JSON, still has to be validated at run time, by your own code or by a library such as Pydantic that reads the hints.</p>
+    <p>A checker follows your code and <strong>narrows</strong> types. After <code>if user is None: return</code>, <code>user</code> is no longer optional. Writing <code>User | None</code> is useful because the checker then makes every caller deal with the missing case.</p>
+    <p>A <strong>Protocol</strong> lists the methods an object must have, and any class with those methods matches, without inheriting. It is duck typing that a tool can verify. An <strong>abstract base class</strong> requires inheritance, and Python refuses to create an instance while an abstract method is missing.</p>
+    <p>Ask for the least you need. <code>list</code> is <strong>invariant</strong>: a <code>list[bool]</code> is not accepted where <code>list[int]</code> is expected, although <code>bool</code> is a subclass of <code>int</code>, because the function could append 7 to it. <code>Sequence</code> has no methods that change it, so a <code>list[bool]</code> is fine there.</p>
+    <p>Since Python 3.12 generic code has its own syntax, <code>def first[T](items: Sequence[T]) -&gt; T</code>. Since 3.14 annotations are evaluated only when something reads them, so a class can refer to a later class without quotes.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A dependency described by its methods</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-typing">Copy</button></div></div>
+      <pre><code id="ex-typing">from typing import Protocol
+
+class Clock(Protocol):
+    def now(self) -&gt; float: ...
+
+class FixedClock:
+    def __init__(self, time: float) -&gt; None:
+        self.time = time
+
+    def now(self) -&gt; float:
+        return self.time
+
+def is_expired(deadline: float, clock: Clock) -&gt; bool:
+    return clock.now() &gt;= deadline
+
+print(is_expired(10.0, FixedClock(12.0)))</code></pre>
+      <p>It prints True. FixedClock never mentions Clock. The checker accepts it because it has a now method with the right signature, which makes the test need no mocking library.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using <code>Any</code> to make an error go away. It switches off checking for the value and for everything computed from it. Use <code>object</code> when you do not know the type, so that the checker makes you test it first.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A function is annotated <code>def pay(amount: int)</code>. What happens if a request passes <code>&quot;100&quot;</code>?</summary><p>Nothing at the call. Python does not check annotations, so the string goes in and may fail later or give a wrong result: <code>&quot;100&quot; * 2</code> is <code>&quot;100100&quot;</code>. A type checker only sees your code, not the data. Validate at the edge of the system, then rely on the types inside.</p><ul><li>Annotations are not enforced</li><li>Checkers analyze code, not input data</li><li>Validate at the boundary</li></ul></details><details><summary>Why does a type checker reject a <code>list[bool]</code> for a parameter of type <code>list[int]</code>?</summary><p>Because lists can be changed. The function could append 7, and the caller’s list of booleans would then hold an integer. If the function only reads, annotate <code>Sequence[int]</code> or <code>Iterable[int]</code>. Those have no methods that add items, so the checker accepts the list.</p><ul><li>Mutable containers are invariant</li><li>The function could insert the wrong type</li><li>Accept Sequence or Iterable when only reading</li></ul></details>
+  </section><section id="imports-and-environments" class="guide-concept">
+    <h3>Imports, packages and environments</h3>
+    <p class="guide-gist">Importing a module runs it once, and an isolated environment plus a lock file makes the same versions load everywhere.</p>
+    <p>The first <code>import</code> of a module runs the file from top to bottom and stores the result in <code>sys.modules</code>. Later imports reuse it. Code at module level is therefore start-up code. A database connection opened there is opened by every process that imports the file, including the test runner.</p>
+    <p>Two modules that import each other fail when one needs a name that the other has not defined yet. <code>from b import x</code> needs <code>x</code> immediately, while <code>import b</code> needs it only when it is used. The lasting fix is to move the shared part to a third module.</p>
+    <p>A <strong>virtual environment</strong> gives each project its own set of packages, because one environment can hold only one version of each. <code>pyproject.toml</code> says what the project needs, usually as version ranges. A <strong>lock file</strong> records the exact versions that were chosen, including the dependencies of your dependencies.</p>
+    <p>A <strong>wheel</strong> is a package that is already built, so installing it only copies files. A source distribution may have to compile C code first. That is why an install can work on a laptop and fail in a slim container without a compiler.</p>
+    <p>Python 3.15 adds <code>lazy import x</code>, which loads the module when it is first used. It helps command-line tools that start slowly because they import everything.</p>
+    
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Naming a file after a standard library module, such as <code>random.py</code> or <code>email.py</code>. The script’s own directory is searched first, so other packages import your file instead of the real one and fail with confusing errors.</p>
+    <h4>Interview questions</h4>
+    <details><summary><code>from orders import Order</code> fails with a message about a partially initialized module. What happened, and how do you fix it?</summary><p><code>orders</code> imports the current module, directly or through another one. Python runs a module once, and when the cycle came back to <code>orders</code> it had not reached the definition of <code>Order</code>. Move the shared code into a third module. Importing inside the function also works, but it hides the design problem.</p><ul><li>A module is executed on first import</li><li>The name is not defined yet when the cycle returns</li><li>Extract the shared part</li><li>A local import is a workaround</li></ul></details><details><summary>Why keep both <code>pyproject.toml</code> and a lock file?</summary><p><code>pyproject.toml</code> states what the project works with, as ranges. The lock file records the exact versions chosen for every package, including indirect ones. Without it, two installs a week apart can differ, and a new release of an indirect dependency can break a build that nobody changed.</p><ul><li>Ranges describe intent</li><li>The lock file pins the full tree</li><li>Same install on every machine and in CI</li></ul></details>
+  </section><section id="gil-and-free-threading" class="guide-concept">
+    <h3>The GIL and free-threaded Python</h3>
+    <p class="guide-gist">In the default build one thread at a time runs Python code, and a separate supported build removes that limit.</p>
+    <p>CPython protects its own data with one lock, the <strong>global interpreter lock</strong>, or GIL. A thread has to hold it to run bytecode. Threads take turns, so pure Python code uses about one core however many threads you start.</p>
+    <p>A thread releases the lock while it waits for a file or the network. C extensions can release it too during long calculations, and NumPy does so for many operations. This is why threads speed up downloads and do not speed up a loop written in Python.</p>
+    <p>The GIL protects the interpreter, not your data. Python can switch threads between bytecode steps, and <code>count += 1</code> is a read, an addition and a write. Two threads can read the same value, and one update is lost. State that you read and then write needs a <code>threading.Lock</code> in every build.</p>
+    <p>Python 3.13 added a separate <strong>free-threaded</strong> build without the GIL, as an experiment. Since 3.14 it is officially supported, but it is still optional: in 3.15 the build you get by default has the GIL, and whether that will change is undecided.</p>
+    <p>The free-threaded build runs threads on several cores at once. Single-threaded code is somewhat slower in it: the documentation gives an average of about 1% to 8% on the pyperformance suite, depending on the platform. Importing a C extension that does not declare support turns the GIL back on and prints a warning.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A race that the GIL does not prevent</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-gil-and-free-threading">Copy</button></div></div>
+      <pre><code id="ex-gil-and-free-threading">import threading
+import time
+
+balance = 100
+
+def withdraw(amount):
+    global balance
+    if balance &gt;= amount:
+        time.sleep(0.01)  # any I/O, for example an audit call
+        balance -= amount
+
+threads = [threading.Thread(target=withdraw, args=(100,)) for _ in range(2)]
+for t in threads:
+    t.start()
+for t in threads:
+    t.join()
+print(balance)</code></pre>
+      <p>It prints -100. Both threads pass the check before either one subtracts. The check and the change have to happen under the same lock.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Relying on the GIL instead of a lock because &quot;only one thread runs at a time&quot;. One at a time still allows a switch between your check and your write, and on the free-threaded build the code truly runs in parallel.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Python has a GIL. Do you still need a lock around <code>count += 1</code>?</summary><p>Yes. The GIL makes single bytecode steps safe, and this statement is several: read, add, write. A switch in the middle loses an update. Use a <code>Lock</code>, or let one thread own the counter and send it messages through a <code>Queue</code>. The free-threaded build makes the race more likely.</p><ul><li>The GIL protects the interpreter, not your invariants</li><li>The statement is a read, an add and a write</li><li>Use a Lock or a Queue</li></ul></details><details><summary>Can Python threads run on several cores today? What would you check before relying on it?</summary><p>Yes, in the free-threaded build. It was experimental in 3.13 and is officially supported from 3.14, but it is not the default build in 3.15. Check that every C extension supports it, since one that does not turns the GIL back on. Measure single-threaded speed, and look for races the GIL used to hide.</p><ul><li>A separate build, supported since 3.14, not the default</li><li>Unsupported extensions re-enable the GIL</li><li>Some single-threaded overhead</li><li>Shared state needs real locking</li></ul></details>
+  </section><section id="choosing-concurrency" class="guide-concept">
+    <h3>Threads, processes or asyncio</h3>
+    <p class="guide-gist">Waiting work suits threads or asyncio, and Python calculation needs processes or code that releases the GIL.</p>
+    <p>First ask what the program is waiting for. If it waits for the network or a disk, it is <strong>I/O-bound</strong> and one core is enough, so threads or asyncio let other work go on during the wait. If it is computing, it is <strong>CPU-bound</strong>, and threads in the default build do not compute in parallel, so use separate processes.</p>
+    <p>Every process has its own interpreter and its own memory. Arguments and results are converted to bytes with <code>pickle</code>, sent and rebuilt. When the tasks are tiny or the data is large, this costs more than the parallel work saves. Send a file name or a range, not the data, and group small tasks into chunks.</p>
+    <p>The way workers start matters. <code>spawn</code> starts a new interpreter and imports your module, so the code that creates workers has to sit under <code>if __name__ == &quot;__main__&quot;:</code>. <code>fork</code> copies the running process, which is fast but unsafe if another thread holds a lock at that moment. Since Python 3.14 Linux defaults to <code>forkserver</code>, while macOS and Windows use <code>spawn</code>.</p>
+    <p><code>concurrent.futures</code> gives threads and processes the same interface, so you can swap one for the other and measure. Python 3.14 added <code>InterpreterPoolExecutor</code>, which runs several interpreters, each with its own GIL, in one process.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Threads, processes or asyncio table"><table><thead><tr><th scope="col"></th><th scope="col">Threads</th><th scope="col">Processes</th><th scope="col">asyncio</th></tr></thead><tbody><tr><th scope="row">Best for</th><td>Blocking I/O, tens to hundreds of tasks</td><td>Python calculation</td><td>Very many open connections</td></tr><tr><th scope="row">Parallel Python code</th><td>No in the default build</td><td>Yes</td><td>No</td></tr><tr><th scope="row">When it switches</th><td>At almost any point</td><td>The operating system decides</td><td>Only at an <code>await</code></td></tr><tr><th scope="row">Sharing data</th><td>Same memory, needs locks</td><td>Copied with pickle</td><td>Same memory, one thread</td></tr><tr><th scope="row">Main risk</th><td>Races</td><td>Cost of copying and starting</td><td>One blocking call stops everything</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Creating threads to speed up a calculation, seeing no change and adding more. The threads take turns on one core, and the switching makes it slightly slower.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You moved a loop into a <code>ProcessPoolExecutor</code> and it got slower. What are the likely reasons?</summary><p>Each task pays for pickling its arguments and results and moving them between processes. If the task is tiny or the data is large, that costs more than the work. Starting the workers takes time too. Group tasks with <code>chunksize</code>, send references such as file paths, and check that the work was CPU-bound at all.</p><ul><li>Pickling and copying cost per task</li><li>Start-up cost of workers</li><li>Use larger chunks and smaller messages</li><li>Confirm that it is CPU-bound</li></ul></details><details><summary>After upgrading a Linux service to Python 3.14, worker processes no longer see a global that the parent sets before starting them. Why?</summary><p>The default start method on Linux changed from <code>fork</code> to <code>forkserver</code>. A forked child was a copy of the parent, changed globals included. Now the worker does not come from the running parent, so it has only what importing the module sets up. Pass the value as an argument or set it in the pool’s <code>initializer</code>.</p><ul><li>fork copied the parent’s memory</li><li>forkserver is the Linux default since 3.14</li><li>Workers see only import-time state</li><li>Pass data explicitly or use an initializer</li></ul></details>
+  </section><section id="asyncio" class="guide-concept">
+    <h3>asyncio in practice</h3>
+    <p class="guide-gist">One thread runs many tasks and switches only at an <code>await</code> that has to wait, so a call that blocks stops all of them.</p>
+    <p>The <strong>event loop</strong> runs one task until it reaches an <code>await</code> that cannot finish yet. It then runs another task and comes back when the result is ready. Between two awaits nothing else runs, which makes the code easier to reason about than threads.</p>
+    <p>Calling an <code>async def</code> function runs nothing. It returns a <strong>coroutine</strong>. <code>await</code> runs it and waits for the result, so two awaits in a row happen one after the other. To run them together, start each one as a <strong>task</strong> with <code>asyncio.create_task</code> or in a <code>TaskGroup</code>.</p>
+    <p>A normal blocking call, such as <code>time.sleep</code>, a synchronous database driver or a long calculation, keeps the only thread busy. Every other request waits. asyncio’s debug mode logs steps that take too long. Use an async library, move blocking calls to a thread with <code>asyncio.to_thread</code>, and move calculations to a process pool.</p>
+    <p>A <code>TaskGroup</code>, added in 3.11, waits for all its tasks. If one fails, it cancels the others and raises an <code>ExceptionGroup</code>, which you handle with <code>except*</code>. If you use <code>create_task</code> directly, keep the result: the loop holds only a weak reference, so a task that nobody refers to can be garbage collected before it finishes.</p>
+    <p>Cancelling a task raises <code>CancelledError</code> inside it at the next chance. Release what you hold in <code>finally</code> and let the error continue. <code>asyncio.timeout</code> works this way, so code that swallows the error also breaks timeouts.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>One after the other, or together</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-asyncio">Copy</button></div></div>
+      <pre><code id="ex-asyncio">import asyncio
+import time
+
+async def call(name):
+    await asyncio.sleep(0.1)
+    return name
+
+async def main():
+    start = time.perf_counter()
+    a = await call(&quot;a&quot;)
+    b = await call(&quot;b&quot;)
+    print(a, b, round(time.perf_counter() - start, 1))
+
+    start = time.perf_counter()
+    async with asyncio.TaskGroup() as group:
+        t1 = group.create_task(call(&quot;a&quot;))
+        t2 = group.create_task(call(&quot;b&quot;))
+    print(t1.result(), t2.result(), round(time.perf_counter() - start, 1))
+
+asyncio.run(main())</code></pre>
+      <p>It prints a b 0.2 and then a b 0.1. Using async functions does not make the first version concurrent. Starting both tasks before waiting does.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Marking a function <code>async</code> and calling a blocking library inside it. Nothing warns you, it works with one user, and under load the whole service freezes for the length of each call.</p>
+    <h4>Interview questions</h4>
+    <details><summary>One slow endpoint in an async web service makes every other endpoint slow. What do you suspect, and how do you confirm it?</summary><p>A blocking call on the event loop: a synchronous driver, <code>time.sleep</code>, or heavy calculation. Nothing else runs until it returns. asyncio’s debug mode logs callbacks that take too long, and a sampling profiler shows where the thread sits. Use an async client, <code>asyncio.to_thread</code>, or a process pool for CPU work.</p><ul><li>All tasks share one thread</li><li>Blocking code never yields to the loop</li><li>Debug mode or a sampling profiler finds it</li><li>Async library, to_thread or a process pool</li></ul></details><details><summary>A handler awaits three independent calls and takes as long as all three added up. Why, and how do you fix it?</summary><p>Each <code>await</code> waits for its call before the next one starts. Start them as tasks first, best in a <code>TaskGroup</code>, and read the results after it. The total is then about as long as the slowest call. If one fails, the group cancels the rest and raises an <code>ExceptionGroup</code>.</p><ul><li>await on a coroutine runs it to the end</li><li>Create tasks to overlap the waiting</li><li>Total time is about the slowest call</li><li>TaskGroup cancels siblings on failure</li></ul></details>
+  </section></section><section class="entry-section"><h2>Staff</h2><p class="muted">Asked for senior and staff roles.</p><section id="memory" class="guide-concept">
+    <h3>Memory and object lifetime</h3>
+    <p class="guide-gist">CPython frees an object when nothing refers to it, so a leak is almost always a reference you forgot about.</p>
+    <p>Every object counts the references to it. When the count reaches zero, CPython frees the object at once. That is why a file often closes as soon as its last name is gone, but do not depend on it: a cycle or another Python implementation delays it. Use <code>with</code>.</p>
+    <p>Counting cannot free a <strong>cycle</strong>, such as a parent and child that refer to each other. A separate garbage collector looks for those. It is <strong>generational</strong>: it checks new objects often and long-lived ones rarely. Python 3.14.0 replaced it with an incremental design, and 3.14.5 went back to the earlier one after reports of high memory use in production.</p>
+    <p>Common hidden references are a module-level dict used as a cache, a list of callbacks, and <code>functools.cache</code> on a method, which keeps every <code>self</code> alive. A stored exception counts too, because its traceback holds the local variables of every frame. <code>weakref</code> lets a cache refer to an object without keeping it alive.</p>
+    <p>Freed memory does not always go back to the operating system. CPython takes memory in large blocks and can return a block only when everything in it is free. After a peak the process may stay large while the space inside it is reused.</p>
+    <p>To find the owner, take two <code>tracemalloc</code> snapshots some time apart and compare them. The result shows which lines allocated the memory that is still there.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A cache that keeps every instance</strong><div><span class="pill">python</span> <button type="button" class="copy-btn" data-copy-target="ex-memory">Copy</button></div></div>
+      <pre><code id="ex-memory">import functools
+import gc
+import weakref
+
+class Report:
+    @functools.cache
+    def total(self):
+        return 42
+
+report = Report()
+report.total()
+alive = weakref.ref(report)
+del report
+gc.collect()
+print(alive() is None)</code></pre>
+      <p>It prints False. The cache lives on the class and uses self as a key, so the object can never be freed. Store the result on the instance instead, for example with functools.cached_property.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Calling <code>gc.collect()</code> to fix growing memory. The collector only frees objects that nothing can reach. If a global cache still refers to them, it does nothing except add a pause.</p>
+    <h4>Interview questions</h4>
+    <details><summary>CPython counts references. Why does it need a garbage collector as well?</summary><p>A cycle never reaches a count of zero: two objects that refer to each other each keep the other’s count at one, even when nothing else can reach them. The collector finds such groups and frees them. Everything outside a cycle is freed by the count alone, at once.</p><ul><li>Counting frees most objects at once</li><li>Cycles keep each other’s count above zero</li><li>The collector exists for cycles</li></ul></details><details><summary>Why can <code>@functools.cache</code> on a method leak memory?</summary><p>The cache belongs to the function on the class and lives as long as the class. Its keys include <code>self</code>, so it holds a strong reference to every instance the method was called on. Use <code>cached_property</code>, which stores the value on the instance, or keep an explicit cache with a size limit.</p><ul><li>One cache shared by all instances</li><li>self is part of the key</li><li>Instances are never freed</li><li>cached_property or a bounded cache</li></ul></details>
+  </section><section id="performance" class="guide-concept">
+    <h3>Making Python fast</h3>
+    <p class="guide-gist">Measure, fix the algorithm, and then move the inner loop out of Python bytecode.</p>
+    <p>Start with a profile. A <strong>tracing</strong> profiler such as <code>cProfile</code> records every call, which gives exact counts and slows the program down. A <strong>sampling</strong> profiler looks at the stack many times a second and costs very little, so you can attach it to a running service. <code>py-spy</code> does this, and Python 3.15 includes one as <code>profiling.sampling</code>.</p>
+    <p>The largest gains usually come from doing less: a set instead of searching a list inside a loop, one query instead of one per row, <code>&quot;&quot;.join(parts)</code> instead of building a string piece by piece.</p>
+    <p>A Python loop is slow because every step checks types, calls methods and creates objects. Built-ins such as <code>sum</code>, <code>sorted</code> and <code>min</code> run the loop in C. NumPy goes further: an array stores raw numbers side by side, and one call processes all of them without creating a Python object for each.</p>
+    <p>Newer versions help without changes to your code. Since 3.11 the interpreter adapts frequently run bytecode to the types it sees. CPython also has a JIT compiler, which is still experimental in 3.15. Neither one makes a quadratic loop acceptable.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Making Python fast table"><table><thead><tr><th scope="col">Operation</th><th scope="col"><code>list</code></th><th scope="col"><code>deque</code></th><th scope="col"><code>dict</code> or <code>set</code></th></tr></thead><tbody><tr><th scope="row">Add at the end</th><td>Constant on average</td><td>Constant</td><td>Constant on average</td></tr><tr><th scope="row">Remove from the front</th><td>Linear, all items move</td><td>Constant</td><td>Not positional</td></tr><tr><th scope="row"><code>x in c</code></th><td>Linear</td><td>Linear</td><td>Constant on average</td></tr><tr><th scope="row">Read by index</th><td>Constant</td><td>Linear towards the middle</td><td>By key only</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Rewriting code for speed without a profile. Most of the time is usually in one or two places, often a query or a parse step, and the function that looks slow takes a few percent.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A worker uses a list as a queue with <code>pop(0)</code>. It is fine at first and gets slower as the backlog grows. Why?</summary><p><code>pop(0)</code> moves every remaining item one place, so each removal takes time proportional to the length. With a long backlog the total work is quadratic. <code>collections.deque</code> removes from the left in constant time. Between threads, use <code>queue.Queue</code>, which adds the locking and a size limit.</p><ul><li>pop(0) shifts all items</li><li>Linear per removal, quadratic in total</li><li>deque.popleft is constant time</li></ul></details><details><summary>Why is adding two NumPy arrays so much faster than a list comprehension over two lists?</summary><p>A list holds references to separate number objects, and the loop runs bytecode, checks types and creates an object for each item. An array holds raw numbers of one type side by side, and one call runs a compiled loop over them. A Python loop over the array’s items loses that advantage.</p><ul><li>Contiguous raw values of one type</li><li>One call, loop in compiled code</li><li>No object per element</li><li>Looping over an array in Python gives it up</li></ul></details>
+  </section></section>
+    <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights"><dt>Most Python bugs are about sharing, not syntax</dt><dd>Default arguments, class attributes, shallow copies and <code>[row] * 3</code> are one bug with four faces: two names for one mutable object. When a value changes and nobody can say who changed it, look for the second name first.</dd><dt>Types pay off at the boundaries</dt><dd>A team gets most of the value from hints on public functions and on the data that crosses them, not on every local variable. Validate input once at the edge into a typed object, and the code inside can stop checking for missing keys.</dd><dt>Pick the concurrency model from the libraries, not the benchmark</dt><dd>The choice between threads and asyncio is usually made by the database driver and the HTTP client you already use. One synchronous library in an async service cancels the benefit, and moving a whole code base to async costs more than most teams expect.</dd></dl></section>
+    <nav class="pager" aria-label="Adjacent guides">
+      <span>← <a data-prev-entry href="javascript.html">JavaScript</a></span>
+      <span><a data-next-entry href="go.html">Go</a> →</span>
+    </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#names-and-objects">Names, objects and mutability</a></li><li><a href="#equality-and-hashing">Equality, identity and hashing</a></li><li><a href="#iterators-and-generators">Iterators, generators and comprehensions</a></li><li><a href="#closures-and-decorators">Scope, closures and decorators</a></li><li><a href="#data-model">The data model: syntax calls methods</a></li><li><a href="#classes-and-mro">Classes, inheritance and dataclasses</a></li><li><a href="#exceptions-and-context-managers">Exceptions and context managers</a></li><li><a href="#typing">Type hints</a></li><li><a href="#imports-and-environments">Imports, packages and environments</a></li><li><a href="#gil-and-free-threading">The GIL and free-threaded Python</a></li><li><a href="#choosing-concurrency">Threads, processes or asyncio</a></li><li><a href="#asyncio">asyncio in practice</a></li><li><a href="#memory">Memory and object lifetime</a></li><li><a href="#performance">Making Python fast</a></li><li><a href="#insights">What experience teaches</a></li></ul>
+  </aside>
+</div></main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
+  </p></footer>
+</body>
+</html>

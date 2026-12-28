@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Web Performance &amp; Core Web Vitals interview guide · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="Web Performance &amp; Core Web Vitals for interviews: 14 concepts, 28 questions, 20 min read, with answers and common mistakes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/guides/web-performance.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/guides/web-performance.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="Web Performance &amp; Core Web Vitals interview guide · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="Web Performance &amp; Core Web Vitals for interviews: 14 concepts, 28 questions, 20 min read, with answers and common mistakes.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Web Performance &amp; Core Web Vitals interview guide · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="Web Performance &amp; Core Web Vitals for interviews: 14 concepts, 28 questions, 20 min read, with answers and common mistakes.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Web Performance & Core Web Vitals interview guide","description":"Web Performance & Core Web Vitals for interviews: 14 concepts, 28 questions, 20 min read, with answers and common mistakes.","url":"https://encyclopedia.linearbits.com/guides/web-performance.html","dateModified":"2026-12-01","about":{"@type":"DefinedTerm","name":"Web Performance & Core Web Vitals","url":"https://encyclopedia.linearbits.com/entries/web-performance.html"}}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
+    </div>
+  </div></header>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="index.html">Study guides</a> <span aria-hidden="true">/</span> <span>Web Performance &amp; Core Web Vitals</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#16A34A"><circle cx="12" cy="13" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="39 14" stroke-dashoffset="7"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m12 13 4.5-4.5"/><circle cx="12" cy="13" r="1.8"/></svg><h1>Web Performance &amp; Core Web Vitals interview guide</h1></div>
+    <p class="muted">14 concepts, 28 questions, 20 min read. Core Web Vitals (LCP, INP, CLS), browser loading and rendering. Checked December 2026.</p>
+    <p class="lead">A page has two scarce resources: the network early on, and the main thread after that. Loading is slow when the important bytes are found late or wait behind less important ones. Interaction is slow when the one thread that runs your JavaScript, handles input and lays out the page is busy with something else. So for any symptom ask what the user was waiting for, and what was ahead of it in the queue. Measure that before you change anything.</p>
+    <p class="cta-row"><a href="https://linearbits.com/learn/tech/web-performance">Practice these questions in Learn</a> <a href="../entries/web-performance.html">Web Performance &amp; Core Web Vitals reference</a></p>
+    <section class="entry-section"><h2>Core</h2><p class="muted">Asked in almost every interview on this topic.</p><section id="core-web-vitals" class="guide-concept">
+    <h3>Core Web Vitals</h3>
+    <p class="guide-gist">Three numbers cover three complaints: it appears late (LCP), it reacts late (INP), it jumps around (CLS).</p>
+    <p><strong>Largest Contentful Paint</strong> is the time from the start of navigation until the largest image or text block in the viewport is drawn. The browser stops looking for a larger one when the user first interacts.</p>
+    <p><strong>Interaction to Next Paint</strong> looks at every click, tap and key press during the whole visit, and measures from the input to the next frame that is drawn. The slowest one counts. On pages with many interactions, one outlier is ignored for every 50. Scrolling and hovering are not included.</p>
+    <p><strong>Cumulative Layout Shift</strong> has no unit. Each unexpected movement gets a score: the share of the viewport affected, multiplied by the distance moved. The worst burst counts, not the sum over the visit.</p>
+    <p>Each is judged at the <strong>75th percentile</strong> of real page views, with phones and desktops separate. So three of four visits must be good. An average would hide the slow quarter.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Core Web Vitals table"><table><thead><tr><th scope="col">Metric</th><th scope="col">Good</th><th scope="col">Poor</th><th scope="col">Asks</th></tr></thead><tbody><tr><th scope="row">LCP</th><td>2.5 s or less</td><td>Over 4 s</td><td>Is the main content there?</td></tr><tr><th scope="row">INP</th><td>200 ms or less</td><td>Over 500 ms</td><td>Does it react to me?</td></tr><tr><th scope="row">CLS</th><td>0.1 or less</td><td>Over 0.25</td><td>Does it stay in place?</td></tr><tr><th scope="row">TTFB (supporting)</th><td>0.8 s or less</td><td>Over 1.8 s</td><td>Did the server answer?</td></tr><tr><th scope="row">FCP (supporting)</th><td>1.8 s or less</td><td>Over 3 s</td><td>Is anything visible?</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Naming First Input Delay as a Core Web Vital. INP replaced it. FID looked only at the first interaction, and only at the wait before the handler began, so pages with slow handlers looked fine.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Why is a page judged at the 75th percentile rather than by its average?</summary><p>Load times have a long tail, so an average describes nobody: a few very slow visits pull it up, and many fast ones hide them. The 75th percentile says that three of four visits were at least this good. It includes slower devices and is still stable enough against rare extremes.</p><ul><li>Distributions have a long tail</li><li>Three of four visits meet the value</li><li>Not dominated by rare extremes</li></ul></details><details><summary>A page has a good INP, yet users complain that scrolling stutters. Is that a contradiction?</summary><p>No. INP covers clicks, taps and key presses, not scrolling. Stutter while scrolling comes from frames that take too long, for example through scroll handlers that force layout, or heavy painting. Record a trace while scrolling and look at frame times. A good vital only answers the question it was built for.</p><ul><li>Scrolling is not an INP interaction</li><li>Look at frame times in a trace</li><li>Metrics cover a defined part of the experience</li></ul></details>
+  </section><section id="critical-rendering-path" class="guide-concept">
+    <h3>The critical rendering path</h3>
+    <p class="guide-gist">Before the first pixel the browser needs HTML and all blocking CSS, and a plain script tag stops it from reading further.</p>
+    <p>The browser turns HTML into the <strong>DOM</strong> and CSS into the <strong>CSSOM</strong>. Together they give the render tree. <strong>Layout</strong> works out sizes and positions, <strong>paint</strong> fills in pixels, and <strong>compositing</strong> puts the layers together.</p>
+    <p>CSS in the head is <strong>render-blocking</strong>: nothing is drawn until it has arrived, because the page would otherwise flash without styles. A classic script is <strong>parser-blocking</strong>: the browser stops reading HTML, because the script might change the document. That script also waits for the stylesheets before it, because it might ask for a style.</p>
+    <p><code>defer</code> downloads in parallel and runs the scripts in order after the HTML is parsed. <code>async</code> runs a script as soon as it arrives, in no fixed order. Module scripts are deferred by default. Use <code>defer</code> for your application and <code>async</code> for independent things such as analytics.</p>
+    <p>To speed up the first paint, reduce what must arrive before it: less blocking CSS, no blocking scripts, a fast HTML response. If a stylesheet applies only to print, say so with <code>media</code>, and it no longer blocks.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>What blocks and what does not</strong><div><span class="pill">html</span> <button type="button" class="copy-btn" data-copy-target="ex-critical-rendering-path">Copy</button></div></div>
+      <pre><code id="ex-critical-rendering-path">&lt;head&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;/app.css&quot;&gt;                  &lt;!-- blocks rendering --&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;/print.css&quot; media=&quot;print&quot;&gt;  &lt;!-- does not block --&gt;
+  &lt;script src=&quot;/legacy.js&quot;&gt;&lt;/script&gt;                       &lt;!-- blocks parsing --&gt;
+  &lt;script src=&quot;/app.js&quot; defer&gt;&lt;/script&gt;                    &lt;!-- after parsing, in order --&gt;
+  &lt;script src=&quot;/analytics.js&quot; async&gt;&lt;/script&gt;              &lt;!-- whenever it arrives --&gt;
+&lt;/head&gt;</code></pre>
+      <p>A tag in the HTML has another advantage: the browser finds it early, even while it is blocked. A script that is added by another script is found only after that one has run.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Putting <code>async</code> on every script to be fast. Two scripts that depend on each other then run in the order they happen to arrive. It works on your fast connection and fails for some users.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You have a framework bundle, an application bundle that depends on it, and an analytics script. How do you load each, and why?</summary><p>The two bundles get <code>defer</code>: they download in parallel, do not block the parser, and run in document order after parsing, so the dependency holds. Analytics gets <code>async</code>, because nothing depends on it and order does not matter. None of them should be a plain script in the head.</p><ul><li>defer keeps the order</li><li>async runs on arrival</li><li>Neither blocks parsing while downloading</li></ul></details><details><summary>The HTML arrives after 300 ms, but the page stays white until 2.4 seconds. What do you look for?</summary><p>Something needed for rendering arrives late. In the network waterfall I look for stylesheets and classic scripts in the head, <code>@import</code> chains and third-party CSS on another host. If the HTML body is nearly empty, rendering waits for JavaScript instead. Then I remove, inline, defer or split what blocks.</p><ul><li>Render-blocking CSS and chains</li><li>Parser-blocking scripts</li><li>Empty HTML means client-side rendering</li><li>Confirm in the waterfall</li></ul></details>
+  </section><section id="lcp-breakdown" class="guide-concept">
+    <h3>Taking LCP apart</h3>
+    <p class="guide-gist">LCP is the sum of four phases, and you gain only by shortening the one that is really long.</p>
+    <p>The time to the largest element can be split without gaps. <strong>TTFB</strong>: until the HTML starts to arrive. <strong>Resource load delay</strong>: from there until the image request begins. <strong>Resource load duration</strong>: the download. <strong>Element render delay</strong>: from the end of the download until it is drawn.</p>
+    <p>On a healthy page almost all the time goes to TTFB and the download. The two <strong>delays</strong> should be close to zero. In practice they are often the largest part, because the browser found the image late or could not draw it yet.</p>
+    <p>A long load delay means late discovery. The image is in CSS, is inserted by JavaScript or is lazy-loaded. Put it into the HTML as an <code>img</code>, and give it a high priority.</p>
+    <p>A long render delay means that the bytes are there and something stands in the way: blocking CSS, a busy main thread, a font for a text element, or a fade-in animation. If you compress the image in that situation, the saved time moves into the render delay and LCP stays the same.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Taking LCP apart table"><table><thead><tr><th scope="col">Phase</th><th scope="col">Typical cause when long</th><th scope="col">First thing to try</th></tr></thead><tbody><tr><th scope="row">TTFB</th><td>Slow server, redirects, no caching</td><td>CDN, cache, fewer redirects</td></tr><tr><th scope="row">Load delay</th><td>Image found late</td><td><code>img</code> in the HTML, <code>fetchpriority=&quot;high&quot;</code></td></tr><tr><th scope="row">Load duration</th><td>File too large, busy network</td><td>AVIF or WebP, right size, CDN</td></tr><tr><th scope="row">Render delay</th><td>Blocking CSS or JavaScript</td><td>Defer scripts, remove hiding code</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Starting with image compression because images feel heavy. It shortens one of four phases, and often not the long one. Look at the split first, which takes a minute in the DevTools performance panel.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Field data for a product page: TTFB 0.6 s, load delay 2.1 s, load duration 0.5 s, render delay 1.0 s. What do you do first, and what do you leave alone?</summary><p>LCP is 4.2 seconds, and half of it is load delay, so the image is discovered late. Put it in the server HTML with <code>fetchpriority=&quot;high&quot;</code> and no lazy loading. Next comes the render delay: blocking CSS or scripts. TTFB and image size are fine for now, and work there would change little.</p><ul><li>Load delay is the largest part</li><li>Make the image discoverable in HTML</li><li>Render delay is second</li><li>Do not start with compression</li></ul></details><details><summary>You cut the hero image from 400 KB to 90 KB, and LCP does not move. How is that possible?</summary><p>The image was not what the page was waiting for. If rendering is blocked by CSS or JavaScript, a faster download only means that the finished image waits longer. The saved time has moved into the render delay. The LCP element may also be text. Check the phases and fix the last thing to finish.</p><ul><li>Phases add up, time shifts between them</li><li>Render was blocked by something else</li><li>Check which element is the LCP</li></ul></details>
+  </section><section id="layout-stability" class="guide-concept">
+    <h3>Why pages jump</h3>
+    <p class="guide-gist">Content shifts when something without a reserved size appears above it, so give everything that arrives late its space in advance.</p>
+    <p>The browser lays out what it has. When an image, an advert or a banner arrives, it needs space, and everything below moves. The user loses their line or presses the wrong button.</p>
+    <p>For images and video, set the <code>width</code> and <code>height</code> attributes. The browser works out the ratio from them and reserves the space, also when CSS makes the image fluid. For adverts and embeds use <code>min-height</code> or <code>aspect-ratio</code>. If nothing comes, keep the space, because closing the gap is a shift too.</p>
+    <p>Fonts cause smaller shifts. The fallback has other letter widths, so lines break differently after the swap. You can adjust the fallback with <code>size-adjust</code> and similar descriptors until it takes nearly the same space.</p>
+    <p>A shift within 500 ms after a click or key press does not count, because the user expects a reaction. Movement by <code>transform</code> does not count either, as it does not affect the layout of other elements.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Space for things that come later</strong><div><span class="pill">html</span> <button type="button" class="copy-btn" data-copy-target="ex-layout-stability">Copy</button></div></div>
+      <pre><code id="ex-layout-stability">&lt;img src=&quot;/team.jpg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Our team&quot;&gt;
+
+&lt;div class=&quot;ad-slot&quot;&gt;&lt;/div&gt;
+
+&lt;style&gt;
+  img { max-width: 100%; height: auto; }
+  .ad-slot { min-height: 250px; }
+  .toast { position: fixed; bottom: 1rem; }  /* lies above the page, moves nothing */
+&lt;/style&gt;</code></pre>
+      <p>The numbers in the attributes give a ratio of 3 to 2. The image can be shown at any width, and the correct height is known before a byte of it has loaded.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Testing CLS only by loading the page. Many shifts happen later, while scrolling, when lazy content appears. A lab tool that only loads the page reports zero, and real users see the jumps.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A user clicks &quot;show reviews&quot;. The reviews load for 1.5 seconds and push the page down. Does this count towards CLS, and what do you change?</summary><p>Yes. Only shifts within 500 ms of the input are excluded, and this one comes later. Open a placeholder of about the right height immediately on click, which counts as expected, and fill it when the data arrives. It is also clearer for the user, who sees that something is happening.</p><ul><li>The exclusion lasts 500 ms</li><li>Reserve the space on click</li><li>Fill it without moving other content</li></ul></details><details><summary>Marketing wants a promotion bar at the top that is decided by JavaScript after load. How do you build it without layout shift?</summary><p>Decide on the server or at the edge, so the bar is in the first HTML. If that is impossible, always reserve its height, or show it as an overlay with fixed position that does not push content. Inserting it into the flow after load moves the whole page and is close to the worst case.</p><ul><li>Decide before the first paint</li><li>Reserve the height</li><li>Or use an overlay</li><li>A shift at the top moves everything</li></ul></details>
+  </section><section id="images-and-fonts" class="guide-concept">
+    <h3>Images and fonts</h3>
+    <p class="guide-gist">Send each device an image of the size it shows, load what is below the fold later, and never let a font hide the text.</p>
+    <p>The most common waste is an image with far more pixels than its place on the page. <code>srcset</code> lists the files with their widths, and <code>sizes</code> says how wide the image will be shown. The browser picks, taking screen density into account. If <code>sizes</code> is missing, it assumes the full width of the viewport and often picks too much.</p>
+    <p>AVIF and WebP are usually much smaller than JPEG at the same visible quality. <code>loading=&quot;lazy&quot;</code> belongs on images that start <strong>below</strong> the visible area, and never on the main image.</p>
+    <p>A font is discovered late: HTML, then CSS, then an element that uses it. Until it is there the browser may hide the text. <code>font-display: swap</code> shows a fallback at once and replaces it when the font arrives. <code>optional</code> replaces it only if it arrives almost immediately, so text never moves later.</p>
+    <p>Make fonts small: WOFF2, only the characters you need, and few weights. Preload the one font used in the first view. A font preload needs <code>crossorigin</code>, even from your own domain, or the file is fetched twice.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A hero image and a font</strong><div><span class="pill">html</span> <button type="button" class="copy-btn" data-copy-target="ex-images-and-fonts">Copy</button></div></div>
+      <pre><code id="ex-images-and-fonts">&lt;link rel=&quot;preload&quot; href=&quot;/fonts/inter-latin.woff2&quot; as=&quot;font&quot; type=&quot;font/woff2&quot; crossorigin&gt;
+
+&lt;img
+  src=&quot;/hero-1200.avif&quot;
+  srcset=&quot;/hero-600.avif 600w, /hero-1200.avif 1200w, /hero-2000.avif 2000w&quot;
+  sizes=&quot;(max-width: 700px) 100vw, 1200px&quot;
+  width=&quot;1200&quot; height=&quot;600&quot;
+  fetchpriority=&quot;high&quot;
+  alt=&quot;Workbench with tools&quot;&gt;</code></pre>
+      <p>On a phone 400 pixels wide with a density of 3, the browser needs about 1200 pixels and takes the middle file. The large one is only for big, dense screens.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Adding <code>loading=&quot;lazy&quot;</code> to a shared image component for every use. The images at the top become slower, because the browser waits for layout before it starts them.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A thumbnail is shown 300 pixels wide. It has a good <code>srcset</code>, but phones and desktops both download the 2000 pixel file. What is wrong?</summary><p>Most likely <code>sizes</code> is missing, and then the browser assumes that the image fills the viewport. It chooses before layout, so it cannot know the real width. Set <code>sizes=&quot;300px&quot;</code>, or the right value for each breakpoint. For lazy images, <code>sizes=&quot;auto&quot;</code> uses the real layout width in browsers that support it.</p><ul><li>Without sizes the browser assumes 100vw</li><li>The choice happens before layout</li><li>State the displayed width</li></ul></details><details><summary>How do you choose between <code>font-display: swap</code> and <code>optional</code>?</summary><p>With <code>swap</code> the text is visible immediately and changes when the font arrives, however late, which can shift lines. With <code>optional</code> the font is used only if it is there almost at once, so slow visitors keep the fallback for that page. Take <code>swap</code> for brand headings and <code>optional</code> where stability matters more.</p><ul><li>swap always ends with the web font</li><li>It can cause a late shift</li><li>optional avoids shifts</li><li>A matched fallback reduces the difference</li></ul></details>
+  </section><section id="javascript-cost" class="guide-concept">
+    <h3>What JavaScript costs</h3>
+    <p class="guide-gist">A script costs twice, once to download and again to parse, compile and run on the main thread, where slow phones suffer most.</p>
+    <p>100 KB of image and 100 KB of script are not equal. The image is decoded and is done. The script must be parsed, compiled and executed, mostly on the thread that also handles input. A cheap phone may need several times as long as your laptop.</p>
+    <p><strong>Code splitting</strong> sends each page only what it needs. Bundlers cut at every dynamic <code>import()</code>. Split by route first, then by rarely used heavy parts such as editors, charts and maps. Do not cut too finely: many small files that need each other load one after the other.</p>
+    <p><strong>Tree shaking</strong> removes exports nobody uses. It works with ES modules and fails when a file has side effects or when you import a whole library through a default export.</p>
+    <p>Look at what is in the bundle before you optimize. Typical finds are a date library with every language, two versions of one package, or a large library used for one function. <strong>Third-party</strong> scripts count too, and often they are more than your own code.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Load a heavy part when it is needed</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-javascript-cost">Copy</button></div></div>
+      <pre><code id="ex-javascript-cost">const button = document.querySelector(&#39;#export&#39;);
+const load = () =&gt; import(&#39;./export-to-pdf.js&#39;);
+
+// Begin the download when the click is likely
+button.addEventListener(&#39;pointerenter&#39;, load, { once: true });
+
+button.addEventListener(&#39;click&#39;, async () =&gt; {
+  button.disabled = true;
+  try {
+    const { exportToPdf } = await load();
+    await exportToPdf();
+  } finally {
+    button.disabled = false;
+  }
+});</code></pre>
+      <p>A second import() of the same module does not download it again. Most visitors never export, and they pay nothing for this feature.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Watching only the compressed size. 200 KB over the network can be 800 KB of source to parse and run. Compression helps the download and does nothing for the main thread.</p>
+    <h4>Interview questions</h4>
+    <details><summary>The main bundle has grown from 180 KB to 420 KB in six months. How do you proceed?</summary><p>Open a bundle analyzer and compare with an old build. Look for large new packages, duplicate versions and code that belongs to one route. Remove or replace what is oversized, move route code and heavy widgets behind <code>import()</code>, and check the coverage view for unused code. Then add a size limit in CI, so it does not return.</p><ul><li>Analyze before changing</li><li>Duplicates and oversized libraries</li><li>Split by route and by rare feature</li><li>Size budget in CI</li></ul></details><details><summary>After splitting a page into 60 small chunks it became slower. Why might that be?</summary><p>Chunks that import other chunks are discovered one after the other, and each level costs a round trip. Small files also compress worse, and each one adds overhead. Group modules that are always used together, keep the split at routes and heavy optional parts, and preload chunks that are known to follow.</p><ul><li>Discovery chains cost round trips</li><li>Worse compression and more overhead</li><li>Split where use really differs</li></ul></details>
+  </section></section><section class="entry-section"><h2>Production</h2><p class="muted">Asked of people who have run it for real users.</p><section id="long-tasks-and-inp" class="guide-concept">
+    <h3>Long tasks and slow interactions</h3>
+    <p class="guide-gist">The main thread does one task at a time and cannot be interrupted, so a click waits until the current one is finished.</p>
+    <p>A task over <strong>50 ms</strong> is called a long task. While it runs, no click is handled and no frame is drawn. An interaction has three phases, and each has its own remedy.</p>
+    <p><strong>Input delay</strong>: something else is running, for example scripts during load or a timer. Ship less code and break up startup work. <strong>Processing</strong>: your own handlers are slow. Do only what the user must see, and move the rest to later. <strong>Presentation delay</strong>: the browser needs long for style, layout and paint. The change touches too many elements.</p>
+    <p>To break up work, <strong>yield</strong>: return control to the browser and go on in a new task. <code>await scheduler.yield()</code> does this and puts your continuation ahead of other waiting tasks. Where it is missing, fall back to <code>setTimeout</code>. A resolved promise alone does not yield, because microtasks run before the browser gets a turn.</p>
+    <p>Work that only computes, such as parsing, searching or image processing, can move to a <strong>Web Worker</strong>. It has no access to the DOM, and data is copied or transferred to it, which also takes time.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Show first, then work in slices</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-long-tasks-and-inp">Copy</button></div></div>
+      <pre><code id="ex-long-tasks-and-inp">function yieldToMain() {
+  if (globalThis.scheduler?.yield) return scheduler.yield();
+  return new Promise((resolve) =&gt; setTimeout(resolve, 0));
+}
+
+export async function processAll(items, handle) {
+  let deadline = performance.now() + 50;
+  for (const item of items) {
+    if (performance.now() &gt;= deadline) {
+      await yieldToMain();
+      deadline = performance.now() + 50;
+    }
+    handle(item);
+  }
+}</code></pre>
+      <p>Yielding after every item would cost more than it gives. The time limit keeps each task near 50 ms, however fast the device is.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Making a handler <code>async</code> and expecting it to be off the main thread. Everything up to the first real wait runs at once, and the code after it runs on the same thread. Async changes when, not where.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Field data shows a filter checkbox with 520 ms: input delay 30 ms, processing 90 ms, presentation delay 400 ms. Where is the problem, and what do you try?</summary><p>In rendering, not in the handler. After the click the browser spends 400 ms on style, layout and paint, probably because thousands of rows change. Render fewer elements by paging or virtualizing the list, use <code>content-visibility</code> for parts off screen, and check for forced layout. Optimizing the handler could save 90 ms at most.</p><ul><li>Presentation delay dominates</li><li>Too many elements change</li><li>Virtualize or limit rendering</li><li>The handler is not the bottleneck</li></ul></details><details><summary>A colleague puts <code>await Promise.resolve()</code> into a long loop to keep the page responsive. Does it help?</summary><p>No. The continuation is a microtask, and all microtasks run before the browser can handle input or draw. The loop is still one long task. A new task is needed: <code>scheduler.yield()</code>, or a promise around <code>setTimeout</code>. Yield by elapsed time and not in every step, because each switch has a cost.</p><ul><li>Microtasks run before input and rendering</li><li>A new task is required</li><li>scheduler.yield with a fallback</li><li>Yield by time, not every step</li></ul></details>
+  </section><section id="priorities-and-hints" class="guide-concept">
+    <h3>Network priorities and hints</h3>
+    <p class="guide-gist">The browser guesses the importance of each file from its type and place, and hints are for the few cases in which it guesses wrong.</p>
+    <p>While the parser is blocked, a <strong>preload scanner</strong> reads ahead in the raw HTML and starts downloads. It sees <code>img</code>, <code>link</code> and <code>script</code> tags. It does not see CSS backgrounds, images inserted by JavaScript or addresses in <code>data-src</code>. What the scanner finds needs no hint.</p>
+    <p>CSS in the head and early scripts have high priority. Images start low, and Chrome raises them only after layout shows that they are visible. <code>fetchpriority=&quot;high&quot;</code> on the main image skips that wait. <code>low</code> is useful too, for the hidden slides of a carousel.</p>
+    <p><code>preload</code> fetches a file you will certainly need on <strong>this</strong> page and that is found late. <code>preconnect</code> opens the connection to another host early. <code>prefetch</code> gets something for the <strong>next</strong> page. With speculation rules, supporting browsers can even prerender the next page, and others ignore them.</p>
+    <p>Bandwidth is shared, so each hint takes it from something else. If everything is important, nothing is. Use one or two, and compare the waterfall before and after.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Network priorities and hints table"><table><thead><tr><th scope="col">Hint</th><th scope="col">Says</th><th scope="col">Good for</th></tr></thead><tbody><tr><th scope="row"><code>preload</code></th><td>Needed on this page, fetch now</td><td>A font or CSS background in the first view</td></tr><tr><th scope="row"><code>fetchpriority</code></th><td>More or less important than you think</td><td>The LCP image, carousel slides</td></tr><tr><th scope="row"><code>preconnect</code></th><td>I will use this host shortly</td><td>One or two important third-party hosts</td></tr><tr><th scope="row"><code>dns-prefetch</code></th><td>Only look up the name</td><td>Other third-party hosts</td></tr><tr><th scope="row"><code>prefetch</code></th><td>Probably needed on the next page</td><td>The next step in a checkout</td></tr><tr><th scope="row"><code>modulepreload</code></th><td>Fetch and prepare this module</td><td>Known chunks of the current route</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Preloading ten files because it helped with one. They now compete with the CSS and the main image, and the first view gets slower. Remove hints from time to time, because the page they were written for has changed.</p>
+    <h4>Interview questions</h4>
+    <details><summary>What is the difference between <code>preload</code> and <code>fetchpriority=&quot;high&quot;</code>, and which do you use for a hero image?</summary><p>Preload changes <strong>when</strong> a file is discovered, and <code>fetchpriority</code> changes how it is ranked once known. An <code>img</code> in the HTML is found immediately, so it needs only the priority. If the hero is a CSS background, it is found late. Then preload it and set the high priority on the preload link as well.</p><ul><li>Preload fixes discovery</li><li>fetchpriority fixes ranking</li><li>img in HTML needs only priority</li><li>CSS background needs both</li></ul></details><details><summary>In the waterfall the hero image starts only after <code>main.css</code> has finished. Why, and what are your options?</summary><p>It is a CSS background, so its address is known only when the stylesheet is there and an element uses it. The preload scanner reads HTML, not CSS. The best option is a real <code>img</code> with <code>object-fit</code>, which also allows <code>srcset</code> and alternative text. Otherwise add a preload with high priority.</p><ul><li>The scanner reads only HTML</li><li>Late discovery through CSS</li><li>Prefer an img element</li><li>Otherwise preload</li></ul></details>
+  </section><section id="layout-and-paint" class="guide-concept">
+    <h3>Layout thrashing and rendering cost</h3>
+    <p class="guide-gist">If you change a style and then ask for a size, the browser must calculate the layout at once, and in a loop it does so every time.</p>
+    <p>Normally the browser collects your changes and calculates the layout once per frame. Reading <code>offsetHeight</code> or <code>getBoundingClientRect()</code> after a change forces it to do that immediately. That is a <strong>forced synchronous layout</strong>. Alternating reads and writes in a loop is <strong>layout thrashing</strong>.</p>
+    <p>The remedy is order: read everything first, then write everything. Often you need no reading at all, because CSS can do it, or because <code>ResizeObserver</code> and <code>IntersectionObserver</code> report sizes and visibility without forcing anything.</p>
+    <p>Which property you change decides what must be redone. <code>width</code> or <code>top</code> needs layout, paint and compositing. <code>color</code> needs paint. <code>transform</code> and <code>opacity</code> can be handled by the compositor alone, so they stay smooth even when the main thread is busy. That is why animations should use these two.</p>
+    <p>The cost grows with the number of elements. Show long lists in a window of visible rows. <code>content-visibility: auto</code> skips layout and paint for parts off screen, and <code>contain-intrinsic-size</code> gives them an estimated height, so the scroll bar does not jump.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Read first, then write</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-layout-and-paint">Copy</button></div></div>
+      <pre><code id="ex-layout-and-paint">// Slow: each read forces a new layout, because the line before it changed one
+for (const card of cards) {
+  card.style.height = &#39;auto&#39;;
+  card.style.height = `${card.scrollHeight}px`;
+}
+
+// Fast: one layout for all the reads, one more for the frame
+for (const card of cards) card.style.height = &#39;auto&#39;;
+const heights = cards.map((card) =&gt; card.scrollHeight);
+cards.forEach((card, i) =&gt; {
+  card.style.height = `${heights[i]}px`;
+});</code></pre>
+      <p>The first loop calculates layout once per card. The second needs it once for the group of reads. In a trace, forced layouts are marked with a warning.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Putting <code>will-change</code> on everything. Each such element may become its own layer, which uses memory and time to manage. Use it for the few elements that really animate, and remove it afterwards.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A function sets the width of 500 table cells, each to the <code>offsetWidth</code> of its column header. Why does it take a second, and how do you fix it?</summary><p>Every <code>offsetWidth</code> follows a style change, so the browser recalculates the layout up to 500 times. Read the header widths into an array first and then set the cells. Then one layout answers all the reads. Better still, let CSS grid or a <code>colgroup</code> line up the columns and drop the script.</p><ul><li>Each read after a write forces layout</li><li>Batch reads, then writes</li><li>Let CSS do it if possible</li></ul></details><details><summary>A side panel slides in by animating <code>left</code>, and it stutters. Why would <code>transform</code> be better?</summary><p><code>left</code> changes geometry, so each frame needs layout and paint on the main thread, and any running script makes it miss frames. <code>transform</code> moves a finished layer on the compositor, without layout and independently of the main thread. It also does not count as a layout shift.</p><ul><li>left triggers layout every frame</li><li>transform runs on the compositor</li><li>A busy main thread does not disturb it</li></ul></details>
+  </section><section id="caching-and-cdn" class="guide-concept">
+    <h3>Caching, CDN and the back button</h3>
+    <p class="guide-gist">Cache files with a hash in their name forever, check HTML every time, and let a CDN answer near the user.</p>
+    <p>The fastest request is the one that is not made. A build tool puts a hash of the content into file names. <code>app.3f9a.js</code> can never change, so it gets <code>max-age=31536000, immutable</code>. The HTML that names it must be fresh, so it gets <code>no-cache</code>. That means &quot;store it, but ask before using it&quot;, and the answer is often a short <code>304</code>. <code>no-store</code> means &quot;do not keep it at all&quot;.</p>
+    <p>A <strong>CDN</strong> shortens the way for every request and can hold HTML too. <code>s-maxage</code> applies only to shared caches. With <code>stale-while-revalidate</code> a visitor gets the old copy at once while the new one is fetched. Even 30 seconds of shared caching can take most of the load off a busy server.</p>
+    <p>Anything personal must be <code>private</code>. Otherwise one user’s page can be served to another. That is a security incident and not a performance problem.</p>
+    <p>Going back is common, and the <strong>back/forward cache</strong> makes it instant by keeping the whole page in memory. An <code>unload</code> listener can prevent this, and so can <code>no-store</code> on the page. Use <code>pagehide</code>, and update stale data on <code>pageshow</code> when <code>event.persisted</code> is true.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Caching, CDN and the back button table"><table><thead><tr><th scope="col">Content</th><th scope="col">Header</th><th scope="col">Effect</th></tr></thead><tbody><tr><th scope="row">Files with a hash</th><td><code>max-age=31536000, immutable</code></td><td>Never requested again</td></tr><tr><th scope="row">Public HTML</th><td><code>max-age=0, s-maxage=60, stale-while-revalidate=300</code></td><td>The CDN answers, sometimes with a slightly old copy</td></tr><tr><th scope="row">Personal HTML</th><td><code>private, no-cache</code></td><td>Only in the browser, checked each time</td></tr><tr><th scope="row">Secrets, statements</th><td><code>no-store</code></td><td>Not kept anywhere</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Sending no <code>Cache-Control</code> at all and assuming that nothing is cached. The browser may then guess a lifetime from <code>Last-Modified</code>. Users see old files, and you cannot reproduce it.</p>
+    <h4>Interview questions</h4>
+    <details><summary>After each deploy some users get a blank page and a 404 for a JavaScript file until they reload. What happens, and how do you fix it?</summary><p>They have old HTML, from a cache or an open tab, that names chunks the new deploy has deleted. Send HTML with <code>no-cache</code>, keep the files of the previous versions for some time, and handle a failed dynamic import with one reload. Files with hashes can live side by side without conflict.</p><ul><li>Old HTML refers to removed chunks</li><li>Revalidate HTML</li><li>Keep old assets for a while</li><li>Handle failed imports</li></ul></details><details><summary>What is the difference between <code>no-cache</code> and <code>no-store</code>, and what does the wrong choice cost?</summary><p><code>no-cache</code> stores the response and checks with the server before each use, so an unchanged file costs only a <code>304</code>. <code>no-store</code> forbids storing, so everything is downloaded again, and the page may lose the instant back button. Use <code>no-store</code> only for sensitive data, and <code>no-cache</code> for things that must be current.</p><ul><li>no-cache stores and revalidates</li><li>no-store keeps nothing</li><li>no-store can disable bfcache</li></ul></details>
+  </section><section id="rendering-and-hydration" class="guide-concept">
+    <h3>Rendering strategies and hydration</h3>
+    <p class="guide-gist">Where the HTML is made decides when the user sees something, and how much JavaScript follows decides when they can use it.</p>
+    <p>With <strong>client-side rendering</strong> the HTML is almost empty. The user waits for the script, then for the data, then for the drawing. With <strong>server rendering</strong> the content is in the first response, at the price of server time before the first byte. With <strong>static</strong> pages that work was done at build time, and a CDN can answer immediately.</p>
+    <p><strong>Hydration</strong> connects server HTML with the framework: the components run again in the browser and attach their handlers. Until then the page looks finished and does not react. The data also travels twice, once as HTML and once as JSON for the script.</p>
+    <p><strong>Streaming</strong> sends the shell at once and slow parts later, so one slow query does not hold up the page. <strong>Partial</strong> approaches, such as islands and server components, send no script for the parts that never change. That lowers the cost in place of delaying it.</p>
+    <p>Decide per page and not per project. An article can be static, a product page rendered on the server and cached, and a dashboard behind a login rendered in the client, where search engines and first visits matter less.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Rendering strategies and hydration table"><table><thead><tr><th scope="col">Strategy</th><th scope="col">First content</th><th scope="col">Cost</th><th scope="col">Fits</th></tr></thead><tbody><tr><th scope="row">Static</th><td>Very fast from a CDN</td><td>New build or revalidation for changes</td><td>Articles, docs, marketing</td></tr><tr><th scope="row">Server per request</th><td>Depends on server time</td><td>Compute for each visit</td><td>Personal or very fresh pages</td></tr><tr><th scope="row">Streaming</th><td>Shell early, rest follows</td><td>Error handling after the start</td><td>Pages with one slow part</td></tr><tr><th scope="row">Client only</th><td>After script and data</td><td>Slow first visit</td><td>Tools behind a login</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Expecting server rendering to fix a slow page by itself. LCP may improve, while the same amount of JavaScript still runs to hydrate. The buttons are now visible earlier and dead for longer.</p>
+    <h4>Interview questions</h4>
+    <details><summary>After moving to server rendering LCP is good, but users say that the first tap does nothing. Explain it, and suggest what to do.</summary><p>The HTML is visible before hydration has attached the handlers, and hydrating the whole page is a long task. Send less script: keep static parts on the server, hydrate visible and important parts first, and load the rest later. Use real links and forms, because they work before any JavaScript has run.</p><ul><li>Visible before interactive</li><li>Hydration blocks the main thread</li><li>Less and staged hydration</li><li>Native links and forms work early</li></ul></details><details><summary>You design a shop: home page, product pages, account area. Which rendering do you choose for each, and why?</summary><p>The home and product pages are public and matter for search and first visits, so static or cached server HTML, revalidated when products change. Price and stock can be streamed or fetched separately. The account area is personal, so render it per request or in the client, and never store it in a shared cache.</p><ul><li>Decide per page</li><li>Public pages from a cache</li><li>Fresh details separately</li><li>Personal pages stay out of shared caches</li></ul></details>
+  </section><section id="memory" class="guide-concept">
+    <h3>Memory leaks in long-lived pages</h3>
+    <p class="guide-gist">JavaScript frees what nothing refers to, so a leak is always a forgotten reference that you can find and cut.</p>
+    <p>Users keep a tab open for days, and a single-page application never reloads. What each view leaves behind adds up. The page becomes slower as the garbage collector works harder, and at some point the tab crashes.</p>
+    <p>The usual sources are listeners on <code>window</code> or <code>document</code> that outlive the component, timers and subscriptions without cleanup, caches without a limit, and closures that hold large objects. A <strong>detached</strong> element is one that was removed from the page while a variable still points to it. It keeps its whole subtree alive.</p>
+    <p>To find one, choose an action that should leave nothing behind, such as opening and closing a dialog. Take a heap snapshot, repeat the action ten times, and take another. Compare them. Objects that grew by ten or a multiple are the suspects, and the retainers view shows who holds them.</p>
+    <p>Prevent it by giving everything you start an end. One <code>AbortController</code> per component can remove all listeners and cancel its requests together. Limit each cache by size or age.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>One signal ends everything</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-memory">Copy</button></div></div>
+      <pre><code id="ex-memory">export function mountSearch(input, onResult) {
+  const controller = new AbortController();
+  const { signal } = controller;
+
+  input.addEventListener(&#39;input&#39;, () =&gt; search(input.value), { signal });
+  window.addEventListener(&#39;resize&#39;, reposition, { signal });
+
+  async function search(term) {
+    try {
+      const res = await fetch(`/api/search?q=${encodeURIComponent(term)}`, { signal });
+      onResult(await res.json());
+    } catch (error) {
+      if (error.name !== &#39;AbortError&#39;) throw error;
+    }
+  }
+
+  function reposition() { /* ... */ }
+
+  return () =&gt; controller.abort();
+}</code></pre>
+      <p>Calling the returned function removes both listeners and cancels a running request. The AbortError is expected in that case, so it is ignored.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Calling every rise in memory a leak. Memory goes up until the collector runs, so a sawtooth is normal. The sign of a leak is a <strong>floor</strong> that is higher after each repetition, even after a forced collection.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A dashboard gets slower over a working day, and a reload fixes it. How do you find the cause?</summary><p>That suggests something is piling up. In DevTools I repeat one action, such as switching views, and watch heap, DOM nodes and listeners after a forced collection. If the floor rises, I compare heap snapshots before and after, look for objects that grew with each repetition, and follow the retainers to the listener, timer or cache.</p><ul><li>Reload helps, so state accumulates</li><li>Repeat one action and compare the floor</li><li>Heap snapshot comparison</li><li>Retainers show the owner</li></ul></details><details><summary>A heap snapshot shows thousands of detached <code>div</code> elements. What does that mean, and what usually causes it?</summary><p>They are no longer in the document, but JavaScript still refers to them, so they cannot be freed. Typical causes are a listener on <code>window</code> whose closure uses the element, an array or map of old elements, or a third-party widget that was never destroyed. One reference can keep a whole subtree alive.</p><ul><li>Removed from the page but still referenced</li><li>Global listeners and closures</li><li>Widgets without a destroy call</li></ul></details>
+  </section></section><section class="entry-section"><h2>Staff</h2><p class="muted">Asked for senior and staff roles.</p><section id="lab-and-field" class="guide-concept">
+    <h3>Lab data and field data</h3>
+    <p class="guide-gist">Field data says whether real users have a problem, and lab data says why, so you need both and in that order.</p>
+    <p><strong>Lab</strong> data comes from one controlled run, such as Lighthouse. It can be repeated and explains a lot, but it has one device, one network, an empty cache and nobody who clicks. It therefore cannot measure INP. <strong>Total Blocking Time</strong> is the stand-in: the sum of what each long task has over 50 ms, after the first paint.</p>
+    <p><strong>Field</strong> data comes from real visits. The Chrome User Experience Report covers 28 days, only for eligible Chrome users and pages with enough visitors. Chrome on iOS is not included. Because of the 28 days, a fix shows up slowly.</p>
+    <p>So collect your own. The <code>web-vitals</code> library reports the values and, in its attribution build, the element and the phase responsible. Add page type, device class, release and country, or you cannot say who is affected. LCP and INP can be measured in the current versions of all major browsers.</p>
+    <p>When both disagree, neither is wrong. They describe different visitors, caches and moments. Trust the field on <strong>whether</strong>, and use the lab, set up like the affected users, to find <strong>why</strong>.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Collect a value together with its cause</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-lab-and-field">Copy</button></div></div>
+      <pre><code id="ex-lab-and-field">import { onCLS, onINP, onLCP } from &#39;web-vitals/attribution&#39;;
+
+function send({ name, value, id, attribution }) {
+  const cause = {
+    LCP: attribution.target,
+    INP: attribution.interactionTarget,
+    CLS: attribution.largestShiftTarget,
+  }[name];
+  navigator.sendBeacon(&#39;/vitals&#39;, JSON.stringify({
+    name, value, id, cause, page: document.body.dataset.pageType,
+  }));
+}
+
+onLCP(send);
+onINP(send);
+onCLS(send);</code></pre>
+      <p>sendBeacon also delivers when the page is being closed, which is when the final values are known. Send the page type, not the full address, as addresses may contain personal data.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Working towards a Lighthouse score of 100. It is a weighted summary of one artificial run. Teams have reached it while real users were slow, because the test never logged in, never scrolled and never clicked.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You shipped an LCP fix a week ago. The lab shows a clear gain, but the Chrome report has barely moved. Did it fail?</summary><p>Not necessarily. That report covers the last 28 days, so only about a quarter of the data includes the fix. Check your own field data, split by release, which shows the effect within a day. If that is flat as well, the lab run did not represent the affected users.</p><ul><li>28-day window reacts slowly</li><li>Own field data by release</li><li>If flat there, the lab setup was not representative</li></ul></details><details><summary>The 75th percentile of LCP rose from 2.3 to 3.1 seconds, and nothing was deployed. What do you consider?</summary><p>First, whether the audience changed. A campaign or a new country brings slower phones and networks, and the total can worsen while every segment stays the same. So compare by country, device and page type. Then look at things that change without a deploy: third-party scripts, tag manager, content, CDN configuration and backend latency.</p><ul><li>A change in the traffic mix</li><li>Compare within segments</li><li>Third parties, content and CDN</li><li>TTFB for backend changes</li></ul></details>
+  </section><section id="budgets-and-investigation" class="guide-concept">
+    <h3>Running an investigation and keeping the gain</h3>
+    <p class="guide-gist">Find who is slow and in which phase, change one thing, prove it in the field, and then set a limit so it stays fixed.</p>
+    <p>Performance work fails when it starts with solutions. Begin with the complaint and turn it into a number: which page, which metric, which users. Split the metric into its phases. Then reproduce it on a similar device with a slowed network and processor.</p>
+    <p>State a guess that can be proven wrong: &quot;LCP is late because the image is found only after the script&quot;. A quick test, such as overriding the file in DevTools, tells you whether it is worth building. Change one thing at a time, release it to part of the users, and compare the groups.</p>
+    <p>Without protection every gain is lost in small steps. A <strong>budget</strong> is a limit that somebody notices: so many kilobytes of script per route, so much blocking time in a CI run. Size limits are stable and can block a merge. Timings vary between runs, so compare medians, and use them as warnings.</p>
+    <p>A budget needs an owner and a rule for what happens when it is exceeded: remove something, make something smaller, or agree on an exception with a date. Tie it to an outcome the business follows, such as completed orders. Then the work gets time.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Running an investigation and keeping the gain table"><table><thead><tr><th scope="col">Step</th><th scope="col">Question</th><th scope="col">Tool</th></tr></thead><tbody><tr><th scope="row">Scope</th><td>Who is slow, and where?</td><td>Field data by page, device and country</td></tr><tr><th scope="row">Split</th><td>Which phase is long?</td><td>LCP or INP attribution</td></tr><tr><th scope="row">Reproduce</th><td>Do I see it too?</td><td>DevTools with throttling, a real phone</td></tr><tr><th scope="row">Prove</th><td>Is my guess right?</td><td>Local override, one change</td></tr><tr><th scope="row">Verify</th><td>Did users gain?</td><td>A/B comparison in field data</td></tr><tr><th scope="row">Protect</th><td>Will it stay?</td><td>Budget in CI, alert on the 75th percentile</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Releasing five optimizations together. The number improves, nobody knows why, and when one of them causes a bug all five are reverted. Small separate changes are slower to ship and faster to learn from.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You join a team, and the manager says &quot;the site is slow, fix it&quot;. What are your first steps?</summary><p>I ask who says so and what they were doing. Then I read field data by page type and device, and pick the page with many users and a poor metric. I split the metric into phases, reproduce it on a phone, and look for one cause. I share the finding and an estimate before starting a larger change.</p><ul><li>Turn the complaint into a metric</li><li>Prioritize by users affected</li><li>Split into phases and reproduce</li><li>Evidence before solutions</li></ul></details><details><summary>How do you set up a performance budget that developers do not simply switch off?</summary><p>Start from the current values, not from an ideal, and tighten slowly. Block merges only on stable measures such as bundle size per route, and show timings as warnings. Print what grew and by how much in the pull request. Allow exceptions with an owner and an end date, so that the check stays credible.</p><ul><li>Begin at the current state</li><li>Block on stable measures only</li><li>Explain the change in the pull request</li><li>Exceptions with an owner and a date</li></ul></details>
+  </section></section>
+    <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights"><dt>The delay is usually before the work</dt><dd>Most slow pages do not have slow parts, they have waiting parts: an image nobody had discovered, a click behind someone else’s task, a query behind another query. Look for gaps in the waterfall and the trace before you make anything smaller or faster.</dd><dt>Your laptop is the wrong witness</dt><dd>A developer machine on office internet hides nearly every problem in this guide. Keep an ordinary, older phone on your desk and use the product on it once a week. In an interview, mentioning which device you tested on says more than naming another tool.</dd><dt>Removing beats optimizing</dt><dd>Deferring, splitting and compressing all keep the cost and move it. The largest gains usually come from asking whether a script, a font weight or a widget is needed at all. It is a conversation more than a technique, and leading it is what makes the work senior.</dd></dl></section>
+    <nav class="pager" aria-label="Adjacent guides">
+      <span>← <a data-prev-entry href="web-security.html">Web &amp; API Security (OWASP)</a></span>
+      <span></span>
+    </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#core-web-vitals">Core Web Vitals</a></li><li><a href="#critical-rendering-path">The critical rendering path</a></li><li><a href="#lcp-breakdown">Taking LCP apart</a></li><li><a href="#layout-stability">Why pages jump</a></li><li><a href="#images-and-fonts">Images and fonts</a></li><li><a href="#javascript-cost">What JavaScript costs</a></li><li><a href="#long-tasks-and-inp">Long tasks and slow interactions</a></li><li><a href="#priorities-and-hints">Network priorities and hints</a></li><li><a href="#layout-and-paint">Layout thrashing and rendering cost</a></li><li><a href="#caching-and-cdn">Caching, CDN and the back button</a></li><li><a href="#rendering-and-hydration">Rendering strategies and hydration</a></li><li><a href="#memory">Memory leaks in long-lived pages</a></li><li><a href="#lab-and-field">Lab data and field data</a></li><li><a href="#budgets-and-investigation">Running an investigation and keeping the gain</a></li><li><a href="#insights">What experience teaches</a></li></ul>
+  </aside>
+</div></main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
+  </p></footer>
+</body>
+</html>

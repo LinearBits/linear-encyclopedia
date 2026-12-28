@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>JavaScript interview guide · LinearBits Tech Encyclopedia</title>
+  <meta name="description" content="JavaScript for interviews: 14 concepts, 28 questions, 18 min read, with answers and common mistakes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://encyclopedia.linearbits.com/guides/javascript.html">
+  <meta property="og:url" content="https://encyclopedia.linearbits.com/guides/javascript.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
+  <meta property="og:title" content="JavaScript interview guide · LinearBits Tech Encyclopedia">
+  <meta property="og:description" content="JavaScript for interviews: 14 concepts, 28 questions, 18 min read, with answers and common mistakes.">
+  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JavaScript interview guide · LinearBits Tech Encyclopedia">
+  <meta name="twitter:description" content="JavaScript for interviews: 14 concepts, 28 questions, 18 min read, with answers and common mistakes.">
+  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('lb_enc_v1_theme');
+      if (['light', 'dark', 'blueprint'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"JavaScript interview guide","description":"JavaScript for interviews: 14 concepts, 28 questions, 18 min read, with answers and common mistakes.","url":"https://encyclopedia.linearbits.com/guides/javascript.html","dateModified":"2026-12-01","about":{"@type":"DefinedTerm","name":"JavaScript","url":"https://encyclopedia.linearbits.com/entries/javascript.html"}}</script>
+  <script src="../search-index.js" defer></script>
+  <script src="../search.js" defer></script>
+</head>
+<body data-home="../">
+  <a class="skip-link" href="#encyclopedia-main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="../index.html" aria-label="LinearBits Tech Encyclopedia">
+      <span class="brand-full">LinearBits Tech Encyclopedia</span>
+      <span class="brand-short" aria-hidden="true">Tech Encyclopedia</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    <details class="nav-disclosure">
+      <summary aria-label="Site navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Site navigation"><a href="../compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"></path></svg>Compare</a><a href="../graph.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"></path></svg>Graph</a><a href="../stacks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Stacks</a><a href="../roadmaps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M7 17l3-7 7-3-3 7z"></path></svg>Roadmaps</a><a href="../adr.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 19h3"></path></svg>ADR</a><a href="../audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l2 2 4-5M2 16l2 2 4-5M12 6h10M12 16h10"></path></svg>Audit</a><a href="../interview.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h5"></path></svg>Interview</a><a href="../flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16v13H3zM6 4h16v14M7 13h8M7 17h4"></path></svg>Flashcards</a><a href="../glossary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"></path></svg>Glossary</a><a href="../snippets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"></path></svg>Snippets</a><a href="../offline/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"></path></svg>Mobile</a>
+    <a href="https://linearbits.com/learn/tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H3v17h17v-7M14 3h7v7M21 3 10 14"></path></svg>Learn</a>
+  </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" id="cmdk-trigger" class="icon-btn" title="Open Command Palette (⌘K or Ctrl+K)" aria-label="Command palette ⌘K">⌘K</button>
+      <select id="theme-select" class="theme-select" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+      <button type="button" id="shortcuts-trigger" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts ?">?</button>
+    </div>
+  </div></header>
+  <main id="encyclopedia-main" class="wrap" tabindex="-1"><div class="entry-layout">
+  <article id="overview">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">All entries</a> <span aria-hidden="true">/</span> <a href="index.html">Study guides</a> <span aria-hidden="true">/</span> <span>JavaScript</span></nav>
+    <div class="entry-title"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="color:#F7DF1E"><path d="M1.5 1.5h21v21h-21z"/><path fill="#323330" d="M14.2 17.6c.4.7.9 1.2 1.9 1.2 1 0 1.6-.5 1.6-1.2 0-.8-.6-1.1-1.7-1.6l-.6-.2c-1.7-.7-2.8-1.6-2.8-3.5 0-1.7 1.3-3 3.4-3 1.5 0 2.5.5 3.3 1.8l-1.8 1.2c-.4-.7-.8-1-1.5-1-.7 0-1.1.4-1.1 1 0 .7.4 1 1.4 1.4l.6.3c2 .9 3.1 1.8 3.1 3.8 0 2.2-1.7 3.4-4 3.4-2.2 0-3.7-1.1-4.4-2.5zm-5.5.3c.3.5.6.9 1.2.9.6 0 1-.2 1-.9V10.4h2.2v7.6c0 2.3-1.3 3.3-3.2 3.3-1.7 0-2.7-.9-3.2-2z"/></svg><h1>JavaScript interview guide</h1></div>
+    <p class="muted">14 concepts, 28 questions, 18 min read. ECMAScript 2025, current browsers and Node.js 24. Checked December 2026.</p>
+    <p class="lead">JavaScript runs one piece of code at a time on a thread, and each piece finishes before the next one starts. Functions keep a link to the variables around them, objects are shared by reference, and a property an object lacks is looked up on its prototype. Most interview questions test one of those facts: what runs next, which variable or object a name points to, and what is still holding on to a value.</p>
+    <p class="cta-row"><a href="https://linearbits.com/learn/tech/javascript">Practice these questions in Learn</a> <a href="../entries/javascript.html">JavaScript reference</a></p>
+    <section class="entry-section"><h2>Core</h2><p class="muted">Asked in almost every interview on this topic.</p><section id="event-loop" class="guide-concept">
+    <h3>The event loop</h3>
+    <p class="guide-gist">A task runs to completion, then every waiting microtask runs, and only then can the browser paint or start another task.</p>
+    <p>The engine takes one <strong>task</strong> at a time: a script, a click handler, a timer callback. While it runs, nothing else on that thread can happen. No other handler starts, and the screen does not update.</p>
+    <p>When the call stack is empty, the engine drains the <strong>microtask</strong> queue. Promise callbacks, <code>queueMicrotask</code> callbacks and the code after an <code>await</code> are microtasks. A microtask added while the queue drains also runs before the loop moves on. Only when the queue is empty can the browser paint a frame or take the next task.</p>
+    <p><code>setTimeout(fn, 0)</code> means &quot;in a later task&quot;. It never runs ahead of a waiting microtask. An <code>async</code> function runs like any other function up to its first <code>await</code>, and what follows that <code>await</code> becomes a microtask.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Read the order</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-event-loop">Copy</button></div></div>
+      <pre><code id="ex-event-loop">console.log(&#39;1 sync&#39;);
+setTimeout(() =&gt; console.log(&#39;2 task&#39;), 0);
+
+Promise.resolve()
+  .then(() =&gt; console.log(&#39;3 microtask&#39;))
+  .then(() =&gt; console.log(&#39;4 chained&#39;));
+
+(async () =&gt; {
+  console.log(&#39;5 async body&#39;);
+  await null;
+  console.log(&#39;6 after await&#39;);
+})();
+
+console.log(&#39;7 sync end&#39;);</code></pre>
+      <p>It logs 1, 5, 7, 3, 6, 4, 2. The async body starts at once. Line 4 comes after line 6 because the second then is queued only when the first one has run.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Thinking that <code>await</code> moves work off the thread. It only cuts a function in two. A loop that runs for two seconds blocks clicks and painting for two seconds, inside an <code>async</code> function or not.</p>
+    <h4>Interview questions</h4>
+    <details><summary>What does this log, and why? <code>async function f() { console.log(&quot;a&quot;); await null; console.log(&quot;b&quot;); } f(); console.log(&quot;c&quot;);</code></summary><p>It logs a, c, b. Calling an <code>async</code> function runs its body synchronously until the first <code>await</code>, so a comes first. The rest of the function is queued as a microtask, so the caller continues and logs c. The microtask runs when the call stack is empty, and logs b.</p><ul><li>The body is synchronous up to the first await</li><li>The remainder is a microtask</li><li>Microtasks wait for the call stack to empty</li></ul></details><details><summary>A function that reschedules itself with <code>Promise.resolve().then(loop)</code> freezes the page, but with <code>setTimeout(loop)</code> it does not. Why?</summary><p>The engine empties the microtask queue completely before it paints or handles input. A microtask that always adds another keeps that queue from ever being empty. A timer callback is a new task each time, so the browser gets a chance to paint and to handle clicks between two runs.</p><ul><li>The microtask queue is drained fully</li><li>New microtasks join the same drain</li><li>Painting and input wait until it is empty</li><li>Tasks leave gaps between them</li></ul></details>
+  </section><section id="scope-and-hoisting" class="guide-concept">
+    <h3>Scope, hoisting and the temporal dead zone</h3>
+    <p class="guide-gist">Every declaration exists from the start of its scope, and the kind of declaration decides what you find there before its line runs.</p>
+    <p>Before the engine runs a function or a block, it creates the variables declared in it. This is <strong>hoisting</strong>. No code moves. The name simply exists earlier than the line that declares it.</p>
+    <p>A function declaration is created together with its body, so you can call it above its line. A <code>var</code> starts as <code>undefined</code> and belongs to the whole function, whatever block it is written in. <code>let</code>, <code>const</code> and <code>class</code> exist but have no value yet, and touching them before their line throws a <code>ReferenceError</code>. That stretch of code is the <strong>temporal dead zone</strong>.</p>
+    <p><code>let</code> in a <code>for</code> header creates a new variable for each pass of the loop, so callbacks made in the loop each keep their own. <code>var</code> creates one variable that they all share.</p>
+    <p><code>const</code> fixes the name, not the value. You cannot point it at something else, but you can still change the object it points to.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Scope, hoisting and the temporal dead zone table"><table><thead><tr><th scope="col">Declaration</th><th scope="col">Scope</th><th scope="col">Used before its line</th></tr></thead><tbody><tr><th scope="row"><code>var</code></th><td>Function</td><td><code>undefined</code></td></tr><tr><th scope="row"><code>let</code> and <code>const</code></th><td>Block</td><td>Throws <code>ReferenceError</code></td></tr><tr><th scope="row"><code>class</code></th><td>Block</td><td>Throws <code>ReferenceError</code></td></tr><tr><th scope="row"><code>function</code></th><td>Function, or block in strict mode</td><td>Works, including the call</td></tr></tbody></table></div>
+    <div class="example">
+      <div class="example-head"><strong>One variable or three</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-scope-and-hoisting">Copy</button></div></div>
+      <pre><code id="ex-scope-and-hoisting">for (var i = 0; i &lt; 3; i++) {
+  setTimeout(() =&gt; console.log(&#39;var&#39;, i));
+}
+for (let j = 0; j &lt; 3; j++) {
+  setTimeout(() =&gt; console.log(&#39;let&#39;, j));
+}</code></pre>
+      <p>It logs &quot;var 3&quot; three times, then &quot;let 0&quot;, &quot;let 1&quot;, &quot;let 2&quot;. The timers run after both loops end, and by then the single i is 3.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Saying that <code>let</code> is not hoisted. If that were true, a read above an inner <code>let x</code> would find the outer <code>x</code>. It throws instead, because the inner <code>x</code> already exists and has no value.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Three timers created in a <code>for (var i = 0; i &lt; 3; i++)</code> loop all log 3. Why, and how do you fix it?</summary><p><code>var</code> creates one <code>i</code> for the whole function. The callbacks run after the loop, and they all read that one variable, which is now 3. Use <code>let</code>, which creates a new variable for each pass. Before <code>let</code>, people passed <code>i</code> to a function, because each call has its own parameters.</p><ul><li>One shared variable with var</li><li>Callbacks run after the loop has ended</li><li>let creates a variable per iteration</li><li>A function call per iteration also works</li></ul></details><details><summary>What happens here? <code>let x = 1; { console.log(x); let x = 2; }</code></summary><p>It throws a <code>ReferenceError</code>. The block has its own <code>x</code>, which exists from the start of the block and hides the outer one. It has no value until the <code>let</code> line runs, so reading it above that line is an error. That stretch is the temporal dead zone.</p><ul><li>The inner declaration covers the whole block</li><li>It shadows the outer variable</li><li>Reading it before its line throws</li></ul></details>
+  </section><section id="closures" class="guide-concept">
+    <h3>Closures</h3>
+    <p class="guide-gist">A function keeps a live link to the variables around the place where it was created, for as long as the function exists.</p>
+    <p>A function remembers the scope it was <strong>created</strong> in, not the one it is called from. The function together with those variables is a <strong>closure</strong>. It works even after the outer function has returned.</p>
+    <p>The link goes to the variable, not to a copy of its value. Two functions created in the same call share the same variables and see each other’s changes. Calling the outer function again creates a new, separate set.</p>
+    <p>This gives you private state, functions that are set up in advance, and helpers such as <code>once</code> and <code>debounce</code> that have to remember something between calls. Any callback that uses an outer variable is a closure.</p>
+    <p>The cost is lifetime. While the function can still be reached, for example from an event listener, the variables it uses cannot be freed.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>A copy and a live link</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-closures">Copy</button></div></div>
+      <pre><code id="ex-closures">function makeCounter() {
+  let count = 0;
+  return {
+    count,
+    increment: () =&gt; ++count,
+    read: () =&gt; count,
+  };
+}
+
+const counter = makeCounter();
+counter.increment();
+counter.increment();
+console.log(counter.count, counter.read());</code></pre>
+      <p>It logs 0 2. The count property was copied from the variable when the object was built. The two functions share the variable itself.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Expecting a closure to freeze a value. If a callback needs the value as it is now, store it in a <code>const</code> when you create the callback.</p>
+    <h4>Interview questions</h4>
+    <details><summary><code>makeCounter()</code> returns <code>{ count, increment }</code>, and <code>increment</code> adds one to the local <code>count</code>. After two calls <code>counter.count</code> is still 0. Why?</summary><p>Building the object copied the number 0 into a property. <code>increment</code> changes the local variable, which it reaches through its closure, and the property has no connection to it. Return a function or a getter that reads the variable, such as <code>get count() { return count; }</code>.</p><ul><li>The property holds a copied primitive</li><li>The closure refers to the variable</li><li>Expose a function or a getter</li></ul></details><details><summary>Describe how you would write <code>once(fn)</code>, which lets a function run only one time. Where is the closure?</summary><p>The outer function declares <code>called</code> and <code>result</code> and returns a wrapper. The first call sets the flag, runs <code>fn</code> with the same <code>this</code> and arguments, and stores the result. Later calls return the stored result. The wrapper closes over both variables, so they last between calls and nobody else can change them.</p><ul><li>State lives in the outer call</li><li>The returned wrapper closes over it</li><li>Pass on this and the arguments</li><li>Return the first result on later calls</li></ul></details>
+  </section><section id="this-binding" class="guide-concept">
+    <h3>How `this` is decided</h3>
+    <p class="guide-gist">In an ordinary function <code>this</code> is set by how the call is written, and an arrow function uses the <code>this</code> of the code around it.</p>
+    <p>Look at the call, not at the definition. <code>user.save()</code> sets <code>this</code> to <code>user</code>. A plain <code>save()</code> sets it to <code>undefined</code> in strict mode, which every module and class uses, and to the global object in older sloppy code. <code>new Save()</code> sets it to the new object. <code>call</code>, <code>apply</code> and <code>bind</code> set it by hand.</p>
+    <p>So a method loses its object when you pass it around. <code>button.addEventListener(&quot;click&quot;, user.save)</code> hands over only the function, and whoever calls it later decides what <code>this</code> is.</p>
+    <p>An <strong>arrow function</strong> has no <code>this</code> of its own. It looks it up in the surrounding scope like any other variable, and <code>call</code> or <code>bind</code> cannot change it. That suits a callback written inside a method. It does not suit a method in an object literal, because the literal is not a scope.</p>
+    <p>To keep the object, wrap the call, <code>() =&gt; user.save()</code>, or bind it once. A class field that holds an arrow function also works, but it creates one function per instance instead of one on the prototype.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Same function, different call</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-this-binding">Copy</button></div></div>
+      <pre><code id="ex-this-binding">const user = {
+  name: &#39;Ada&#39;,
+  regular() {
+    return this?.name;
+  },
+  delayed() {
+    return [1].map(() =&gt; this.name)[0];
+  },
+};
+const { regular } = user;
+
+console.log(user.regular(), regular(), user.delayed());</code></pre>
+      <p>In a module it logs Ada undefined Ada. The destructured call has no object in front of it. The arrow inside delayed uses the this of the method around it.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Taking a method out of its object by destructuring or by passing it as a callback, then blaming the class. The call site changed, so <code>this</code> changed.</p>
+    <h4>Interview questions</h4>
+    <details><summary><code>const { save } = user; save();</code> throws because <code>this</code> is undefined. What happened, and how do you fix it?</summary><p><code>this</code> comes from the call, not from where the function was written. <code>save()</code> has no object before the dot, so in strict mode <code>this</code> is <code>undefined</code>. Call it as <code>user.save()</code>, wrap it in an arrow function, or bind it with <code>user.save.bind(user)</code>.</p><ul><li>this is set at the call site</li><li>Destructuring keeps only the function</li><li>Wrap the call or bind it</li></ul></details><details><summary>Why is an arrow function good for a callback inside a method but bad as a method of an object literal?</summary><p>An arrow function takes <code>this</code> from the scope it is written in. Inside a method that scope is the method, so the callback sees the right object. In an object literal the scope is whatever surrounds the literal, usually the module, so <code>this</code> is not the object. <code>bind</code> cannot repair it.</p><ul><li>Arrow functions have no this of their own</li><li>They use the surrounding scope</li><li>An object literal does not create a scope</li><li>call and bind have no effect on it</li></ul></details>
+  </section><section id="prototypes-and-classes" class="guide-concept">
+    <h3>Prototypes and classes</h3>
+    <p class="guide-gist">An object that lacks a property asks its prototype, and <code>class</code> is the usual way to set up that chain.</p>
+    <p>Every object has a hidden link to another object or to <code>null</code>. That other object is its <strong>prototype</strong>. When you read a property the object does not have, the engine follows the link, then the next one, until it finds the property or reaches <code>null</code>. Assigning a value normally does not follow the chain: it sets the property on the object itself.</p>
+    <p>With <code>class</code>, methods are stored once on <code>Dog.prototype</code>, and every instance links to it. <code>extends</code> links <code>Dog.prototype</code> to <code>Animal.prototype</code>. <code>new Dog()</code> creates an object with that link and runs the constructor with <code>this</code> set to it.</p>
+    <p>Two similar names cause confusion. <code>Dog.prototype</code> is an ordinary property of the function <code>Dog</code>: the object its instances will link to. The link of an existing object is read with <code>Object.getPrototypeOf(rex)</code>.</p>
+    <p>Classes also add rules that plain functions lack. They cannot be called without <code>new</code>, their code is always strict, and <code>#name</code> fields are private and checked by the language. Fields belong to each instance; methods do not.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Where a method lives</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-prototypes-and-classes">Copy</button></div></div>
+      <pre><code id="ex-prototypes-and-classes">class Animal {
+  constructor(name) {
+    this.name = name;
+  }
+  speak() {
+    return `${this.name} makes a sound`;
+  }
+}
+class Dog extends Animal {
+  speak() {
+    return `${super.speak()}: woof`;
+  }
+}
+
+const rex = new Dog(&#39;Rex&#39;);
+console.log(rex.speak());
+console.log(Object.hasOwn(rex, &#39;name&#39;), Object.hasOwn(rex, &#39;speak&#39;));
+console.log(typeof Dog);</code></pre>
+      <p>It logs &quot;Rex makes a sound: woof&quot;, then true false, then function. The name belongs to the instance, speak is found on Dog.prototype, and a class is a function.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Putting an array or object on a prototype, as in <code>Cart.prototype.items = []</code>. Reading it finds the same array for every cart, so one customer’s items show up in all of them. Create it in the constructor or as a field.</p>
+    <h4>Interview questions</h4>
+    <details><summary>What happens step by step when you read <code>rex.speak</code> and <code>rex</code> has no such property of its own?</summary><p>The engine checks <code>rex</code>, then its prototype, <code>Dog.prototype</code>, then <code>Animal.prototype</code>, then <code>Object.prototype</code>. It returns the first match, or <code>undefined</code> when the chain ends at <code>null</code>. If the value is called as <code>rex.speak()</code>, <code>this</code> is still <code>rex</code>, wherever the function was found.</p><ul><li>Own properties first</li><li>Then up the prototype chain</li><li>undefined when the chain ends</li><li>this is the object before the dot</li></ul></details><details><summary>Is <code>class</code> only nicer syntax for prototypes?</summary><p>Underneath it is the same mechanism: a class is a function, and its methods sit on its <code>prototype</code>. But it adds behavior. It throws when called without <code>new</code>, its body is strict, methods do not show up in <code>for...in</code>, it can extend built-ins such as <code>Error</code>, and <code>#private</code> fields are enforced.</p><ul><li>Methods still live on the prototype</li><li>new is required</li><li>Private fields are enforced by the language</li><li>Strict mode and non-enumerable methods</li></ul></details>
+  </section><section id="equality-and-coercion" class="guide-concept">
+    <h3>Equality and type conversion</h3>
+    <p class="guide-gist"><code>===</code> compares without converting, <code>==</code> converts first by fixed rules, and an <code>if</code> uses a third set of rules.</p>
+    <p><code>===</code> is true when both sides have the same type and value. Two objects are equal only if they are the same object. <code>NaN</code> is not equal to anything, itself included, so test for it with <code>Number.isNaN</code>.</p>
+    <p><code>==</code> converts when the types differ. <code>null</code> and <code>undefined</code> equal each other and nothing else. Numbers, strings and booleans are compared as numbers. An object is first turned into a primitive. So <code>[] == false</code> is true: the array becomes an empty string, and both sides become 0.</p>
+    <p>An <code>if</code> does not compare at all. It converts to a boolean, and the falsy values are <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>&quot;&quot;</code>, <code>null</code>, <code>undefined</code> and <code>NaN</code>. Every object is truthy, including an empty array.</p>
+    <p><code>||</code> returns the right side when the left is falsy. <code>??</code> does so only for <code>null</code> and <code>undefined</code>, which is what you want for a default when 0 or an empty string is a real value.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Equality and type conversion table"><table><thead><tr><th scope="col">Compared</th><th scope="col"><code>===</code></th><th scope="col"><code>==</code></th><th scope="col"><code>Object.is</code></th></tr></thead><tbody><tr><th scope="row"><code>&quot;1&quot;</code> and <code>1</code></th><td>false</td><td>true</td><td>false</td></tr><tr><th scope="row"><code>null</code> and <code>undefined</code></th><td>false</td><td>true</td><td>false</td></tr><tr><th scope="row"><code>NaN</code> and <code>NaN</code></th><td>false</td><td>false</td><td>true</td></tr><tr><th scope="row"><code>0</code> and <code>-0</code></th><td>true</td><td>true</td><td>false</td></tr><tr><th scope="row"><code>{}</code> and <code>{}</code></th><td>false</td><td>false</td><td>false</td></tr></tbody></table></div>
+    
+    <p class="guide-trap"><strong>Common mistake.</strong> Writing <code>const volume = settings.volume || 50</code>. A volume of 0 is falsy, so a user who mutes the sound gets 50. Use <code>??</code>.</p>
+    <h4>Interview questions</h4>
+    <details><summary><code>if ([])</code> runs its block, yet <code>[] == false</code> is true. How can both be right?</summary><p>They use different rules. <code>if</code> converts to a boolean, and every object is truthy. <code>==</code> never asks whether something is truthy. It converts both sides until they can be compared: the empty array becomes an empty string and then 0, and <code>false</code> becomes 0, so they are equal.</p><ul><li>if uses boolean conversion, where objects are truthy</li><li>== converts to primitives, then to numbers</li><li>[] becomes &quot;&quot; and then 0</li></ul></details><details><summary>When do <code>||</code> and <code>??</code> give different results, and which one do you use for a default value?</summary><p>They differ when the left side is falsy but not missing: 0, an empty string, <code>false</code> or <code>NaN</code>. <code>||</code> replaces those and <code>??</code> keeps them, because it reacts only to <code>null</code> and <code>undefined</code>. For defaults I use <code>??</code>, unless an empty value should count as missing too.</p><ul><li>|| reacts to any falsy value</li><li>?? reacts only to null and undefined</li><li>0 and &quot;&quot; are the usual casualties</li></ul></details>
+  </section><section id="values-and-copies" class="guide-concept">
+    <h3>References, copies and mutation</h3>
+    <p class="guide-gist">Assigning an object copies the reference, so two names share one object until somebody makes a real copy.</p>
+    <p>A variable holds either a primitive or a reference to an object. Assigning it or passing it to a function copies whatever it holds. With an object, both sides now point at the same thing. A change made through one is visible through the other. Pointing one of them at a new object is not.</p>
+    <p>Spread, <code>Object.assign</code> and <code>slice</code> copy <strong>one level</strong>, and nested objects stay shared. <code>structuredClone</code> copies all levels and keeps dates, maps and cycles, but it throws on functions and returns class instances as plain objects. A round trip through JSON turns dates into strings and drops functions and <code>undefined</code>.</p>
+    <p>Some array methods change the array: <code>push</code>, <code>splice</code>, <code>sort</code>, <code>reverse</code>. Others return a new one: <code>map</code>, <code>filter</code>, <code>slice</code>. <code>toSorted</code>, <code>toReversed</code>, <code>toSpliced</code> and <code>with</code> are the versions of the first group that copy.</p>
+    <p>Code that never mutates can detect a change by comparing references, which is what React and Redux rely on. You copy only the objects on the path that changed and share the rest.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Three kinds of copy</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-values-and-copies">Copy</button></div></div>
+      <pre><code id="ex-values-and-copies">const original = { tags: [&#39;a&#39;], created: new Date(0) };
+
+const shallow = { ...original };
+const viaJson = JSON.parse(JSON.stringify(original));
+const deep = structuredClone(original);
+
+original.tags.push(&#39;b&#39;);
+
+console.log(shallow.tags.length, viaJson.tags.length, deep.tags.length);
+console.log(typeof viaJson.created, deep.created instanceof Date);</code></pre>
+      <p>It logs 2 1 1, then string true. The spread copy still shares the tags array. The JSON copy does not, but its date is now a string.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Calling <code>items.sort()</code> on an array you were given. It sorts in place, so the caller’s array changes too. Without a compare function it also sorts as text, and <code>[10, 9, 1]</code> becomes <code>[1, 10, 9]</code>.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Does JavaScript pass objects by reference or by value? Explain it with a function that changes its parameter.</summary><p>It always passes by value, and for an object the value is a reference. Inside the function, <code>user.name = &quot;Bo&quot;</code> changes the object that the caller also sees. <code>user = { name: &quot;Bo&quot; }</code> only points the local parameter at a new object, so the caller notices nothing.</p><ul><li>The reference itself is copied</li><li>Mutation is visible to the caller</li><li>Reassignment is local</li></ul></details><details><summary>Compare spread, a JSON round trip and <code>structuredClone</code> for copying an object. What does each one lose?</summary><p>Spread copies one level, so nested objects are still shared. JSON copies deeply but turns dates into strings, drops functions and <code>undefined</code>, and fails on cycles. <code>structuredClone</code> copies deeply and keeps dates, maps and cycles, but it throws on functions and loses the class of an instance.</p><ul><li>Spread is shallow</li><li>JSON damages dates and drops functions and undefined</li><li>structuredClone throws on functions</li><li>structuredClone returns plain objects for class instances</li></ul></details>
+  </section><section id="promises-and-async" class="guide-concept">
+    <h3>Promises, `async` and errors</h3>
+    <p class="guide-gist">A promise is a result that arrives once, and an error travels along the chain until something awaits or catches it.</p>
+    <p>A promise settles one time, as fulfilled or rejected, and then never changes. <code>then</code> returns a <strong>new</strong> promise that settles with whatever your callback returns. That is what makes chains work, and why a forgotten <code>return</code> passes <code>undefined</code> to the next step before the work is done.</p>
+    <p><code>async</code> and <code>await</code> are the same mechanism with different syntax. An <code>async</code> function always returns a promise. <code>await</code> pauses that function only, and a rejection is thrown at the <code>await</code>, so <code>try</code> and <code>catch</code> work as usual.</p>
+    <p><code>try</code> catches only what fails while the code is inside it. <code>return save()</code> gives the promise to the caller and leaves the <code>try</code> before it rejects. <code>return await save()</code> waits inside, so the <code>catch</code> runs.</p>
+    <p>If nothing handles a rejection, the browser reports an <code>unhandledrejection</code> event, and Node.js ends the process by default. Every promise needs an owner that awaits it, returns it or attaches a <code>catch</code>.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>One word decides who catches</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-promises-and-async">Copy</button></div></div>
+      <pre><code id="ex-promises-and-async">async function save() {
+  throw new Error(&#39;disk full&#39;);
+}
+async function withoutAwait() {
+  try {
+    return save();
+  } catch {
+    return &#39;handled&#39;;
+  }
+}
+async function withAwait() {
+  try {
+    return await save();
+  } catch {
+    return &#39;handled&#39;;
+  }
+}
+
+console.log(await withAwait());
+await withoutAwait().catch((err) =&gt; console.log(&#39;escaped:&#39;, err.message));</code></pre>
+      <p>It logs &quot;handled&quot;, then &quot;escaped: disk full&quot;. Without await the function has already left the try block when the promise rejects.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Passing an <code>async</code> callback to <code>forEach</code>. It ignores the promises that come back, so the code after the loop runs first and any error is unhandled. Use <code>for...of</code> with <code>await</code>, or <code>Promise.all(items.map(fn))</code>.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Inside <code>try</code>, what is the difference between <code>return save()</code> and <code>return await save()</code>?</summary><p>With <code>return save()</code> the function hands the promise to its caller and leaves the <code>try</code>, so a later rejection skips this <code>catch</code> and any <code>finally</code> runs too early. With <code>return await save()</code> it waits inside the block, so the <code>catch</code> sees the error. Outside a <code>try</code> the two behave almost the same.</p><ul><li>try covers only what is awaited inside it</li><li>Without await the caller gets the rejection</li><li>finally would also run before the work is done</li></ul></details><details><summary><code>users.forEach(async (u) =&gt; { await sendEmail(u); }); console.log(&quot;done&quot;)</code> prints &quot;done&quot; before any email is sent. Why, and what do you write instead?</summary><p><code>forEach</code> calls the function and ignores what it returns, so nobody waits for the promises, and a failure becomes an unhandled rejection. To send one at a time, use <code>for...of</code> with <code>await</code>. To send them together, use <code>await Promise.all(users.map(sendEmail))</code>, with a limit if the list is long.</p><ul><li>forEach ignores returned promises</li><li>Errors are unhandled too</li><li>for...of with await runs in sequence</li><li>Promise.all with map runs together</li></ul></details>
+  </section></section><section class="entry-section"><h2>Production</h2><p class="muted">Asked of people who have run it for real users.</p><section id="concurrency-and-cancellation" class="guide-concept">
+    <h3>Concurrency, races and cancellation</h3>
+    <p class="guide-gist">Starting work and waiting for it are separate steps, so you decide how much runs at once and how it stops.</p>
+    <p>A promise does not start work. It reports on work that has already started. <code>await a(); await b();</code> starts the second call when the first has finished. <code>Promise.all([a(), b()])</code> starts both and then waits. Run calls in sequence only when one needs the result of the other.</p>
+    <p><code>Promise.all</code> rejects at the first failure, but the other calls keep running, because a promise has no way to cancel anything. Cancellation is a separate object: you pass an <code>AbortSignal</code> to the operation. <code>AbortSignal.timeout(ms)</code> fires by itself, and <code>AbortSignal.any([...])</code> combines several signals.</p>
+    <p>One thread does not rule out <strong>race conditions</strong>. Code between two <code>await</code>s cannot be interrupted, but other code can run at each <code>await</code>. If you read a value, wait, and then write a result based on it, the value may have changed in between.</p>
+    <p>To limit parallel work, start a fixed number of workers that each take the next item when they are free. That keeps the number of open requests constant, unlike fixed batches, which wait for the slowest item in each batch.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>At most <code>limit</code> at a time</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-concurrency-and-cancellation">Copy</button></div></div>
+      <pre><code id="ex-concurrency-and-cancellation">async function mapLimit(items, limit, fn) {
+  const results = new Array(items.length);
+  let next = 0;
+
+  async function worker() {
+    while (next &lt; items.length) {
+      const index = next++;
+      results[index] = await fn(items[index]);
+    }
+  }
+
+  await Promise.all(Array.from({ length: limit }, worker));
+  return results;
+}</code></pre>
+      <p>Results keep the order of the input, although the calls finish in any order. If one call fails, the promise rejects, but the other workers go on until you also give them a signal.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using <code>Promise.race</code> with a timer as a timeout. Your code moves on, but the slow request is still open and still uses a connection. Abort it with a signal.</p>
+    <h4>Interview questions</h4>
+    <details><summary>An async <code>withdraw</code> reads the balance, awaits a check, then saves the balance minus the amount. Two calls at once leave the wrong balance. How is that possible on one thread?</summary><p>Both calls read the same balance before either one writes. The <code>await</code> lets the second call start in the middle of the first, and the last write wins. Make the change atomic where the data lives, for example with one conditional <code>UPDATE</code> in the database, or run withdrawals for an account one after another.</p><ul><li>await is a point where other code runs</li><li>Both read the same old value</li><li>The last write overwrites the first</li><li>Use an atomic update or a queue per account</li></ul></details><details><summary>How do you give a <code>fetch</code> a five-second timeout and also let the user cancel it?</summary><p>Create an <code>AbortController</code> for the cancel button and pass <code>signal: AbortSignal.any([controller.signal, AbortSignal.timeout(5000)])</code>. The request itself is aborted. In the <code>catch</code>, a user cancel is an <code>AbortError</code> and a timeout is a <code>TimeoutError</code>, so you can stay silent for one and offer a retry for the other.</p><ul><li>AbortController for the user</li><li>AbortSignal.timeout for the clock</li><li>AbortSignal.any combines them</li><li>Tell AbortError and TimeoutError apart</li></ul></details>
+  </section><section id="events-and-rate-limits" class="guide-concept">
+    <h3>Events, delegation and rate limits</h3>
+    <p class="guide-gist">Events travel down to the target and back up, so one listener on a parent can serve every child, now and later.</p>
+    <p>An event travels from the window down to the element where it happened, the <strong>capture</strong> phase, and then back up, the <strong>bubble</strong> phase. Listeners run on the way up unless you ask for capture. <code>event.target</code> is where it started. <code>event.currentTarget</code> is the element whose listener is running.</p>
+    <p><strong>Delegation</strong> uses the way up. You put one listener on a list and find out which row was meant. Rows added later work without new listeners. Some events do not bubble. For <code>focus</code> and <code>blur</code>, listen to <code>focusin</code> and <code>focusout</code> instead.</p>
+    <p><code>preventDefault</code> stops what the browser would do, such as following a link. <code>stopPropagation</code> stops the journey, which also hides the event from code higher up, such as a menu that closes on an outside click. They are independent.</p>
+    <p><code>input</code>, <code>scroll</code> and <code>resize</code> can fire many times a second. A <strong>debounce</strong> waits for a pause and then runs once. A <strong>throttle</strong> runs at most once per interval while the events continue. For drawing, use <code>requestAnimationFrame</code>, which runs once per frame.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>One listener for all rows</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-events-and-rate-limits">Copy</button></div></div>
+      <pre><code id="ex-events-and-rate-limits">list.addEventListener(&#39;click&#39;, (event) =&gt; {
+  const button = event.target.closest(&#39;button[data-id]&#39;);
+  if (!button || !list.contains(button)) return;
+  removeItem(button.dataset.id);
+});</code></pre>
+      <p>A click may land on an icon inside the button, so target is the icon. closest walks up from there to the button that carries the ID.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Creating the debounced function inside the event handler or on every render. Each call then has its own timer, nothing is ever cancelled, and every event still gets through. Create it once and reuse it.</p>
+    <h4>Interview questions</h4>
+    <details><summary>A table has 5,000 rows with a delete button each, and rows are added while the page is open. How do you handle the clicks?</summary><p>Put one listener on the table body. A click bubbles up to it, and <code>event.target.closest(&quot;button[data-id]&quot;)</code> finds the button, even when the click landed on its icon. New rows need no extra code, there is one function instead of 5,000, and removed rows leave no listeners behind.</p><ul><li>Clicks bubble to the parent</li><li>closest finds the intended button</li><li>Rows added later are covered</li><li>One listener to create and clean up</li></ul></details><details><summary>Would you debounce or throttle a search box, a scroll progress bar and an autosave?</summary><p>Debounce the search box, because only the text after a pause matters. Throttle the progress bar, or update it in <code>requestAnimationFrame</code>, because it has to move while the user scrolls. Autosave needs both: save after a pause, but also at least every so often, or someone who never stops typing is never saved.</p><ul><li>Debounce waits for a pause</li><li>Throttle keeps a steady rate</li><li>requestAnimationFrame for drawing</li><li>Autosave wants a maximum wait</li></ul></details>
+  </section><section id="iterators-and-generators" class="guide-concept">
+    <h3>Iterators and generators</h3>
+    <p class="guide-gist">An iterator hands out one value each time it is asked, so a sequence can be lazy, endless or still on its way.</p>
+    <p>An object is <strong>iterable</strong> if it has a <code>Symbol.iterator</code> method. That method returns an <strong>iterator</strong>: an object whose <code>next()</code> returns <code>{ value, done }</code>. <code>for...of</code>, spread, destructuring and <code>Promise.all</code> all use this one protocol. Plain objects do not have it, so loop over <code>Object.entries(obj)</code>.</p>
+    <p>A <strong>generator</strong> function writes the iterator for you. It runs until a <code>yield</code>, pauses with its local variables intact, and continues at the next <code>next()</code>. Nothing is computed before somebody asks for it.</p>
+    <p>When a <code>for...of</code> loop ends early, it calls the iterator’s <code>return()</code>, and that runs the <code>finally</code> block of a generator. A generator can therefore own a resource, such as a file or a cursor, and close it reliably.</p>
+    <p>An async generator yields values that you read with <code>for await...of</code>. It fits paginated APIs and streams, because the next page is requested only when the consumer gets there. Iterators also have lazy methods such as <code>map</code>, <code>filter</code> and <code>take</code>, in all major browsers since 2025 and in Node.js since version 22.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Lazy, endless and tidy</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-iterators-and-generators">Copy</button></div></div>
+      <pre><code id="ex-iterators-and-generators">function* ids() {
+  let n = 1;
+  try {
+    while (true) yield n++;
+  } finally {
+    console.log(&#39;cleanup&#39;);
+  }
+}
+
+for (const id of ids()) {
+  if (id &gt; 2) break;
+  console.log(id);
+}</code></pre>
+      <p>It logs 1, 2, cleanup. The endless loop is safe because it only runs when asked, and break triggers the finally block.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Looping over the same generator object twice. It is its own iterator and is used up after the first pass, so the second loop gets nothing. Call the generator function again, or store the values in an array.</p>
+    <h4>Interview questions</h4>
+    <details><summary>How would you wrap a paginated API so that callers can loop over all items but stop early without loading every page?</summary><p>Write an async generator. It fetches a page, yields its items one by one, and requests the next page only when the consumer asks for more. The caller uses <code>for await...of</code> and can <code>break</code>, which stops the generator and runs its <code>finally</code>. Callers never see page numbers or cursors.</p><ul><li>async function* with yield</li><li>Pages are fetched on demand</li><li>break ends the generator and runs finally</li><li>Paging details stay inside</li></ul></details>
+  </section><section id="modules" class="guide-concept">
+    <h3>Modules: ESM and CommonJS</h3>
+    <p class="guide-gist">ES modules are linked before any code runs and share live variables, while <code>require</code> runs a file and returns a value.</p>
+    <p>An ES module is parsed first. The engine finds every <code>import</code>, loads the whole graph, connects the names, and then runs each module once, dependencies first. Because imports are fixed before the code runs, a bundler can see which exports nobody uses and drop them. That is <strong>tree shaking</strong>.</p>
+    <p>An import is a <strong>live, read-only link</strong> to the exporter’s variable. When the exporter changes it, you see the new value. <code>require</code> is an ordinary function call. It runs the file the first time and gives you whatever <code>module.exports</code> holds.</p>
+    <p>Modules that import each other can work, because the links exist before the code runs. But reading a <code>const</code> or a <code>class</code> from a module that has not run yet throws. In CommonJS you get a half-filled <code>exports</code> object instead, and the missing name is <code>undefined</code>.</p>
+    <p>Node.js treats <code>.mjs</code> files, and <code>.js</code> files under <code>&quot;type&quot;: &quot;module&quot;</code>, as ES modules. ES modules can import CommonJS. Current versions can also <code>require</code> an ES module, unless something in its graph uses top-level <code>await</code>.</p>
+    <div class="guide-table" tabindex="0" role="region" aria-label="Modules: ESM and CommonJS table"><table><thead><tr><th scope="col"></th><th scope="col">ES modules</th><th scope="col">CommonJS</th></tr></thead><tbody><tr><th scope="row">Dependencies found</th><td>By parsing, before running</td><td>When <code>require</code> is called</td></tr><tr><th scope="row">You receive</th><td>A live link to the variable</td><td>The value of <code>module.exports</code></td></tr><tr><th scope="row">Top-level <code>await</code></th><td>Yes</td><td>No</td></tr><tr><th scope="row">Strict mode</th><td>Always</td><td>Only with a directive</td></tr><tr><th scope="row">Folder of the file</th><td><code>import.meta.dirname</code></td><td><code>__dirname</code></td></tr></tbody></table></div>
+    <div class="example">
+      <div class="example-head"><strong>A link and a copy</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-modules">Copy</button></div></div>
+      <pre><code id="ex-modules">// counter.mjs
+export let count = 0;
+export const bump = () =&gt; { count += 1; };
+
+// counter.cjs
+let count = 0;
+module.exports = { count, bump: () =&gt; { count += 1; } };
+
+// main.mjs
+import { count, bump } from &#39;./counter.mjs&#39;;
+import cjs from &#39;./counter.cjs&#39;;
+
+bump();
+cjs.bump();
+console.log(count, cjs.count);</code></pre>
+      <p>It logs 1 0. The ES import follows the variable. The CommonJS object holds the number that was there when the object was created.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Publishing a package as both ESM and CommonJS without checking who loads which. An app can end up with two copies, so a shared cache exists twice and <code>instanceof</code> fails between them.</p>
+    <h4>Interview questions</h4>
+    <details><summary>What does it mean that an ES module import is a live binding, and what can you not do with it?</summary><p>The imported name refers to the exporter’s variable, not to a copy. If the exporting module changes the variable, every importer sees the new value. The importer cannot assign to it, which throws a <code>TypeError</code>. A value read from a CommonJS <code>module.exports</code> stays what it was when it was copied.</p><ul><li>Refers to the exporter’s variable</li><li>Changes are visible to importers</li><li>Read-only for the importer</li><li>CommonJS copies the value</li></ul></details><details><summary>After a refactor the app fails with &quot;Cannot access &#39;config&#39; before initialization&quot;, and <code>config</code> is an import. What do you suspect?</summary><p>A circular import. Two modules depend on each other, so one runs first and reads a <code>const</code> from the other before that module has run. Find the cycle with a lint rule or a dependency graph. Then move the shared part into a third module, or read the import inside a function that runs later.</p><ul><li>Modules import each other</li><li>One runs before the other has initialized</li><li>Extract the shared part</li><li>Use inside a function is safe, use at the top level is not</li></ul></details>
+  </section></section><section class="entry-section"><h2>Staff</h2><p class="muted">Asked for senior and staff roles.</p><section id="memory" class="guide-concept">
+    <h3>Memory and garbage collection</h3>
+    <p class="guide-gist">The collector frees whatever can no longer be reached, so a leak is something you forgot you are still holding.</p>
+    <p>The garbage collector starts from the <strong>roots</strong>, such as the global object and the running functions, and marks everything it can reach. The rest is freed. Two objects that point only at each other are not a leak, because no root leads to them.</p>
+    <p>Leaks come from long-lived things that hold short-lived ones: a listener on <code>window</code>, a timer nobody clears, a module-level <code>Map</code> that only grows, or a reference to a removed DOM node. The closure in the callback keeps everything it uses alive.</p>
+    <p>Give each piece of setup a matching teardown. One <code>AbortController</code> can remove any number of listeners if you pass its signal to <code>addEventListener</code>.</p>
+    <p>A <code>WeakMap</code> holds its keys weakly. When the key object is gone everywhere else, the entry can go too. That suits extra data attached to an object you do not own. It cannot be listed or counted, and its keys must be objects or symbols that are not registered, so it does not replace a cache with a size limit.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>One switch to turn everything off</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-memory">Copy</button></div></div>
+      <pre><code id="ex-memory">function mountChart(element, data) {
+  const controller = new AbortController();
+  const { signal } = controller;
+
+  window.addEventListener(&#39;resize&#39;, () =&gt; draw(element, data), { signal });
+  element.addEventListener(&#39;pointermove&#39;, (e) =&gt; highlight(e, data), { signal });
+  const timer = setInterval(() =&gt; refresh(element), 10_000);
+
+  return () =&gt; {
+    controller.abort();
+    clearInterval(timer);
+  };
+}</code></pre>
+      <p>Without the returned function, the resize listener and the timer would keep element and data in memory after the chart is gone.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Using a plain <code>Map</code> as a cache with no limit. In a server process every new key stays forever, and memory grows with traffic until the process is killed. Set a maximum size or an expiry time.</p>
+    <h4>Interview questions</h4>
+    <details><summary>Two objects refer to each other and nothing else refers to them. Is that a memory leak?</summary><p>No. Engines free what cannot be reached from the roots, and a cycle that no root leads to is unreachable. It was a problem only for collectors that count references. It becomes a leak when something long-lived, such as a global map or a listener on <code>window</code>, points at one of the two.</p><ul><li>Reachability from the roots decides</li><li>Isolated cycles are freed</li><li>Reference counting would have failed here</li><li>A long-lived holder makes it a leak</li></ul></details><details><summary>When do you choose a <code>WeakMap</code> over a <code>Map</code>?</summary><p>When I attach data to objects whose lifetime somebody else controls, such as DOM nodes or request objects. The entry can disappear with the key, so nothing has to clean up. It cannot be iterated and has no size. For a cache keyed by a string ID I need a <code>Map</code> with a size limit or an expiry.</p><ul><li>Keys do not keep the object alive</li><li>Good for metadata on objects you do not own</li><li>No iteration, no size, no string keys</li><li>A bounded Map for ordinary caches</li></ul></details><details><summary>A Node.js service uses more memory every hour until it is restarted. How do you find out why?</summary><p>First compare <code>heapUsed</code> with <code>rss</code>. If only <code>rss</code> grows, look at buffers and native code. If the heap grows, take heap snapshots minutes apart under the same load, compare them, and follow the retainers of the type that keeps growing. The usual causes are unbounded maps, listeners added per request, and timers.</p><ul><li>Separate heap growth from memory outside the heap</li><li>Compare snapshots under steady load</li><li>Follow the retaining path</li><li>Suspect unbounded caches and per-request listeners</li></ul></details>
+  </section><section id="main-thread" class="guide-concept">
+    <h3>Keeping the main thread free</h3>
+    <p class="guide-gist">Your code shares one thread with input, layout and painting, so long work must be made smaller, split up or moved.</p>
+    <p>A task that runs for more than 50 ms is called a <strong>long task</strong>, because a click during it has to wait. The metric that shows this to users is Interaction to Next Paint, the time from an interaction to the next frame. Up to 200 ms counts as good.</p>
+    <p>There are three ways out. Do less, for example by rendering only the visible rows. <strong>Split</strong> the work and give the thread back between the parts. Or <strong>move</strong> it to another thread.</p>
+    <p>Splitting needs a real pause. <code>scheduler.yield()</code> or a <code>setTimeout</code> starts a new task, so the browser can handle input first. Awaiting a promise that is already resolved does not, because microtasks run before the browser gets control.</p>
+    <p>A <strong>Web Worker</strong> has its own thread and event loop and no access to the DOM. Messages are copied, and copying a large object takes time on both sides. An <code>ArrayBuffer</code> can be <strong>transferred</strong> instead, which moves it without a copy and leaves the sender with an empty one. In Node.js the same rule holds: one slow synchronous call delays every request in the process.</p>
+    
+    <div class="example">
+      <div class="example-head"><strong>Work in slices, not in item counts</strong><div><span class="pill">js</span> <button type="button" class="copy-btn" data-copy-target="ex-main-thread">Copy</button></div></div>
+      <pre><code id="ex-main-thread">const yieldToMain = () =&gt;
+  globalThis.scheduler?.yield?.() ??
+  new Promise((resolve) =&gt; setTimeout(resolve));
+
+async function processAll(rows, handle) {
+  let deadline = performance.now() + 40;
+  for (const row of rows) {
+    handle(row);
+    if (performance.now() &lt; deadline) continue;
+    await yieldToMain();
+    deadline = performance.now() + 40;
+  }
+}</code></pre>
+      <p>It watches the clock, so a slow phone pauses more often than a fast laptop. Safari does not have scheduler.yield, which is why there is a fallback.</p>
+    </div>
+    <p class="guide-trap"><strong>Common mistake.</strong> Splitting a loop with <code>await Promise.resolve()</code>. The page stays frozen, because every microtask runs before the browser can paint or react.</p>
+    <h4>Interview questions</h4>
+    <details><summary>You add <code>await Promise.resolve()</code> every 100 items to a heavy loop, and the page still freezes. Why, and what works?</summary><p>Continuing after a resolved promise is a microtask, and the engine runs all microtasks before it returns to the event loop. The browser never gets a turn. Pause with something that starts a new task, <code>scheduler.yield()</code> or a <code>setTimeout</code>, and do it by elapsed time, not by item count.</p><ul><li>await on a resolved promise is a microtask</li><li>The browser gets control only between tasks</li><li>Use scheduler.yield or setTimeout</li><li>Yield by time budget</li></ul></details><details><summary>When does moving work to a Web Worker help, and when does it make things slower?</summary><p>It helps for long calculations on data that is small to send: parsing, compression, image work, searching an index the worker keeps. It hurts when copying the message takes longer than the work, or when the job needs the DOM. Transfer buffers instead of copying them, and keep the data in the worker between calls.</p><ul><li>Good for CPU work without the DOM</li><li>Messages are copied by default</li><li>Transfer an ArrayBuffer to avoid the copy</li><li>Starting a worker and messaging have a cost</li></ul></details>
+  </section></section>
+    <section id="insights" class="entry-section"><h2>What experience teaches</h2><dl class="guide-insights"><dt>Output puzzles test the model, not your memory</dt><dd>When an interviewer asks what a snippet logs, say the rule before the answer: &quot;the body runs up to the first await, the rest is a microtask&quot;. A wrong last line with the right reasoning scores better than a lucky guess, and it prepares you for the follow-up.</dd><dt>Most async bugs are about ownership</dt><dd>For every promise, timer and listener, ask three questions: who waits for it, who handles its error, and who stops it. Unhandled rejections, leaks and stale results are usually the same bug, a piece of work that nobody owns.</dd><dt>The amount of work matters more than the syntax</dt><dd>Arguments about which loop is fastest rarely change anything a user feels. An <code>includes</code> inside a <code>filter</code> over 20,000 items does. Look for a search inside a loop and replace it with a <code>Map</code> or <code>Set</code> before you tune anything else.</dd></dl></section>
+    <nav class="pager" aria-label="Adjacent guides">
+      <span>← <a data-prev-entry href="typescript.html">TypeScript</a></span>
+      <span><a data-next-entry href="python.html">Python</a> →</span>
+    </nav>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul><li><a href="#event-loop">The event loop</a></li><li><a href="#scope-and-hoisting">Scope, hoisting and the temporal dead zone</a></li><li><a href="#closures">Closures</a></li><li><a href="#this-binding">How `this` is decided</a></li><li><a href="#prototypes-and-classes">Prototypes and classes</a></li><li><a href="#equality-and-coercion">Equality and type conversion</a></li><li><a href="#values-and-copies">References, copies and mutation</a></li><li><a href="#promises-and-async">Promises, `async` and errors</a></li><li><a href="#concurrency-and-cancellation">Concurrency, races and cancellation</a></li><li><a href="#events-and-rate-limits">Events, delegation and rate limits</a></li><li><a href="#iterators-and-generators">Iterators and generators</a></li><li><a href="#modules">Modules: ESM and CommonJS</a></li><li><a href="#memory">Memory and garbage collection</a></li><li><a href="#main-thread">Keeping the main thread free</a></li><li><a href="#insights">What experience teaches</a></li></ul>
+  </aside>
+</div></main>
+  <footer class="wrap"><p>
+    <a href="https://github.com/LinearBits/linear-encyclopedia/tree/bdf257983ac3bb8949d06f74b3820b3254685190">Source</a> ·
+    <a href="../LICENSE-MAP.md">Software, content and artwork licenses</a> ·
+    <a href="../NOTICE">Attribution</a>
+  </p></footer>
+</body>
+</html>
