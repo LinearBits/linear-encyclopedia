@@ -110,9 +110,15 @@
     "@linearbits/sdk": ">=1.0.0"
   },
   "peerDependenciesMeta": {
-    "@linearbits/sdk": { "optional": true }
+    "@linearbits/sdk": {
+      "optional": true
+    }
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@orama/orama": "^3.1.18"
   }
 }

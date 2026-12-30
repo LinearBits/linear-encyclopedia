@@ -189,6 +189,7 @@
     const mastery = getMasteryMap();
     let matches = 0;
 
+    const facetHits = [];
     for (const entry of entries) {
       const { kind, ops, skillId: sid } = entry.dataset;
       const kindMatch = activeKind === 'all' || kind === activeKind;
@@ -199,10 +200,13 @@
       else if (activeSaved === 'studying') savedMatch = mastery[sid] === 'studying';
       else if (activeSaved === 'unstarted') savedMatch = !mastery[sid];
 
-      const show = kindMatch && opsMatch && savedMatch && query.matches(entry.dataset.search || '');
+      const facetOk = kindMatch && opsMatch && savedMatch;
+      const show = facetOk && query.matches(entry.dataset.search || '');
       entry.hidden = !show;
       if (show) matches += 1;
+      else if (facetOk) facetHits.push(entry);
     }
+    if (!matches && query.text && facetHits.length && applyCardOramaFallback) matches = applyCardOramaFallback(entries, facetHits, query.text);
     empty.hidden = matches > 0;
     if (resetBtn) resetBtn.hidden = !input?.value && groups.every((group) => group.value === 'all');
     if (statusEl) statusEl.textContent = `Showing ${matches} of ${entries.length} entries`;
@@ -470,10 +474,11 @@
     if (!cmdkList || !cmdkInput) return;
     const query = searchQuery(cmdkInput.value);
     const all = paletteItems ??= buildPaletteItems();
-    currentMatches = (query.text
+    const exactMatches = query.text
       ? rankPalette(all.filter((it) => query.matches(it.search || it.title.toLowerCase())), query.text)
-      : all
-    ).slice(0, 24);
+      : all;
+    const matches = exactMatches.length || !query.text ? exactMatches : searchPaletteOrama(all, query.text);
+    currentMatches = matches.slice(0, 24);
     activeIdx = 0;
     cmdkList.textContent = '';
     cmdkList.setAttribute('role', currentMatches.length ? 'listbox' : 'list');

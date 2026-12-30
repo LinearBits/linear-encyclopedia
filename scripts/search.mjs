@@ -1,3 +1,5 @@
+import { create, insertMultiple, search } from '@orama/orama';
+
 export function skillDocument(skill, surface) {
   const { id, name, summary } = skill;
   const aliases = skill.aliases ?? [];
@@ -29,6 +31,59 @@ export function searchQuery(raw) {
   };
 }
 
+export function createSkillSearchIndex(skills) {
+  const db = create({
+    schema: {
+      id: 'string',
+      name: 'string',
+      aliases: 'string[]',
+      summary: 'string',
+      glossary: 'string',
+      text: 'string',
+    },
+  });
+  const docs = skills.map((s) => {
+    const doc = skillDocument(s, 'cli');
+    return {
+      id: doc.id,
+      name: doc.name,
+      aliases: doc.aliases,
+      summary: doc.summary,
+      glossary: doc.glossary.join(' '),
+      text: doc.text,
+    };
+  });
+  insertMultiple(db, docs);
+  return db;
+}
+
+export function oramaSearchSkills(skills, rawQuery, { tolerance = 1, limit = 24 } = {}) {
+  const q = String(rawQuery ?? '').trim().toLowerCase();
+  if (!q) return [];
+  const byId = new Map(skills.map((s) => [s.id, s]));
+  const db = createSkillSearchIndex(skills);
+  const res = search(db, {
+    term: q,
+    tolerance,
+    limit,
+    boost: {
+      id: 5,
+      name: 5,
+      aliases: 3,
+      summary: 2,
+      glossary: 1.5,
+      text: 1,
+    },
+  });
+  return res.hits
+    .map((hit) => {
+      const s = byId.get(hit.id);
+      if (!s) return null;
+      return { s, score: Math.max(1, Math.min(9, hit.score)) };
+    })
+    .filter(Boolean);
+}
+
 export function rankSkills(skills, query) {
   const q = query.text;
   if (!q) return [];
@@ -44,5 +99,12 @@ export function rankSkills(skills, query) {
     if (!score && q.includes(' ') && query.matches(doc.text)) score = 10;
     if (score) ranked.push({ s, score });
   }
-  return ranked.sort((a, b) => b.score - a.score || a.s.name.localeCompare(b.s.name));
+  if (ranked.length) {
+    return ranked.sort((a, b) => b.score - a.score || a.s.name.localeCompare(b.s.name));
+  }
+  if (q.length >= 4) {
+    const tolerance = q.length >= 7 ? 2 : 1;
+    return oramaSearchSkills(skills, q, { tolerance, limit: skills.length });
+  }
+  return [];
 }
