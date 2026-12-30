@@ -117,14 +117,12 @@
   // 3. Multi-Faceted Filtering on Landing / Category / Offline Lists
   const input = document.querySelector('#search');
   const entries = [...document.querySelectorAll('#entry-list [data-search]')];
-  const kindButtons = [...document.querySelectorAll('[data-filter-kind]')];
-  const opsButtons = [...document.querySelectorAll('[data-filter-ops]')];
-  const savedButtons = [...document.querySelectorAll('[data-filter-saved]')];
+  const groups = ['kind', 'ops', 'saved'].map((name) => ({
+    key: 'filter' + name[0].toUpperCase() + name.slice(1),
+    buttons: document.querySelectorAll('[data-filter-' + name + ']'),
+  }));
   const statusEl = document.querySelector('#results-count');
-
-  let activeKind = 'all';
-  let activeOps = 'all';
-  let activeSaved = 'all';
+  const resetBtn = document.querySelector('[data-reset-filters]');
 
   const empty = document.createElement('p');
   empty.hidden = true;
@@ -134,18 +132,16 @@
   resetEmptyBtn.type = 'button';
   resetEmptyBtn.className = 'btn btn-xs';
   resetEmptyBtn.textContent = 'Reset all filters';
-  resetEmptyBtn.addEventListener('click', () => {
-    if (input) input.value = '';
-    activeKind = 'all';
-    activeOps = 'all';
-    activeSaved = 'all';
-    kindButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filterKind === 'all')));
-    opsButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filterOps === 'all')));
-    savedButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filterSaved === 'all')));
-    applyFilter();
-  });
   empty.appendChild(resetEmptyBtn);
   document.querySelector('#entry-list')?.after(empty);
+  function resetFilters() {
+    if (input) input.value = '';
+    for (const group of groups) group.value = 'all';
+    applyFilter();
+    input?.focus();
+  }
+  resetBtn?.addEventListener('click', resetFilters);
+  resetEmptyBtn.addEventListener('click', resetFilters);
 
   function decorateEntryBadges() {
     if (!entries.length) return;
@@ -185,61 +181,62 @@
   function applyFilter() {
     if (!entries.length) return;
     const query = searchQuery(input?.value ?? '');
+    const [activeKind, activeOps, activeSaved] = groups.map((group) => group.value);
+    for (const { key, buttons, value } of groups) {
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset[key] === value));
+    }
     const bookmarks = getBookmarks();
     const mastery = getMasteryMap();
     let matches = 0;
 
     for (const entry of entries) {
-      const kind = entry.dataset.kind || '';
-      const ops = entry.dataset.ops || '';
-      const sid = entry.dataset.skillId || '';
+      const { kind, ops, skillId: sid } = entry.dataset;
       const kindMatch = activeKind === 'all' || kind === activeKind;
       const opsMatch = activeOps === 'all' || ops === activeOps;
       let savedMatch = true;
       if (activeSaved === 'bookmarked') savedMatch = bookmarks.has(sid);
       else if (activeSaved === 'mastered') savedMatch = mastery[sid] === 'mastered';
       else if (activeSaved === 'studying') savedMatch = mastery[sid] === 'studying';
+      else if (activeSaved === 'unstarted') savedMatch = !mastery[sid];
 
-      const textMatch = query.matches(entry.dataset.search || '');
-      const show = kindMatch && opsMatch && savedMatch && textMatch;
+      const show = kindMatch && opsMatch && savedMatch && query.matches(entry.dataset.search || '');
       entry.hidden = !show;
       if (show) matches += 1;
     }
     empty.hidden = matches > 0;
-    if (statusEl) {
-      statusEl.textContent = `Showing ${matches} of ${entries.length} entries`;
-    }
+    if (resetBtn) resetBtn.hidden = !input?.value && groups.every((group) => group.value === 'all');
+    if (statusEl) statusEl.textContent = `Showing ${matches} of ${entries.length} entries`;
   }
 
   decorateEntryBadges();
   input?.addEventListener('input', applyFilter);
-  // Going back to the list restores the search text after this script ran, without an input event.
-  window.addEventListener('pageshow', () => { if (input?.value) applyFilter(); });
-
-  // Another tab, or a page restored by Back, can hold study state from before the last change.
+  input?.addEventListener('keydown', (event) => {
+    if (event.isComposing || event.defaultPrevented) return;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      entries.find((entry) => !entry.hidden)?.querySelector('a')?.focus();
+    }
+  });
   let syncToolbar = () => {};
   function refreshStudyState() {
     decorateEntryBadges();
-    if (activeSaved !== 'all') applyFilter();
+    applyFilter();
     syncToolbar();
   }
-  window.addEventListener('pageshow', (event) => { if (event.persisted) refreshStudyState(); });
+  window.addEventListener('pageshow', refreshStudyState);
   window.addEventListener('storage', (event) => {
     if ([STORAGE.bookmarks, STORAGE.mastery, null].includes(event.key)) refreshStudyState();
   });
 
-  function bindPillGroup(buttons, attr, onSelect) {
-    for (const btn of buttons) {
-      btn.addEventListener('click', () => {
-        onSelect(btn.dataset[attr] || 'all');
-        for (const b of buttons) b.setAttribute('aria-pressed', String(b === btn));
+  for (const group of groups) {
+    group.value = 'all';
+    for (const button of group.buttons) {
+      button.addEventListener('click', () => {
+        group.value = button.dataset[group.key];
         applyFilter();
       });
     }
   }
-  bindPillGroup(kindButtons, 'filterKind', (val) => { activeKind = val; });
-  bindPillGroup(opsButtons, 'filterOps', (val) => { activeOps = val; });
-  bindPillGroup(savedButtons, 'filterSaved', (val) => { activeSaved = val; });
 
   // 4. Entry Page Bookmark, Mastery, & Personal Engineering Notes
   const toolbar = document.querySelector('[data-entry-actions]');

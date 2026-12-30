@@ -204,6 +204,7 @@ export function controls(skills, includeFacets = true) {
           <button type="button" class="filter-btn" data-filter-saved="bookmarked" aria-pressed="false">★ Bookmarked</button>
           <button type="button" class="filter-btn" data-filter-saved="mastered" aria-pressed="false">✓ Mastered</button>
           <button type="button" class="filter-btn" data-filter-saved="studying" aria-pressed="false">Studying</button>
+          <button type="button" class="filter-btn" data-filter-saved="unstarted" aria-pressed="false">Not started</button>
         </div>
       </div>`
     : '';
@@ -217,6 +218,7 @@ export function controls(skills, includeFacets = true) {
       </span>
     </label>
     <div class="filter-pills" role="group" aria-label="Filter by entry type">${kindPills}</div>
+    <button type="button" class="filter-btn" data-reset-filters hidden>Clear filters</button>
   </div>
   ${extraFacets}
 </div>`;

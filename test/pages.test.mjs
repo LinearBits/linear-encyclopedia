@@ -11,6 +11,12 @@ import { entryBody } from '../scripts/pages/entryPage.mjs';
 
 const preview = new URL('../preview/', import.meta.url);
 
+test('the catalog offers a reset and a filter for untouched topics', () => {
+  const html = readFileSync(new URL('index.html', preview), 'utf8');
+  assert.match(html, /data-reset-filters hidden/);
+  assert.match(html, /data-filter-saved="unstarted"/);
+});
+
 test('the full and compact tool navigations keep an icon and label on every link', () => {
   const html = readFileSync(new URL('compare.html', preview), 'utf8');
   const menus = [...html.matchAll(/<nav class="nav-links"[^>]*>([\s\S]*?)<\/nav>/g)];
