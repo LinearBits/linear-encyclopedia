@@ -95,6 +95,16 @@ test('tool pages receive their data while the search index omits tool payloads',
   assert.doesNotMatch(index, /"flashcards":|"productionChecklist":/);
 });
 
+test('the glossary and snippet explorer share linkable filters and keyboard access', () => {
+  for (const page of ['glossary.html', 'snippets.html']) {
+    const html = readFileSync(new URL(page, preview), 'utf8');
+    assert.match(html, /data-clear-tool-filters disabled/);
+  }
+  const tools = readFileSync(new URL('tools.js', preview), 'utf8');
+  assert.match(tools, /params.get\('tag'\)/);
+  assert.match(tools, /first.focus\(\)/);
+});
+
 test('an entry still shows incoming connections when it has no outgoing connections', () => {
   const [skill, source] = TECH_SKILLS;
   const html = entryBody({ ...skill, related: [] }, {
