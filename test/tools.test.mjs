@@ -5,7 +5,7 @@ import { bundleToolsScript } from '../scripts/pages/toolPages.mjs';
 
 /** A select, input or button that remembers its listeners. */
 class Control {
-  constructor() { this.listeners = {}; this.children = []; this.style = {}; this.value = ''; this.innerHTML = ''; }
+  constructor() { this.listeners = {}; this.children = []; this.style = {}; this.value = ''; this.innerHTML = ''; this.dataset = {}; }
   addEventListener(type, fn) { (this.listeners[type] ??= []).push(fn); }
   dispatch(type, event = {}) { for (const fn of this.listeners[type] ?? []) fn(event); }
   choose(value) { this.value = value; this.dispatch('input'); this.dispatch('change'); }
@@ -19,7 +19,7 @@ class Control {
   remove() {}
 }
 
-function load(toolPage, { data, hash = '', saved = {}, groups = {}, now } = {}) {
+function load(toolPage, { data, hash = '', saved = {}, groups = {}, now, search = '' } = {}) {
   const controls = new Map();
   const files = [];
   const timers = [];
@@ -35,8 +35,9 @@ function load(toolPage, { data, hash = '', saved = {}, groups = {}, now } = {}) 
     addEventListener(type, fn) { documentListeners[type] = fn; },
     body: { dataset: { toolPage }, appendChild() {} },
   };
+  const location = new URL('http://localhost/' + toolPage + '.html' + search + hash);
   const window = {
-    location: { hash }, addEventListener() {}, __LINEAR_ENCYCLOPEDIA__: { categories: [], skills: [], ...data },
+    location, addEventListener() {}, __LINEAR_ENCYCLOPEDIA__: { categories: [], skills: [], ...data },
     __LB_STATE__: {
       readJson: (key, fallback) => structuredClone(saved[key]) ?? fallback,
       writeJson(key, value) { saved[key] = structuredClone(value); },
@@ -45,11 +46,13 @@ function load(toolPage, { data, hash = '', saved = {}, groups = {}, now } = {}) 
   runInNewContext(bundleToolsScript(), {
     window, document, HTMLSelectElement: Control, HTMLTextAreaElement: Control, HTMLDetailsElement: Control,
     Element: Control, Blob: class { constructor(parts) { files.push(parts.join('')); } },
-    URL: { createObjectURL: () => '', revokeObjectURL() {} }, setTimeout: (fn) => timers.push(fn), clearTimeout() {}, setInterval() {}, clearInterval() {},
+    URL: class extends URL { static createObjectURL() { return ''; } static revokeObjectURL() {} },
+    URLSearchParams, location, history: { replaceState(_state, _title, url) { location.href = url.href; } },
+    setTimeout: (fn) => timers.push(fn), clearTimeout() {}, setInterval() {}, clearInterval() {},
     ...(now ? { Date: now } : {}),
   });
   const press = (key, more) => documentListeners.keydown({ key, code: key, target: new Control(), preventDefault() {}, ...more });
-  return { $: (selector) => controls.get(selector), files, timers, press };
+  return { $: (selector) => controls.get(selector), files, timers, press, location };
 }
 
 const entry = (id, alternatives = []) => ({
@@ -168,4 +171,24 @@ test('glossary search matches separate words and says when nothing matches', () 
   assert.equal($('#tool-results-count').textContent, 'Showing 1 of 2 items');
   $('#tool-search').choose('kerberos');
   assert.match($('#tool-results-count').textContent, /No items match/);
+});
+
+test('snippet links restore a language and search and clear both without losing unrelated state', () => {
+  const items = ['go', 'python'].map(tag => Object.assign(new Control(), {
+    'data-item-tag': tag, 'data-item-search': 'queue',
+  }));
+  const buttons = ['all', 'go', 'python'].map(toolFilter => Object.assign(new Control(), {
+    dataset: { toolFilter },
+  }));
+  const { $, location } = load('snippets', {
+    search: '?q=queue&tag=go&source=course',
+    groups: { '[data-filter-item]': items, '[data-tool-filter]': buttons },
+  });
+  assert.deepEqual(items.map(item => item.hidden), [false, true]);
+  $('#tool-search').dispatch('keydown', { key: 'Enter' });
+  assert.equal(items[0].focused, true);
+  $('[data-clear-tool-filters]').dispatch('click');
+  assert.deepEqual(items.map(item => item.hidden), [false, false]);
+  assert.equal(location.search, '?source=course');
+  assert.equal($('#tool-search').focused, true);
 });

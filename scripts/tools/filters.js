@@ -42,9 +42,13 @@
     const filterBtns = [...document.querySelectorAll('[data-tool-filter]')];
     const items = [...document.querySelectorAll('[data-filter-item]')];
     const countEl = document.querySelector('#tool-results-count');
+    const clear = document.querySelector('[data-clear-tool-filters]');
     let activeTag = 'all';
 
     function applyToolFilter() {
+      for (const button of filterBtns) {
+        button.setAttribute('aria-pressed', String(button.dataset.toolFilter === activeTag));
+      }
       const query = searchQuery(qInput?.value || '');
       let shown = 0;
       for (const item of items) {
@@ -57,18 +61,48 @@
       if (countEl) {
         countEl.textContent = shown
           ? `Showing ${shown} of ${items.length} items`
-          : 'No items match. Clear the search or choose All.';
+          : 'No items match. Clear filters to see all items.';
+      }
+      if (clear) clear.disabled = !qInput?.value && activeTag === 'all';
+      const url = new URL(location.href);
+      for (const [key, value] of [['q', qInput?.value.trim()], ['tag', activeTag === 'all' ? '' : activeTag]]) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      if (location.protocol !== 'file:' && url.href !== location.href) {
+        history.replaceState(history.state, '', url);
       }
     }
 
+    function restoreToolFilters() {
+      const params = new URLSearchParams(location.search);
+      if (qInput) qInput.value = params.get('q') || '';
+      const tag = params.get('tag');
+      activeTag = filterBtns.some(button => button.dataset.toolFilter === tag) ? tag : 'all';
+      applyToolFilter();
+    }
+    clear?.addEventListener('click', () => {
+      if (qInput) qInput.value = '';
+      activeTag = 'all';
+      applyToolFilter();
+      qInput?.focus();
+    });
     qInput?.addEventListener('input', applyToolFilter);
-    window.addEventListener('pageshow', () => { if (qInput?.value) applyToolFilter(); });
+    qInput?.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' || event.isComposing) return;
+      const first = items.find(item => !item.hidden);
+      if (!first) return;
+      first.tabIndex = -1;
+      first.focus();
+    });
+    window.addEventListener('pageshow', restoreToolFilters);
+    window.addEventListener('popstate', restoreToolFilters);
     for (const btn of filterBtns) {
       btn.addEventListener('click', () => {
         activeTag = btn.getAttribute('data-tool-filter') || 'all';
-        for (const b of filterBtns) b.setAttribute('aria-pressed', String(b === btn));
         applyToolFilter();
       });
     }
+    restoreToolFilters();
   }
 });

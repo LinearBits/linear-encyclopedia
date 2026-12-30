@@ -442,6 +442,7 @@ ${roadmaps.map((roadmap) => `<section id="${slug(roadmap.id)}" class="panel">
     <label class="search">Search glossary terms &amp; definitions
       <span class="search-box"><input type="search" id="tool-search" placeholder="e.g. MVCC, PagedAttention, Raft, XDP, PKCE…"></span>
     </label>
+    <button type="button" class="filter-btn" data-clear-tool-filters disabled>Clear filters</button>
     <div class="filter-pills" role="group" aria-label="Filter by initial letter">
       <button type="button" class="filter-btn" data-tool-filter="all" aria-pressed="true">All (${glossaryItems.length})</button>
       ${letters.map((l) => `<button type="button" class="filter-btn" data-tool-filter="${escape(l)}" aria-pressed="false">${escape(l)}</button>`).join('')}
@@ -483,6 +484,7 @@ ${roadmaps.map((roadmap) => `<section id="${slug(roadmap.id)}" class="panel">
     <label class="search">Search snippets by pattern, API, or concept
       <span class="search-box"><input type="search" id="tool-search" placeholder="e.g. singleflight, Lua, Watermark, WebAuthn, XDP…"></span>
     </label>
+    <button type="button" class="filter-btn" data-clear-tool-filters disabled>Clear filters</button>
     <div class="filter-pills" role="group" aria-label="Filter by programming language">
       <button type="button" class="filter-btn" data-tool-filter="all" aria-pressed="true">All (${allSnippets.length})</button>
       ${sortedLangs.map((l) => `<button type="button" class="filter-btn" data-tool-filter="${escape(l)}" aria-pressed="false">${escape(l)} (${langCounts.get(l)})</button>`).join('')}
