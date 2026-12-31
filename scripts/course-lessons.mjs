@@ -21,10 +21,15 @@ export async function loadSiblingCourses(root = workspace) {
 }
 
 /** Maps lesson id to `{ title, course }` across the sibling checkouts that are present. */
-export async function loadLessonDirectory() {
+export async function loadLessonDirectory(root = workspace) {
   const directory = new Map();
-  for (const { course, lessons } of await loadSiblingCourses()) {
-    for (const lesson of lessons ?? []) directory.set(lesson.id, { title: lesson.title, course });
+  for (const { course, lessons } of await loadSiblingCourses(root)) {
+    for (const lesson of lessons ?? []) {
+      const current = directory.get(lesson.id);
+      if (!current || (!current.title && lesson.title)) {
+        directory.set(lesson.id, { title: lesson.title, course });
+      }
+    }
   }
   return directory;
 }
