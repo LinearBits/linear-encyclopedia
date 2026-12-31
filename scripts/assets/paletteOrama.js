@@ -5,9 +5,9 @@ function createOramaRunner(buildDoc) {
   let db = null;
   let byKey = null;
 
-  return function runOrama(entries, rawQuery) {
+  return function runOrama(entries, rawQuery, limit = 24) {
     const q = String(rawQuery || '').trim();
-    if (q.length < 4 || !entries || !entries.length) return [];
+    if (q.length < 4 || !entries || !entries.length || limit <= 0) return [];
     if (cachedItems !== entries) {
       cachedItems = entries;
       byKey = new Map();
@@ -31,8 +31,8 @@ function createOramaRunner(buildDoc) {
     }
     const res = __LINEAR_ORAMA__.search(db, {
       term: q,
-      tolerance: q.length >= 7 ? 2 : q.length >= 5 ? 1 : 0,
-      limit: 24,
+      tolerance: q.length >= 7 ? 2 : 1,
+      limit,
       boost: { title: 5, kind: 1.5, sub: 1.5, search: 1 },
     });
     const out = [];
@@ -63,7 +63,7 @@ const searchCardsOrama = createOramaRunner((entry, key) => ({
 function applyCardOramaFallback(allEntries, facetEligible, queryText) {
   if (!searchCardsOrama || !facetEligible.length) return 0;
   const allowed = new Set(facetEligible);
-  const hits = searchCardsOrama(allEntries, queryText);
+  const hits = searchCardsOrama(allEntries, queryText, allEntries.length);
   let shown = 0;
   for (let i = 0; i < hits.length; i += 1) {
     const entry = hits[i];

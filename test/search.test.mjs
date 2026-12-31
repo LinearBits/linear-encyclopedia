@@ -108,6 +108,7 @@ function loadPage({ elements = {}, catalog, navigator, setTimeout, localStorage 
     closest() { return this; }
     focus() { this.focused = true; }
     showModal() { this.open = true; }
+    close() { this.open = false; }
   }
   const document = {
     body: Object.assign(new El(), { dataset: { home: '' } }),
@@ -319,4 +320,36 @@ test('empty-state "Reset all filters" button clears search input, resets filter 
   assert.equal(emptyStatus.hidden, true);
   assert.ok(entries.every((e) => !e.hidden));
   assert.equal(resultsCount.textContent, 'Showing 2 of 2 entries');
+});
+
+test('command palette ignores IME composition keys and closes before navigating or clicking a link', () => {
+  const { press, palette, created, visited } = loadPage({
+    catalog: {
+      comparisons: [{ id: 'go-vs-rust', title: 'Go vs Rust', domain: 'Languages' }],
+      skills: [{ id: 'go', name: 'Go', aliases: [], summary: 'Compiled language', kind: 'language' }],
+    },
+  });
+  press('/');
+  const modal = created.find((el) => el.className === 'modal-backdrop');
+  const input = created.find((el) => el.className === 'cmdk-input');
+  const list = created.find((el) => el.className === 'cmdk-list');
+  palette('go');
+  assert.equal(modal.open, true);
+
+  input.keydown({ key: 'ArrowDown', isComposing: true, preventDefault() {} });
+  input.keydown({ key: 'Enter', isComposing: true, preventDefault() {} });
+  assert.equal(modal.open, true);
+  assert.deepEqual(visited, []);
+
+  input.keydown({ key: 'Enter', isComposing: false, preventDefault() {} });
+  assert.equal(modal.open, false);
+  assert.deepEqual(visited, ['entries/go.html']);
+
+  press('/');
+  palette('go');
+  assert.equal(modal.open, true);
+  list.click({ target: list.children[0].children[0], metaKey: true });
+  assert.equal(modal.open, true);
+  list.click({ target: list.children[0].children[0] });
+  assert.equal(modal.open, false);
 });
