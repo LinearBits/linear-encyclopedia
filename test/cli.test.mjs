@@ -22,6 +22,7 @@ test('refuse ambiguous exports and audits before writing or reporting success', 
     ['markdown'], ['markdown', '--all', 'go'], ['anki', '--out'],
     ['adr', 'redis', '--context', '  '], ['entry', 'go', 'java'],
     ['adr', 'no-such-entry'], ['no-such-command', '--json'], ['anki', '--out', tmpdir()],
+    ['compare', '   ', '   '], ['compare', 'redis', '   '],
     ['stats', '--jsn'], ['stats', '--json', '--json'],
     ...['0', '-1', '1.5', 'NaN'].map((v) => ['search', 'go', '--limit=' + v]),
   ]) {

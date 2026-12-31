@@ -428,20 +428,13 @@
 
     card.append(cmdkInput, cmdkList);
     cmdkModal.appendChild(card);
+    cmdkList.addEventListener('click', (e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.target?.closest?.('a')) cmdkModal.close?.(); });
     cmdkInput.addEventListener('input', renderCmdkList);
     cmdkInput.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        activeIdx = Math.min(activeIdx + 1, Math.max(0, currentMatches.length - 1));
-        highlightCmdk();
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        activeIdx = Math.max(0, activeIdx - 1);
-        highlightCmdk();
-      } else if (e.key === 'Enter' && currentMatches[activeIdx]) {
-        e.preventDefault();
-        window.location.assign(currentMatches[activeIdx].path);
-      }
+      if (e.isComposing) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = Math.min(activeIdx + 1, Math.max(0, currentMatches.length - 1)); highlightCmdk(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = Math.max(0, activeIdx - 1); highlightCmdk(); }
+      else if (e.key === 'Enter' && currentMatches[activeIdx]) { e.preventDefault(); cmdkModal.close?.(); window.location.assign(currentMatches[activeIdx].path); }
     });
   }
 

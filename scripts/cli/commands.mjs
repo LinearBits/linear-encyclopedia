@@ -145,7 +145,11 @@ export async function cmdEntry(args) {
 }
 
 export function cmdCompare(args) {
-  let ids = args.map((a) => a.trim().toLowerCase()).filter(Boolean);
+  if (args.some((a) => !a.trim())) {
+    console.error('Usage: npm run cli -- compare <skillA> <skillB> [skillC]');
+    process.exit(1);
+  }
+  let ids = args.map((a) => a.trim().toLowerCase());
   if (!ids.length) {
     console.log(`Curated comparisons (${TECH_COMPARISONS.length}). Give one of these IDs, or any two entry IDs:`);
     for (const c of TECH_COMPARISONS) console.log(`  - ${c.id}: ${c.title}`);

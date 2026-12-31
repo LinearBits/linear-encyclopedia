@@ -8,6 +8,7 @@ import { TECH_SKILL_CATEGORIES, TECH_SKILLS } from '../dist/index.js';
 import { TECH_SKILLS as MOBILE_SKILLS } from '../dist/mobile.js';
 import { formatAnkiDeck } from '../scripts/anki.mjs';
 import { entryBody } from '../scripts/pages/entryPage.mjs';
+import { page } from '../scripts/pages/layout.mjs';
 
 const preview = new URL('../preview/', import.meta.url);
 
@@ -127,4 +128,11 @@ test('the offline flashcard download matches the CLI Anki deck and retains code 
   assert.equal(execFileSync(process.execPath, [cli, 'anki'], { encoding: 'utf8' }), browserDeck);
   assert.ok(readFileSync(new URL('flashcards.html', preview), 'utf8').includes(`href="${filename}" download`));
   assert.match(formatAnkiDeck([{ front: 'a < b && b > c', back: 'first\r\nsecond' }]), /^#tags column:3$[\s\S]*a &lt; b &amp;&amp; b &gt; c\tfirst<br>second/m);
+});
+
+test('page metadata honors a custom appOrigin for social images and favicon', () => {
+  const html = page('Custom', '<p>Body</p>', '', {}, new URL('https://staging.example.com'));
+  assert.match(html, /property="og:image" content="https:\/\/staging\.example\.com\/og-image\.png"/);
+  assert.match(html, /name="twitter:image" content="https:\/\/staging\.example\.com\/og-image\.png"/);
+  assert.match(html, /rel="icon" type="image\/svg\+xml" href="https:\/\/staging\.example\.com\/favicon\.svg"/);
 });

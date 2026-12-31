@@ -107,12 +107,12 @@ export function page(title, body, home, opts = {}, appOrigin = new URL('https://
   <meta property="og:site_name" content="LinearBits Tech Encyclopedia">
   <meta property="og:title" content="${escape(fullTitle)}">
   <meta property="og:description" content="${escape(metaDescription)}">
-  <meta property="og:image" content="https://linearbits.com/og-image.png">
+  <meta property="og:image" content="${escape(new URL('/og-image.png', appOrigin))}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escape(fullTitle)}">
   <meta name="twitter:description" content="${escape(metaDescription)}">
-  <meta name="twitter:image" content="https://linearbits.com/og-image.png">
-  <link rel="icon" type="image/svg+xml" href="https://linearbits.com/favicon.svg">
+  <meta name="twitter:image" content="${escape(new URL('/og-image.png', appOrigin))}">
+  <link rel="icon" type="image/svg+xml" href="${escape(new URL('/favicon.svg', appOrigin))}">
   <script>
     try {
       const theme = localStorage.getItem('lb_enc_v1_theme');
