@@ -73,7 +73,8 @@ jobs:
           token: ${{ secrets.LINEARBITS_SOURCE_TOKEN || github.token }}
           persist-credentials: false
       - name: Build preview site
-        if: steps.scope.outputs.docs_only != 'true'
+        # On push to main, pages.yml builds and deploys the preview site.
+        if: steps.scope.outputs.docs_only != 'true' && !(github.event_name == 'push' && github.ref_name == 'main')
         run: npm run pages:build
       - name: Run tests
         if: steps.scope.outputs.docs_only != 'true'
