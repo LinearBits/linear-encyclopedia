@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { loadSiblingCourses } from '../scripts/course-lessons.mjs';
+import { loadLessonDirectory, loadSiblingCourses } from '../scripts/course-lessons.mjs';
 
 test('pack and standalone inventories retain review order and IDs without publishing lesson bodies', async t => {
   const root = mkdtempSync(join(tmpdir(), 'course-inventory-'));
@@ -37,4 +37,7 @@ test('pack and standalone inventories retain review order and IDs without publis
     { dir: 'linear-course-empty', packId: null, course: null, lessons: null },
     { dir: 'linear-course-single', packId: 'linear-course-single', course: null, lessons: lessons() },
   ]);
+  const directory = await loadLessonDirectory(root);
+  assert.deepEqual(directory.get('a'), { title: 'A', course: 'Track' });
+  assert.deepEqual(directory.get('b'), { title: 'B', course: 'Built' });
 });

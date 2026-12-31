@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { extractSpecifiers } from './vendor/moduleSpecifiers.mjs';
 import { FILE_SIZE_RATCHET, MAX_PRODUCTION_FILE_LINES } from './fileSizeRatchet.mjs';
 
 const SCRIPTS_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -29,8 +30,6 @@ const SKIP_DIRS = new Set([
 const CODE_EXT = /\.(?:[cm]?js|[cm]?ts|tsx|jsx)$/;
 const DATA_CATALOG_RE =
   /^src\/(?:additions|enrichment|expanded|frameworks|frontier|guides)\/|^src\/(?:comparisons|concepts|devops|marks)\.ts$/;
-const IMPORT_RE =
-  /(?:^|[^\w$])(?:import|export)\s+(?:[^'"]*?\s+from\s+)?['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)/gm;
 const MD_LINK_RE = /\[[^\]]*\]\(([^)]+)\)/g;
 
 function walk(dir, out = []) {
@@ -65,17 +64,6 @@ function resolveImport(fromAbs, spec) {
   return null;
 }
 
-function extractImports(source) {
-  const specs = [];
-  IMPORT_RE.lastIndex = 0;
-  let m;
-  while ((m = IMPORT_RE.exec(source))) {
-    const spec = m[1] || m[2];
-    if (spec) specs.push(spec);
-  }
-  return specs;
-}
-
 const files = ['src', 'scripts']
   .flatMap((dir) => walk(path.join(ROOT_DIR, dir)))
   .filter(
@@ -96,7 +84,7 @@ for (const { abs, rel } of files) {
   }
 
   const deps = [];
-  for (const spec of extractImports(src)) {
+  for (const spec of extractSpecifiers(src, { includeRequire: true })) {
     const resolved = resolveImport(abs, spec);
     if (!resolved) continue;
     const targetRel = path.relative(ROOT_DIR, resolved).replace(/\\/g, '/');

@@ -139,7 +139,7 @@ Both refuse a sibling checkout that is not at the pinned commit or has uncommitt
 The only build dependency outside npm is `@linearbits/sdk`, which `src/plugin.ts` uses. [`scripts/prepare-linear-bits.mjs`](../scripts/prepare-linear-bits.mjs) links it into `node_modules`. It looks for a source in this order:
 
 1. The directory in `LINEAR_BITS_ROOT`.
-2. A `../linear-bits` checkout. The script builds missing or outdated SDK output there with the checkout's own dependencies, and stops if they are not installed.
+2. A `../linear-bits` checkout with matching package trees. The script builds missing or outdated SDK output there with the checkout’s dependencies. A clean sibling at a different revision can supply the pinned commit from its Git history for the source cache.
 3. The cache in `.sources/linear-bits/`.
 4. A Git bundle downloaded from the [linear-courses releases](https://github.com/LinearBits/linear-courses/releases).
 
