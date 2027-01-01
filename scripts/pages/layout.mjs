@@ -97,8 +97,8 @@ export function page(title, body, home, opts = {}, appOrigin = new URL('https://
 <head>
   <meta charset="utf-8">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fdfdfd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131413" media="(prefers-color-scheme: dark)">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${escape(fullTitle)}</title>
   <meta name="description" content="${escape(metaDescription)}">
