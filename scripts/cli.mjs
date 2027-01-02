@@ -79,38 +79,43 @@ process.stdout.on('error', (error) => {
 });
 
 const { cmd, args, flags } = command;
-switch (cmd) {
-  case 'help':
-    console.log(HELP);
-    break;
-  case 'stats':
-    cmdStats(flags);
-    break;
-  case 'search':
-    cmdSearch(args, flags);
-    break;
-  case 'entry':
-    await cmdEntry(args);
-    break;
-  case 'compare':
-    cmdCompare(args);
-    break;
-  case 'adr':
-    cmdAdr(args, flags);
-    break;
-  case 'stacks':
-    cmdStacks(args);
-    break;
-  case 'roadmaps':
-    cmdRoadmaps(args);
-    break;
-  case 'anki':
-    cmdAnki(flags);
-    break;
-  case 'markdown':
-    await cmdMarkdown(args, flags);
-    break;
-  case 'audit':
-    await cmdAudit(args, flags);
-    break;
+try {
+  switch (cmd) {
+    case 'help':
+      console.log(HELP);
+      break;
+    case 'stats':
+      cmdStats(flags);
+      break;
+    case 'search':
+      cmdSearch(args, flags);
+      break;
+    case 'entry':
+      await cmdEntry(args);
+      break;
+    case 'compare':
+      cmdCompare(args);
+      break;
+    case 'adr':
+      cmdAdr(args, flags);
+      break;
+    case 'stacks':
+      cmdStacks(args);
+      break;
+    case 'roadmaps':
+      cmdRoadmaps(args);
+      break;
+    case 'anki':
+      cmdAnki(flags);
+      break;
+    case 'markdown':
+      await cmdMarkdown(args, flags);
+      break;
+    case 'audit':
+      await cmdAudit(args, flags);
+      break;
+  }
+} catch (error) {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exitCode = 1;
 }

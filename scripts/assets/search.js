@@ -470,7 +470,12 @@
     const exactMatches = query.text
       ? rankPalette(all.filter((it) => query.matches(it.search || it.title.toLowerCase())), query.text)
       : all;
-    const matches = exactMatches.length || !query.text ? exactMatches : searchPaletteOrama(all, query.text);
+    const matches =
+      exactMatches.length || !query.text
+        ? exactMatches
+        : searchPaletteOrama
+          ? searchPaletteOrama(all, query.text)
+          : [];
     currentMatches = matches.slice(0, 24);
     activeIdx = 0;
     cmdkList.textContent = '';

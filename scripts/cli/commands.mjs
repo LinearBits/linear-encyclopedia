@@ -21,7 +21,20 @@ import { loadLessonDirectory } from '../course-lessons.mjs';
 import { renderAdrMarkdown, renderSkillMarkdown } from './renderers.mjs';
 
 const { version } = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
-const appOrigin = process.env.LINEAR_ENCYCLOPEDIA_APP_ORIGIN || 'https://linearbits.com';
+function resolveAppOrigin(raw) {
+  const candidate = (raw || 'https://linearbits.com').trim();
+  let parsed;
+  try {
+    parsed = new URL(candidate);
+  } catch {
+    throw new Error(`Invalid LINEAR_ENCYCLOPEDIA_APP_ORIGIN: ${candidate}`);
+  }
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    throw new Error(`LINEAR_ENCYCLOPEDIA_APP_ORIGIN must use http or https: ${candidate}`);
+  }
+  return parsed.origin;
+}
+const appOrigin = resolveAppOrigin(process.env.LINEAR_ENCYCLOPEDIA_APP_ORIGIN);
 const lessonIdsByEntry = new Map(LESSON_LINKS.map((link) => [link.entryId, link.lessonIds]));
 const skillById = new Map(TECH_SKILLS.map((s) => [s.id, s]));
 const catById = new Map(TECH_SKILL_CATEGORIES.map((c) => [c.id, c]));
