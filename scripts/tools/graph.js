@@ -29,7 +29,11 @@
       if (!btn || (typeof fallbackPanel.contains === 'function' && !fallbackPanel.contains(btn))) return;
       const id = btn.getAttribute('data-graph-node');
       if (!id) return;
-      window.history.replaceState(null, '', `#${id}`);
+      if (window.location.protocol !== 'file:') {
+        try {
+          window.history.replaceState(null, '', `#${id}`);
+        } catch {}
+      }
       selectNode(id);
     });
   }
@@ -323,7 +327,11 @@
     }
     if (hit) {
       selectedId = hit.id;
-      history.replaceState(null, '', `#${hit.id}`);
+      if (window.location.protocol !== 'file:') {
+        try {
+          history.replaceState(null, '', `#${hit.id}`);
+        } catch {}
+      }
       updateInspector();
       scheduleDraw();
       return;

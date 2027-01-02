@@ -112,7 +112,11 @@
   [selA, selB, selC].forEach((el) => el?.addEventListener('change', () => {
     // The address must not keep naming a matchup that is no longer shown, and
     // choosing that matchup again has to change it.
-    if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    if (window.location.hash && window.location.protocol !== 'file:') {
+      try {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch {}
+    }
     renderComparison();
   }));
   swapBtn?.addEventListener('click', () => {

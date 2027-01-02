@@ -100,9 +100,9 @@
 
   function renderScores() {
     const history = state.readJson(IV_KEY, []);
-    const nailed = history.filter((h) => h.grade === 'nailed').length;
-    const partial = history.filter((h) => h.grade === 'partial').length;
-    const review = history.filter((h) => h.grade === 'review').length;
+    const nailed = history.filter((h) => h?.grade === 'nailed').length;
+    const partial = history.filter((h) => h?.grade === 'partial').length;
+    const review = history.filter((h) => h?.grade === 'review').length;
     if (scoreSummary) {
       scoreSummary.textContent = `${history.length >= HISTORY_LIMIT ? `Last ${HISTORY_LIMIT}` : `Completed ${history.length}`} drills · Nailed: ${nailed} · Partial: ${partial} · Needs Review: ${review}`;
     }
