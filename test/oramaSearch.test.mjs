@@ -170,15 +170,18 @@ test('browser #search filter uses Orama typo fallback while respecting facet fil
     createElement: () => element(),
   };
   const window = { addEventListener() {}, __LINEAR_ENCYCLOPEDIA__: { skills: sampleSkills } };
+  let storageReads = 0;
   runInNewContext(bundleSearchScript(), {
     document,
     window,
-    localStorage: { getItem: () => null, setItem() {} },
+    localStorage: { getItem() { storageReads++; return null; }, setItem() {} },
     HTMLTextAreaElement: class {},
   });
 
+  storageReads = 0;
   search.value = 'kubernets';
   search.dispatch('input');
+  assert.equal(storageReads, 0, 'ordinary typing does not read personal study state');
   assert.equal(entries[0].hidden, false);
   assert.equal(entries[1].hidden, true);
   assert.equal(statusEl.textContent, 'Showing 1 of 2 entries');

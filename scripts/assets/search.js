@@ -185,8 +185,8 @@
     for (const { key, buttons, value } of groups) {
       for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset[key] === value));
     }
-    const bookmarks = getBookmarks();
-    const mastery = getMasteryMap();
+    const bookmarks = activeSaved === 'bookmarked' ? getBookmarks() : null;
+    const mastery = activeSaved === 'all' || bookmarks ? null : getMasteryMap();
     let matches = 0;
 
     const facetHits = [];
@@ -195,15 +195,15 @@
       const kindMatch = activeKind === 'all' || kind === activeKind;
       const opsMatch = activeOps === 'all' || ops === activeOps;
       let savedMatch = true;
-      if (activeSaved === 'bookmarked') savedMatch = bookmarks.has(sid);
+      if (bookmarks) savedMatch = bookmarks.has(sid);
       else if (activeSaved === 'mastered') savedMatch = mastery[sid] === 'mastered';
       else if (activeSaved === 'studying') savedMatch = mastery[sid] === 'studying';
       else if (activeSaved === 'unstarted') savedMatch = !mastery[sid];
 
       const facetOk = kindMatch && opsMatch && savedMatch;
-      const show = facetOk && query.matches(entry.dataset.search || '');
-      entry.hidden = !show;
-      if (show) matches += 1;
+      const hidden = !facetOk || !query.matches(entry.dataset.search || '');
+      if (entry.hidden !== hidden) entry.hidden = hidden;
+      if (!hidden) matches += 1;
       else if (facetOk) facetHits.push(entry);
     }
     if (!matches && query.text && facetHits.length && applyCardOramaFallback) matches = applyCardOramaFallback(entries, facetHits, query.text);
